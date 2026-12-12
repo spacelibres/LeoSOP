@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.20" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.21" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -124,6 +124,23 @@ deliberately conservative because the rotated geometry is weak). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
 
+### Real PSS acquisition
+
+`src/receiver/pss.rs` ports the exact 480 MS/s PSS reference from the
+StarlinkBeacon E014 receiver: 127-bit LFSR, differential phase segment,
+1024-point useful spectrum, 2048-point upsample and the 64-sample negative tail.
+
+`cargo run -- receive-pss <file> --cfo <Hz>` reads a 250 MS/s CI16 capture,
+interpolates it on the 480 MS/s grid and correlates the PSS template.
+
+On the real UT 250 MS/s capture:
+
+- epoch **240000.000** (expected 240000.133)
+- correlation score **0.9288**
+- CFO **-171096.297 Hz**
+
+This is a real-IQ front-end result, not a synthetic waveform.
+
 ### Receiver workflow (real 31 frames)
 
 `cargo run -- receive-frames` replays the StarlinkBeacon receiver workflow over
@@ -239,15 +256,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.20`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.21`).
 
-Current version: **0.1.20**.
+Current version: **0.1.21**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.20
+./scripts/release.sh 0.1.21
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

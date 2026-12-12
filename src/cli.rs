@@ -23,6 +23,7 @@ use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
+use crate::receiver::pss::{acquire_pss_250, read_ci16};
 use crate::receiver::receive_all_real_frames;
 use crate::tdoa::correlator::simulate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
@@ -135,6 +136,19 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Acquire the Starlink PSS in a 250 MS/s CI16 capture.
+    #[command(name = "receive-pss")]
+    ReceivePss {
+        path: std::path::PathBuf,
+        #[arg(long, default_value_t = 238000.0)]
+        epoch_start: f64,
+        #[arg(long, default_value_t = 242000.0)]
+        epoch_stop: f64,
+        #[arg(long, default_value_t = 1.0)]
+        step: f64,
+        #[arg(long)]
+        cfo: f64,
+    },
     /// Replay the decoded-frame receiver workflow over the 31 real frames.
     #[command(name = "receive-frames")]
     ReceiveFrames {
@@ -206,6 +220,13 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::ReceivePss {
+            path,
+            epoch_start,
+            epoch_stop,
+            step,
+            cfo,
+        } => cmd_receive_pss(&path, epoch_start, epoch_stop, step, cfo),
     }
 }
 
@@ -600,6 +621,27 @@ fn cmd_receive_frames(frame_id: Option<&str>) -> Result<()> {
         "frames={} codewords={}",
         selected.len(),
         selected.iter().map(|f| f.q).sum::<u32>()
+    );
+    Ok(())
+}
+
+fn cmd_receive_pss(
+    path: &std::path::Path,
+    epoch_start: f64,
+    epoch_stop: f64,
+    step: f64,
+    cfo: f64,
+) -> Result<()> {
+    let max_samples = ((epoch_stop * 250.0 / 480.0) as usize).saturating_add(8_000);
+    let iq = read_ci16(path, max_samples)?;
+    let result = acquire_pss_250(&iq, epoch_start, epoch_stop, step, cfo)
+        .ok_or_else(|| anyhow::anyhow!("no PSS correlation found"))?;
+    println!(
+        "PSS epoch={:.3} (480 MS/s) score={:.4} cfo={:.3} Hz samples={}",
+        result.0,
+        result.1,
+        cfo,
+        iq.len()
     );
     Ok(())
 }

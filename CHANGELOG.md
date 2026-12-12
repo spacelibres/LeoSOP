@@ -7,6 +7,27 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.21] — 2026-12-13
+
+### Added
+
+- `receiver::pss`: exact 480 MS/s Starlink PSS reference, 16-tap sinc
+  interpolation, CI16 reader and real-IQ acquisition.
+- `receive-pss` CLI for a 250 MS/s CI16 capture.
+
+### Evidence
+
+- Real UT 250 MS/s capture: epoch **240000.000** (reference 240000.133),
+  PSS score **0.9288**, CFO **-171096.297 Hz**.
+- PSS template length test: 2112 complex samples.
+
+### Limitations
+
+- PSS acquisition only; SSS channel, FFT grid, H1/H2 and MCS-5 still need the
+  real front-end implementation.
+- The real-IQ test is ignored by default because the external capture is not
+  part of this repository.
+
 ## [0.1.20] — 2026-12-13
 
 ### Added
