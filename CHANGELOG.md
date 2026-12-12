@@ -7,6 +7,25 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.16] — 2026-12-13
+
+### Added
+
+- `src/pnt/phase_counter.rs`: continuous carrier-phase counter on a 1 ms grid.
+  It predicts with Doppler, selects the nearest integer cycle to the wrapped
+  phase, and carries the cycle count across the observation.
+
+### Evidence
+
+- 8 satellites, 80 epochs, 7901 one-millisecond samples: maximum deviation from
+  truth after removing the common integer offset is **3.2 mm**.
+
+### Limitations
+
+- The counter is validated on synthetic phase samples derived from the scene,
+  not yet on the pilot IQ at the high rate.
+- The real 302-slot OFDM/PSS/SSS waveform and Code 5 decoding remain open.
+
 ## [0.1.15] — 2026-12-13
 
 ### Added

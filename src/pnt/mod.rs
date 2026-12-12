@@ -15,6 +15,7 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use rand_distr::{Distribution, Normal};
 
+pub mod phase_counter;
 pub mod pilot;
 
 use crate::core::coordinates::{enu_rotation, geodetic_to_ecef};
