@@ -6,6 +6,7 @@
 
 pub mod carrier_phase;
 pub mod clock;
+pub mod code5;
 pub mod core;
 pub mod gnss;
 pub mod kalman;

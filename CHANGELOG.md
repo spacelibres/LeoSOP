@@ -7,6 +7,36 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.17] — 2026-12-13
+
+### Added
+
+- `data/code5/real_frames_2025-02-23.json`: derived from the 2025-02-23
+  workbook, 31 validated frames and 110 MCS-5 codewords from 11.5/11.9 GHz.
+- `code5::crc24` and `directory_crc_ok`: all 31 real directories pass.
+- `code5::parse_message`: satellite ID, ECEF position/velocity, GPS
+  second/nanosecond and ground reference match the workbook.
+- `code5::ldpc`: MCS-5 QC-LDPC base matrix (8x16, Z=128), systematic encoder
+  and normalized min-sum decoder.
+- `code5::viterbi`: rate-1/3 K=7 header code (155/123/137).
+
+### Evidence
+
+- Real frames: 31 directories CRC-valid; message fields reproduce the
+  workbook; maximum geodetic height difference 0.5 mm.
+- LDPC: a codeword with injected bit flips decodes with zero unsatisfied checks
+  and zero bit errors.
+- Viterbi: 32-bit header word round-trips with injected LLR flips.
+
+### Limitations
+
+- The LDPC/Viterbi tests use synthetic codewords, not the real soft LLRs; the
+  workbook contains decoded bytes, not the raw 2048-RE soft values.
+- PN15 descrambling and the H1/H2 bit-field parser are the remaining payload
+  steps.
+- The capture has no receiver position, so it cannot validate absolute
+  positioning.
+
 ## [0.1.16] — 2026-12-13
 
 ### Added

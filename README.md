@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.16" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.17" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -79,6 +79,31 @@ not yet decoded from live IQ.
   the maximum deviation from truth is **3.2 mm**.
 - Still missing: feeding the high-rate counter from the real pilot IQ, the real
   302-slot OFDM/PSS/SSS waveform, and Code 5 decoding.
+
+### Real 2025-02-23 Code 5 evidence
+
+A new derived dataset, `data/code5/real_frames_2025-02-23.json`, records the
+31 validated frames and 110 MCS-5 codewords from the two 2025-02-23 Ku
+captures:
+
+| Band | Broadcast ID | NORAD | Frames | Codewords |
+|---|---|---:|---:|---:|
+| 11.5 GHz | 5890 | 57265 | 17 | 70 |
+| 11.9 GHz | 32108 | 59682 | 14 | 40 |
+
+The Rust payload layer now checks the real bytes:
+
+- `code5::crc24` / `directory_crc_ok` — all 31 directories pass.
+- `code5::parse_message` — satellite ID, ECEF position/velocity, GPS
+  second/nanosecond and ground reference match the workbook; the largest
+  geodetic difference is under **0.5 mm** in height.
+- `code5::ldpc` — MCS-5 QC-LDPC (8x16 blocks, Z=128) encoder and normalized
+  min-sum decoder; a noisy synthetic codeword decodes with zero errors.
+- `code5::viterbi` — rate-1/3, K=7 (155/123/137) header code round-trips.
+
+The workbook does **not** record the receiver position, so it validates the
+broadcast/payload chain, not absolute positioning. It also gives the exact
+MCS-5 base matrix, which removes the main blocker for the Code 5 decode step.
 
 The legacy reference-station TDOA pipeline remains in the codebase and on the
 advanced page. It is useful as a comparison, but it is no longer the product
@@ -167,15 +192,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.16`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.17`).
 
-Current version: **0.1.16**.
+Current version: **0.1.17**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.16
+./scripts/release.sh 0.1.17
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`
