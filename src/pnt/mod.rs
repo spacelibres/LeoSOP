@@ -50,6 +50,8 @@ pub struct SingleObservation {
     pub pseudorange_m: f64,
     pub carrier_phase_m: f64,
     pub doppler_m_s: f64,
+    /// Doppler rate [m/s^2], the time derivative of the Doppler proxy.
+    pub doppler_rate_m_s2: f64,
     /// Receiver-reported loss of lock at this epoch; starts a new ambiguity arc.
     pub loss_of_lock: bool,
 }
@@ -61,6 +63,7 @@ pub struct ObservationSet {
     pub true_ambiguities_cycles: Vec<i64>,
     pub receiver_clock_bias_s: f64,
     pub receiver_clock_drift_s_s: f64,
+    pub receiver_clock_drift_rate_s_s2: f64,
 }
 
 /// One injected cycle slip, used to exercise arc handling.
@@ -85,9 +88,12 @@ pub struct SingleReceiverOptions {
     pub sigma_pseudorange_m: f64,
     pub sigma_carrier_m: f64,
     pub sigma_doppler_m_s: f64,
+    pub sigma_doppler_rate_m_s2: f64,
     pub initial_position_error_m: f64,
     /// Optional injected cycle slip with a receiver loss-of-lock flag.
     pub cycle_slip: Option<CycleSlip>,
+    /// Huber re-weighting of the batch MAP normal equations.
+    pub robust: bool,
 }
 
 impl Default for SingleReceiverOptions {
@@ -103,8 +109,10 @@ impl Default for SingleReceiverOptions {
             sigma_pseudorange_m: 0.05,
             sigma_carrier_m: 0.002,
             sigma_doppler_m_s: 0.01,
+            sigma_doppler_rate_m_s2: 0.01,
             initial_position_error_m: 1000.0,
             cycle_slip: None,
+            robust: true,
         }
     }
 }
@@ -122,6 +130,7 @@ pub struct SingleReceiverResult {
     pub sigma_3d_m: f64,
     pub clock_bias_s: f64,
     pub clock_drift_s_s: f64,
+    pub clock_drift_rate_s_s2: f64,
     pub n_satellites: usize,
     pub n_epochs: usize,
     pub converged: bool,
@@ -206,6 +215,7 @@ pub fn generate_observations(
     let normal = Normal::new(0.0, 1.0).unwrap();
     let receiver_clock_bias = rng.gen_range(-5.0e-6..5.0e-6);
     let receiver_clock_drift = rng.gen_range(-1.0e-9..1.0e-9);
+    let receiver_clock_drift_rate = rng.gen_range(-1.0e-12..1.0e-12);
 
     let n_sats = scene.satellites.len();
     let true_ambiguities: Vec<i64> = (0..n_sats).map(|_| rng.gen_range(0i64..2000i64)).collect();
@@ -240,12 +250,22 @@ pub fn generate_observations(
                 + C * (receiver_clock_drift - state.clock_drift_s_s)
                 + normal.sample(&mut rng) * opts.sigma_doppler_m_s;
 
+            let speed_squared = state.velocity_ecef.norm_squared();
+            let radius = state.position_ecef.norm();
+            let satellite_acceleration = -state.position_ecef * (EARTH_MU / radius.powi(3));
+            let range_acceleration = (speed_squared - range_rate * range_rate) / range
+                + line_of_sight.dot(&satellite_acceleration);
+            let doppler_rate = -range_acceleration
+                + C * receiver_clock_drift_rate
+                + normal.sample(&mut rng) * opts.sigma_doppler_rate_m_s2;
+
             observations.push(SingleObservation {
                 satellite: sat,
                 epoch,
                 pseudorange_m: pseudorange,
                 carrier_phase_m: phase,
                 doppler_m_s: doppler,
+                doppler_rate_m_s2: doppler_rate,
                 loss_of_lock,
             });
         }
@@ -256,7 +276,25 @@ pub fn generate_observations(
         true_ambiguities_cycles: true_ambiguities,
         receiver_clock_bias_s: receiver_clock_bias,
         receiver_clock_drift_s_s: receiver_clock_drift,
+        receiver_clock_drift_rate_s_s2: receiver_clock_drift_rate,
     })
+}
+
+fn range_acceleration(
+    scene: &SingleReceiverScene,
+    satellite: usize,
+    epoch: usize,
+    receiver: &Vector3<f64>,
+) -> f64 {
+    let state = &scene.satellites[satellite][epoch];
+    let delta = state.position_ecef - receiver;
+    let range = delta.norm();
+    let line_of_sight = delta / range;
+    let range_rate = line_of_sight.dot(&state.velocity_ecef);
+    let speed_squared = state.velocity_ecef.norm_squared();
+    let radius = state.position_ecef.norm();
+    let satellite_acceleration = -state.position_ecef * (EARTH_MU / radius.powi(3));
+    (speed_squared - range_rate * range_rate) / range + line_of_sight.dot(&satellite_acceleration)
 }
 
 fn median(values: &mut [f64]) -> f64 {
@@ -295,7 +333,8 @@ pub fn solve_single_receiver(
         }
         total_arcs += arc + 1;
     }
-    let n_params = 4 + n_epochs + total_arcs;
+    let n_params = 5 + n_epochs + total_arcs;
+    let drift_rate_index = 4 + n_epochs + total_arcs;
 
     let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
     let guess = scene.receiver_truth_ecef
@@ -340,17 +379,47 @@ pub fn solve_single_receiver(
     for (arc, value) in ambiguities.iter().enumerate() {
         state[4 + n_epochs + arc] = *value;
     }
+    state[drift_rate_index] = 0.0;
 
     let mut covariance = None;
     let mut converged = false;
+    let mut robust_factors = vec![1.0f64; observations.observations.len()];
 
     for _iteration in 0..40 {
         let position = Vector3::new(state[0], state[1], state[2]);
         let drift = state[3];
+        let clock_drift_rate = state[drift_rate_index];
+
+        if opts.robust {
+            for (obs_index, obs) in observations.observations.iter().enumerate() {
+                let sat_state = &scene.satellites[obs.satellite][obs.epoch];
+                let delta = sat_state.position_ecef - position;
+                let range = delta.norm();
+                let u = delta / range;
+                let dt = state[4 + obs.epoch];
+                let ambiguity_index =
+                    4 + n_epochs + arc_offsets[obs.satellite] + arc_of[obs.satellite][obs.epoch];
+                let ambiguity = state[ambiguity_index];
+                let range_rate = u.dot(&sat_state.velocity_ecef);
+                let pr_pred = range + C * (dt - sat_state.clock_bias_s);
+                let phase_pred = range + C * (dt - sat_state.clock_bias_s) + lambda * ambiguity;
+                let doppler_pred = -range_rate + C * (drift - sat_state.clock_drift_s_s);
+                let rate_pred = -range_acceleration(scene, obs.satellite, obs.epoch, &position)
+                    + C * clock_drift_rate;
+
+                let z2 = ((pr_pred - obs.pseudorange_m) / opts.sigma_pseudorange_m).powi(2)
+                    + ((phase_pred - obs.carrier_phase_m) / opts.sigma_carrier_m).powi(2)
+                    + ((doppler_pred - obs.doppler_m_s) / opts.sigma_doppler_m_s).powi(2)
+                    + ((rate_pred - obs.doppler_rate_m_s2) / opts.sigma_doppler_rate_m_s2).powi(2);
+                let z = z2.sqrt();
+                robust_factors[obs_index] = if z > 3.0 { 3.0 / z } else { 1.0 };
+            }
+        }
+
         let mut jtj = DMatrix::<f64>::zeros(n_params, n_params);
         let mut jtr = DVector::<f64>::zeros(n_params);
 
-        for obs in &observations.observations {
+        for (obs_index, obs) in observations.observations.iter().enumerate() {
             let sat_state = &scene.satellites[obs.satellite][obs.epoch];
             let delta = sat_state.position_ecef - position;
             let range = delta.norm();
@@ -360,6 +429,7 @@ pub fn solve_single_receiver(
                 4 + n_epochs + arc_offsets[obs.satellite] + arc_of[obs.satellite][obs.epoch];
             let ambiguity = state[ambiguity_index];
             let range_rate = u.dot(&sat_state.velocity_ecef);
+            let robust = robust_factors[obs_index];
 
             let pr_pred = range + C * (dt - sat_state.clock_bias_s);
             let phase_pred = range + C * (dt - sat_state.clock_bias_s) + lambda * ambiguity;
@@ -396,7 +466,7 @@ pub fn solve_single_receiver(
                     row[2] = -u.z;
                     row[4 + obs.epoch] = C;
                 },
-                1.0 / (opts.sigma_pseudorange_m * opts.sigma_pseudorange_m),
+                robust / (opts.sigma_pseudorange_m * opts.sigma_pseudorange_m),
             );
             accum(
                 phase_pred - obs.carrier_phase_m,
@@ -407,7 +477,7 @@ pub fn solve_single_receiver(
                     row[4 + obs.epoch] = C;
                     row[ambiguity_index] = lambda;
                 },
-                1.0 / (opts.sigma_carrier_m * opts.sigma_carrier_m),
+                robust / (opts.sigma_carrier_m * opts.sigma_carrier_m),
             );
             let dv = (sat_state.velocity_ecef - u * range_rate) / range;
             accum(
@@ -418,7 +488,32 @@ pub fn solve_single_receiver(
                     row[2] = dv.z;
                     row[3] = C;
                 },
-                1.0 / (opts.sigma_doppler_m_s * opts.sigma_doppler_m_s),
+                robust / (opts.sigma_doppler_m_s * opts.sigma_doppler_m_s),
+            );
+
+            let range_acceleration_value =
+                range_acceleration(scene, obs.satellite, obs.epoch, &position);
+            let doppler_rate_pred = -range_acceleration_value + C * clock_drift_rate;
+            let step = 1.0;
+            let mut derivative = Vector3::zeros();
+            for axis in 0..3 {
+                let mut plus = position;
+                plus[axis] += step;
+                let mut minus = position;
+                minus[axis] -= step;
+                derivative[axis] = (range_acceleration(scene, obs.satellite, obs.epoch, &plus)
+                    - range_acceleration(scene, obs.satellite, obs.epoch, &minus))
+                    / (2.0 * step);
+            }
+            accum(
+                doppler_rate_pred - obs.doppler_rate_m_s2,
+                &mut |row| {
+                    row[0] = -derivative.x;
+                    row[1] = -derivative.y;
+                    row[2] = -derivative.z;
+                    row[drift_rate_index] = C;
+                },
+                robust / (opts.sigma_doppler_rate_m_s2 * opts.sigma_doppler_rate_m_s2),
             );
         }
 
@@ -523,6 +618,7 @@ pub fn solve_single_receiver(
         sigma_3d_m: sigma_3d,
         clock_bias_s: state[4],
         clock_drift_s_s: state[3],
+        clock_drift_rate_s_s2: state[drift_rate_index],
         n_satellites: n_sats,
         n_epochs,
         converged,

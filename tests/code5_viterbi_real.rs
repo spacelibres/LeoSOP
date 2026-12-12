@@ -35,8 +35,22 @@ fn h1_viterbi_matches_published_encoder() {
     ]);
     let parsed = parse_header(&format!(
         "{:08X} {:08X}",
-        u32::from_str_radix(&recovered[..32].iter().map(|b| char::from(b'0' + b)).collect::<String>(), 2).unwrap(),
-        u32::from_str_radix(&recovered[32..].iter().map(|b| char::from(b'0' + b)).collect::<String>(), 2).unwrap()
+        u32::from_str_radix(
+            &recovered[..32]
+                .iter()
+                .map(|b| char::from(b'0' + b))
+                .collect::<String>(),
+            2
+        )
+        .unwrap(),
+        u32::from_str_radix(
+            &recovered[32..]
+                .iter()
+                .map(|b| char::from(b'0' + b))
+                .collect::<String>(),
+            2
+        )
+        .unwrap()
     ))
     .unwrap();
     assert!(parsed.crc_ok);

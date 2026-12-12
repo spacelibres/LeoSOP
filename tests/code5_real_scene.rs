@@ -5,12 +5,9 @@ use leosop::pnt::{generate_observations, solve_single_receiver, SingleReceiverOp
 #[test]
 fn real_broadcast_states_with_synthetic_observations_close_cm_loop() {
     let file = load_real_frames().unwrap();
-    let scene = build_scene(&file.frames, "11.9 GHz", 16).expect("scene");
+    let scene = build_scene(&file.frames, "11.9 GHz", 32).expect("scene");
     let opts = SingleReceiverOptions {
-        rover_lat: file.frames[0].ground_lat_deg,
-        rover_lon: file.frames[0].ground_lon_deg,
-        rover_alt: file.frames[0].ground_alt_m,
-        n_satellites: 16,
+        n_satellites: 32,
         n_epochs: scene.epoch_times_s.len(),
         seed: 42,
         initial_position_error_m: 1000.0,

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.18" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.19" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -118,10 +118,22 @@ single real track is rotated into 16 virtual satellites. The receiver is placed
 at the decoded ground reference. Synthetic pseudorange/carrier-phase/Doppler
 observations then go through the same estimator.
 
-With 16 satellites and 14 real epochs the closed loop converges at **3.6 mm
-3D** and **0.7 mm horizontal** (formal horizontal 1-sigma 86 mm, deliberately
-conservative because the rotated geometry is weak). This is a real-broadcast-
-state/synthetic-observation test, not a real simultaneous 16-satellite capture.
+With 32 virtual satellites and 14 real epochs the closed loop converges at
+**3.0 cm 3D** and **3.0 cm horizontal** (formal horizontal 1-sigma 7.2 cm,
+deliberately conservative because the rotated geometry is weak). This is a
+real-broadcast-state/synthetic-observation test, not a real simultaneous
+32-satellite capture.
+
+### Doppler-rate and robust MAP
+
+- Each observation now carries a Doppler-rate [m/s^2] derived from the broadcast
+  ECEF state and velocity; the estimator adds one receiver clock-drift-rate
+  state and a Doppler-rate factor per satellite/epoch.
+- The batch normal equations use Huber re-weighting (k = 3) as an IRLS form of
+  the factor-graph MAP. A 1000 m pseudorange outlier still converges at **2.9 mm
+  3D**.
+- The default single-receiver test reaches **2.8 mm 3D** and **1.8 mm
+  horizontal**.
 
 The legacy reference-station TDOA pipeline remains in the codebase and on the
 advanced page. It is useful as a comparison, but it is no longer the product
@@ -210,15 +222,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.18`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.19`).
 
-Current version: **0.1.18**.
+Current version: **0.1.19**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.18
+./scripts/release.sh 0.1.19
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

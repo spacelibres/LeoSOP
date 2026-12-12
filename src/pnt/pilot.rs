@@ -137,6 +137,7 @@ pub fn extract_observations(
                 pseudorange_m: obs.pseudorange_m,
                 carrier_phase_m: phase_m,
                 doppler_m_s: doppler_hz * lambda,
+                doppler_rate_m_s2: obs.doppler_rate_m_s2,
                 loss_of_lock: obs.loss_of_lock,
             });
         }
@@ -147,5 +148,6 @@ pub fn extract_observations(
         true_ambiguities_cycles: observations.true_ambiguities_cycles.clone(),
         receiver_clock_bias_s: observations.receiver_clock_bias_s,
         receiver_clock_drift_s_s: observations.receiver_clock_drift_s_s,
+        receiver_clock_drift_rate_s_s2: observations.receiver_clock_drift_rate_s_s2,
     })
 }

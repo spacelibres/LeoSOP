@@ -7,6 +7,30 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.19] — 2026-12-13
+
+### Added
+
+- Doppler-rate observations in the single-receiver pipeline: one receiver
+  clock-drift-rate state and one Doppler-rate factor per satellite/epoch,
+  predicted from the broadcast ECEF state and velocity.
+- Huber IRLS re-weighting (k = 3) of the batch normal equations, the
+  factor-graph MAP form.
+
+### Evidence
+
+- Default 8-satellite / 80-epoch test: **2.8 mm 3D**, 1.8 mm horizontal.
+- 1000 m pseudorange outlier: **2.9 mm 3D**, convergence retained.
+- Real 11.9 GHz broadcast states with 32 rotated virtual satellites and 14 real
+  epochs: **3.0 cm 3D**, 3.0 cm horizontal, formal horizontal 1-sigma 7.2 cm.
+
+### Limitations
+
+- This is a robust batch MAP, not an incremental sliding-window factor-graph
+  solver.
+- The real-state scene uses a rotated synthetic constellation, not a
+  simultaneous 32-satellite capture.
+
 ## [0.1.18] — 2026-12-13
 
 ### Added
