@@ -7,6 +7,38 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.18] — 2026-12-13
+
+### Added
+
+- `code5::header`: H1/H2 role, block count, descriptor count, MCS, quantity and
+  CRC-8 parser.
+- `code5::pn15`: per-1024-bit PN15 scrambler/descrambler with initial state
+  0x6FC0 and octet-bit-reversed application.
+- `code5::real_scene`: single-receiver scene built from real 11.9 GHz broadcast
+  states and real epoch spacing, with 16 rotated virtual satellites.
+
+### Evidence
+
+- All 31 H1/H2 headers pass CRC-8; H1 MCS is 5 and H1 quantity matches Q.
+- PN15 is self-inverse on a 128-byte block; exact on-air alignment remains to be
+  checked against a pre-descrambling capture.
+- Real broadcast states + synthetic pseudorange/carrier/Doppler, 16 virtual
+  satellites and 14 real epochs: **3.6 mm 3D**, **0.7 mm horizontal**, formal
+  horizontal 1-sigma 86 mm.
+
+### Changed
+
+- Viterbi now uses the published register-first convention for the 155/123/137
+  header code.
+
+### Limitations
+
+- The real-state scene is a rotated synthetic constellation, not a simultaneous
+  16-satellite observation.
+- The workbook contains decoded bytes, not raw soft LLRs, so the LDPC/Viterbi
+  tests still use synthetic codewords.
+
 ## [0.1.17] — 2026-12-13
 
 ### Added

@@ -8,7 +8,10 @@
 use anyhow::{bail, Result};
 use serde::Deserialize;
 
+pub mod header;
 pub mod ldpc;
+pub mod pn15;
+pub mod real_scene;
 pub mod viterbi;
 
 use crate::core::coordinates::ecef_to_geodetic;

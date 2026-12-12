@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.17" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.18" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -99,11 +99,29 @@ The Rust payload layer now checks the real bytes:
   geodetic difference is under **0.5 mm** in height.
 - `code5::ldpc` — MCS-5 QC-LDPC (8x16 blocks, Z=128) encoder and normalized
   min-sum decoder; a noisy synthetic codeword decodes with zero errors.
-- `code5::viterbi` — rate-1/3, K=7 (155/123/137) header code round-trips.
+- `code5::viterbi` — rate-1/3, K=7 (155/123/137) header code round-trips
+  with the published register-first convention.
+- `code5::header` — H1/H2 role, block count, descriptor count, MCS, quantity
+  and CRC-8. All 31 H1/H2 pairs pass and H1 quantity matches the workbook Q.
+- `code5::pn15` — per-1024-bit additive PN15 scrambler, initial state 0x6FC0,
+  s[n] = s[n-14] XOR s[n-15], octet-bit-reversed application.
 
 The workbook does **not** record the receiver position, so it validates the
 broadcast/payload chain, not absolute positioning. It also gives the exact
 MCS-5 base matrix, which removes the main blocker for the Code 5 decode step.
+
+### Real broadcast states + synthetic observations
+
+`code5::real_scene` builds a single-receiver scene from the real 11.9 GHz
+states: the real epoch spacing and ECEF position/velocity are kept, and the
+single real track is rotated into 16 virtual satellites. The receiver is placed
+at the decoded ground reference. Synthetic pseudorange/carrier-phase/Doppler
+observations then go through the same estimator.
+
+With 16 satellites and 14 real epochs the closed loop converges at **3.6 mm
+3D** and **0.7 mm horizontal** (formal horizontal 1-sigma 86 mm, deliberately
+conservative because the rotated geometry is weak). This is a real-broadcast-
+state/synthetic-observation test, not a real simultaneous 16-satellite capture.
 
 The legacy reference-station TDOA pipeline remains in the codebase and on the
 advanced page. It is useful as a comparison, but it is no longer the product
@@ -192,15 +210,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.17`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.18`).
 
-Current version: **0.1.17**.
+Current version: **0.1.18**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.17
+./scripts/release.sh 0.1.18
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

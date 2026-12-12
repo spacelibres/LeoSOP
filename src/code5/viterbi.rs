@@ -13,10 +13,11 @@ pub fn encode(bits: &[u8]) -> Vec<u8> {
     let mut state = 0u8;
     let mut out = Vec::with_capacity((bits.len() + TAIL_BITS) * 3);
     for &bit in bits.iter().chain(std::iter::repeat(&0u8).take(TAIL_BITS)) {
+        let register = ((state << 1) | (bit & 1)) & 0x7F;
         for generator in GENERATORS {
-            out.push((state & generator).count_ones() as u8 % 2);
+            out.push((register & generator).count_ones() as u8 % 2);
         }
-        state = ((state << 1) | (bit & 1)) & 0x3F;
+        state = register & 0x3F;
     }
     out
 }
@@ -38,10 +39,11 @@ pub fn decode(llr: &[f64], info_bits: usize) -> Vec<u8> {
                 continue;
             }
             for bit in 0..2u8 {
-                let state = (((previous as u8) << 1) | bit) & 0x3F;
+                let register = (((previous as u8) << 1) | bit) & 0x7F;
+                let state = register & 0x3F;
                 let mut score = metrics[previous];
                 for (index, generator) in GENERATORS.iter().enumerate() {
-                    let output = ((previous as u8) & generator).count_ones() as u8 % 2;
+                    let output = (register & generator).count_ones() as u8 % 2;
                     let value = llr[3 * step + index];
                     score += if output == 0 { value } else { -value };
                 }
