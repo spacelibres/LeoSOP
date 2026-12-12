@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.19" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.20" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -124,6 +124,23 @@ deliberately conservative because the rotated geometry is weak). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
 
+### Receiver workflow (real 31 frames)
+
+`cargo run -- receive-frames` replays the StarlinkBeacon receiver workflow over
+the 31 validated 2025-02-23 frames:
+
+1. PSS anchor (sample, file time, correlation, coarse CFO)
+2. H1 header (CRC-8, two coded blocks, MCS 5, first quantity)
+3. H2 header (CRC-8, second-header role)
+4. MCS-5 block layout (Q codewords, 128 B each, resource end)
+5. Directory length and CRC-24
+6. First 0x00 state message (satellite ID, ECEF, velocity, GPS time)
+7. WGS-84 conversion
+
+All 31 frames and 110 codewords pass. This is the decoded-artifact half of the
+receiver: the PSS/SSS/FFT stages are represented by their recorded anchors, and
+the bytes are the decoded on-air artifacts. It does not re-run the RF front end.
+
 ### Doppler-rate and robust MAP
 
 - Each observation now carries a Doppler-rate [m/s^2] derived from the broadcast
@@ -222,15 +239,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.19`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.20`).
 
-Current version: **0.1.19**.
+Current version: **0.1.20**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.19
+./scripts/release.sh 0.1.20
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

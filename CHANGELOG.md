@@ -7,6 +7,28 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.20] — 2026-12-13
+
+### Added
+
+- `receiver` module and `receive-frames` CLI: seven-stage decoded-frame
+  workflow over the 31 real 2025-02-23 frames.
+- Dataset now carries the PSS sample/time, correlation, coarse CFO, MCS end and
+  directory metadata for each frame.
+
+### Evidence
+
+- 31/31 frames and 110/110 codewords pass PSS anchor, H1, H2, MCS-5 layout,
+  directory CRC-24, 0x00 state and WGS-84 stages.
+- First frame: 5890, 14.524746244 N, 120.168880390 E, 558629.931 m.
+
+### Limitations
+
+- The PSS/SSS/FFT stages are represented by recorded anchors, not re-run from
+  the raw IQ. The workflow starts at the decoded H1/H2 artifacts.
+- No receiver position is recorded, so the workflow validates broadcast state,
+  not absolute positioning.
+
 ## [0.1.19] — 2026-12-13
 
 ### Added

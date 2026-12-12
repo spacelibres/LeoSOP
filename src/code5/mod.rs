@@ -53,6 +53,26 @@ pub struct RealFrame {
     pub message_hex: String,
     #[serde(default)]
     pub system_blocks_hex: Vec<String>,
+    #[serde(default)]
+    pub read_start_sample: u64,
+    #[serde(default)]
+    pub pss_file_time_s: f64,
+    #[serde(default)]
+    pub pss_sample: f64,
+    #[serde(default)]
+    pub byte_offset: u64,
+    #[serde(default)]
+    pub pss_correlation: f64,
+    #[serde(default)]
+    pub coarse_cfo_hz: f64,
+    #[serde(default)]
+    pub mcs_end_r: usize,
+    #[serde(default)]
+    pub h2_start: String,
+    #[serde(default)]
+    pub dir_len: usize,
+    #[serde(default)]
+    pub dir_crc_hex: String,
 }
 
 /// Parsed first 0x00 state message.

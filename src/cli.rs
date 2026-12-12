@@ -23,6 +23,7 @@ use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
+use crate::receiver::receive_all_real_frames;
 use crate::tdoa::correlator::simulate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
@@ -134,6 +135,12 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Replay the decoded-frame receiver workflow over the 31 real frames.
+    #[command(name = "receive-frames")]
+    ReceiveFrames {
+        #[arg(long)]
+        frame: Option<String>,
+    },
     /// Simulate single-receiver autonomous PNT (no reference station).
     #[command(name = "sim-single")]
     SimSingle {
@@ -198,6 +205,7 @@ pub fn run() -> Result<()> {
             n_epochs,
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
+        Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
     }
 }
 
@@ -562,5 +570,36 @@ fn cmd_sim_single(n_sats: usize, n_epochs: usize, seed: u64) -> Result<()> {
     for note in &res.suggestions {
         println!("    - {note}");
     }
+    Ok(())
+}
+
+fn cmd_receive_frames(frame_id: Option<&str>) -> Result<()> {
+    let frames = receive_all_real_frames()?;
+    let selected: Vec<_> = frames
+        .iter()
+        .filter(|frame| frame_id.map_or(true, |id| frame.frame_id == id))
+        .collect();
+    if selected.is_empty() {
+        anyhow::bail!("no frame matched {:?}", frame_id);
+    }
+    for frame in &selected {
+        println!(
+            "{} sat={} q={} {:.9} {:.9} {:.3}m",
+            frame.frame_id, frame.satellite_id, frame.q, frame.lat_deg, frame.lon_deg, frame.alt_m
+        );
+        for stage in &frame.stages {
+            println!(
+                "  [{}] {}: {}",
+                if stage.ok { "ok" } else { "!!" },
+                stage.name,
+                stage.detail
+            );
+        }
+    }
+    println!(
+        "frames={} codewords={}",
+        selected.len(),
+        selected.iter().map(|f| f.q).sum::<u32>()
+    );
     Ok(())
 }
