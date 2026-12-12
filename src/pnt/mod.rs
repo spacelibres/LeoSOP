@@ -15,6 +15,8 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use rand_distr::{Distribution, Normal};
 
+pub mod pilot;
+
 use crate::core::coordinates::{enu_rotation, geodetic_to_ecef};
 use crate::core::{C, EARTH_MU, EARTH_RADIUS_M, KU_WAVELENGTH_M, LEO_ALTITUDE_M};
 
@@ -47,6 +49,8 @@ pub struct SingleObservation {
     pub pseudorange_m: f64,
     pub carrier_phase_m: f64,
     pub doppler_m_s: f64,
+    /// Receiver-reported loss of lock at this epoch; starts a new ambiguity arc.
+    pub loss_of_lock: bool,
 }
 
 /// Generated observations and the integer ambiguities used by the simulator.
@@ -56,6 +60,15 @@ pub struct ObservationSet {
     pub true_ambiguities_cycles: Vec<i64>,
     pub receiver_clock_bias_s: f64,
     pub receiver_clock_drift_s_s: f64,
+}
+
+/// One injected cycle slip, used to exercise arc handling.
+#[derive(Debug, Clone, Copy)]
+pub struct CycleSlip {
+    pub satellite: usize,
+    pub epoch: usize,
+    /// Integer carrier cycles added at and after this epoch.
+    pub cycles: i64,
 }
 
 /// Options for the simulated single-receiver pipeline.
@@ -72,6 +85,8 @@ pub struct SingleReceiverOptions {
     pub sigma_carrier_m: f64,
     pub sigma_doppler_m_s: f64,
     pub initial_position_error_m: f64,
+    /// Optional injected cycle slip with a receiver loss-of-lock flag.
+    pub cycle_slip: Option<CycleSlip>,
 }
 
 impl Default for SingleReceiverOptions {
@@ -88,6 +103,7 @@ impl Default for SingleReceiverOptions {
             sigma_carrier_m: 0.002,
             sigma_doppler_m_s: 0.01,
             initial_position_error_m: 1000.0,
+            cycle_slip: None,
         }
     }
 }
@@ -207,9 +223,17 @@ pub fn generate_observations(
             let pseudorange = range
                 + C * (receiver_clock - state.clock_bias_s)
                 + normal.sample(&mut rng) * opts.sigma_pseudorange_m;
+            let slip_cycles = match opts.cycle_slip {
+                Some(slip) if slip.satellite == sat && epoch >= slip.epoch => slip.cycles as f64,
+                _ => 0.0,
+            };
+            let loss_of_lock = matches!(
+                opts.cycle_slip,
+                Some(slip) if slip.satellite == sat && epoch == slip.epoch
+            );
             let phase = range
                 + C * (receiver_clock - state.clock_bias_s)
-                + scene.wavelength_m * true_ambiguities[sat] as f64
+                + scene.wavelength_m * (true_ambiguities[sat] as f64 + slip_cycles)
                 + normal.sample(&mut rng) * opts.sigma_carrier_m;
             let doppler = -range_rate
                 + C * (receiver_clock_drift - state.clock_drift_s_s)
@@ -221,6 +245,7 @@ pub fn generate_observations(
                 pseudorange_m: pseudorange,
                 carrier_phase_m: phase,
                 doppler_m_s: doppler,
+                loss_of_lock,
             });
         }
     }
@@ -250,7 +275,26 @@ pub fn solve_single_receiver(
     let n_sats = scene.satellites.len();
     let n_epochs = scene.epoch_times_s.len();
     let lambda = scene.wavelength_m;
-    let n_params = 4 + n_epochs + n_sats;
+
+    let mut loss = vec![vec![false; n_epochs]; n_sats];
+    for obs in &observations.observations {
+        loss[obs.satellite][obs.epoch] |= obs.loss_of_lock;
+    }
+    let mut arc_of = vec![vec![0usize; n_epochs]; n_sats];
+    let mut arc_offsets = vec![0usize; n_sats];
+    let mut total_arcs = 0usize;
+    for sat in 0..n_sats {
+        arc_offsets[sat] = total_arcs;
+        let mut arc = 0usize;
+        for epoch in 0..n_epochs {
+            if epoch > 0 && loss[sat][epoch] {
+                arc += 1;
+            }
+            arc_of[sat][epoch] = arc;
+        }
+        total_arcs += arc + 1;
+    }
+    let n_params = 4 + n_epochs + total_arcs;
 
     let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
     let guess = scene.receiver_truth_ecef
@@ -274,19 +318,14 @@ pub fn solve_single_receiver(
         *slot = median(&mut values);
     }
 
-    let mut ambiguities = vec![0.0; n_sats];
-    for (sat, slot) in ambiguities.iter_mut().enumerate() {
-        let mut values = Vec::with_capacity(n_epochs);
-        for epoch in 0..n_epochs {
-            if let Some(obs) = observations
-                .observations
-                .iter()
-                .find(|o| o.satellite == sat && o.epoch == epoch)
-            {
-                values.push((obs.carrier_phase_m - obs.pseudorange_m) / lambda);
-            }
-        }
-        *slot = median(&mut values);
+    let mut arc_values = vec![Vec::<f64>::new(); total_arcs];
+    for obs in &observations.observations {
+        let index = arc_offsets[obs.satellite] + arc_of[obs.satellite][obs.epoch];
+        arc_values[index].push((obs.carrier_phase_m - obs.pseudorange_m) / lambda);
+    }
+    let mut ambiguities = vec![0.0; total_arcs];
+    for (slot, values) in ambiguities.iter_mut().zip(arc_values.iter_mut()) {
+        *slot = median(values);
     }
 
     let mut state = DVector::<f64>::zeros(n_params);
@@ -297,8 +336,8 @@ pub fn solve_single_receiver(
     for (epoch, value) in clock.iter().enumerate() {
         state[4 + epoch] = *value;
     }
-    for (sat, value) in ambiguities.iter().enumerate() {
-        state[4 + n_epochs + sat] = *value;
+    for (arc, value) in ambiguities.iter().enumerate() {
+        state[4 + n_epochs + arc] = *value;
     }
 
     let mut covariance = None;
@@ -316,7 +355,9 @@ pub fn solve_single_receiver(
             let range = delta.norm();
             let u = delta / range;
             let dt = state[4 + obs.epoch];
-            let ambiguity = state[4 + n_epochs + obs.satellite];
+            let ambiguity_index =
+                4 + n_epochs + arc_offsets[obs.satellite] + arc_of[obs.satellite][obs.epoch];
+            let ambiguity = state[ambiguity_index];
             let range_rate = u.dot(&sat_state.velocity_ecef);
 
             let pr_pred = range + C * (dt - sat_state.clock_bias_s);
@@ -363,7 +404,7 @@ pub fn solve_single_receiver(
                     row[1] = -u.y;
                     row[2] = -u.z;
                     row[4 + obs.epoch] = C;
-                    row[4 + n_epochs + obs.satellite] = lambda;
+                    row[ambiguity_index] = lambda;
                 },
                 1.0 / (opts.sigma_carrier_m * opts.sigma_carrier_m),
             );
@@ -396,8 +437,8 @@ pub fn solve_single_receiver(
         }
 
         let position_step = Vector3::new(step[0], step[1], step[2]).norm();
-        let ambiguity_step = (0..n_sats)
-            .map(|s| step[4 + n_epochs + s].abs())
+        let ambiguity_step = (0..total_arcs)
+            .map(|arc| step[4 + n_epochs + arc].abs())
             .fold(0.0, f64::max);
         covariance = jtj.clone().lu().try_inverse();
         if position_step < 1.0e-6 && ambiguity_step < 1.0e-5 {
@@ -431,9 +472,9 @@ pub fn solve_single_receiver(
         _ => (f64::NAN, f64::NAN, f64::NAN),
     };
 
-    let max_ambiguity_fraction = (0..n_sats)
-        .map(|s| {
-            let value = state[4 + n_epochs + s];
+    let max_ambiguity_fraction = (0..total_arcs)
+        .map(|arc| {
+            let value = state[4 + n_epochs + arc];
             (value - value.round()).abs()
         })
         .fold(0.0, f64::max);

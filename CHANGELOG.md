@@ -7,6 +7,30 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.15] — 2026-12-13
+
+### Added
+
+- `src/pnt/pilot.rs`: a synthetic multi-tone pilot IQ harness that extracts
+  carrier phase and Doppler from a waveform and validates them against the
+  simulated truth.
+- Cycle-slip-aware ambiguity arcs: a receiver loss-of-lock starts a new integer
+  ambiguity state instead of corrupting the whole satellite arc.
+
+### Evidence
+
+- Pilot IQ, 8 satellites, 20 epochs: maximum wrapped phase error **1.2 mm**,
+  maximum Doppler error **0.63 m/s**.
+- Injected 7-cycle slip at epoch 40 with loss-of-lock: **1.5 cm 3D**, 3.2 mm
+  horizontal, converged.
+
+### Limitations
+
+- The pilot harness is a tone model, not the Starlink 302-slot OFDM/PSS/SSS
+  waveform. It measures each epoch independently, so its wrapped phase cannot
+  yet be fed into the estimator without a continuous phase counter.
+- Real Code 5 decoding remains unimplemented.
+
 ## [0.1.14] — 2026-12-13
 
 ### Added

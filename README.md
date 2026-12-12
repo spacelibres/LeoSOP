@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.14" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.15" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -65,6 +65,18 @@ The current single-receiver numbers are **simulation** results. In the default
 demonstrates the estimator and covariance, **not** real Ku-band centimetre
 positioning: the broadcast states are synthetic and the carrier-phase chain is
 not yet decoded from live IQ.
+
+### Phase 2 status
+
+- `src/pnt/pilot.rs` closes a synthetic multi-tone pilot waveform back to
+  carrier phase and Doppler. In the 20-epoch test the maximum wrapped phase
+  error is about **1.2 mm** and the maximum Doppler error about **0.63 m/s**.
+- The estimator now starts a new ambiguity arc when the receiver reports a
+  loss of lock. A 7-cycle slip at epoch 40 still converges to **1.5 cm 3D**
+  (3.2 mm horizontal).
+- Still missing: a continuous phase counter that can carry wrapped phase across
+  epochs (the pilot harness measures each epoch independently), the real
+  302-slot OFDM/PSS/SSS waveform, and Code 5 decoding.
 
 The legacy reference-station TDOA pipeline remains in the codebase and on the
 advanced page. It is useful as a comparison, but it is no longer the product
@@ -153,15 +165,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.14`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.15`).
 
-Current version: **0.1.14**.
+Current version: **0.1.15**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.14
+./scripts/release.sh 0.1.15
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`
