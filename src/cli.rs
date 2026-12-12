@@ -22,6 +22,7 @@ use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
+use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::tdoa::correlator::simulate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
@@ -133,6 +134,16 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Simulate single-receiver autonomous PNT (no reference station).
+    #[command(name = "sim-single")]
+    SimSingle {
+        #[arg(long = "n-sats", default_value_t = 8)]
+        n_sats: usize,
+        #[arg(long = "n-epochs", default_value_t = 80)]
+        n_epochs: usize,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+    },
 }
 
 pub fn run() -> Result<()> {
@@ -182,6 +193,11 @@ pub fn run() -> Result<()> {
             snr_db,
             seed,
         } => cmd_sim_e2e(n_sats, snr_db, seed),
+        Commands::SimSingle {
+            n_sats,
+            n_epochs,
+            seed,
+        } => cmd_sim_single(n_sats, n_epochs, seed),
     }
 }
 
@@ -505,5 +521,46 @@ fn cmd_sim_e2e(n_sats: usize, snr_db: f64, seed: u64) -> Result<()> {
         println!("    - {note}");
     }
     println!("  Converged:  {}", res.converged);
+    Ok(())
+}
+
+fn cmd_sim_single(n_sats: usize, n_epochs: usize, seed: u64) -> Result<()> {
+    let opts = SingleReceiverOptions {
+        n_satellites: n_sats,
+        n_epochs,
+        seed,
+        ..Default::default()
+    };
+    let res = run_single_receiver_pipeline(&opts)?;
+    let (lat, lon, alt) = ecef_to_geodetic(
+        res.position_ecef.x,
+        res.position_ecef.y,
+        res.position_ecef.z,
+    );
+    println!("Single-Receiver Autonomous PNT (no reference station)");
+    println!("  Solved:      {lat:.9}°N {lon:.9}°E {alt:.3}m");
+    println!("  3D error:    {:.4} m", res.error_3d_m);
+    println!("  Horizontal:  {:.4} m", res.error_h_m);
+    println!("  Vertical:    {:.4} m", res.error_v_m);
+    println!(
+        "  Sigma H/V:   {:.4} / {:.4} m",
+        res.sigma_h_m, res.sigma_v_m
+    );
+    println!("  Clock bias:  {:.1} ns", res.clock_bias_s * 1e9);
+    println!("  Clock drift: {:.3} ppb", res.clock_drift_s_s * 1e9);
+    println!(
+        "  Ambiguity:   max fractional {:.3}",
+        res.max_ambiguity_fraction
+    );
+    println!("  Fix status:  {}", res.fix_status);
+    println!(
+        "  Satellites:  {} / epochs {}",
+        res.n_satellites, res.n_epochs
+    );
+    println!("  Quality:     {}", res.quality);
+    println!("  Converged:   {}", res.converged);
+    for note in &res.suggestions {
+        println!("    - {note}");
+    }
     Ok(())
 }

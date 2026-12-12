@@ -7,6 +7,33 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.14] — 2026-12-13
+
+### Added
+
+- Single-receiver autonomous PNT module (`src/pnt`): self-contained satellite
+  broadcast states, pseudorange, carrier phase and Doppler, and a joint batch
+  weighted least-squares solve for receiver position, per-epoch clock, clock
+  drift and float carrier ambiguities. No reference station or external TLE.
+- `localize_single_demo` WASM export and `sim-single` CLI command.
+- The product page now uses the single-receiver mode; the reference-station
+  inputs were removed. The fix status (`float-near-integer`, `float`,
+  `float-weak`) and the maximum ambiguity fraction are shown explicitly.
+
+### Evidence
+
+- Simulation, 8 satellites, 80 epochs, seed 42: 1.4 cm 3D error, 3.2 mm
+  horizontal error, formal horizontal 1-sigma 6.7 mm. The regression test asserts
+  convergence, < 5 cm 3D and < 5 cm formal horizontal sigma.
+- Limitation: the broadcast states and carrier phases are synthetic. Real Code 5
+  decoding and pilot-phase extraction are not yet implemented; the legacy TDOA
+  pipeline remains available on the advanced page.
+
+### Changed
+
+- README and the system notes now describe the single-receiver method as the
+  product default and TDOA as the legacy comparison.
+
 ## [0.1.13] — 2026-12-12
 
 ### Added

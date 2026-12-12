@@ -22,6 +22,7 @@ use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites_from_entries, predict_passes_from_entries};
 use crate::orbit::tle::parse_tle_text;
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
+use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::tdoa::correlator::cross_correlate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
@@ -1098,5 +1099,81 @@ pub fn localize_demo(
         gdop: r.gdop,
         tdoa_rms_ns: r.tdoa_rms_ns,
         converged: r.converged,
+    })
+}
+
+#[derive(Serialize)]
+struct SingleLocalizeJs {
+    lat_deg: f64,
+    lon_deg: f64,
+    alt_m: f64,
+    true_lat_deg: f64,
+    true_lon_deg: f64,
+    true_alt_m: f64,
+    error_3d_m: f64,
+    error_h_m: f64,
+    error_v_m: f64,
+    accuracy_h_m: f64,
+    accuracy_v_m: f64,
+    accuracy_95_m: f64,
+    quality: String,
+    fix_status: String,
+    n_sats: usize,
+    n_epochs: usize,
+    max_ambiguity_fraction: f64,
+    clock_bias_ns: f64,
+    converged: bool,
+    suggestions: Vec<String>,
+}
+
+/// Single-receiver autonomous demo: no reference station, no TLE.
+#[wasm_bindgen]
+pub fn localize_single_demo(
+    rover_lat: f64,
+    rover_lon: f64,
+    rover_alt: f64,
+    n_sats: usize,
+    n_epochs: usize,
+    seed: u32,
+) -> Result<JsValue, JsValue> {
+    let opts = SingleReceiverOptions {
+        rover_lat,
+        rover_lon,
+        rover_alt,
+        n_satellites: n_sats,
+        n_epochs,
+        seed: seed as u64,
+        ..Default::default()
+    };
+    let r = run_single_receiver_pipeline(&opts).map_err(|e| JsValue::from_str(&e.to_string()))?;
+
+    let (lat, lon, alt) = ecef_to_geodetic(r.position_ecef.x, r.position_ecef.y, r.position_ecef.z);
+    let (tlat, tlon, talt) = ecef_to_geodetic(
+        r.true_position_ecef.x,
+        r.true_position_ecef.y,
+        r.true_position_ecef.z,
+    );
+
+    to_js(&SingleLocalizeJs {
+        lat_deg: lat,
+        lon_deg: lon,
+        alt_m: alt,
+        true_lat_deg: tlat,
+        true_lon_deg: tlon,
+        true_alt_m: talt,
+        error_3d_m: r.error_3d_m,
+        error_h_m: r.error_h_m,
+        error_v_m: r.error_v_m,
+        accuracy_h_m: r.sigma_h_m,
+        accuracy_v_m: r.sigma_v_m,
+        accuracy_95_m: 3.0 * r.sigma_h_m,
+        quality: r.quality,
+        fix_status: r.fix_status,
+        n_sats: r.n_satellites,
+        n_epochs: r.n_epochs,
+        max_ambiguity_fraction: r.max_ambiguity_fraction,
+        clock_bias_ns: r.clock_bias_s * 1e9,
+        converged: r.converged,
+        suggestions: r.suggestions,
     })
 }

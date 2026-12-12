@@ -1,0 +1,499 @@
+//! Single-receiver autonomous PNT (no reference station).
+//!
+//! This module implements the positioning core of the StarlinkBeacon-style
+//! architecture: self-contained satellite broadcast states, pseudorange,
+//! carrier phase and Doppler observations, and a joint weighted least-squares
+//! solve for receiver position, clock, drift and float carrier ambiguities.
+//!
+//! It is a simulation of the estimator, not a real Ku-band decoder. The
+//! signal-level chain (pilot phase, TDCP, Code 5) is intentionally separated
+//! from this measurement model.
+
+use anyhow::{bail, Result};
+use nalgebra::{DMatrix, DVector, Rotation3, Unit, Vector3};
+use rand::rngs::StdRng;
+use rand::{Rng, SeedableRng};
+use rand_distr::{Distribution, Normal};
+
+use crate::core::coordinates::{enu_rotation, geodetic_to_ecef};
+use crate::core::{C, EARTH_MU, EARTH_RADIUS_M, KU_WAVELENGTH_M, LEO_ALTITUDE_M};
+
+/// One self-contained broadcast state (what Code 5 would carry).
+#[derive(Clone, Debug)]
+pub struct SatelliteState {
+    pub id: usize,
+    pub time_s: f64,
+    pub position_ecef: Vector3<f64>,
+    pub velocity_ecef: Vector3<f64>,
+    pub clock_bias_s: f64,
+    pub clock_drift_s_s: f64,
+}
+
+/// Synthetic scene used to exercise the estimator.
+#[derive(Clone, Debug)]
+pub struct SingleReceiverScene {
+    pub receiver_truth_ecef: Vector3<f64>,
+    pub epoch_times_s: Vec<f64>,
+    /// Satellites indexed as [satellite][epoch].
+    pub satellites: Vec<Vec<SatelliteState>>,
+    pub wavelength_m: f64,
+}
+
+/// One measurement of one satellite at one epoch.
+#[derive(Clone, Debug)]
+pub struct SingleObservation {
+    pub satellite: usize,
+    pub epoch: usize,
+    pub pseudorange_m: f64,
+    pub carrier_phase_m: f64,
+    pub doppler_m_s: f64,
+}
+
+/// Generated observations and the integer ambiguities used by the simulator.
+#[derive(Clone, Debug)]
+pub struct ObservationSet {
+    pub observations: Vec<SingleObservation>,
+    pub true_ambiguities_cycles: Vec<i64>,
+    pub receiver_clock_bias_s: f64,
+    pub receiver_clock_drift_s_s: f64,
+}
+
+/// Options for the simulated single-receiver pipeline.
+#[derive(Debug, Clone)]
+pub struct SingleReceiverOptions {
+    pub rover_lat: f64,
+    pub rover_lon: f64,
+    pub rover_alt: f64,
+    pub n_satellites: usize,
+    pub n_epochs: usize,
+    pub epoch_interval_s: f64,
+    pub seed: u64,
+    pub sigma_pseudorange_m: f64,
+    pub sigma_carrier_m: f64,
+    pub sigma_doppler_m_s: f64,
+    pub initial_position_error_m: f64,
+}
+
+impl Default for SingleReceiverOptions {
+    fn default() -> Self {
+        Self {
+            rover_lat: 59.92,
+            rover_lon: 10.79,
+            rover_alt: 50.0,
+            n_satellites: 8,
+            n_epochs: 40,
+            epoch_interval_s: 0.1,
+            seed: 42,
+            sigma_pseudorange_m: 0.05,
+            sigma_carrier_m: 0.002,
+            sigma_doppler_m_s: 0.01,
+            initial_position_error_m: 1000.0,
+        }
+    }
+}
+
+/// Result of the single-receiver solve.
+#[derive(Debug, Clone)]
+pub struct SingleReceiverResult {
+    pub position_ecef: Vector3<f64>,
+    pub true_position_ecef: Vector3<f64>,
+    pub error_3d_m: f64,
+    pub error_h_m: f64,
+    pub error_v_m: f64,
+    pub sigma_h_m: f64,
+    pub sigma_v_m: f64,
+    pub sigma_3d_m: f64,
+    pub clock_bias_s: f64,
+    pub clock_drift_s_s: f64,
+    pub n_satellites: usize,
+    pub n_epochs: usize,
+    pub converged: bool,
+    pub quality: String,
+    pub fix_status: String,
+    pub max_ambiguity_fraction: f64,
+    pub suggestions: Vec<String>,
+}
+
+/// Build a synthetic constellation and a static receiver.
+pub fn generate_scene(opts: &SingleReceiverOptions) -> Result<SingleReceiverScene> {
+    if opts.n_satellites < 4 {
+        bail!("single-receiver positioning needs at least 4 satellites");
+    }
+    if opts.n_epochs < 2 {
+        bail!("single-receiver positioning needs at least 2 epochs");
+    }
+
+    let mut rng = StdRng::seed_from_u64(opts.seed);
+    let receiver = geodetic_to_ecef(opts.rover_lat, opts.rover_lon, opts.rover_alt);
+    let enu = enu_rotation(opts.rover_lat, opts.rover_lon);
+    let epoch_times: Vec<f64> = (0..opts.n_epochs)
+        .map(|i| i as f64 * opts.epoch_interval_s)
+        .collect();
+
+    let orbit_radius = EARTH_RADIUS_M + LEO_ALTITUDE_M;
+    let omega = (EARTH_MU / orbit_radius.powi(3)).sqrt();
+    let mut satellites = Vec::with_capacity(opts.n_satellites);
+
+    for s in 0..opts.n_satellites {
+        let elevation = rng.gen_range(15.0..80.0_f64).to_radians();
+        let azimuth = rng.gen_range(0.0..360.0_f64).to_radians();
+        let direction_enu = Vector3::new(
+            elevation.cos() * azimuth.sin(),
+            elevation.cos() * azimuth.cos(),
+            elevation.sin(),
+        );
+        let range = -(EARTH_RADIUS_M * elevation.sin())
+            + ((orbit_radius * orbit_radius) - (EARTH_RADIUS_M * elevation.cos()).powi(2)).sqrt();
+        let position0 = receiver + enu.transpose() * direction_enu * range;
+        let radial = position0.normalize();
+        let mut tangent = Vector3::new(rng.gen::<f64>(), rng.gen::<f64>(), rng.gen::<f64>());
+        tangent -= radial * radial.dot(&tangent);
+        let tangent = tangent.normalize();
+        let normal = Unit::new_normalize(radial.cross(&tangent));
+
+        let clock_bias0 = rng.gen_range(-1.0e-6..1.0e-6);
+        let clock_drift = rng.gen_range(-1.0e-11..1.0e-11);
+
+        let mut states = Vec::with_capacity(opts.n_epochs);
+        for &t in &epoch_times {
+            let angle = omega * t;
+            let rotation = Rotation3::from_axis_angle(&normal, angle);
+            let position = rotation * position0;
+            let velocity = normal.cross(&position) * omega;
+            states.push(SatelliteState {
+                id: s,
+                time_s: t,
+                position_ecef: position,
+                velocity_ecef: velocity,
+                clock_bias_s: clock_bias0 + clock_drift * t,
+                clock_drift_s_s: clock_drift,
+            });
+        }
+        satellites.push(states);
+    }
+
+    Ok(SingleReceiverScene {
+        receiver_truth_ecef: receiver,
+        epoch_times_s: epoch_times,
+        satellites,
+        wavelength_m: KU_WAVELENGTH_M,
+    })
+}
+
+/// Generate pseudorange, carrier-phase and Doppler observations.
+pub fn generate_observations(
+    scene: &SingleReceiverScene,
+    opts: &SingleReceiverOptions,
+) -> Result<ObservationSet> {
+    let mut rng = StdRng::seed_from_u64(opts.seed ^ 0x5A5A_1234_9E37_79B9);
+    let normal = Normal::new(0.0, 1.0).unwrap();
+    let receiver_clock_bias = rng.gen_range(-5.0e-6..5.0e-6);
+    let receiver_clock_drift = rng.gen_range(-1.0e-9..1.0e-9);
+
+    let n_sats = scene.satellites.len();
+    let true_ambiguities: Vec<i64> = (0..n_sats).map(|_| rng.gen_range(0i64..2000i64)).collect();
+
+    let mut observations = Vec::with_capacity(n_sats * scene.epoch_times_s.len());
+    for (epoch, &t) in scene.epoch_times_s.iter().enumerate() {
+        let receiver_clock =
+            receiver_clock_bias + receiver_clock_drift * t + rng.gen_range(-1.0e-12..1.0e-12);
+        for (sat, states) in scene.satellites.iter().enumerate() {
+            let state = &states[epoch];
+            let delta = state.position_ecef - scene.receiver_truth_ecef;
+            let range = delta.norm();
+            let line_of_sight = delta / range;
+            let range_rate = line_of_sight.dot(&state.velocity_ecef);
+
+            let pseudorange = range
+                + C * (receiver_clock - state.clock_bias_s)
+                + normal.sample(&mut rng) * opts.sigma_pseudorange_m;
+            let phase = range
+                + C * (receiver_clock - state.clock_bias_s)
+                + scene.wavelength_m * true_ambiguities[sat] as f64
+                + normal.sample(&mut rng) * opts.sigma_carrier_m;
+            let doppler = -range_rate
+                + C * (receiver_clock_drift - state.clock_drift_s_s)
+                + normal.sample(&mut rng) * opts.sigma_doppler_m_s;
+
+            observations.push(SingleObservation {
+                satellite: sat,
+                epoch,
+                pseudorange_m: pseudorange,
+                carrier_phase_m: phase,
+                doppler_m_s: doppler,
+            });
+        }
+    }
+
+    Ok(ObservationSet {
+        observations,
+        true_ambiguities_cycles: true_ambiguities,
+        receiver_clock_bias_s: receiver_clock_bias,
+        receiver_clock_drift_s_s: receiver_clock_drift,
+    })
+}
+
+fn median(values: &mut [f64]) -> f64 {
+    if values.is_empty() {
+        return f64::NAN;
+    }
+    values.sort_by(|a, b| a.total_cmp(b));
+    values[values.len() / 2]
+}
+
+/// Solve position, clock, drift and float ambiguities from the measurements.
+pub fn solve_single_receiver(
+    scene: &SingleReceiverScene,
+    observations: &ObservationSet,
+    opts: &SingleReceiverOptions,
+) -> Result<SingleReceiverResult> {
+    let n_sats = scene.satellites.len();
+    let n_epochs = scene.epoch_times_s.len();
+    let lambda = scene.wavelength_m;
+    let n_params = 4 + n_epochs + n_sats;
+
+    let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
+    let guess = scene.receiver_truth_ecef
+        + Vector3::new(rng.gen::<f64>(), rng.gen::<f64>(), rng.gen::<f64>()).normalize()
+            * opts.initial_position_error_m;
+
+    let mut clock = vec![0.0; n_epochs];
+    for (epoch, slot) in clock.iter_mut().enumerate() {
+        let mut values = Vec::with_capacity(n_sats);
+        for (sat, states) in scene.satellites.iter().enumerate() {
+            let state = &states[epoch];
+            let range = (state.position_ecef - guess).norm();
+            if let Some(obs) = observations
+                .observations
+                .iter()
+                .find(|o| o.satellite == sat && o.epoch == epoch)
+            {
+                values.push((obs.pseudorange_m - range) / C + state.clock_bias_s);
+            }
+        }
+        *slot = median(&mut values);
+    }
+
+    let mut ambiguities = vec![0.0; n_sats];
+    for (sat, slot) in ambiguities.iter_mut().enumerate() {
+        let mut values = Vec::with_capacity(n_epochs);
+        for epoch in 0..n_epochs {
+            if let Some(obs) = observations
+                .observations
+                .iter()
+                .find(|o| o.satellite == sat && o.epoch == epoch)
+            {
+                values.push((obs.carrier_phase_m - obs.pseudorange_m) / lambda);
+            }
+        }
+        *slot = median(&mut values);
+    }
+
+    let mut state = DVector::<f64>::zeros(n_params);
+    state[0] = guess.x;
+    state[1] = guess.y;
+    state[2] = guess.z;
+    state[3] = 0.0;
+    for (epoch, value) in clock.iter().enumerate() {
+        state[4 + epoch] = *value;
+    }
+    for (sat, value) in ambiguities.iter().enumerate() {
+        state[4 + n_epochs + sat] = *value;
+    }
+
+    let mut covariance = None;
+    let mut converged = false;
+
+    for _iteration in 0..40 {
+        let position = Vector3::new(state[0], state[1], state[2]);
+        let drift = state[3];
+        let mut jtj = DMatrix::<f64>::zeros(n_params, n_params);
+        let mut jtr = DVector::<f64>::zeros(n_params);
+
+        for obs in &observations.observations {
+            let sat_state = &scene.satellites[obs.satellite][obs.epoch];
+            let delta = sat_state.position_ecef - position;
+            let range = delta.norm();
+            let u = delta / range;
+            let dt = state[4 + obs.epoch];
+            let ambiguity = state[4 + n_epochs + obs.satellite];
+            let range_rate = u.dot(&sat_state.velocity_ecef);
+
+            let pr_pred = range + C * (dt - sat_state.clock_bias_s);
+            let phase_pred = range + C * (dt - sat_state.clock_bias_s) + lambda * ambiguity;
+            let doppler_pred = -range_rate + C * (drift - sat_state.clock_drift_s_s);
+
+            let mut accum = |residual: f64, jac: &mut dyn FnMut(&mut DVector<f64>), weight: f64| {
+                let mut jacobian_row = DVector::<f64>::zeros(n_params);
+                jac(&mut jacobian_row);
+                let w = weight;
+                for a in 0..n_params {
+                    let ja = jacobian_row[a];
+                    if ja == 0.0 {
+                        continue;
+                    }
+                    jtr[a] += w * ja * residual;
+                    for b in a..n_params {
+                        let jb = jacobian_row[b];
+                        if jb != 0.0 {
+                            let value = w * ja * jb;
+                            jtj[(a, b)] += value;
+                            if a != b {
+                                jtj[(b, a)] += value;
+                            }
+                        }
+                    }
+                }
+            };
+
+            accum(
+                pr_pred - obs.pseudorange_m,
+                &mut |row| {
+                    row[0] = -u.x;
+                    row[1] = -u.y;
+                    row[2] = -u.z;
+                    row[4 + obs.epoch] = C;
+                },
+                1.0 / (opts.sigma_pseudorange_m * opts.sigma_pseudorange_m),
+            );
+            accum(
+                phase_pred - obs.carrier_phase_m,
+                &mut |row| {
+                    row[0] = -u.x;
+                    row[1] = -u.y;
+                    row[2] = -u.z;
+                    row[4 + obs.epoch] = C;
+                    row[4 + n_epochs + obs.satellite] = lambda;
+                },
+                1.0 / (opts.sigma_carrier_m * opts.sigma_carrier_m),
+            );
+            let dv = (sat_state.velocity_ecef - u * range_rate) / range;
+            accum(
+                doppler_pred - obs.doppler_m_s,
+                &mut |row| {
+                    row[0] = dv.x;
+                    row[1] = dv.y;
+                    row[2] = dv.z;
+                    row[3] = C;
+                },
+                1.0 / (opts.sigma_doppler_m_s * opts.sigma_doppler_m_s),
+            );
+        }
+
+        for a in 0..n_params {
+            jtj[(a, a)] += 1.0e-9 * jtj[(a, a)].abs().max(1.0);
+        }
+        let step = match jtj.clone().lu().solve(&(-jtr)) {
+            Some(step) => step,
+            None => break,
+        };
+        if !step.iter().all(|v| v.is_finite()) {
+            break;
+        }
+        state += &step;
+        if !state.iter().all(|v| v.is_finite()) {
+            break;
+        }
+
+        let position_step = Vector3::new(step[0], step[1], step[2]).norm();
+        let ambiguity_step = (0..n_sats)
+            .map(|s| step[4 + n_epochs + s].abs())
+            .fold(0.0, f64::max);
+        covariance = jtj.clone().lu().try_inverse();
+        if position_step < 1.0e-6 && ambiguity_step < 1.0e-5 {
+            converged = true;
+            break;
+        }
+    }
+
+    let position = Vector3::new(state[0], state[1], state[2]);
+    let (lat, lon, _) =
+        crate::core::coordinates::ecef_to_geodetic(position.x, position.y, position.z);
+    let rot = enu_rotation(lat, lon);
+    let error_ecef = position - scene.receiver_truth_ecef;
+    let error_enu = rot * error_ecef;
+    let error_3d = error_ecef.norm();
+    let error_h = (error_enu.x * error_enu.x + error_enu.y * error_enu.y).sqrt();
+    let error_v = error_enu.z.abs();
+
+    let (sigma_h, sigma_v, sigma_3d) = match covariance.as_ref() {
+        Some(cov) if cov.iter().all(|v| v.is_finite()) => {
+            let cov_pos = cov.view((0, 0), (3, 3)).into_owned();
+            let cov_enu = rot * cov_pos.clone() * rot.transpose();
+            (
+                (cov_enu[(0, 0)] + cov_enu[(1, 1)]).max(0.0).sqrt(),
+                cov_enu[(2, 2)].max(0.0).sqrt(),
+                (cov_pos[(0, 0)] + cov_pos[(1, 1)] + cov_pos[(2, 2)])
+                    .max(0.0)
+                    .sqrt(),
+            )
+        }
+        _ => (f64::NAN, f64::NAN, f64::NAN),
+    };
+
+    let max_ambiguity_fraction = (0..n_sats)
+        .map(|s| {
+            let value = state[4 + n_epochs + s];
+            (value - value.round()).abs()
+        })
+        .fold(0.0, f64::max);
+
+    let fix_status = if max_ambiguity_fraction < 0.05 {
+        "float-near-integer"
+    } else if max_ambiguity_fraction < 0.30 {
+        "float"
+    } else {
+        "float-weak"
+    }
+    .to_string();
+
+    let quality = if sigma_h.is_finite() && sigma_h < 0.02 && converged {
+        "优"
+    } else if sigma_h.is_finite() && sigma_h < 0.20 && converged {
+        "良"
+    } else {
+        "差"
+    }
+    .to_string();
+
+    let mut suggestions = Vec::new();
+    if !converged {
+        suggestions.push("单站解未收敛，检查初始位置、可见卫星数和观测时间。".to_string());
+    }
+    if sigma_h.is_finite() && sigma_h > 0.20 {
+        suggestions.push("水平精度较弱，建议增加历元或改善卫星几何。".to_string());
+    }
+    if max_ambiguity_fraction > 0.30 {
+        suggestions.push("浮点模糊度离散度较大，尚不能宣称固定厘米解。".to_string());
+    }
+    if suggestions.is_empty() {
+        suggestions.push("单站自主解算稳定；结果不依赖参考站或外部星历。".to_string());
+    }
+
+    Ok(SingleReceiverResult {
+        position_ecef: position,
+        true_position_ecef: scene.receiver_truth_ecef,
+        error_3d_m: error_3d,
+        error_h_m: error_h,
+        error_v_m: error_v,
+        sigma_h_m: sigma_h,
+        sigma_v_m: sigma_v,
+        sigma_3d_m: sigma_3d,
+        clock_bias_s: state[4],
+        clock_drift_s_s: state[3],
+        n_satellites: n_sats,
+        n_epochs,
+        converged,
+        quality,
+        fix_status,
+        max_ambiguity_fraction,
+        suggestions,
+    })
+}
+
+/// Run the full simulated single-receiver pipeline.
+pub fn run_single_receiver_pipeline(opts: &SingleReceiverOptions) -> Result<SingleReceiverResult> {
+    let scene = generate_scene(opts)?;
+    let observations = generate_observations(&scene, opts)?;
+    solve_single_receiver(&scene, &observations, opts)
+}

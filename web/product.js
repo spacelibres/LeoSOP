@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.13";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.14";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "—");
@@ -12,13 +12,8 @@ function readInputs() {
       lon: parseFloat($("rover-lon").value),
       alt: parseFloat($("rover-alt").value),
     },
-    ref: {
-      lat: parseFloat($("ref-lat").value),
-      lon: parseFloat($("ref-lon").value),
-      alt: parseFloat($("ref-alt").value),
-    },
     nSats: parseInt($("n-sats").value, 10),
-    snr: parseFloat($("snr").value),
+    nEpochs: parseInt($("n-epochs").value, 10),
     seed: parseInt($("seed").value, 10) || 0,
   };
 }
@@ -27,6 +22,13 @@ function qualityClass(q) {
   if (q === "优") return "q-good";
   if (q === "良") return "q-warn";
   return "q-bad";
+}
+
+function fixLabel(status) {
+  if (status === "float-near-integer") return "浮点近整";
+  if (status === "float") return "浮点";
+  if (status === "float-weak") return "浮点偏弱";
+  return status || "—";
 }
 
 // Plotly (4.5 MB) is only needed for the result map; load it on first use so
@@ -47,7 +49,7 @@ function loadPlotly() {
   return plotlyReady;
 }
 
-function drawMap(r, ref) {
+function drawMap(r) {
   const traces = [
     {
       type: "scattergeo",
@@ -64,20 +66,10 @@ function drawMap(r, ref) {
       mode: "markers+text",
       lat: [r.lat_deg],
       lon: [r.lon_deg],
-      text: ["解算"],
+      text: ["单站解"],
       textposition: "bottom center",
       marker: { size: 15, color: css("--primary", "#007BFF"), symbol: "x" },
-      name: "解算",
-    },
-    {
-      type: "scattergeo",
-      mode: "markers+text",
-      lat: [ref.lat],
-      lon: [ref.lon],
-      text: ["参考站"],
-      textposition: "right",
-      marker: { size: 10, color: css("--secondary", "#FF3733") },
-      name: "参考站",
+      name: "单站解",
     },
   ];
   const layout = {
@@ -123,8 +115,8 @@ function renderSuggestions(notes) {
 
 let lastRender = null;
 
-function render(r, ref) {
-  lastRender = { r, ref };
+function render(r) {
+  lastRender = r;
   $("result-empty").hidden = true;
   $("result").hidden = false;
 
@@ -132,55 +124,54 @@ function render(r, ref) {
   $("quality").className = "quality " + qualityClass(r.quality);
 
   const acc = r.accuracy_95_m;
-  $("accuracy").textContent = Number.isFinite(acc) ? "±" + fmt(acc, 1) + " m" : "±— m";
+  $("accuracy").textContent = Number.isFinite(acc) ? "±" + fmt(acc, 2) + " m" : "±— m";
 
-  $("lat").textContent = fmt(r.lat_deg, 6);
-  $("lon").textContent = fmt(r.lon_deg, 6);
-  $("alt").textContent = fmt(r.alt_m, 1);
+  $("lat").textContent = fmt(r.lat_deg, 9);
+  $("lon").textContent = fmt(r.lon_deg, 9);
+  $("alt").textContent = fmt(r.alt_m, 3);
 
   renderSuggestions(r.suggestions);
 
-  $("used").textContent =
-    r.n_sats_used + "/" + r.n_sats_total +
-    (r.n_sats_used < r.n_sats_total ? "（已剔除低质量）" : "");
-  $("sigma-h").textContent = fmt(r.accuracy_h_m, 2) + " m";
+  $("used").textContent = r.n_sats + " 颗";
+  $("epochs").textContent = r.n_epochs + " 历元";
+  $("sigma-h").textContent = fmt(r.accuracy_h_m, 3) + " m";
 
-  $("det-h").textContent = fmt(r.accuracy_h_m, 2) + " m";
-  $("det-v").textContent = fmt(r.accuracy_v_m, 2) + " m";
-  $("error").textContent = fmt(r.error_3d_m, 2) + " m";
-  $("err-hv").textContent = fmt(r.error_h_m, 2) + " / " + fmt(r.error_v_m, 2) + " m";
-  $("gdop").textContent = fmt(r.gdop, 2);
-  $("tdoa").textContent = fmt(r.tdoa_rms_ns, 1) + " ns";
+  $("det-h").textContent = fmt(r.accuracy_h_m, 3) + " m";
+  $("det-v").textContent = fmt(r.accuracy_v_m, 3) + " m";
+  $("error").textContent = fmt(r.error_3d_m, 4) + " m";
+  $("err-hv").textContent = fmt(r.error_h_m, 4) + " / " + fmt(r.error_v_m, 4) + " m";
+  $("fix").textContent = fixLabel(r.fix_status);
+  $("amb").textContent = fmt(r.max_ambiguity_fraction * 100, 1) + "%";
+  $("clock").textContent = fmt(r.clock_bias_ns, 1) + " ns";
 
-  drawMap(r, ref);
+  drawMap(r);
 }
 
 function locate() {
-  const { rover, ref, nSats, snr, seed } = readInputs();
+  const { rover, nSats, nEpochs, seed } = readInputs();
   const btn = $("btn-locate");
   btn.disabled = true;
   btn.textContent = "定位中…";
   setTimeout(() => {
     try {
-      const r = wasm.localize_demo(
+      const r = wasm.localize_single_demo(
         rover.lat, rover.lon, rover.alt,
-        ref.lat, ref.lon, ref.alt,
-        nSats, snr, seed,
+        nSats, nEpochs, seed,
       );
-      render(r, ref);
+      render(r);
     } catch (e) {
       $("result-empty").hidden = false;
       $("result").hidden = true;
       $("result-empty").textContent = "定位失败：" + (e && e.message ? e.message : e);
     } finally {
       btn.disabled = false;
-      btn.textContent = "开始定位";
+      btn.textContent = "单站定位";
     }
   }, 30);
 }
 
 window.addEventListener("leosop-theme", () => {
-  if (lastRender) drawMap(lastRender.r, lastRender.ref);
+  if (lastRender) drawMap(lastRender);
 });
 
 init()

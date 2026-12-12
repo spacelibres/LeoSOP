@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.13" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.14" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
 
 <p align="center">
   A <a href="https://spacelibre.cn">spacelibre</a> project ·
-  passive positioning using LEO downlink signals as signals of opportunity
-  (TDOA + Doppler). All numerical work runs in Rust/WASM.
+  single-receiver autonomous positioning from LEO downlink signals
+  (pseudorange + carrier phase + Doppler). All numerical work runs in Rust/WASM.
 </p>
 
 <p align="center">
@@ -17,49 +17,58 @@
 
 ## What it is
 
-LeoSOP turns LEO downlink signals into a positioning solution:
+LeoSOP turns LEO downlink signals into a **single-receiver** position solution:
 
-- **Orbit** — TLE + SGP4 gives the satellite position and velocity.
-- **Signal** — IQ analysis, OFDM structure, Doppler extraction and cross-correlation.
-- **TDOA** — the arrival-time difference between two stations gives a range difference;
-  several satellites intersect to give a position.
-- **Accuracy** — data-driven measurement uncertainty is propagated through a weighted
-  least-squares covariance to a formal horizontal/vertical 1-sigma.
-- **Product** — a focused web page reports position, accuracy, quality and a short
-  recommendation; algorithm diagnostics live on a separate page.
+- **Broadcast** — a self-contained satellite state: identity, ECEF position and
+  velocity, GPS time and clock corrections. The current build simulates this
+  broadcast; real Code 5 decoding is the next signal-level milestone.
+- **Signal** — TOA/pseudorange, carrier phase and Doppler. The estimator consumes
+  these measurements directly; the IQ/OFDM tools remain available for diagnostics.
+- **Position** — a joint weighted least-squares solve for receiver position,
+  per-epoch clock, clock drift and float carrier ambiguities. **No reference
+  station, RTK baseline or external TLE is required.**
+- **Accuracy** — the formal covariance from the same normal matrix, rotated to
+  ENU and reported as horizontal/vertical 1-sigma plus a conservative 95% radius.
+- **Product** — a focused web page reports position, accuracy, quality, fix
+  status and a short recommendation; algorithm diagnostics live on a separate page.
 
 ## Product web app
 
-- **`web/index.html`** — end-user page: station coordinates + signal conditions →
-  **position + accuracy + quality + recommendation** and a map. It calls one
-  high-level WASM function, `localize_demo`.
-- **`web/advanced.html`** — developer console (11 tabs: spectrum, EKF, carrier phase,
-  tomography, 3D globe, …).
+- **`web/index.html`** — end-user page: approximate station coordinates and
+  observation length → **position + accuracy + quality + fix status** and a map.
+  It calls one high-level WASM function, `localize_single_demo`.
+- **`web/advanced.html`** — developer console (11 tabs: spectrum, EKF, carrier
+  phase, tomography, 3D globe, …); the TDOA tab is retained as a legacy comparison.
 - **`web/selftest.html`** — WASM smoke test across the exported API.
 
-The pipeline applies, entirely inside Rust/WASM:
+The single-receiver pipeline applies, entirely inside Rust/WASM:
 
-1. **Doppler-difference compensation** before correlation (one FFT estimates
-   `f_a - f_b` after a-priori delay alignment), removing gross TDOA outliers.
-2. **Orbit-assisted ambiguity resolution** inside ±0.4 OFDM symbol periods of the
-   TLE-predicted TDOA, suppressing cyclic-prefix ambiguity.
-3. **Data-driven measurement uncertainty** from sub-window scatter (standard error
-   of the per-window TDOA estimates).
-4. **Robust gating** of weak-correlation and large-scatter measurements, plus
-   residual-based (RAIM-style) fault rejection with studentized residuals.
-   A fix is only reported when at least **five** measurements survive gating:
-   four unknowns need four observations and the fifth leaves a residual to check.
-5. **Weighted least-squares covariance** with `1/sigma^2` weights, rotated to ENU.
-   The headline is a conservative **95% horizontal radius (3 sigma)**; the
-   underlying horizontal/vertical 1-sigma values are shown in the details.
+1. **Self-contained state** — each satellite's position, velocity and clock come
+   from the broadcast snapshot at that epoch.
+2. **Pseudorange + carrier phase + Doppler** — pseudorange anchors the absolute
+   range; carrier phase provides the millimetre-level range change; Doppler
+   constrains clock drift and geometry.
+3. **Joint estimation** — one weighted least-squares system over all epochs
+   estimates receiver position, per-epoch receiver clock, clock drift and one
+   float ambiguity per satellite.
+4. **Covariance** — the inverse normal matrix is rotated to ENU; the page reports
+   formal 1-sigma and a conservative 3-sigma horizontal radius.
+5. **Honest fix status** — `float-near-integer`, `float` and `float-weak` are
+   reported separately; a centimetre claim is never made when the float
+   ambiguities are not converged.
 
-Calibration is validated empirically (`examples/accuracy_calibration.rs` and an
-ignored Monte-Carlo test): the median of `|error| / sigma` is about 0.8 (the
-estimate is deliberately conservative) and the 3-sigma radius covers about 98% of
-trials, while the Gaussian 2.45-sigma radius covers about 94–95%. The estimate
-covers measurement noise and residual mismatch **but not ephemeris error** — a
-stale TLE will dominate real-world accuracy and must be refreshed before
-deployment.
+### Evidence in this repository
+
+The current single-receiver numbers are **simulation** results. In the default
+8-satellite / 80-epoch case the solver recovers the receiver at about **1.4 cm
+3D** (3 mm horizontal) with a formal horizontal 1-sigma of about 6.7 mm. This
+demonstrates the estimator and covariance, **not** real Ku-band centimetre
+positioning: the broadcast states are synthetic and the carrier-phase chain is
+not yet decoded from live IQ.
+
+The legacy reference-station TDOA pipeline remains in the codebase and on the
+advanced page. It is useful as a comparison, but it is no longer the product
+default.
 
 ## Quick start
 
@@ -69,6 +78,8 @@ export PATH="$HOME/.cargo/bin:$PATH"
 # native CLI
 cargo test
 cargo run -- info
+cargo run -- sim-single --n-sats 8 --n-epochs 80
+# legacy reference-station comparisons
 cargo run -- sim-tdoa --lat 59.92 --lon 10.79 --ref-lat 59.66 --ref-lon 10.77 --n-sats 12
 cargo run -- sim-e2e --n-sats 8 --snr-db 15
 
@@ -109,7 +120,8 @@ Prerequisites for WASM: `rustup target add wasm32-unknown-unknown` and `wasm-pac
 | `ionex_summary`, `ionex_tec_at` | IONEX TEC map parsing/interpolation |
 | `tomography_simulate(...)` | 3D wet-refractivity tomography |
 | `constellation_frames(...)` | ECEF frames for the 3D globe |
-| `localize_demo(...)` | **product API**: coordinates + scenario → position, accuracy, quality |
+| `localize_single_demo(...)` | **product API**: single-receiver coordinates + epochs → position, accuracy, fix status |
+| `localize_demo(...)` | legacy reference-station product API |
 
 All arrays are copied into WASM linear memory; heavy loops (SGP4, FFT, least
 squares, Monte Carlo) execute in Rust.
@@ -141,15 +153,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.13`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.14`).
 
-Current version: **0.1.13**.
+Current version: **0.1.14**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.13
+./scripts/release.sh 0.1.14
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`
