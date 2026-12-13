@@ -102,6 +102,27 @@ pub fn acquire_pss_250(
     step: f64,
     cfo_hz: f64,
 ) -> Option<(f64, f64)> {
+    acquire_pss_ratio(iq_250, epoch_start, epoch_stop, step, cfo_hz, 250.0 / 480.0)
+}
+
+pub fn acquire_pss_480(
+    iq: &[Complex<f64>],
+    epoch_start: f64,
+    epoch_stop: f64,
+    step: f64,
+    cfo_hz: f64,
+) -> Option<(f64, f64)> {
+    acquire_pss_ratio(iq, epoch_start, epoch_stop, step, cfo_hz, 1.0)
+}
+
+pub fn acquire_pss_ratio(
+    iq: &[Complex<f64>],
+    epoch_start: f64,
+    epoch_stop: f64,
+    step: f64,
+    cfo_hz: f64,
+    source_ratio: f64,
+) -> Option<(f64, f64)> {
     let template = pss_reference_480();
     let template_energy: f64 = template.iter().map(|value| value.norm_sqr()).sum();
     let mut best: Option<(f64, f64)> = None;
@@ -112,8 +133,8 @@ pub fn acquire_pss_250(
         let mut valid = true;
         for (index, slot) in sample.iter_mut().enumerate() {
             let position = epoch + index as f64;
-            let point = position * 250.0 / 480.0;
-            let Some(value) = sample_at(iq_250, point) else {
+            let point = position * source_ratio;
+            let Some(value) = sample_at(iq, point) else {
                 valid = false;
                 break;
             };
@@ -156,13 +177,25 @@ pub fn read_ci16(path: &std::path::Path, max_samples: usize) -> std::io::Result<
 }
 /// Estimate CFO from the PSS correlation split into two halves.
 pub fn estimate_pss_cfo_250(iq_250: &[Complex<f64>], epoch_480: f64) -> Option<f64> {
+    estimate_pss_cfo_ratio(iq_250, epoch_480, 250.0 / 480.0)
+}
+
+pub fn estimate_pss_cfo_480(iq: &[Complex<f64>], epoch_480: f64) -> Option<f64> {
+    estimate_pss_cfo_ratio(iq, epoch_480, 1.0)
+}
+
+pub fn estimate_pss_cfo_ratio(
+    iq: &[Complex<f64>],
+    epoch_480: f64,
+    source_ratio: f64,
+) -> Option<f64> {
     let template = pss_reference_480();
     let mut first = Complex::new(0.0, 0.0);
     let mut second = Complex::new(0.0, 0.0);
     for (index, reference) in template.iter().enumerate() {
         let position = epoch_480 + index as f64;
-        let point = position * 250.0 / 480.0;
-        let value = sample_at(iq_250, point)?;
+        let point = position * source_ratio;
+        let value = sample_at(iq, point)?;
         if index < 1056 {
             first += value * reference.conj();
         } else {

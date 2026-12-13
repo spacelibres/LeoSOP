@@ -6,6 +6,7 @@
 //! the bytes below are the decoded on-air artifacts, not a fresh RF decode.
 
 pub mod frontend;
+pub mod legacy;
 pub mod pss;
 pub mod sss;
 
@@ -18,7 +19,9 @@ use crate::code5::{
     directory_crc_ok, hex, load_real_frames, parse_message, Code5Message, RealFrame,
 };
 use crate::core::coordinates::ecef_to_geodetic;
-use crate::receiver::frontend::{decode_h1, decode_mcs5_word, decode_pdu, refine_anchors};
+use crate::receiver::frontend::{
+    decode_h1, decode_h1_with_ratio, decode_mcs5_word, decode_pdu, refine_anchors,
+};
 use num_complex::Complex;
 
 #[derive(Debug, Clone, Serialize)]
@@ -246,6 +249,21 @@ pub fn receive_iq(
     cfo_hz: f64,
 ) -> Result<ReceivedIq> {
     let h1 = decode_h1(iq_250, epoch_480, scale, cfo_hz)?;
+    decode_with_h1(h1)
+}
+
+/// Full receiver on a 480 MS/s NPY/flat capture.
+pub fn receive_iq_480(
+    iq_480: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    cfo_hz: f64,
+) -> Result<ReceivedIq> {
+    let h1 = decode_h1_with_ratio(iq_480, epoch_480, scale, cfo_hz, 1.0)?;
+    decode_with_h1(h1)
+}
+
+fn decode_with_h1(h1: crate::receiver::frontend::H1Result) -> Result<ReceivedIq> {
     let q = h1.header.quantity as u32;
     let h2_start = 228 + 2048 * q as usize;
     let h2 = decode_pdu(&h1.normalized, h2_start, "h2")?;

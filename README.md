@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.23" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.24" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -123,6 +123,24 @@ With 32 virtual satellites and 14 real epochs the closed loop converges at
 deliberately conservative because the rotated geometry is weak). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
+
+### Continuous 17-frame tracking
+
+`cargo run -- track-legacy <legacy.npy> --frames 17` decodes every consecutive
+480 MS/s frame at the legacy 640010-sample period:
+
+- blind PSS search around the first frame finds epoch **639992.0**, score 0.91,
+  CFO 45170.4 Hz
+- 17/17 frames decode H1/H2/MCS-5/state
+- satellite **2472** is tracked from 52.741023 N, 27.767446 E to
+  52.741218 N, 27.769541 E over 17 frames
+- H1 words follow the archived sequence `3048A060`, `3048A0A0`,
+  `3048A0C0`, `3048A060`, …
+
+The first epoch, frame period and CFO are supplied as anchors; the PSS search
+that finds the first epoch is blind within the searched window. The legacy
+capture was also used historically to fit some receiver conventions, so this is
+a replication, not an untouched RF holdout.
 
 ### Real IQ to satellite state
 
@@ -278,15 +296,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.23`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.24`).
 
-Current version: **0.1.23**.
+Current version: **0.1.24**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.23
+./scripts/release.sh 0.1.24
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

@@ -23,6 +23,7 @@ use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
+use crate::receiver::legacy::{read_npy_complex64, track_legacy_frames};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
 use crate::receiver::{receive_all_real_frames, receive_iq, receive_iq_autonomous};
 use crate::tdoa::correlator::simulate_tdoa;
@@ -136,6 +137,19 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Track consecutive 480 MS/s legacy frames and decode each state.
+    #[command(name = "track-legacy")]
+    TrackLegacy {
+        path: std::path::PathBuf,
+        #[arg(long, default_value_t = 639992.0)]
+        first_epoch: f64,
+        #[arg(long, default_value_t = 640010.0)]
+        period: f64,
+        #[arg(long, default_value_t = 17)]
+        frames: usize,
+        #[arg(long, default_value_t = 45170.388)]
+        cfo: f64,
+    },
     /// Full receiver: PSS/SSS/FFT/H1/H2/MCS-5/state from a 250 MS/s capture.
     #[command(name = "receive-iq")]
     ReceiveIq {
@@ -233,6 +247,13 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::TrackLegacy {
+            path,
+            first_epoch,
+            period,
+            frames,
+            cfo,
+        } => cmd_track_legacy(&path, first_epoch, period, frames, cfo),
         Commands::ReceiveIq {
             path,
             epoch,
@@ -699,5 +720,34 @@ fn cmd_receive_iq(
         result.message.gps_second,
         result.message.gps_nano
     );
+    Ok(())
+}
+
+fn cmd_track_legacy(
+    path: &std::path::Path,
+    first_epoch: f64,
+    period: f64,
+    frames: usize,
+    cfo: f64,
+) -> Result<()> {
+    let last_480 =
+        first_epoch + (frames.saturating_sub(1)) as f64 * period + (301.0 * 2112.0 + 64.0 + 2048.0);
+    let max_samples = (last_480 as usize).saturating_add(8_000);
+    let iq = read_npy_complex64(path, max_samples)?;
+    let results = track_legacy_frames(&iq, first_epoch, period, frames, cfo)?;
+    for (index, frame) in results.iter().enumerate() {
+        println!(
+            "frame {:02} H1 {:08X} {:08X} q={} sat={} {:.9} {:.9} {:.1}m",
+            index,
+            frame.h1_words[0],
+            frame.h1_words[1],
+            frame.q,
+            frame.message.satellite_id,
+            frame.lat_deg,
+            frame.lon_deg,
+            frame.alt_m
+        );
+    }
+    println!("decoded {} consecutive frames", results.len());
     Ok(())
 }

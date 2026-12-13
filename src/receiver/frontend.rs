@@ -71,6 +71,16 @@ pub fn capture_grid(
     scale: f64,
     frequency_hz: f64,
 ) -> Result<Grid> {
+    capture_grid_with_ratio(iq_250, epoch_480, scale, frequency_hz, 250.0 / 480.0)
+}
+
+pub fn capture_grid_with_ratio(
+    iq: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    frequency_hz: f64,
+    source_ratio: f64,
+) -> Result<Grid> {
     let loaded = loaded_carriers();
     let mut planner = FftPlanner::<f64>::new();
     let fft = planner.plan_fft_forward(FFT_SIZE);
@@ -80,8 +90,8 @@ pub fn capture_grid(
         let mut time = vec![Complex::new(0.0, 0.0); FFT_SIZE];
         for (index, value) in time.iter_mut().enumerate() {
             let position = epoch_480 + (slot * SYMBOL + CP + index) as f64 * scale;
-            let point = position * 250.0 / 480.0;
-            let Some(sample) = sample_at(iq_250, point) else {
+            let point = position * source_ratio;
+            let Some(sample) = sample_at(iq, point) else {
                 return Ok(Grid { spectra, slots });
             };
             let phase = -2.0 * std::f64::consts::PI * frequency_hz * position / FS_480;
@@ -335,7 +345,17 @@ pub fn decode_h1(
     scale: f64,
     frequency_hz: f64,
 ) -> Result<H1Result> {
-    let grid = capture_grid(iq_250, epoch_480, scale, frequency_hz)?;
+    decode_h1_with_ratio(iq_250, epoch_480, scale, frequency_hz, 250.0 / 480.0)
+}
+
+pub fn decode_h1_with_ratio(
+    iq: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    frequency_hz: f64,
+    source_ratio: f64,
+) -> Result<H1Result> {
+    let grid = capture_grid_with_ratio(iq, epoch_480, scale, frequency_hz, source_ratio)?;
     if grid.spectra.len() < 2 {
         bail!("not enough slots: {}", grid.spectra.len());
     }

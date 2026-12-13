@@ -7,6 +7,29 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.24] — 2026-12-13
+
+### Added
+
+- Complex64 NPY reader and legacy 480 MS/s capture path.
+- Source-ratio-aware capture grid and 480 MS/s receiver.
+- `track-legacy` CLI and `track_legacy_frames` for consecutive frames.
+
+### Evidence
+
+- Blind PSS search finds epoch **639992.0**, score 0.91, CFO 45170.4 Hz.
+- **17/17** consecutive legacy frames decode H1/H2/MCS-5/state.
+- Satellite **2472** tracked from 52.741023 N, 27.767446 E to
+  52.741218 N, 27.769541 E.
+- H1 words follow 3048A060, 3048A0A0, 3048A0C0, 3048A060, ...
+
+### Limitations
+
+- First epoch, frame period and CFO are supplied anchors; the PSS search is
+  blind only within the searched window.
+- The legacy capture historically informed some receiver conventions; this is a
+  replication, not an untouched RF holdout.
+
 ## [0.1.23] — 2026-12-13
 
 ### Added
