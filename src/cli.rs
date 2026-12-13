@@ -20,6 +20,7 @@ use crate::kalman::run_ekf_simulation;
 use crate::monte_carlo::{sweep_baseline, sweep_n_satellites, sweep_snr};
 use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
+use crate::orbit::scene::generate_scene;
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::data_audit::{audit_captures, readiness_summary};
@@ -138,6 +139,18 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Generate the TLE/SGP4 + HPOP track JSON used by the 3D homepage.
+    #[command(name = "orbit-scene")]
+    OrbitScene {
+        #[arg(long, default_value = "data/tle/starlink_scene_20261212.tle")]
+        tle: std::path::PathBuf,
+        #[arg(long, default_value_t = 12)]
+        count: usize,
+        #[arg(long, default_value_t = 180)]
+        samples: usize,
+        #[arg(long, default_value = "web/data/orbit-scene.json")]
+        out: std::path::PathBuf,
+    },
     /// Audit available captures against the absolute-PNT data requirements.
     #[command(name = "data-audit")]
     DataAudit,
@@ -253,6 +266,12 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::OrbitScene {
+            tle,
+            count,
+            samples,
+            out,
+        } => cmd_orbit_scene(&tle, count, samples, &out),
         Commands::DataAudit => cmd_data_audit(),
         Commands::TrackLegacy {
             path,
@@ -803,5 +822,26 @@ fn cmd_data_audit() -> Result<()> {
         println!("  {}", capture.notes);
     }
     println!("{}", readiness_summary());
+    Ok(())
+}
+
+fn cmd_orbit_scene(
+    tle: &std::path::Path,
+    count: usize,
+    samples: usize,
+    out: &std::path::Path,
+) -> Result<()> {
+    let scene = generate_scene(tle, count, samples)?;
+    if let Some(parent) = out.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::write(out, serde_json::to_vec_pretty(&scene)?)?;
+    println!(
+        "wrote {} satellites to {} (TLE epoch {}, {} points)",
+        scene.satellites.len(),
+        out.display(),
+        scene.tle_epoch,
+        scene.points_per_orbit
+    );
     Ok(())
 }

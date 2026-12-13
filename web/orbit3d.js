@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.31';
+import * as THREE from './three.module.min.js?v=0.1.32';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -71,7 +71,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.31');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.32');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -161,13 +161,6 @@ function init() {
     return new THREE.CanvasTexture(surface);
   })();
 
-  const orbitDefinitions = [
-    { radius: 1.55, inclination: 0.32, node: 0.18, speed: 0.22, phase: 0.4 },
-    { radius: 1.8, inclination: 0.86, node: 0.72, speed: 0.18, phase: 2.3 },
-    { radius: 2.05, inclination: 1.28, node: 1.42, speed: 0.15, phase: 4.1 },
-    { radius: 2.3, inclination: 1.72, node: 2.05, speed: 0.12, phase: 5.3 },
-  ];
-
   const primary = new THREE.Color(css('--primary', '#007BFF'));
   const accent = new THREE.Color(css('--accent', '#F4F764'));
   const success = new THREE.Color(css('--success', '#176E55'));
@@ -180,30 +173,41 @@ function init() {
   const pulses = [];
   const packets = [];
   const satellites = [];
+  const sceneScale = 1 / 6_371_000;
 
-  const receiverPoint = latLonToVector(59.92, 10.79, 1.006);
-  const receiverNormal = receiverPoint.clone().normalize();
+  function trackPoints(points) {
+    return points.map((point) => new THREE.Vector3(
+      point[0] * sceneScale,
+      point[2] * sceneScale,
+      -point[1] * sceneScale,
+    ));
+  }
 
-  orbitDefinitions.forEach((definition, index) => {
+  function addSatellite(track, index) {
     const orbitGroup = new THREE.Group();
-    orbitGroup.rotation.x = definition.inclination;
-    orbitGroup.rotation.y = definition.node;
     scene.add(orbitGroup);
 
-    const ringPoints = [];
-    for (let i = 0; i <= 160; i += 1) {
-      const angle = (i / 160) * Math.PI * 2;
-      ringPoints.push(new THREE.Vector3(Math.cos(angle) * definition.radius, 0, Math.sin(angle) * definition.radius));
-    }
-    const ringMaterial = new THREE.LineBasicMaterial({
+    const hpopPoints = trackPoints(track.hpop && track.hpop.length ? track.hpop : track.sgp4);
+    const sgp4Points = trackPoints(track.sgp4);
+
+    const sgp4Material = new THREE.LineBasicMaterial({
       color: primary,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.06,
     });
-    ringMaterials.push(ringMaterial);
-    orbitGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPoints), ringMaterial));
+    ringMaterials.push(sgp4Material);
+    orbitGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(sgp4Points), sgp4Material));
+
+    const hpopMaterial = new THREE.LineBasicMaterial({
+      color: primary,
+      transparent: true,
+      opacity: 0.34,
+    });
+    ringMaterials.push(hpopMaterial);
+    orbitGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(hpopPoints), hpopMaterial));
 
     const satelliteGroup = new THREE.Group();
+    satelliteGroup.position.copy(hpopPoints[0]);
     const satelliteMaterial = new THREE.MeshStandardMaterial({
       color: primary,
       emissive: primary,
@@ -212,8 +216,7 @@ function init() {
       metalness: 0.2,
     });
     satelliteMaterials.push(satelliteMaterial);
-    const satelliteMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), satelliteMaterial);
-    satelliteGroup.add(satelliteMesh);
+    satelliteGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), satelliteMaterial));
 
     const glowMaterial = new THREE.SpriteMaterial({
       map: glowTexture,
@@ -241,13 +244,15 @@ function init() {
     scene.add(line);
 
     satellites.push({
-      ...definition,
+      name: track.name,
+      points: hpopPoints,
+      progress: (index * 0.08) % 1,
+      speed: 0.018 + (index % 3) * 0.002,
       orbitGroup,
       satelliteGroup,
       line,
       lineGeometry,
-      angle: definition.phase,
-      world: new THREE.Vector3(),
+      world: hpopPoints[0].clone(),
     });
 
     for (let pulseIndex = 0; pulseIndex < 2; pulseIndex += 1) {
@@ -272,12 +277,37 @@ function init() {
     packet.visible = false;
     scene.add(packet);
     packets.push({ mesh: packet, satellite: index, offset: index * 0.2, material: packetMaterial });
-  });
+  }
 
+  const tleBadge = document.createElement('span');
+  tleBadge.className = 'orbit-tle';
+  tleBadge.textContent = 'TLE LOADING';
+  const orbitStatus = document.querySelector('.orbit-status');
+  if (orbitStatus) orbitStatus.appendChild(tleBadge);
+
+  fetch('data/orbit-scene.json?v=0.1.32')
+    .then((response) => {
+      if (!response.ok) throw new Error('TLE scene HTTP ' + response.status);
+      return response.json();
+    })
+    .then((data) => {
+      data.satellites.forEach((track, index) => addSatellite(track, index));
+      earthGroup.rotation.y = data.earth_rotation_rad || 0;
+      const epoch = (data.tle_epoch || '').slice(0, 10);
+      tleBadge.textContent = 'TLE ' + data.satellites.length + ' · ' + epoch + ' · HPOP-J2';
+    })
+    .catch(() => {
+      tleBadge.textContent = 'TLE OFFLINE';
+    });
+
+
+  const receiverPoint = latLonToVector(59.92, 10.79, 1.006);
+  const receiverNormal = receiverPoint.clone().normalize();
   const receiverGroup = new THREE.Group();
   receiverGroup.position.copy(receiverPoint);
   receiverGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), receiverNormal);
-  scene.add(receiverGroup);
+  earthGroup.add(receiverGroup);
+  const receiverWorld = receiverPoint.clone();
 
   const pinMaterial = new THREE.MeshBasicMaterial({ color: accent });
   const pin = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.11, 18), pinMaterial);
@@ -320,7 +350,7 @@ function init() {
   const receiverLabel = new THREE.Sprite(receiverLabelMaterial);
   receiverLabel.scale.set(0.18, 0.09, 1);
   receiverLabel.position.copy(receiverPoint).addScaledVector(receiverNormal, 0.2);
-  scene.add(receiverLabel);
+  earthGroup.add(receiverLabel);
 
   function paintReceiverLabel() {
     const context = receiverLabelCanvas.getContext('2d');
@@ -381,7 +411,7 @@ function init() {
     context.font = '500 22px Consolas, monospace';
     context.fillStyle = css('--muted', '#B1B7BD');
     context.fillText(
-      'FRAME ' + String(receiverFrame + 1).padStart(2, '0') + ' / ' + RECEIVER.frameCount,
+      'LEGACY 480 · FRAME ' + String(receiverFrame + 1).padStart(2, '0') + ' / ' + RECEIVER.frameCount,
       16,
       72,
     );
@@ -468,7 +498,7 @@ function init() {
       new THREE.BoxGeometry(0.018, 0.018, 0.018),
       new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.0 }),
     );
-    cube.position.set((index % 5) * 0.055 - 0.11, 0.5 - index * 0.1, 0.06);
+    cube.position.set(0.3 + (index % 2) * 0.035, 0.5 - index * 0.1, 0.06);
     consoleGroup.add(cube);
     consoleCubes.push(cube);
   }
@@ -621,10 +651,7 @@ function init() {
     atmosphereMaterial.color.copy(colorPrimary);
     gridMaterial.color.copy(colorMuted);
     dotsMaterial.color.copy(colorNavy);
-    ringMaterials.forEach((material) => {
-      material.color.copy(colorPrimary);
-      material.opacity = 0.28;
-    });
+    ringMaterials.forEach((material) => material.color.copy(colorPrimary));
     satelliteMaterials.forEach((material) => {
       material.color.copy(colorPrimary);
       material.emissive.copy(colorPrimary);
@@ -651,7 +678,7 @@ function init() {
   }
 
   function applyStage() {
-    const lineOpacity = activeStage === 'solve' ? 0.92 : activeStage === 'code5' ? 0.58 : 0.38;
+    const lineOpacity = activeStage === 'solve' ? 0.8 : activeStage === 'code5' ? 0.46 : 0.28;
     lineMaterials.forEach((material) => { material.opacity = lineOpacity; });
     const showPackets = activeStage === 'code5';
     packets.forEach((packet) => {
@@ -691,26 +718,27 @@ function init() {
       cameraTheta += (targetTheta - cameraTheta) * 0.04;
     }
     updateCamera();
+    earthGroup.updateMatrixWorld(true);
+    receiverWorld.copy(receiverPoint).applyMatrix4(earthGroup.matrixWorld);
 
-    satellites.forEach((satellite, index) => {
-      satellite.angle += satellite.speed * delta;
-      const local = new THREE.Vector3(
-        Math.cos(satellite.angle) * satellite.radius,
-        0,
-        Math.sin(satellite.angle) * satellite.radius,
+    satellites.forEach((satellite) => {
+      satellite.progress = (satellite.progress + satellite.speed * delta) % 1;
+      const pointIndex = Math.min(
+        satellite.points.length - 1,
+        Math.floor(satellite.progress * satellite.points.length),
       );
+      const local = satellite.points[pointIndex];
       satellite.satelliteGroup.position.copy(local);
       satellite.satelliteGroup.rotation.y += 0.8 * delta;
-      satellite.orbitGroup.updateMatrixWorld(true);
-      satellite.world.copy(local).applyMatrix4(satellite.orbitGroup.matrixWorld);
+      satellite.world.copy(local);
 
       const positions = satellite.lineGeometry.attributes.position.array;
       positions[0] = satellite.world.x;
       positions[1] = satellite.world.y;
       positions[2] = satellite.world.z;
-      positions[3] = receiverPoint.x;
-      positions[4] = receiverPoint.y;
-      positions[5] = receiverPoint.z;
+      positions[3] = receiverWorld.x;
+      positions[4] = receiverWorld.y;
+      positions[5] = receiverWorld.z;
       satellite.lineGeometry.attributes.position.needsUpdate = true;
       satellite.lineGeometry.computeBoundingSphere();
     });
@@ -718,7 +746,7 @@ function init() {
     pulses.forEach((pulse) => {
       const satellite = satellites[pulse.satellite];
       const t = (elapsed * 0.18 + pulse.offset) % 1;
-      pulse.mesh.position.copy(satellite.world).lerp(receiverPoint, t);
+      pulse.mesh.position.copy(satellite.world).lerp(receiverWorld, t);
       const fade = Math.sin(Math.PI * t);
       pulse.material.opacity = (activeStage === 'solve' ? 1.0 : 0.72) * fade;
       const scale = 0.6 + 0.5 * fade;
@@ -729,7 +757,7 @@ function init() {
       if (!packet.mesh.visible) return;
       const satellite = satellites[packet.satellite];
       const t = (elapsed * 0.22 + packet.offset) % 1;
-      packet.mesh.position.copy(satellite.world).lerp(receiverPoint, t);
+      packet.mesh.position.copy(satellite.world).lerp(receiverWorld, t);
       packet.mesh.rotation.x += delta * 2.2;
       packet.mesh.rotation.y += delta * 1.7;
     });

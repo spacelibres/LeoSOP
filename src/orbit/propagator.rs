@@ -34,18 +34,24 @@ pub fn julian_date(dt: &DateTime<Utc>) -> f64 {
     dt.timestamp_millis() as f64 / 86_400_000.0 + 2_440_587.5
 }
 
-/// Propagate satellite to datetime. Returns (position_ecef_m, velocity_ecef_ms).
-pub fn propagate(sat: &Satellite, dt: DateTime<Utc>) -> Result<(Vector3<f64>, Vector3<f64>)> {
+/// Propagate satellite to datetime and return the TEME/ECI state.
+pub fn propagate_teme(sat: &Satellite, dt: DateTime<Utc>) -> Result<(Vector3<f64>, Vector3<f64>)> {
     let minutes = (dt - sat.epoch).num_milliseconds() as f64 / 60_000.0;
     let pred = sat
         .constants
         .propagate(MinutesSinceEpoch(minutes))
         .map_err(|e| anyhow!("SGP4 propagation error: {e}"))?;
 
-    let r_teme = Vector3::new(pred.position[0], pred.position[1], pred.position[2]) * 1000.0;
-    let v_teme = Vector3::new(pred.velocity[0], pred.velocity[1], pred.velocity[2]) * 1000.0;
-    let jd = julian_date(&dt);
+    Ok((
+        Vector3::new(pred.position[0], pred.position[1], pred.position[2]) * 1000.0,
+        Vector3::new(pred.velocity[0], pred.velocity[1], pred.velocity[2]) * 1000.0,
+    ))
+}
 
+/// Propagate satellite to datetime. Returns (position_ecef_m, velocity_ecef_ms).
+pub fn propagate(sat: &Satellite, dt: DateTime<Utc>) -> Result<(Vector3<f64>, Vector3<f64>)> {
+    let (r_teme, v_teme) = propagate_teme(sat, dt)?;
+    let jd = julian_date(&dt);
     Ok((teme_to_ecef(&r_teme, jd), teme_to_ecef(&v_teme, jd)))
 }
 

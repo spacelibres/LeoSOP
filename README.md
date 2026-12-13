@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.31" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.32" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -38,6 +38,9 @@ LeoSOP turns LEO downlink signals into a **single-receiver** position solution:
   (IQ → Code 5 → solve → fix) above the end-user inputs. The inputs feed
   **position + accuracy + quality + fix status** and a map through one WASM
   function, `localize_single_demo`.
+- The 3D scene is TLE-driven: 12 current CelesTrak Starlink TLEs, SGP4 plus a
+  numerical HPOP-J2 track, regenerated with `cargo run -- orbit-scene`. The PNT
+  estimator itself still does not consume TLE.
 - **`web/advanced.html`** — developer console (11 tabs: spectrum, EKF, carrier
   phase, tomography, 3D globe, …); the TDOA tab is retained as a legacy comparison.
 - **`web/selftest.html`** — WASM smoke test across the exported API.
@@ -340,15 +343,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.31`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.32`).
 
-Current version: **0.1.31**.
+Current version: **0.1.32**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.31
+./scripts/release.sh 0.1.32
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`
