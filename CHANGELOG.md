@@ -7,6 +7,33 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.22] — 2026-12-13
+
+### Added
+
+- `receiver::frontend`: 480 MS/s capture grid, SSS channel, Gaussian
+  equalization, pilot phase fit, H1/H2 soft Viterbi and MCS-5 LDPC word decode.
+- Qin SSS reference (`data/receiver/sss_reference_qin.json`) and frozen PN15
+  descrambling.
+- `receive-iq` CLI: full 250 MS/s IQ -> H1/H2 -> MCS-5 -> PN15 -> directory
+  CRC-24 -> 0x00 state.
+
+### Evidence
+
+- Real UT 250 MS/s capture: H1 `3048A020 000000AD`, H2
+  `342A9C80 042E4062 900E2800 AAD8000D`, Q=4, 301 slots.
+- Decoded satellite **31848** at **31.796160155 N, -94.787924897 E**,
+  **445702.236 m**, GPS second 1421546979.
+- All MCS-5 words converge with zero unsatisfied checks; directory CRC-24
+  passes.
+
+### Limitations
+
+- Epoch, sampling scale and CFO are supplied as anchors; autonomous tracking
+  and refinement are not yet implemented.
+- The real-IQ tests are ignored by default because the external capture is not
+  part of the repository.
+
 ## [0.1.21] — 2026-12-13
 
 ### Added

@@ -32,6 +32,35 @@ pub fn apply_word(bytes: &mut [u8; 128]) {
     }
 }
 
+/// Frozen PN model used by the UT/Code5 archives: reverse within each octet,
+/// phase 21465, forward direction, then pack bits least-significant first.
+pub fn frozen_pn_mask() -> Vec<u8> {
+    let init = [0u8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0];
+    let mut sequence = vec![0u8; 32767];
+    sequence[..15].copy_from_slice(&init);
+    for index in 15..sequence.len() {
+        sequence[index] = sequence[index - 14] ^ sequence[index - 15];
+    }
+    (0..1024)
+        .map(|index| {
+            let order = (index / 8) * 8 + 7 - index % 8;
+            sequence[(21465 + order) % 32767]
+        })
+        .collect()
+}
+
+pub fn descramble_frozen_word(bits: &[u8]) -> [u8; 128] {
+    let mask = frozen_pn_mask();
+    let mut out = [0u8; 128];
+    for index in 0..1024 {
+        let bit = (bits[index] & 1) ^ mask[index];
+        if bit != 0 {
+            out[index / 8] |= 1 << (index % 8);
+        }
+    }
+    out
+}
+
 pub fn scramble_word(bytes: &[u8; 128]) -> [u8; 128] {
     let mut output = *bytes;
     apply_word(&mut output);

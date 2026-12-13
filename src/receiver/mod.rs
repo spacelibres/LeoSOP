@@ -5,14 +5,21 @@
 //! WGS-84. The IQ/PSS/SSS/FFT stages are represented by their recorded anchors;
 //! the bytes below are the decoded on-air artifacts, not a fresh RF decode.
 
+pub mod frontend;
 pub mod pss;
+pub mod sss;
 
 use anyhow::{bail, Result};
 use serde::Serialize;
 
 use crate::code5::header::parse_header;
-use crate::code5::{directory_crc_ok, hex, load_real_frames, parse_message, RealFrame};
+use crate::code5::pn15::descramble_frozen_word;
+use crate::code5::{
+    directory_crc_ok, hex, load_real_frames, parse_message, Code5Message, RealFrame,
+};
 use crate::core::coordinates::ecef_to_geodetic;
+use crate::receiver::frontend::{decode_h1, decode_mcs5_word, decode_pdu};
+use num_complex::Complex;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct StageReport {
@@ -216,4 +223,73 @@ pub fn receive_all_real_frames() -> Result<Vec<ReceivedFrame>> {
         out.push(receive_frame(frame)?);
     }
     Ok(out)
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ReceivedIq {
+    pub h1_words: [u32; 2],
+    pub h2_words: Vec<u32>,
+    pub q: u32,
+    pub slots: usize,
+    pub directory_len: usize,
+    pub message: Code5Message,
+    pub lat_deg: f64,
+    pub lon_deg: f64,
+    pub alt_m: f64,
+}
+
+/// Full receiver on a 250 MS/s capture with known epoch/scale/CFO anchors.
+pub fn receive_iq(
+    iq_250: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    cfo_hz: f64,
+) -> Result<ReceivedIq> {
+    let h1 = decode_h1(iq_250, epoch_480, scale, cfo_hz)?;
+    let q = h1.header.quantity as u32;
+    let h2_start = 228 + 2048 * q as usize;
+    let h2 = decode_pdu(&h1.normalized, h2_start, "h2")?;
+
+    let mut bytes = Vec::new();
+    for word in 0..q as usize {
+        let start = 228 + word * 2048;
+        let bits = decode_mcs5_word(&h1.normalized, start)?;
+        let block = descramble_frozen_word(&bits[..1024]);
+        bytes.extend_from_slice(&block);
+    }
+    if bytes.len() < 2 {
+        bail!("MCS-5 payload too short");
+    }
+    let directory_len = u16::from_le_bytes([bytes[0], bytes[1]]) as usize;
+    if directory_len < 4 || directory_len > bytes.len() {
+        bail!(
+            "directory length {directory_len} outside {} bytes",
+            bytes.len()
+        );
+    }
+    if !directory_crc_ok(&bytes[..directory_len]) {
+        bail!("directory CRC-24 failed");
+    }
+    let message = [135usize, 156, 163]
+        .iter()
+        .find_map(|&length| {
+            if directory_len + length <= bytes.len() {
+                parse_message(&bytes[directory_len..directory_len + length]).ok()
+            } else {
+                None
+            }
+        })
+        .ok_or_else(|| anyhow::anyhow!("no 0x00 state message"))?;
+    let (lat, lon, alt) = ecef_to_geodetic(message.ecef_m[0], message.ecef_m[1], message.ecef_m[2]);
+    Ok(ReceivedIq {
+        h1_words: h1.words,
+        h2_words: h2.words,
+        q,
+        slots: h1.slots,
+        directory_len,
+        message,
+        lat_deg: lat,
+        lon_deg: lon,
+        alt_m: alt,
+    })
 }

@@ -24,7 +24,7 @@ use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, p
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
-use crate::receiver::receive_all_real_frames;
+use crate::receiver::{receive_all_real_frames, receive_iq};
 use crate::tdoa::correlator::simulate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
@@ -136,6 +136,17 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Full receiver: PSS/SSS/FFT/H1/H2/MCS-5/state from a 250 MS/s capture.
+    #[command(name = "receive-iq")]
+    ReceiveIq {
+        path: std::path::PathBuf,
+        #[arg(long, default_value_t = 240000.13275198019)]
+        epoch: f64,
+        #[arg(long, default_value_t = 1.0000145419657736)]
+        scale: f64,
+        #[arg(long)]
+        cfo: f64,
+    },
     /// Acquire the Starlink PSS in a 250 MS/s CI16 capture.
     #[command(name = "receive-pss")]
     ReceivePss {
@@ -220,6 +231,12 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::ReceiveIq {
+            path,
+            epoch,
+            scale,
+            cfo,
+        } => cmd_receive_iq(&path, epoch, scale, cfo),
         Commands::ReceivePss {
             path,
             epoch_start,
@@ -642,6 +659,32 @@ fn cmd_receive_pss(
         result.1,
         cfo,
         iq.len()
+    );
+    Ok(())
+}
+
+fn cmd_receive_iq(path: &std::path::Path, epoch: f64, scale: f64, cfo: f64) -> Result<()> {
+    let last_480 = epoch + (301.0 * 2112.0 + 64.0 + 2048.0) * scale;
+    let max_samples = ((last_480 * 250.0 / 480.0) as usize).saturating_add(8_000);
+    let iq = read_ci16(path, max_samples)?;
+    let result = receive_iq(&iq, epoch, scale, cfo)?;
+    println!(
+        "H1 {:08X} {:08X}  H2 {:08X?}  Q={} slots={} dir={}",
+        result.h1_words[0],
+        result.h1_words[1],
+        result.h2_words,
+        result.q,
+        result.slots,
+        result.directory_len
+    );
+    println!(
+        "sat={} {:.9}N {:.9}E {:.3}m  gps={}.{:09}",
+        result.message.satellite_id,
+        result.lat_deg,
+        result.lon_deg,
+        result.alt_m,
+        result.message.gps_second,
+        result.message.gps_nano
     );
     Ok(())
 }

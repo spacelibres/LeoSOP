@@ -6,7 +6,7 @@
 //! the directory CRC-24 and the 0x00 state message.
 
 use anyhow::{bail, Result};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 pub mod header;
 pub mod ldpc;
@@ -76,7 +76,7 @@ pub struct RealFrame {
 }
 
 /// Parsed first 0x00 state message.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Code5Message {
     pub message_type: u8,
     pub tail_zero_bits: u8,

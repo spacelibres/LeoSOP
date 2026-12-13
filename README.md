@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.21" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.22" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -123,6 +123,23 @@ With 32 virtual satellites and 14 real epochs the closed loop converges at
 deliberately conservative because the rotated geometry is weak). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
+
+### Real IQ to satellite state
+
+`cargo run -- receive-iq <file> --cfo <Hz>` runs the full 250 MS/s chain:
+PSS/SSS, 480 MS/s grid, pilot equalization, H1/H2 Viterbi/CRC-8, MCS-5
+QC-LDPC, frozen PN15 descrambling, directory CRC-24 and the 0x00 state message.
+
+On the real UT 250 MS/s capture:
+
+```text
+H1 3048A020 000000AD  H2 342A9C80 042E4062 900E2800 AAD8000D  Q=4
+sat=31848 31.796160155N -94.787924897E 445702.236m
+```
+
+The receiver decodes the same H1/H2 words and satellite state from raw IQ in
+about one second. Epoch, sampling scale and CFO are still supplied as anchors;
+autonomous tracking/refinement is the next step.
 
 ### Real PSS acquisition
 
@@ -256,15 +273,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.21`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.22`).
 
-Current version: **0.1.21**.
+Current version: **0.1.22**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.21
+./scripts/release.sh 0.1.22
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

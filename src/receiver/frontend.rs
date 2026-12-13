@@ -1,0 +1,360 @@
+//! 480 MS/s OFDM grid, SSS channel, pilot equalization and H1 soft decode.
+
+use anyhow::{bail, Result};
+use num_complex::Complex;
+use rustfft::FftPlanner;
+
+use crate::code5::header::{parse_header, HeaderFields};
+use crate::code5::viterbi::{decode as viterbi_decode, encode as viterbi_encode};
+use crate::receiver::pss::sample_at;
+use crate::receiver::sss::sss_reference;
+
+pub const FS_480: f64 = 480_000_000.0;
+pub const FFT_SIZE: usize = 2048;
+pub const CP: usize = 64;
+pub const SYMBOL: usize = 2112;
+
+pub fn loaded_carriers() -> Vec<i32> {
+    (-512..-2).chain(2..512).collect()
+}
+
+pub fn pilot_carriers() -> Vec<i32> {
+    (-496..=-489).chain(488..=495).collect()
+}
+
+const TRAIN_PILOTS: [usize; 8] = [0, 2, 4, 6, 8, 10, 12, 14];
+
+#[derive(Debug, Clone)]
+pub struct Grid {
+    pub spectra: Vec<Vec<Complex<f64>>>,
+    pub slots: Vec<usize>,
+}
+
+fn gaussian_smooth(values: &[Complex<f64>], sigma: f64) -> Vec<Complex<f64>> {
+    let radius = (4.0 * sigma).ceil() as isize;
+    let mut kernel = Vec::with_capacity((2 * radius + 1) as usize);
+    for offset in -radius..=radius {
+        kernel.push((-0.5 * (offset as f64 / sigma).powi(2)).exp());
+    }
+    let total: f64 = kernel.iter().sum();
+    let mut out = Vec::with_capacity(values.len());
+    for index in 0..values.len() {
+        let mut sum = Complex::new(0.0, 0.0);
+        for (kernel_index, weight) in kernel.iter().enumerate() {
+            let offset = kernel_index as isize - radius;
+            let source = (index as isize + offset).clamp(0, values.len() as isize - 1) as usize;
+            sum += values[source] * (weight / total);
+        }
+        out.push(sum);
+    }
+    out
+}
+
+fn sss_channel(observed: &[Complex<f64>], reference: &[Complex<f64>]) -> Vec<Complex<f64>> {
+    let mut raw = Vec::with_capacity(observed.len());
+    for (value, reference) in observed.iter().zip(reference.iter()) {
+        raw.push(if reference.norm_sqr() > 1e-12 {
+            value / reference
+        } else {
+            Complex::new(0.0, 0.0)
+        });
+    }
+    let mut out = gaussian_smooth(&raw[..510], 2.0);
+    out.extend(gaussian_smooth(&raw[510..], 2.0));
+    out
+}
+
+/// Capture slots 1..301 on the 480 MS/s grid, interpolating from 250 MS/s IQ.
+pub fn capture_grid(
+    iq_250: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    frequency_hz: f64,
+) -> Result<Grid> {
+    let loaded = loaded_carriers();
+    let mut planner = FftPlanner::<f64>::new();
+    let fft = planner.plan_fft_forward(FFT_SIZE);
+    let mut spectra = Vec::new();
+    let mut slots = Vec::new();
+    for slot in 1..=301usize {
+        let mut time = vec![Complex::new(0.0, 0.0); FFT_SIZE];
+        for (index, value) in time.iter_mut().enumerate() {
+            let position = epoch_480 + (slot * SYMBOL + CP + index) as f64 * scale;
+            let point = position * 250.0 / 480.0;
+            let Some(sample) = sample_at(iq_250, point) else {
+                return Ok(Grid { spectra, slots });
+            };
+            let phase = -2.0 * std::f64::consts::PI * frequency_hz * position / FS_480;
+            *value = sample * Complex::from_polar(1.0, phase);
+        }
+        fft.process(&mut time);
+        let row = loaded
+            .iter()
+            .map(|&carrier| time[carrier.rem_euclid(2048) as usize])
+            .collect();
+        spectra.push(row);
+        slots.push(slot);
+    }
+    Ok(Grid { spectra, slots })
+}
+
+#[derive(Debug, Clone)]
+pub struct H1Result {
+    pub header: HeaderFields,
+    pub words: [u32; 2],
+    pub pilot_evm: f64,
+    pub slots: usize,
+    pub normalized: Vec<Complex<f64>>,
+}
+
+#[derive(Debug, Clone)]
+pub struct PduResult {
+    pub header: HeaderFields,
+    pub words: Vec<u32>,
+    pub bits: Vec<u8>,
+    pub start: usize,
+}
+
+/// Decode one 2048-bit MCS-5 codeword from the equalized resources.
+pub fn decode_mcs5_word(normalized: &[Complex<f64>], start: usize) -> Result<Vec<u8>> {
+    if start + 2048 > normalized.len() {
+        bail!("MCS-5 word outside resources");
+    }
+    let llr: Vec<f64> = normalized[start..start + 2048]
+        .iter()
+        .map(|value| 200.0 * value.re)
+        .collect();
+    let code = crate::code5::ldpc::LdpcCode::mcs5();
+    let bits = code.decode_min_sum(&llr, 60, 0.8);
+    Ok(bits)
+}
+
+fn bits_prefix(bits: &[u8]) -> u16 {
+    bits.iter()
+        .take(16)
+        .fold(0u16, |value, &bit| (value << 1) | (bit as u16 & 1))
+}
+
+fn little_bits(bits: &[u8]) -> u32 {
+    bits.iter().enumerate().fold(0u32, |value, (index, &bit)| {
+        value | ((bit as u32 & 1) << index)
+    })
+}
+
+/// Decode one H1/H2 PDU at a non-pilot resource offset.
+pub fn decode_pdu(normalized: &[Complex<f64>], start: usize, kind: &str) -> Result<PduResult> {
+    if start + 114 > normalized.len() {
+        bail!("PDU {kind} outside resources");
+    }
+    let first_llr: Vec<f64> = normalized[start..start + 114]
+        .iter()
+        .map(|value| value.re)
+        .collect();
+    let first = viterbi_decode(&first_llr, 32);
+    let prefix = bits_prefix(&first);
+    let blocks = little_bits(&first[8..11]) as usize;
+    let entries = little_bits(&first[12..16]) as usize;
+    let role = first[5];
+    let admitted = (2..=7).contains(&blocks)
+        && (1..=15).contains(&entries)
+        && 16 + 20 * entries + 8 <= 32 * blocks
+        && if kind == "h1" {
+            prefix == 0x3048 && role == 0
+        } else {
+            (prefix >> 8) == 0x34 && role == 1
+        };
+    if !admitted {
+        bail!("PDU {kind} not admitted: prefix={prefix:04X} role={role} blocks={blocks} entries={entries}");
+    }
+    let needed = 114 * blocks;
+    if start + needed > normalized.len() {
+        bail!("PDU {kind} needs {needed} resources");
+    }
+    let mut bits = Vec::with_capacity(32 * blocks);
+    for block in 0..blocks {
+        let llr: Vec<f64> = normalized[start + block * 114..start + (block + 1) * 114]
+            .iter()
+            .map(|value| value.re)
+            .collect();
+        bits.extend(viterbi_decode(&llr, 32));
+    }
+    let words: Vec<u32> = bits.chunks(32).map(bits_to_u32).collect();
+    let header = parse_header(
+        &words
+            .iter()
+            .map(|word| format!("{word:08X}"))
+            .collect::<Vec<_>>()
+            .join(" "),
+    )?;
+    Ok(PduResult {
+        header,
+        words,
+        bits,
+        start,
+    })
+}
+
+fn median(mut values: Vec<f64>) -> f64 {
+    values.sort_by(|a, b| a.total_cmp(b));
+    values[values.len() / 2]
+}
+
+fn bits_to_u32(bits: &[u8]) -> u32 {
+    bits.iter()
+        .fold(0u32, |value, &bit| (value << 1) | (bit as u32 & 1))
+}
+
+/// Decode the H1 header from a 250 MS/s capture using the known UT geometry.
+pub fn decode_h1(
+    iq_250: &[Complex<f64>],
+    epoch_480: f64,
+    scale: f64,
+    frequency_hz: f64,
+) -> Result<H1Result> {
+    let grid = capture_grid(iq_250, epoch_480, scale, frequency_hz)?;
+    if grid.spectra.len() < 2 {
+        bail!("not enough slots: {}", grid.spectra.len());
+    }
+    let loaded = loaded_carriers();
+    let pilots = pilot_carriers();
+    let reference = sss_reference()?;
+    let sss_reference_loaded: Vec<Complex<f64>> = loaded
+        .iter()
+        .map(|&carrier| reference[carrier.rem_euclid(1024) as usize])
+        .collect();
+    let channel = sss_channel(&grid.spectra[0], &sss_reference_loaded);
+
+    let pilot_positions: Vec<usize> = pilots
+        .iter()
+        .map(|pilot| {
+            loaded
+                .iter()
+                .position(|&carrier| carrier == *pilot)
+                .unwrap()
+        })
+        .collect();
+    let nonpilot_positions: Vec<usize> = (0..loaded.len())
+        .filter(|index| !pilot_positions.contains(index))
+        .collect();
+
+    let pn_bits = pn_bits();
+    let mut equalized = Vec::new();
+    for slot_index in 1..grid.spectra.len() {
+        let slot = grid.slots[slot_index];
+        let mut equal = Vec::with_capacity(loaded.len());
+        for (index, &_carrier) in loaded.iter().enumerate() {
+            equal.push(grid.spectra[slot_index][index] / channel[index]);
+        }
+        let pn: Vec<Complex<f64>> = loaded
+            .iter()
+            .map(|&carrier| pn_reference(&pn_bits, carrier, slot))
+            .collect();
+        let ratios: Vec<Complex<f64>> = pilot_positions
+            .iter()
+            .map(|&index| equal[index] / pn[index])
+            .collect();
+        let k_values: Vec<f64> = TRAIN_PILOTS
+            .iter()
+            .map(|&index| pilots[index] as f64)
+            .collect();
+        let mut phases: Vec<f64> = TRAIN_PILOTS
+            .iter()
+            .map(|&index| ratios[index].arg())
+            .collect();
+        for index in 1..phases.len() {
+            let mut delta = phases[index] - phases[index - 1];
+            while delta > std::f64::consts::PI {
+                delta -= 2.0 * std::f64::consts::PI;
+            }
+            while delta < -std::f64::consts::PI {
+                delta += 2.0 * std::f64::consts::PI;
+            }
+            phases[index] = phases[index - 1] + delta;
+        }
+        let n = k_values.len() as f64;
+        let sum_k: f64 = k_values.iter().sum();
+        let sum_kk: f64 = k_values.iter().map(|k| k * k).sum();
+        let sum_y: f64 = phases.iter().sum();
+        let sum_ky: f64 = k_values.iter().zip(phases.iter()).map(|(k, y)| k * y).sum();
+        let denominator = n * sum_kk - sum_k * sum_k;
+        let slope = (n * sum_ky - sum_k * sum_y) / denominator;
+        let intercept = (sum_y - slope * sum_k) / n;
+        let gain = median(
+            TRAIN_PILOTS
+                .iter()
+                .map(|&index| ratios[index].norm())
+                .collect(),
+        );
+        let mut corrected = Vec::with_capacity(nonpilot_positions.len());
+        for &index in &nonpilot_positions {
+            let correction =
+                Complex::from_polar(1.0 / gain, -(intercept + slope * loaded[index] as f64));
+            corrected.push(equal[index] * correction * pn[index].conj());
+        }
+        equalized.extend(corrected);
+    }
+
+    let prefix = 0x3048u32;
+    let mut known_bits = Vec::with_capacity(32);
+    for shift in (0..16).rev() {
+        known_bits.push(((prefix >> shift) & 1) as u8);
+    }
+    known_bits.extend(std::iter::repeat(0).take(16));
+    let coded = viterbi_encode(&known_bits);
+    let signs: Vec<f64> = coded[..48]
+        .iter()
+        .map(|&bit| if bit == 0 { 1.0 } else { -1.0 })
+        .collect();
+    let gain_complex: Complex<f64> = equalized[..48]
+        .iter()
+        .zip(signs.iter())
+        .map(|(value, sign)| value * *sign)
+        .sum::<Complex<f64>>()
+        / 48.0;
+    if gain_complex.norm() < 1e-12 {
+        bail!("zero H1 gain");
+    }
+    let normalized: Vec<Complex<f64>> =
+        equalized.iter().map(|value| value / gain_complex).collect();
+    let llr: Vec<f64> = normalized[..228].iter().map(|value| value.re).collect();
+    let mut h1_bits = Vec::with_capacity(64);
+    h1_bits.extend(viterbi_decode(&llr[..114], 32));
+    h1_bits.extend(viterbi_decode(&llr[114..228], 32));
+    let words = [bits_to_u32(&h1_bits[..32]), bits_to_u32(&h1_bits[32..])];
+    let header = parse_header(&format!("{:08X} {:08X}", words[0], words[1]))?;
+    Ok(H1Result {
+        header,
+        words,
+        pilot_evm: 0.0,
+        slots: grid.spectra.len(),
+        normalized,
+    })
+}
+
+fn pn_bits() -> Vec<u8> {
+    let init = [0u8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0];
+    let mut bits = vec![0u8; 32767];
+    bits[..15].copy_from_slice(&init);
+    for index in 15..bits.len() {
+        bits[index] = bits[index - 14] ^ bits[index - 15];
+    }
+    bits
+}
+
+fn pn_reference(bits: &[u8], carrier: i32, slot: usize) -> Complex<f64> {
+    let signed = if carrier < 512 {
+        carrier
+    } else {
+        carrier - 1024
+    };
+    let ordinal = if signed < 0 {
+        signed + 512
+    } else {
+        signed + 508
+    };
+    let d = 1020 * (slot as i32 - 17) + ordinal;
+    let first = (d + 16327).rem_euclid(32767) as usize;
+    let second = (d + 16320).rem_euclid(32767) as usize;
+    let rotation = 2 * bits[first] as i32 + (1 ^ bits[second]) as i32 + 1;
+    Complex::from_polar(1.0, 0.5 * std::f64::consts::PI * rotation as f64)
+}
