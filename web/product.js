@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.28";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.29";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "—");

@@ -7,6 +7,19 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.29] — 2026-12-13
+
+### Changed
+
+- The 3D Earth now uses a neutral night-lights material instead of the active
+  theme's primary emissive tint. Continents stay readable in all six palettes;
+  orbit rings, links and the RX marker still follow the theme.
+
+### Validation
+
+- WebGL stage renders at 1440 px and 390 px; no horizontal overflow.
+- No backend or PNT change.
+
 ## [0.1.28] — 2026-12-13
 
 ### Added

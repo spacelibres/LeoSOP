@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.28';
+import * as THREE from './three.module.min.js?v=0.1.29';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -34,19 +34,19 @@ function init() {
 
   const earthMaterial = new THREE.MeshPhongMaterial({
     color: css('--dark', '#0D1721'),
-    emissive: css('--primary', '#007BFF'),
-    emissiveIntensity: 0.06,
+    emissive: '#0B1A2A',
+    emissiveIntensity: 0.28,
     shininess: 12,
     transparent: true,
     opacity: 0.96,
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.28');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.29');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
-  earthMaterial.emissiveIntensity = 0.12;
+  earthMaterial.emissiveIntensity = 0.28;
   earthMaterial.needsUpdate = true;
 
   const gridMaterial = new THREE.LineBasicMaterial({
@@ -429,7 +429,8 @@ function init() {
     const colorNavy = new THREE.Color(css('--navy', '#F1F5F9'));
 
     earthMaterial.color.set(0xffffff);
-    earthMaterial.emissive.copy(colorPrimary);
+    earthMaterial.emissive.set('#0B1A2A');
+    earthMaterial.emissiveIntensity = 0.28;
     atmosphereMaterial.color.copy(colorPrimary);
     gridMaterial.color.copy(colorMuted);
     dotsMaterial.color.copy(colorNavy);
