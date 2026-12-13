@@ -7,6 +7,20 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.35] — 2026-12-13
+
+### Changed
+
+- Removed the homepage explanatory paragraphs, the “结果是怎么来的？” block,
+  the seed hint and the diagnostic footnote. The page now keeps only controls,
+  metrics and the 3D scene.
+- Footer reduced to `leosop.com · 独立项目 · Rust/WASM`.
+
+### Validation
+
+- HTML parsed; no removed copy remains.
+- No functional, PNT or TLE/HPOP change.
+
 ## [0.1.34] — 2026-12-13
 
 ### Added
