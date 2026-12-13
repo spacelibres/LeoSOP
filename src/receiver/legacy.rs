@@ -67,3 +67,113 @@ pub fn track_legacy_frames(
     }
     Ok(frames)
 }
+
+use crate::receiver::pss::{acquire_pss_480, estimate_pss_cfo_480};
+
+#[derive(Debug, Clone)]
+pub struct TrackedFrame {
+    pub frame: usize,
+    pub epoch_480: f64,
+    pub pss_score: f64,
+    pub cfo_hz: f64,
+    pub state: ReceivedIq,
+}
+
+#[derive(Debug, Clone)]
+pub struct TrackingReport {
+    pub frames: Vec<TrackedFrame>,
+    pub period_480: f64,
+    pub failures: Vec<String>,
+}
+
+/// Adaptive frame tracker: predict with the measured period, re-acquire PSS
+/// within a small window, update CFO, decode, and reject any frame whose PSS
+/// or CRC gate fails. No failed frame is replaced by a synthetic value.
+pub fn track_legacy_adaptive(
+    iq_480: &[Complex<f64>],
+    first_epoch_480: f64,
+    initial_cfo_hz: f64,
+    count: usize,
+) -> anyhow::Result<TrackingReport> {
+    let mut frames = Vec::with_capacity(count);
+    let mut failures = Vec::new();
+    let mut period = 640_010.0f64;
+    let mut previous_epoch = first_epoch_480;
+    let mut previous_cfo = initial_cfo_hz;
+
+    for frame in 0..count {
+        let predicted = if frame == 0 {
+            first_epoch_480
+        } else {
+            previous_epoch + period
+        };
+        let mut accepted = None;
+        for (window, cfo_candidates) in [
+            (
+                80.0,
+                vec![previous_cfo, previous_cfo + 5_000.0, previous_cfo - 5_000.0],
+            ),
+            (
+                600.0,
+                vec![
+                    previous_cfo,
+                    previous_cfo + 20_000.0,
+                    previous_cfo - 20_000.0,
+                    0.0,
+                ],
+            ),
+        ] {
+            for cfo in cfo_candidates {
+                let Some((epoch, score)) =
+                    acquire_pss_480(iq_480, predicted - window, predicted + window, 0.5, cfo)
+                else {
+                    continue;
+                };
+                if score < 0.55 {
+                    continue;
+                }
+                let updated_cfo = estimate_pss_cfo_480(iq_480, epoch).unwrap_or(cfo);
+                let Some((fine_epoch, fine_score)) =
+                    acquire_pss_480(iq_480, epoch - 4.0, epoch + 4.0, 0.25, updated_cfo)
+                else {
+                    continue;
+                };
+                match crate::receiver::receive_iq_480(iq_480, fine_epoch, 1.0, updated_cfo) {
+                    Ok(state) => {
+                        accepted = Some((fine_epoch, fine_score, updated_cfo, state));
+                        break;
+                    }
+                    Err(_) => continue,
+                }
+            }
+            if accepted.is_some() {
+                break;
+            }
+        }
+        let Some((epoch, score, cfo, state)) = accepted else {
+            failures.push(format!(
+                "frame {frame} rejected at predicted {predicted:.2}"
+            ));
+            break;
+        };
+        if frame > 0 {
+            let measured = epoch - previous_epoch;
+            period = 0.7 * period + 0.3 * measured;
+        }
+        previous_epoch = epoch;
+        previous_cfo = cfo;
+        frames.push(TrackedFrame {
+            frame,
+            epoch_480: epoch,
+            pss_score: score,
+            cfo_hz: cfo,
+            state,
+        });
+    }
+
+    Ok(TrackingReport {
+        frames,
+        period_480: period,
+        failures,
+    })
+}

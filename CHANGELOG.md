@@ -7,6 +7,29 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.25] — 2026-12-13
+
+### Added
+
+- `track_legacy_adaptive`: per-frame PSS re-acquisition, CFO update, measured
+  period tracking and CRC-gated rejection.
+- `track-legacy --adaptive` CLI output with epoch, PSS score, CFO and state.
+- Frame-to-frame position/velocity consistency test.
+
+### Evidence
+
+- 17/17 frames accepted; measured period **640009.25** samples.
+- PSS scores **0.925–0.934**; CFO **42.8–47.7 kHz**.
+- Satellite **2472** tracked continuously.
+- Maximum position/velocity residual **0.072 mm** between frames.
+
+### Limitations
+
+- One satellite only; no receiver position or simultaneous multi-satellite
+  geometry. No absolute PNT solution is claimed.
+- The legacy capture historically informed some conventions; this is a
+  replication, not an untouched RF holdout.
+
 ## [0.1.24] — 2026-12-13
 
 ### Added

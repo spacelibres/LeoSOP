@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.24" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.25" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -141,6 +141,20 @@ The first epoch, frame period and CFO are supplied as anchors; the PSS search
 that finds the first epoch is blind within the searched window. The legacy
 capture was also used historically to fit some receiver conventions, so this is
 a replication, not an untouched RF holdout.
+
+`--adaptive` replaces the fixed period/CFO with a tracking loop: predict the
+next epoch from the measured period, re-acquire PSS in a small window, update
+CFO, decode, and reject the frame if PSS or CRC fails. Measured over 17 frames:
+
+- **17/17** accepted, period **640009.25** samples
+- PSS scores **0.925–0.934**
+- CFO varies **42.8–47.7 kHz**
+- satellite **2472** tracked continuously
+- position/velocity residual between frames: **0.072 mm** maximum
+
+This is still one satellite. The capture has no receiver position and no
+simultaneous multi-satellite geometry, so no absolute PNT solution is claimed
+from it.
 
 ### Real IQ to satellite state
 
@@ -296,15 +310,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.24`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.25`).
 
-Current version: **0.1.24**.
+Current version: **0.1.25**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.24
+./scripts/release.sh 0.1.25
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

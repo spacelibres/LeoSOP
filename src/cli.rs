@@ -23,7 +23,7 @@ use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
-use crate::receiver::legacy::{read_npy_complex64, track_legacy_frames};
+use crate::receiver::legacy::{read_npy_complex64, track_legacy_adaptive, track_legacy_frames};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
 use crate::receiver::{receive_all_real_frames, receive_iq, receive_iq_autonomous};
 use crate::tdoa::correlator::simulate_tdoa;
@@ -149,6 +149,8 @@ enum Commands {
         frames: usize,
         #[arg(long, default_value_t = 45170.388)]
         cfo: f64,
+        #[arg(long)]
+        adaptive: bool,
     },
     /// Full receiver: PSS/SSS/FFT/H1/H2/MCS-5/state from a 250 MS/s capture.
     #[command(name = "receive-iq")]
@@ -253,7 +255,8 @@ pub fn run() -> Result<()> {
             period,
             frames,
             cfo,
-        } => cmd_track_legacy(&path, first_epoch, period, frames, cfo),
+            adaptive,
+        } => cmd_track_legacy(&path, first_epoch, period, frames, cfo, adaptive),
         Commands::ReceiveIq {
             path,
             epoch,
@@ -729,11 +732,39 @@ fn cmd_track_legacy(
     period: f64,
     frames: usize,
     cfo: f64,
+    adaptive: bool,
 ) -> Result<()> {
     let last_480 =
         first_epoch + (frames.saturating_sub(1)) as f64 * period + (301.0 * 2112.0 + 64.0 + 2048.0);
     let max_samples = (last_480 as usize).saturating_add(8_000);
     let iq = read_npy_complex64(path, max_samples)?;
+    if adaptive {
+        let report = track_legacy_adaptive(&iq, first_epoch, cfo, frames)?;
+        for frame in &report.frames {
+            println!(
+                "frame {:02} epoch {:.3} score {:.4} cfo {:.2} H1 {:08X} {:08X} q={} sat={} {:.9} {:.9} {:.1}m",
+                frame.frame,
+                frame.epoch_480,
+                frame.pss_score,
+                frame.cfo_hz,
+                frame.state.h1_words[0],
+                frame.state.h1_words[1],
+                frame.state.q,
+                frame.state.message.satellite_id,
+                frame.state.lat_deg,
+                frame.state.lon_deg,
+                frame.state.alt_m
+            );
+        }
+        println!(
+            "decoded {}/{} frames, period {:.3}, failures {:?}",
+            report.frames.len(),
+            frames,
+            report.period_480,
+            report.failures
+        );
+        return Ok(());
+    }
     let results = track_legacy_frames(&iq, first_epoch, period, frames, cfo)?;
     for (index, frame) in results.iter().enumerate() {
         println!(
