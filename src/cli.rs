@@ -22,6 +22,7 @@ use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
+use crate::pnt::data_audit::{audit_captures, readiness_summary};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::receiver::legacy::{read_npy_complex64, track_legacy_adaptive, track_legacy_frames};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
@@ -137,6 +138,9 @@ enum Commands {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Audit available captures against the absolute-PNT data requirements.
+    #[command(name = "data-audit")]
+    DataAudit,
     /// Track consecutive 480 MS/s legacy frames and decode each state.
     #[command(name = "track-legacy")]
     TrackLegacy {
@@ -249,6 +253,7 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::DataAudit => cmd_data_audit(),
         Commands::TrackLegacy {
             path,
             first_epoch,
@@ -780,5 +785,23 @@ fn cmd_track_legacy(
         );
     }
     println!("decoded {} consecutive frames", results.len());
+    Ok(())
+}
+
+fn cmd_data_audit() -> Result<()> {
+    for capture in audit_captures() {
+        println!(
+            "{} | frames={} sats={} same_timebase={} receiver_truth={} raw_iq={} ready={}",
+            capture.name,
+            capture.frames,
+            capture.satellites,
+            capture.same_timebase,
+            capture.receiver_truth,
+            capture.raw_iq,
+            capture.absolute_pnt_ready()
+        );
+        println!("  {}", capture.notes);
+    }
+    println!("{}", readiness_summary());
     Ok(())
 }

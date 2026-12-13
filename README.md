@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.25" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.26" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -123,6 +123,35 @@ With 32 virtual satellites and 14 real epochs the closed loop converges at
 deliberately conservative because the rotated geometry is weak). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
+
+### Data readiness audit
+
+`cargo run -- data-audit` checks every capture currently available against the
+absolute-PNT requirements:
+
+| Capture | Frames | Satellites | Same time base | Receiver truth | Absolute PNT ready |
+|---|---:|---:|---|---|---|
+| legacy wideband 480 MS/s | 17 | 1 | yes | no | no |
+| UT 250 MS/s | 10 | 1 | yes | no | no |
+| 2025-02-23 workbook | 31 | 2 | no | no | no |
+| StarLoc obs_0 (3 receivers) | 17 | 1 | yes | no | no |
+
+Result: **0 of 4 captures are absolute-PNT-ready**.
+
+Public sources checked:
+
+- Qin/UT exemplar dataset: 1009 decoded frames of **one** satellite
+  (STARLINK-31848); the guide gives frame data, not a receiver position.
+- StarLoc: three synchronized 2 MHz receivers, designed to localize the
+  transmitting satellite; the selected snapshots do not include a receiver
+  truth for rover PNT.
+- OSU Modern Northstar reports six Starlink satellites and about 10 m real
+  positioning, but the raw IQ and receiver truth are not in this repository.
+
+The next capture must provide **at least four simultaneously decoded
+satellites on one receiver time base**, the **receiver ECEF/geodetic truth**,
+raw IQ, and timing metadata. Without those, any centimetre PNT output would be
+fabricated.
 
 ### Continuous 17-frame tracking
 
@@ -310,15 +339,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.25`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.26`).
 
-Current version: **0.1.25**.
+Current version: **0.1.26**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.25
+./scripts/release.sh 0.1.26
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

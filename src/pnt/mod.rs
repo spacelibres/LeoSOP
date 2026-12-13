@@ -15,6 +15,7 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use rand_distr::{Distribution, Normal};
 
+pub mod data_audit;
 pub mod phase_counter;
 pub mod pilot;
 

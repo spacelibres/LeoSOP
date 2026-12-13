@@ -7,6 +7,27 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.26] — 2026-12-13
+
+### Added
+
+- `pnt::data_audit` and `data-audit` CLI: explicit readiness check for
+  absolute PNT across all available captures.
+
+### Evidence
+
+- 4 captures audited; **0** meet the >=4 simultaneous satellites + receiver
+  truth + raw IQ requirement.
+- legacy: 1 satellite, no truth; UT: 1 satellite, no truth; 2025 workbook:
+  2 satellites in separate time bases, no truth; StarLoc: 3 receivers for
+  transmitter localization, no rover truth.
+
+### Limitations
+
+- No public multi-satellite capture with receiver truth was found in the
+  checked sources. Absolute PNT is intentionally not claimed until such data
+  is supplied.
+
 ## [0.1.25] — 2026-12-13
 
 ### Added
