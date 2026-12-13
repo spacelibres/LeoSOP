@@ -7,6 +7,29 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.27] — 2026-12-13
+
+### Added
+
+- Homepage technology stack: a top summary ribbon and a detailed
+  "not reference-station differential" section explaining the real IQ chain,
+  Code 5 decode, single-receiver joint estimation and robust MAP.
+- Evidence strip: 17/17 continuous frames, 0.93 PSS peak, 2.8 mm simulation,
+  3.0 cm real-state + synthetic observation.
+- Explicit accepted/not-accepted boundary: real absolute centimetre
+  positioning remains unvalidated without multi-satellite IQ and receiver
+  truth.
+
+### Validation
+
+- Checked desktop 1440 px and mobile 390 px layouts; no horizontal overflow.
+- The technology ribbon and section are static content; no backend change.
+
+### Limitations
+
+- The homepage numbers restate the existing evidence; no new positioning
+  claim is introduced.
+
 ## [0.1.26] — 2026-12-13
 
 ### Added

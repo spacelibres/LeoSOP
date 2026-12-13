@@ -8,22 +8,23 @@
   <meta property="og:title" content="LeoSOP" />
   <meta property="og:description" content="Single-receiver autonomous positioning using LEO signals of opportunity." />
   <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.26" />
+  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.27" />
   <title>LeoSOP — 单站自主定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.26" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.26" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.26" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.27" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.27" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.27" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.26" />
-  <link rel="stylesheet" href="style.css?v=0.1.26" />
-  <script src="theme.js?v=0.1.26" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.27" />
+  <link rel="stylesheet" href="style.css?v=0.1.27" />
+  <link rel="stylesheet" href="tech-section.css?v=0.1.27" />
+  <script src="theme.js?v=0.1.27" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.26" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.26" alt="LeoSOP" />
-      <span>v0.1.26</span>
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.27" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.27" alt="LeoSOP" />
+      <span>v0.1.27</span>
     </a>
     <div class="topbar-actions">
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
@@ -33,10 +34,23 @@
       </button>
     </div>
     <nav class="site-nav" id="site-nav">
+      <a href="#technology">技术</a>
       <a href="advanced.html">高级 / 诊断</a>
       <a href="https://github.com/spacelibres/LeoSOP" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
   </header>
+
+  <section class="tech-ribbon" aria-label="技术栈摘要">
+    <a class="tech-ribbon-label" href="#technology">TECH STACK</a>
+    <span><b>真实 IQ</b> PSS / SSS / FFT</span>
+    <span class="tech-arrow">→</span>
+    <span><b>Code 5</b> LDPC / PN15 / CRC-24</span>
+    <span class="tech-arrow">→</span>
+    <span><b>单站</b> 相位 / Doppler-rate / 鲁棒 MAP</span>
+    <span class="tech-arrow">→</span>
+    <span><b>边界</b> 真实 cm 未验收</span>
+    <a class="tech-ribbon-more" href="#technology">技术细节 ↓</a>
+  </section>
 
   <main class="product-main">
     <section class="panel rule-card">
@@ -110,6 +124,88 @@
     </section>
   </main>
 
+  <section class="tech-section" id="technology">
+    <div class="tech-head">
+      <div>
+        <p class="eyebrow">03 / TECHNOLOGY STACK</p>
+        <h2>不是参考站差分，<br />是单站自主接收</h2>
+      </div>
+      <p class="tech-lead">
+        从真实 Ku 下行 IQ 开始：先解出自包含的卫星状态，再用伪距、载波相位、Doppler 和 Doppler-rate
+        做单站联合估计。不依赖参考站坐标，也不加载外部 TLE。
+      </p>
+    </div>
+
+    <ol class="pipeline">
+      <li>
+        <span class="step">01</span>
+        <h3>真实 IQ 接收</h3>
+        <p>PSS/SSS、480 MS/s 网格、FFT 与导频均衡；真实 UT 250 MS/s 与 legacy 480 MS/s 已跑通。</p>
+        <code>PSS · SSS · FFT</code>
+      </li>
+      <li>
+        <span class="step">02</span>
+        <h3>Code 5 解码</h3>
+        <p>H1/H2 软 Viterbi、CRC-8、MCS-5 QC-LDPC、PN15 与目录 CRC-24，直接得到星上 ECEF、速度和 GPS 时间。</p>
+        <code>LDPC · PN15 · CRC-24</code>
+      </li>
+      <li>
+        <span class="step">03</span>
+        <h3>单站联合估计</h3>
+        <p>伪距锚定绝对距离，载波相位给毫米级变化，Doppler-rate 约束钟漂与几何；Huber 鲁棒批量 MAP。</p>
+        <code>TDCP · Doppler-rate</code>
+      </li>
+      <li>
+        <span class="step">04</span>
+        <h3>可信度输出</h3>
+        <p>协方差、浮点模糊度、固定状态和降级边界一起输出；不把仿真厘米级当成真实厘米级。</p>
+        <code>σ · FLOAT/FIX</code>
+      </li>
+    </ol>
+
+    <div class="tech-grid">
+      <article class="tech-card">
+        <span class="tech-tag">自包含</span>
+        <h3>广播里就有星历</h3>
+        <p>Code 5 消息直接给出卫星 ECEF 位置、速度、GPS 秒/纳秒和地面参考点，接收机不需要先联网拿 TLE。</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-tag">真实链路</span>
+        <h3>从 IQ 到状态，不是直接给答案</h3>
+        <p>PSS 捕获、SSS 信道、OFDM 均衡、H1/H2、MCS-5 和 PN15 全部在 Rust 中实现；31 帧真实工作簿与 17 帧连续 legacy 录波都通过了校验。</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-tag">估计器</span>
+        <h3>Doppler-rate + 鲁棒 MAP</h3>
+        <p>把 Doppler-rate 作为独立因子，联合估计位置、逐历元钟差、钟漂和浮点模糊度；Huber 权重抑制粗差和异常帧。</p>
+      </article>
+    </div>
+
+    <div class="evidence-strip" aria-label="实测与验证结果">
+      <div><b>17/17</b><span>连续 legacy 帧解出状态</span></div>
+      <div><b>0.93</b><span>真实 PSS 相关峰</span></div>
+      <div><b>2.8 mm</b><span>仿真 3D（8 星 / 80 历元）</span></div>
+      <div><b>3.0 cm</b><span>真实状态 + 合成观测</span></div>
+    </div>
+
+    <div class="tech-proof">
+      <div>
+        <span class="proof-label">已验收</span>
+        <p>真实 IQ → H1/H2 → MCS-5 → PN15 → CRC-24 → 卫星状态；17 帧连续跟踪，帧间位置/速度残差 0.072 mm。</p>
+      </div>
+      <div>
+        <span class="proof-label proof-label-warn">未验收</span>
+        <p>真实绝对厘米级定位。现有数据只有单星、无接收机真值；多星共时基 IQ 到位前，不输出真实厘米级坐标。</p>
+      </div>
+    </div>
+
+    <p class="tech-links">
+      深入阅读：<a href="advanced.html">高级 / 诊断</a> ·
+      <a href="https://github.com/spacelibres/LeoSOP">源码与实验记录</a> ·
+      <a href="#top">返回顶部 ↑</a>
+    </p>
+  </section>
+
   <details class="algo-details">
     <summary>结果是怎么来的？（一句话版）</summary>
     <div class="algo-body">
@@ -120,7 +216,7 @@
   </details>
 
   <footer>
-    <img class="footer-logo" src="assets/leosop-horizontal-reverse.svg?v=0.1.26" alt="LeoSOP" />
+    <img class="footer-logo" src="assets/leosop-horizontal-reverse.svg?v=0.1.27" alt="LeoSOP" />
     <div class="footer-copy">
       <div class="footer-tagline">LeoSOP · Signals of Opportunity · <span id="version">loading…</span></div>
       <div class="footer-meta">
@@ -129,7 +225,7 @@
     </div>
     <a class="footer-back" href="#top">返回顶部 ↑</a>
   </footer>
-  <script type="module" src="product.js?v=0.1.26"></script>
-  <script src="nav.js?v=0.1.26" defer></script>
+  <script type="module" src="product.js?v=0.1.27"></script>
+  <script src="nav.js?v=0.1.27" defer></script>
 </body>
 </html>
