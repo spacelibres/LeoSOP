@@ -7,6 +7,19 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.33] — 2026-12-13
+
+### Fixed
+
+- The TLE subset and its provenance README are now served under
+  `/data/tle/` as well as kept in the repository; the 3D scene's source path
+  resolves live.
+
+### Validation
+
+- `https://www.leosop.com/data/tle/starlink_scene_20261212.tle` returns 200.
+- No runtime, TLE track or PNT change.
+
 ## [0.1.32] — 2026-12-13
 
 ### Added

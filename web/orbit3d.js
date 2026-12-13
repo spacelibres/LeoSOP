@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.32';
+import * as THREE from './three.module.min.js?v=0.1.33';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -71,7 +71,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.32');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.33');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -285,7 +285,7 @@ function init() {
   const orbitStatus = document.querySelector('.orbit-status');
   if (orbitStatus) orbitStatus.appendChild(tleBadge);
 
-  fetch('data/orbit-scene.json?v=0.1.32')
+  fetch('data/orbit-scene.json?v=0.1.33')
     .then((response) => {
       if (!response.ok) throw new Error('TLE scene HTTP ' + response.status);
       return response.json();
