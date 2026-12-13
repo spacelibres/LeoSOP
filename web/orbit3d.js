@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.33';
+import * as THREE from './three.module.min.js?v=0.1.34';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -71,7 +71,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.33');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.34');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -187,7 +187,13 @@ function init() {
     const orbitGroup = new THREE.Group();
     scene.add(orbitGroup);
 
-    const hpopPoints = trackPoints(track.hpop && track.hpop.length ? track.hpop : track.sgp4);
+    const hpopPoints = trackPoints(
+      track.hpop_full && track.hpop_full.length
+        ? track.hpop_full
+        : track.hpop && track.hpop.length
+          ? track.hpop
+          : track.sgp4,
+    );
     const sgp4Points = trackPoints(track.sgp4);
 
     const sgp4Material = new THREE.LineBasicMaterial({
@@ -285,7 +291,7 @@ function init() {
   const orbitStatus = document.querySelector('.orbit-status');
   if (orbitStatus) orbitStatus.appendChild(tleBadge);
 
-  fetch('data/orbit-scene.json?v=0.1.33')
+  fetch('data/orbit-scene.json?v=0.1.34')
     .then((response) => {
       if (!response.ok) throw new Error('TLE scene HTTP ' + response.status);
       return response.json();
@@ -294,7 +300,9 @@ function init() {
       data.satellites.forEach((track, index) => addSatellite(track, index));
       earthGroup.rotation.y = data.earth_rotation_rad || 0;
       const epoch = (data.tle_epoch || '').slice(0, 10);
-      tleBadge.textContent = 'TLE ' + data.satellites.length + ' · ' + epoch + ' · HPOP-J2';
+      const full = data.force_model && data.force_model.propagator && data.force_model.propagator.indexOf('SatKit') >= 0;
+      tleBadge.textContent =
+        'TLE ' + data.satellites.length + ' · ' + epoch + ' · ' + (full ? 'FULL HPOP' : 'HPOP-J2');
     })
     .catch(() => {
       tleBadge.textContent = 'TLE OFFLINE';

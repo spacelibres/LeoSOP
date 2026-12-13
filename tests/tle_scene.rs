@@ -38,3 +38,19 @@ fn hpop_j2_is_finite_and_close_at_short_step() {
     assert!(v1.iter().all(|value| value.is_finite()));
     assert!((r1.norm() - r.norm()).abs() < 2_000.0);
 }
+
+#[test]
+fn committed_scene_has_full_hpop() {
+    let text = std::fs::read_to_string("web/data/orbit-scene.json").unwrap();
+    let scene: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(scene["frame"], "GCRF");
+    assert!(scene["force_model"]["propagator"]
+        .as_str()
+        .unwrap()
+        .contains("SatKit"));
+    assert_eq!(scene["satellites"].as_array().unwrap().len(), 12);
+    for satellite in scene["satellites"].as_array().unwrap() {
+        assert_eq!(satellite["hpop_full"].as_array().unwrap().len(), 181);
+        assert!(satellite["cd_a_over_m"].as_f64().unwrap() > 0.0);
+    }
+}

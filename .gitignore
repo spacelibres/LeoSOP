@@ -20,6 +20,9 @@ Thumbs.db
 *.bin
 *.hdf5
 
+# SatKit ephemeris / EOP / space-weather cache (downloaded, not source)
+data/satkit-data/
+
 # Logs
 *.log
 

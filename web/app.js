@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.33";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.34";
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => parseFloat($(id).value);

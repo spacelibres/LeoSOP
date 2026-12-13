@@ -7,6 +7,43 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.34] — 2026-12-13
+
+### Added
+
+- Full numerical HPOP generated with SatKit 0.25:
+  - EGM2008 spherical harmonics, degree/order **70 × 70**
+  - Sun and Moon third-body gravity from **JPL DE440**
+  - solid Earth tides (IERS 2010)
+  - Schwarzschild relativistic correction
+  - NRLMSISE-00 drag driven by observed F10.7/Ap and SWPC/MSAFE forecast
+  - cannonball solar radiation pressure
+  - Verner 9(8) RKV98, absolute/relative tolerance **1e-10**, dense output
+  - required Earth-orientation coverage, not extrapolated
+- All 12 TLE satellites now carry `hpop_full` GCRF tracks; SGP4 is rotated
+  TEME → GCRF for a like-for-like comparison.
+- Scene metadata records the force model, tolerances, initial-state convention
+  and satellite drag/radiation properties.
+- `orbit-scene` is native-only and requires the SatKit data directory.
+
+### Evidence
+
+- 12 satellites, 181 points per orbit.
+- Full HPOP versus SGP4 over one orbit: maximum **1.596 km**, mean of
+  per-satellite maxima **0.810 km**. This is a model difference, not an
+  independent accuracy claim.
+- TLE epoch 2026-12-12T20:14:04Z; initial state is SGP4 osculating TEME → GCRF.
+
+### Assumptions / limitations
+
+- TLE mean elements are not re-fitted to the numerical force model.
+- `Cd A/m` is derived from the TLE `B*`; `Cr A/m = 0.6 Cd A/m` is an
+  assumption because no measured Starlink area/mass is available.
+- No SLR/GNSS/precise-ephemeris truth is available; do not describe this as a
+  certified precise orbit.
+- The 102 MB JPL ephemeris, EOP and space-weather tables are downloaded to
+  `data/satkit-data` and are not committed.
+
 ## [0.1.33] — 2026-12-13
 
 ### Fixed

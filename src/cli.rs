@@ -20,7 +20,7 @@ use crate::kalman::run_ekf_simulation;
 use crate::monte_carlo::{sweep_baseline, sweep_n_satellites, sweep_snr};
 use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
-use crate::orbit::scene::generate_scene;
+use crate::orbit::scene::generate_scene_full;
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::data_audit::{audit_captures, readiness_summary};
@@ -831,7 +831,7 @@ fn cmd_orbit_scene(
     samples: usize,
     out: &std::path::Path,
 ) -> Result<()> {
-    let scene = generate_scene(tle, count, samples)?;
+    let scene = generate_scene_full(tle, count, samples)?;
     if let Some(parent) = out.parent() {
         std::fs::create_dir_all(parent)?;
     }
