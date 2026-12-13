@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.22" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.23" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -138,8 +138,13 @@ sat=31848 31.796160155N -94.787924897E 445702.236m
 ```
 
 The receiver decodes the same H1/H2 words and satellite state from raw IQ in
-about one second. Epoch, sampling scale and CFO are still supplied as anchors;
-autonomous tracking/refinement is the next step.
+about one second.
+
+With `--autonomous`, the pilot phase refines CFO and sampling scale from a
+coarse start (scale 1.0, CFO -171096.3 Hz) to **-171761.35 Hz** and
+**1.0000145425**, then H1/H2 and the state still decode. The PSS epoch is still
+an input anchor; the UT capture is sparse (candidate frames are about 3.2 M
+480 MS/s samples apart), so continuous frame-to-frame tracking is not claimed.
 
 ### Real PSS acquisition
 
@@ -273,15 +278,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.22`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.23`).
 
-Current version: **0.1.22**.
+Current version: **0.1.23**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.22
+./scripts/release.sh 0.1.23
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

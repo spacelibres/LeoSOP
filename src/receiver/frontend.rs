@@ -99,6 +99,130 @@ pub fn capture_grid(
 }
 
 #[derive(Debug, Clone)]
+pub struct PilotResidual {
+    pub frequency_hz: f64,
+    pub clock_fraction: f64,
+    pub training_slots: usize,
+}
+
+fn pilot_ratios(grid: &Grid) -> Result<Vec<Vec<Complex<f64>>>> {
+    let loaded = loaded_carriers();
+    let pilots = pilot_carriers();
+    let reference = sss_reference()?;
+    let sss_reference_loaded: Vec<Complex<f64>> = loaded
+        .iter()
+        .map(|&carrier| reference[carrier.rem_euclid(1024) as usize])
+        .collect();
+    let channel = sss_channel(&grid.spectra[0], &sss_reference_loaded);
+    let pilot_positions: Vec<usize> = pilots
+        .iter()
+        .map(|pilot| {
+            loaded
+                .iter()
+                .position(|&carrier| carrier == *pilot)
+                .unwrap()
+        })
+        .collect();
+    let pn_bits = pn_bits();
+    let mut rows = Vec::with_capacity(grid.spectra.len().saturating_sub(1));
+    for slot_index in 1..grid.spectra.len() {
+        let slot = grid.slots[slot_index];
+        let mut row = Vec::with_capacity(TRAIN_PILOTS.len());
+        for &pilot_index in &TRAIN_PILOTS {
+            let loaded_index = pilot_positions[pilot_index];
+            let carrier = loaded[loaded_index];
+            let pn = pn_reference(&pn_bits, carrier, slot);
+            row.push(grid.spectra[slot_index][loaded_index] / channel[loaded_index] / pn);
+        }
+        rows.push(row);
+    }
+    Ok(rows)
+}
+
+/// Frequency/clock residual from the pilot phase across training slots.
+pub fn pilot_residual(grid: &Grid) -> Result<PilotResidual> {
+    let ratios = pilot_ratios(grid)?;
+    let slots = &grid.slots[1..];
+    let use_slots: Vec<usize> = (0..slots.len())
+        .filter(|&index| slots[index] >= 50 && slots[index] <= 289)
+        .collect();
+    if use_slots.len() < 32 {
+        bail!("insufficient pilot training slots");
+    }
+    let mut slopes = Vec::with_capacity(TRAIN_PILOTS.len());
+    for pilot in 0..TRAIN_PILOTS.len() {
+        let mut phases: Vec<f64> = use_slots
+            .iter()
+            .map(|&index| ratios[index][pilot].arg())
+            .collect();
+        for index in 1..phases.len() {
+            let mut delta = phases[index] - phases[index - 1];
+            while delta > std::f64::consts::PI {
+                delta -= 2.0 * std::f64::consts::PI;
+            }
+            while delta < -std::f64::consts::PI {
+                delta += 2.0 * std::f64::consts::PI;
+            }
+            phases[index] = phases[index - 1] + delta;
+        }
+        let times: Vec<f64> = use_slots
+            .iter()
+            .map(|&index| slots[index] as f64 * 4.4e-6)
+            .collect();
+        let n = times.len() as f64;
+        let sum_t: f64 = times.iter().sum();
+        let sum_tt: f64 = times.iter().map(|value| value * value).sum();
+        let sum_y: f64 = phases.iter().sum();
+        let sum_ty: f64 = times
+            .iter()
+            .zip(phases.iter())
+            .map(|(time, phase)| time * phase)
+            .sum();
+        let denominator = n * sum_tt - sum_t * sum_t;
+        slopes.push((n * sum_ty - sum_t * sum_y) / denominator);
+    }
+    let pilots = pilot_carriers();
+    let k_values: Vec<f64> = TRAIN_PILOTS
+        .iter()
+        .map(|&index| pilots[index] as f64)
+        .collect();
+    let n = k_values.len() as f64;
+    let sum_k: f64 = k_values.iter().sum();
+    let sum_kk: f64 = k_values.iter().map(|value| value * value).sum();
+    let sum_y: f64 = slopes.iter().sum();
+    let sum_ky: f64 = k_values.iter().zip(slopes.iter()).map(|(k, y)| k * y).sum();
+    let denominator = n * sum_kk - sum_k * sum_k;
+    let intercept = (sum_y - (n * sum_ky - sum_k * sum_y) / denominator * sum_k) / n;
+    let slope = (n * sum_ky - sum_k * sum_y) / denominator;
+    Ok(PilotResidual {
+        frequency_hz: intercept / (2.0 * std::f64::consts::PI),
+        clock_fraction: -slope / (2.0 * std::f64::consts::PI * 234_375.0),
+        training_slots: use_slots.len(),
+    })
+}
+
+/// Iteratively refine CFO and sampling scale from the pilot phase.
+pub fn refine_anchors(
+    iq_250: &[Complex<f64>],
+    epoch_480: f64,
+    mut scale: f64,
+    mut frequency_hz: f64,
+) -> Result<(f64, f64, PilotResidual)> {
+    let mut residual = PilotResidual {
+        frequency_hz: 0.0,
+        clock_fraction: 0.0,
+        training_slots: 0,
+    };
+    for _ in 0..3 {
+        let grid = capture_grid(iq_250, epoch_480, scale, frequency_hz)?;
+        residual = pilot_residual(&grid)?;
+        frequency_hz += residual.frequency_hz;
+        scale *= 1.0 + residual.clock_fraction;
+    }
+    Ok((scale, frequency_hz, residual))
+}
+
+#[derive(Debug, Clone)]
 pub struct H1Result {
     pub header: HeaderFields,
     pub words: [u32; 2],

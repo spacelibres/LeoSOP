@@ -7,6 +7,31 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.23] — 2026-12-13
+
+### Added
+
+- `pilot_residual` and `refine_anchors`: three-iteration pilot phase fit that
+  recovers CFO and sampling scale.
+- `estimate_pss_cfo_250`: PSS half-correlation CFO estimate.
+- `receive-iq --autonomous`: refine from a coarse CFO/scale, then run the full
+  IQ-to-state chain.
+
+### Evidence
+
+- Coarse start scale 1.0, CFO -171096.3 Hz refined to **1.0000145425** and
+  **-171761.35 Hz**.
+- H1 `3048A020 000000AD`, H2 `342A9C80 042E4062 900E2800 AAD8000D`, Q=4.
+- Satellite **31848** state still decodes: 31.796160155 N, -94.787924897 E,
+  445702.236 m.
+
+### Limitations
+
+- PSS epoch is still an input anchor; fully blind epoch search is not yet
+  implemented.
+- The UT capture is sparse (candidate frames about 3.2 M 480 MS/s samples
+  apart), so continuous frame-to-frame tracking is not demonstrated.
+
 ## [0.1.22] — 2026-12-13
 
 ### Added

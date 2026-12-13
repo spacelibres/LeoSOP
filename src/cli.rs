@@ -24,7 +24,7 @@ use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, p
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
 use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
-use crate::receiver::{receive_all_real_frames, receive_iq};
+use crate::receiver::{receive_all_real_frames, receive_iq, receive_iq_autonomous};
 use crate::tdoa::correlator::simulate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
@@ -146,6 +146,8 @@ enum Commands {
         scale: f64,
         #[arg(long)]
         cfo: f64,
+        #[arg(long)]
+        autonomous: bool,
     },
     /// Acquire the Starlink PSS in a 250 MS/s CI16 capture.
     #[command(name = "receive-pss")]
@@ -236,7 +238,8 @@ pub fn run() -> Result<()> {
             epoch,
             scale,
             cfo,
-        } => cmd_receive_iq(&path, epoch, scale, cfo),
+            autonomous,
+        } => cmd_receive_iq(&path, epoch, scale, cfo, autonomous),
         Commands::ReceivePss {
             path,
             epoch_start,
@@ -663,11 +666,21 @@ fn cmd_receive_pss(
     Ok(())
 }
 
-fn cmd_receive_iq(path: &std::path::Path, epoch: f64, scale: f64, cfo: f64) -> Result<()> {
+fn cmd_receive_iq(
+    path: &std::path::Path,
+    epoch: f64,
+    scale: f64,
+    cfo: f64,
+    autonomous: bool,
+) -> Result<()> {
     let last_480 = epoch + (301.0 * 2112.0 + 64.0 + 2048.0) * scale;
     let max_samples = ((last_480 * 250.0 / 480.0) as usize).saturating_add(8_000);
     let iq = read_ci16(path, max_samples)?;
-    let result = receive_iq(&iq, epoch, scale, cfo)?;
+    let result = if autonomous {
+        receive_iq_autonomous(&iq, epoch, cfo)?
+    } else {
+        receive_iq(&iq, epoch, scale, cfo)?
+    };
     println!(
         "H1 {:08X} {:08X}  H2 {:08X?}  Q={} slots={} dir={}",
         result.h1_words[0],

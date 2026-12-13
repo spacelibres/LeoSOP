@@ -18,7 +18,7 @@ use crate::code5::{
     directory_crc_ok, hex, load_real_frames, parse_message, Code5Message, RealFrame,
 };
 use crate::core::coordinates::ecef_to_geodetic;
-use crate::receiver::frontend::{decode_h1, decode_mcs5_word, decode_pdu};
+use crate::receiver::frontend::{decode_h1, decode_mcs5_word, decode_pdu, refine_anchors};
 use num_complex::Complex;
 
 #[derive(Debug, Clone, Serialize)]
@@ -292,4 +292,15 @@ pub fn receive_iq(
         lon_deg: lon,
         alt_m: alt,
     })
+}
+
+/// Autonomous variant: refine CFO and sampling scale from the pilot phase,
+/// then decode the frame with the refined anchors.
+pub fn receive_iq_autonomous(
+    iq_250: &[Complex<f64>],
+    epoch_480: f64,
+    coarse_cfo_hz: f64,
+) -> Result<ReceivedIq> {
+    let (scale, cfo, _) = refine_anchors(iq_250, epoch_480, 1.0, coarse_cfo_hz)?;
+    receive_iq(iq_250, epoch_480, scale, cfo)
 }

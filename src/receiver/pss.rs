@@ -154,3 +154,21 @@ pub fn read_ci16(path: &std::path::Path, max_samples: usize) -> std::io::Result<
     }
     Ok(out)
 }
+/// Estimate CFO from the PSS correlation split into two halves.
+pub fn estimate_pss_cfo_250(iq_250: &[Complex<f64>], epoch_480: f64) -> Option<f64> {
+    let template = pss_reference_480();
+    let mut first = Complex::new(0.0, 0.0);
+    let mut second = Complex::new(0.0, 0.0);
+    for (index, reference) in template.iter().enumerate() {
+        let position = epoch_480 + index as f64;
+        let point = position * 250.0 / 480.0;
+        let value = sample_at(iq_250, point)?;
+        if index < 1056 {
+            first += value * reference.conj();
+        } else {
+            second += value * reference.conj();
+        }
+    }
+    let phase = (second * first.conj()).arg();
+    Some(phase * FS_480 / (2.0 * std::f64::consts::PI * 1056.0))
+}
