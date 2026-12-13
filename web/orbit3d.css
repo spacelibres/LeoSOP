@@ -1,0 +1,319 @@
+/* ------------------------------------------------------------------ */
+/* 3D orbit stage                                                      */
+/* ------------------------------------------------------------------ */
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  height: clamp(620px, 82vh, 900px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--secondary) 7%, transparent) 0%, transparent 34%),
+    var(--dark);
+  isolation: isolate;
+}
+
+#orbit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#orbit-canvas:active {
+  cursor: grabbing;
+}
+
+.orbit-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--dark) 75%, transparent) 0%, transparent 18%, transparent 72%, color-mix(in srgb, var(--dark) 85%, transparent) 100%),
+    radial-gradient(circle at 50% 48%, transparent 38%, color-mix(in srgb, var(--dark) 58%, transparent) 100%);
+}
+
+.orbit-title {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orbit-kicker {
+  margin: 0 0 8px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--primary);
+}
+
+.orbit-title h2 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  text-shadow: 0 10px 40px color-mix(in srgb, var(--dark) 80%, transparent);
+}
+
+.orbit-metrics {
+  position: absolute;
+  top: 31px;
+  right: 34px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 22px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.orbit-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.orbit-metrics b {
+  font-family: Consolas, monospace;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+}
+
+.orbit-metrics span {
+  font-family: Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.orbit-bottom {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.orbit-steps {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 74%, transparent);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.orbit-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 86px;
+  height: 56px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.orbit-step:hover {
+  color: var(--navy);
+  background: color-mix(in srgb, var(--navy) 6%, transparent);
+}
+
+.orbit-step svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orbit-step-no {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-family: Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+}
+
+.orbit-step-name {
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.orbit-step.is-active {
+  color: var(--navy);
+  border-color: color-mix(in srgb, var(--primary) 48%, transparent);
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.orbit-step.is-active .orbit-step-no,
+.orbit-step.is-active svg {
+  color: var(--primary);
+}
+
+.orbit-hint {
+  pointer-events: none;
+  padding-bottom: 8px;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.orbit-status {
+  position: absolute;
+  left: 38px;
+  bottom: 100px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.orbit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+}
+
+@media (max-width: 900px) {
+  .orbit-stage {
+    height: clamp(560px, 76vh, 760px);
+  }
+
+  .orbit-title {
+    top: 20px;
+    left: 20px;
+  }
+
+  .orbit-title h2 {
+    font-size: clamp(30px, 7vw, 44px);
+  }
+
+  .orbit-metrics {
+    top: auto;
+    right: auto;
+    left: 20px;
+    bottom: 104px;
+    grid-template-columns: repeat(4, auto);
+    gap: 14px;
+    padding: 8px 10px;
+  }
+
+  .orbit-metrics b {
+    font-size: 13px;
+  }
+
+  .orbit-bottom {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .orbit-steps {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .orbit-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .orbit-step {
+    min-width: 74px;
+    height: 52px;
+  }
+
+  .orbit-hint,
+  .orbit-status {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .orbit-stage {
+    height: 72vh;
+    min-height: 520px;
+  }
+
+  .orbit-kicker {
+    font-size: 8px;
+  }
+
+  .orbit-title h2 {
+    font-size: 30px;
+  }
+
+  .orbit-metrics {
+    left: 16px;
+    bottom: 94px;
+    gap: 10px;
+  }
+
+  .orbit-metrics span {
+    font-size: 7px;
+  }
+
+  .orbit-metrics b {
+    font-size: 12px;
+  }
+
+  .orbit-step {
+    min-width: 66px;
+    padding: 5px 8px;
+  }
+
+  .orbit-step svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .orbit-step-name {
+    font-size: 9px;
+  }
+}

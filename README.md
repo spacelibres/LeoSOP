@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.27" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.28" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -34,9 +34,10 @@ LeoSOP turns LEO downlink signals into a **single-receiver** position solution:
 
 ## Product web app
 
-- **`web/index.html`** — end-user page: approximate station coordinates and
-  observation length → **position + accuracy + quality + fix status** and a map.
-  It calls one high-level WASM function, `localize_single_demo`.
+- **`web/index.html`** — an interactive 3D Earth/satellite workflow
+  (IQ → Code 5 → solve → fix) above the end-user inputs. The inputs feed
+  **position + accuracy + quality + fix status** and a map through one WASM
+  function, `localize_single_demo`.
 - **`web/advanced.html`** — developer console (11 tabs: spectrum, EKF, carrier
   phase, tomography, 3D globe, …); the TDOA tab is retained as a legacy comparison.
 - **`web/selftest.html`** — WASM smoke test across the exported API.
@@ -339,15 +340,15 @@ LeoSOP follows `MAJOR.MINOR.PATCH` (starting from `0.0.0`) and increments
 the **smallest** component on every release. Every release must include:
 
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
-2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.27`).
+2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.28`).
 
-Current version: **0.1.27**.
+Current version: **0.1.28**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
 
 ```bash
-./scripts/release.sh 0.1.27
+./scripts/release.sh 0.1.28
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

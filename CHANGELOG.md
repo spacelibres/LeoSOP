@@ -7,6 +7,33 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.28] — 2026-12-13
+
+### Added
+
+- Homepage 3D workflow stage: an interactive Three.js Earth with four
+  satellites, orbit rings, signal paths, an RX pin/label, a covariance ring and
+  four auto-advancing stages (IQ → Code 5 → Solve → Fix).
+- Theme-aware materials; drag to rotate, wheel to zoom; responsive 1440 px and
+  390 px layouts.
+
+### Changed
+
+- Replaced the text-heavy technology ribbon/section with the 3D stage and a
+  minimal four-button workflow strip.
+
+### Validation
+
+- WebGL canvas renders at 1440×819 and 390×607; no horizontal overflow.
+- Stage buttons update labels and 3D highlights.
+- Vendored Three.js r160 (MIT) and the NASA/three-globe night texture;
+  attribution in `web/THIRD_PARTY.md`.
+
+### Limitations
+
+- The 3D scene is explanatory, not a live orbital propagator; satellite motion
+  is illustrative. No new PNT claim is introduced.
+
 ## [0.1.27] — 2026-12-13
 
 ### Added
