@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.35";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.36";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "—");
@@ -102,17 +102,6 @@ function drawMap(r) {
     });
 }
 
-function renderSuggestions(notes) {
-  const list = $("suggest");
-  list.innerHTML = "";
-  const items = notes && notes.length ? notes : ["结果稳定，可直接使用。"];
-  for (const text of items) {
-    const li = document.createElement("li");
-    li.textContent = text;
-    list.appendChild(li);
-  }
-}
-
 let lastRender = null;
 
 function render(r) {
@@ -129,8 +118,6 @@ function render(r) {
   $("lat").textContent = fmt(r.lat_deg, 9);
   $("lon").textContent = fmt(r.lon_deg, 9);
   $("alt").textContent = fmt(r.alt_m, 3);
-
-  renderSuggestions(r.suggestions);
 
   $("used").textContent = r.n_sats + " 颗";
   $("epochs").textContent = r.n_epochs + " 历元";

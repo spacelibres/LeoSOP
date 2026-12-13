@@ -7,6 +7,20 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.36] — 2026-12-13
+
+### Changed
+
+- Removed the result suggestion list and its renderer, so the position panel
+  contains only values and metrics; no explanatory sentence appears after a
+  solve.
+- Kept the suggestions field in the WASM result for API compatibility.
+
+### Validation
+
+- HTML and JavaScript parse.
+- No PNT or TLE/HPOP change.
+
 ## [0.1.35] — 2026-12-13
 
 ### Changed
