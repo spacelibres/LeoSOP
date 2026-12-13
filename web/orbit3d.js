@@ -1,7 +1,35 @@
-import * as THREE from './three.module.min.js?v=0.1.29';
+import * as THREE from './three.module.min.js?v=0.1.30';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
+
+// Measured legacy_wideband 480 MS/s track (17 frames). No synthetic values.
+const RECEIVER = {
+  frameCount: 17,
+  frames: [
+    { pss: 0.9336, cfo: 45696.28, h1: '3048A060', q: 6, lat: 52.741023332, lon: 27.767446226 },
+    { pss: 0.9340, cfo: 46947.67, h1: '3048A0A0', q: 5, lat: 52.741035521, lon: 27.767577144 },
+    { pss: 0.9294, cfo: 46072.33, h1: '3048A0C0', q: 3, lat: 52.741047710, lon: 27.767708063 },
+    { pss: 0.9329, cfo: 45096.05, h1: '3048A060', q: 6, lat: 52.741059899, lon: 27.767838981 },
+    { pss: 0.9333, cfo: 43851.55, h1: '3048A060', q: 6, lat: 52.741072088, lon: 27.767969900 },
+    { pss: 0.9335, cfo: 43120.23, h1: '3048A0A0', q: 5, lat: 52.741084277, lon: 27.768100818 },
+    { pss: 0.9338, cfo: 46982.66, h1: '3048A0C0', q: 3, lat: 52.741096465, lon: 27.768231738 },
+    { pss: 0.9302, cfo: 44500.98, h1: '3048A060', q: 6, lat: 52.741108653, lon: 27.768362657 },
+    { pss: 0.9282, cfo: 46567.31, h1: '3048A060', q: 6, lat: 52.741120842, lon: 27.768493576 },
+    { pss: 0.9339, cfo: 42830.12, h1: '3048A0A0', q: 5, lat: 52.741133030, lon: 27.768624494 },
+    { pss: 0.9309, cfo: 43957.74, h1: '3048A0C0', q: 3, lat: 52.741145217, lon: 27.768755413 },
+    { pss: 0.9330, cfo: 46512.54, h1: '3048A060', q: 6, lat: 52.741157405, lon: 27.768886332 },
+    { pss: 0.9324, cfo: 45505.62, h1: '3048A060', q: 6, lat: 52.741169593, lon: 27.769017252 },
+    { pss: 0.9283, cfo: 44264.12, h1: '3048A0A0', q: 5, lat: 52.741181780, lon: 27.769148171 },
+    { pss: 0.9297, cfo: 47745.09, h1: '3048A0C0', q: 3, lat: 52.741193967, lon: 27.769279091 },
+    { pss: 0.9278, cfo: 44730.47, h1: '3048A0A0', q: 5, lat: 52.741206154, lon: 27.769410009 },
+    { pss: 0.9254, cfo: 45703.38, h1: '3048A060', q: 6, lat: 52.741218341, lon: 27.769540930 },
+  ],
+  slots: 301,
+  satellite: 2472,
+  alt_km: 552.752,
+};
+
 if (stage && canvas) init();
 
 function init() {
@@ -10,6 +38,7 @@ function init() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  scene.add(camera);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -42,7 +71,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.29');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.30');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -305,6 +334,162 @@ function init() {
   }
   paintReceiverLabel();
 
+  const consoleGroup = new THREE.Group();
+  camera.add(consoleGroup);
+  consoleGroup.position.set(1.15, -0.55, -3.0);
+  consoleGroup.rotation.y = -0.1;
+
+  const consoleBacking = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.82, 1.02),
+    new THREE.MeshBasicMaterial({
+      color: css('--dark', '#0D1721'),
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide,
+    }),
+  );
+  consoleBacking.position.z = -0.05;
+  consoleGroup.add(consoleBacking);
+
+  const consoleBorder = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.82, 1.02)),
+    new THREE.LineBasicMaterial({ color: primary, transparent: true, opacity: 0.28 }),
+  );
+  consoleBorder.position.z = -0.04;
+  consoleGroup.add(consoleBorder);
+
+  const consoleTitleCanvas = document.createElement('canvas');
+  consoleTitleCanvas.width = 512;
+  consoleTitleCanvas.height = 96;
+  const consoleTitleTexture = new THREE.CanvasTexture(consoleTitleCanvas);
+  const consoleTitle = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: consoleTitleTexture, transparent: true, depthWrite: false }),
+  );
+  consoleTitle.scale.set(0.62, 0.12, 1);
+  consoleTitle.position.set(0, 0.56, 0.02);
+  consoleGroup.add(consoleTitle);
+
+  let receiverFrame = 0;
+  function paintConsoleTitle() {
+    const context = consoleTitleCanvas.getContext('2d');
+    context.clearRect(0, 0, 512, 96);
+    context.font = '700 32px Consolas, monospace';
+    context.textAlign = 'left';
+    context.textBaseline = 'middle';
+    context.fillStyle = css('--accent', '#F4F764');
+    context.fillText('RECEIVER MODE', 16, 36);
+    context.font = '500 22px Consolas, monospace';
+    context.fillStyle = css('--muted', '#B1B7BD');
+    context.fillText(
+      'FRAME ' + String(receiverFrame + 1).padStart(2, '0') + ' / ' + RECEIVER.frameCount,
+      16,
+      72,
+    );
+    consoleTitleTexture.needsUpdate = true;
+  }
+  paintConsoleTitle();
+
+  const consoleLabels = [];
+  const consoleSlabs = [];
+
+  function paintConsoleLabel(label, titleColor, valueColor) {
+    const context = label.canvas.getContext('2d');
+    context.clearRect(0, 0, 512, 128);
+    context.font = '700 30px Consolas, monospace';
+    context.textAlign = 'left';
+    context.textBaseline = 'middle';
+    context.fillStyle = titleColor;
+    context.fillText(label.title, 16, 36);
+    context.font = '500 26px Consolas, monospace';
+    context.fillStyle = valueColor;
+    context.fillText(label.value, 16, 84);
+    label.texture.needsUpdate = true;
+  }
+
+  const first = RECEIVER.frames[0];
+  const consoleDefinitions = [
+    { title: 'RF', value: 'PSS ' + first.pss.toFixed(3) + ' · ' + (first.cfo / 1000).toFixed(1) + ' kHz' },
+    { title: 'FRAME', value: RECEIVER.slots + ' SLOTS · Q' + first.q },
+    { title: 'DECODE', value: 'H1 ' + first.h1 },
+    { title: 'FIX', value: 'SAT ' + RECEIVER.satellite + ' · ' + first.lat.toFixed(3) + 'N' },
+  ];
+
+  consoleDefinitions.forEach((definition, index) => {
+    const y = 0.4 - index * 0.26;
+    const fillMaterial = new THREE.MeshBasicMaterial({
+      color: css('--dark', '#0D1721'),
+      transparent: true,
+      opacity: 0.86,
+    });
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.028, 0.3), fillMaterial);
+    slab.position.set(0, y, 0);
+    consoleGroup.add(slab);
+
+    const edgeMaterial = new THREE.LineBasicMaterial({
+      color: primary,
+      transparent: true,
+      opacity: 0.4,
+    });
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.66, 0.028, 0.3)),
+      edgeMaterial,
+    );
+    edges.position.copy(slab.position);
+    consoleGroup.add(edges);
+
+    const labelCanvas = document.createElement('canvas');
+    labelCanvas.width = 512;
+    labelCanvas.height = 128;
+    const labelTexture = new THREE.CanvasTexture(labelCanvas);
+    const label = {
+      ...definition,
+      canvas: labelCanvas,
+      texture: labelTexture,
+      material: new THREE.SpriteMaterial({
+        map: labelTexture,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.55,
+      }),
+    };
+    const sprite = new THREE.Sprite(label.material);
+    sprite.scale.set(0.62, 0.15, 1);
+    sprite.position.set(0, y + 0.06, 0.18);
+    consoleGroup.add(sprite);
+    consoleLabels.push(label);
+    paintConsoleLabel(label, '#F1F5F9', '#B1B7BD');
+
+    consoleSlabs.push({ fillMaterial, edgeMaterial, label });
+  });
+
+  const consoleCubes = [];
+  for (let index = 0; index < 10; index += 1) {
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(0.018, 0.018, 0.018),
+      new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.0 }),
+    );
+    cube.position.set((index % 5) * 0.055 - 0.11, 0.5 - index * 0.1, 0.06);
+    consoleGroup.add(cube);
+    consoleCubes.push(cube);
+  }
+
+  function updateReceiverFrame(index) {
+    receiverFrame = (index + RECEIVER.frameCount) % RECEIVER.frameCount;
+    const frame = RECEIVER.frames[receiverFrame];
+    const values = [
+      'PSS ' + frame.pss.toFixed(3) + ' · ' + (frame.cfo / 1000).toFixed(1) + ' kHz',
+      RECEIVER.slots + ' SLOTS · Q' + frame.q,
+      'H1 ' + frame.h1,
+      'SAT ' + RECEIVER.satellite + ' · ' + frame.lat.toFixed(3) + 'N',
+    ];
+    consoleLabels.forEach((label, labelIndex) => {
+      label.value = values[labelIndex];
+      paintConsoleLabel(label, '#F1F5F9', '#B1B7BD');
+    });
+    paintConsoleTitle();
+  }
+  setInterval(() => updateReceiverFrame(receiverFrame + 1), 1600);
+
   const receiverRingMaterial = new THREE.LineBasicMaterial({
     color: accent,
     transparent: true,
@@ -415,6 +600,8 @@ function init() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    consoleGroup.visible = width > 760;
+    consoleGroup.position.x = camera.aspect > 1.45 ? 1.15 : 0.82;
   }
   resize();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
@@ -449,6 +636,16 @@ function init() {
     pinMaterial.color.copy(colorAccent);
     receiverRingMaterial.color.copy(colorAccent);
     covarianceMaterial.color.copy(colorSuccess);
+    consoleBacking.material.color.copy(colorDeep);
+    consoleBorder.material.color.copy(colorPrimary);
+    paintConsoleTitle();
+    consoleLabels.forEach((label) =>
+      paintConsoleLabel(
+        label,
+        '#F8FAFC',
+        '#C7D0DB',
+      ),
+    );
     paintReceiverLabel();
     applyStage();
   }
@@ -464,6 +661,19 @@ function init() {
     covarianceMaterial.opacity = activeStage === 'fix' ? 0.9 : activeStage === 'solve' ? 0.28 : 0.14;
     covariance.scale.setScalar(activeStage === 'fix' ? 1.35 : 1);
     receiverRingMaterial.opacity = activeStage === 'iq' ? 0.35 : 0.9;
+
+    const stageIndex = { iq: 0, code5: 1, solve: 2, fix: 3 }[activeStage];
+    consoleSlabs.forEach((slab, index) => {
+      const active = index === stageIndex;
+      slab.fillMaterial.opacity = active ? 0.98 : 0.9;
+      slab.edgeMaterial.color.copy(active ? accent : primary);
+      slab.edgeMaterial.opacity = active ? 1.0 : 0.7;
+      slab.label.material.opacity = active ? 1 : 0.95;
+    });
+    consoleCubes.forEach((cube) => {
+      cube.visible = activeStage === 'code5' || activeStage === 'solve';
+      cube.material.opacity = activeStage === 'code5' ? 0.95 : 0.65;
+    });
   }
 
   applyColors();
@@ -522,6 +732,14 @@ function init() {
       packet.mesh.position.copy(satellite.world).lerp(receiverPoint, t);
       packet.mesh.rotation.x += delta * 2.2;
       packet.mesh.rotation.y += delta * 1.7;
+    });
+
+    consoleCubes.forEach((cube, index) => {
+      if (!cube.visible) return;
+      const travel = (elapsed * 0.32 + index * 0.1) % 1;
+      cube.position.y = 0.55 - travel * 1.1;
+      cube.rotation.x += delta * 1.8;
+      cube.rotation.y += delta * 1.4;
     });
 
     if (activeStage === 'fix') {

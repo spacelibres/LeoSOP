@@ -7,6 +7,28 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.30] — 2026-12-13
+
+### Added
+
+- Camera-space 3D receiver console on the homepage: four stages
+  RF → FRAME → DECODE → FIX with measured values from the 17-frame legacy
+  track, a per-frame ticker, and stage-linked highlighting.
+- Data cubes flow through the console during CODE 5 / SOLVE.
+
+### Validation
+
+- WebGL stage renders at 1440 px; the console is hidden below 760 px to keep
+  the mobile scene readable.
+- All console values come from the measured 17-frame run
+  (PSS 0.925–0.934, CFO 42.8–47.7 kHz, Q 3–6, H1 words, satellite 2472).
+- No backend or PNT claim changed.
+
+### Limitations
+
+- The console visualizes the measured receiver state; it is not a live
+  software-defined-radio front end.
+
 ## [0.1.29] — 2026-12-13
 
 ### Changed
