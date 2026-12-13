@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.30';
+import * as THREE from './three.module.min.js?v=0.1.31';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -71,7 +71,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.30');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.31');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -662,7 +662,7 @@ function init() {
     covariance.scale.setScalar(activeStage === 'fix' ? 1.35 : 1);
     receiverRingMaterial.opacity = activeStage === 'iq' ? 0.35 : 0.9;
 
-    const stageIndex = { iq: 0, code5: 1, solve: 2, fix: 3 }[activeStage];
+    const stageIndex = { iq: 0, solve: 1, code5: 2, fix: 3 }[activeStage];
     consoleSlabs.forEach((slab, index) => {
       const active = index === stageIndex;
       slab.fillMaterial.opacity = active ? 0.98 : 0.9;

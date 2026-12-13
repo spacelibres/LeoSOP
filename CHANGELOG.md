@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.31] — 2026-12-13
+
+### Fixed
+
+- The CODE 5 workflow button now highlights the DECODE receiver stage; SOLVE
+  highlights the frame/geometry stage. The visual mapping matches the labels.
+
 ## [0.1.30] — 2026-12-13
 
 ### Added
