@@ -281,6 +281,103 @@ pub fn generate_observations(
     })
 }
 
+/// Pseudorange-only point solution for a static receiver: position plus one
+/// receiver clock per epoch. Gauss-Newton is started from every sub-satellite
+/// point as well as the Earth centre (a single start from the centre converges
+/// to a wrong basin), and the candidate with the smallest residual wins. This
+/// is the cold-start initial value for the joint solve; it uses no truth.
+pub fn cold_start_position(
+    scene: &SingleReceiverScene,
+    observations: &[SingleObservation],
+) -> Option<Vector3<f64>> {
+    let n_epochs = scene.epoch_times_s.len();
+    let n = 3 + n_epochs;
+    let starts = std::iter::once(Vector3::new(0.0, 0.0, 0.0)).chain(
+        scene
+            .satellites
+            .iter()
+            .map(|states| states[0].position_ecef.normalize() * EARTH_RADIUS_M),
+    );
+    let mut best: Option<(f64, Vector3<f64>)> = None;
+    for start in starts {
+        let mut x = DVector::<f64>::zeros(n);
+        x[0] = start.x;
+        x[1] = start.y;
+        x[2] = start.z;
+        let mut converged = false;
+        for _ in 0..60 {
+            let position = Vector3::new(x[0], x[1], x[2]);
+            let mut jtj = DMatrix::<f64>::zeros(n, n);
+            let mut jtr = DVector::<f64>::zeros(n);
+            for obs in observations {
+                let sat = &scene.satellites[obs.satellite][obs.epoch];
+                let delta = sat.position_ecef - position;
+                let range = delta.norm();
+                if !(1.0..1.0e8).contains(&range) {
+                    return None;
+                }
+                let u = delta / range;
+                let residual =
+                    range + C * (x[3 + obs.epoch] - sat.clock_bias_s) - obs.pseudorange_m;
+                let mut row = DVector::<f64>::zeros(n);
+                row[0] = -u.x;
+                row[1] = -u.y;
+                row[2] = -u.z;
+                row[3 + obs.epoch] = C;
+                for a in 0..n {
+                    if row[a] == 0.0 {
+                        continue;
+                    }
+                    jtr[a] += row[a] * residual;
+                    for b in a..n {
+                        if row[b] != 0.0 {
+                            jtj[(a, b)] += row[a] * row[b];
+                            if a != b {
+                                jtj[(b, a)] += row[a] * row[b];
+                            }
+                        }
+                    }
+                }
+            }
+            for a in 0..n {
+                jtj[(a, a)] += 1e-6;
+            }
+            let step = jtj.lu().solve(&(-jtr))?;
+            let step_norm = step.norm();
+            // Keep the iteration from jumping across the globe.
+            let scale = if step_norm > 1.0e7 { 1.0e7 / step_norm } else { 1.0 };
+            x += step * scale;
+            if !x.iter().all(|v| v.is_finite()) {
+                return None;
+            }
+            if step_norm * scale < 1e-4 {
+                converged = true;
+                break;
+            }
+        }
+        let position = Vector3::new(x[0], x[1], x[2]);
+        if !converged || !(EARTH_RADIUS_M - 1.0e5..EARTH_RADIUS_M + 2.0e6).contains(&position.norm()) {
+            continue;
+        }
+        let rms = (observations.iter()
+            .map(|obs| {
+                let sat = &scene.satellites[obs.satellite][obs.epoch];
+                let residual = (sat.position_ecef - position).norm()
+                    + C * (x[3 + obs.epoch] - sat.clock_bias_s)
+                    - obs.pseudorange_m;
+                residual * residual
+            })
+            .sum::<f64>()
+            / observations.len().max(1) as f64)
+            .sqrt();
+        if best.as_ref().map_or(true, |(b, _)| rms < *b) {
+            best = Some((rms, position));
+        }
+    }
+    // A visible-LEO pseudorange solution is at most a few kilometres out.
+    best.filter(|(rms, _)| *rms < 1.0e4).map(|(_, position)| position)
+}
+
 fn range_acceleration(
     scene: &SingleReceiverScene,
     satellite: usize,
@@ -338,7 +435,11 @@ pub fn solve_single_receiver(
     let drift_rate_index = 4 + n_epochs + total_arcs;
 
     let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
-    let guess = scene.receiver_truth_ecef
+    // Cold start from the pseudoranges alone, so no a-priori position is
+    // needed; the configured error is then added to exercise convergence.
+    let start = cold_start_position(&scene, &observations.observations)
+        .unwrap_or_else(|| Vector3::new(0.0, 0.0, 0.0));
+    let guess = start
         + Vector3::new(rng.gen::<f64>(), rng.gen::<f64>(), rng.gen::<f64>()).normalize()
             * opts.initial_position_error_m;
 
@@ -596,16 +697,28 @@ pub fn solve_single_receiver(
 
     let mut suggestions = Vec::new();
     if !converged {
-        suggestions.push("单站解未收敛，检查初始位置、可见卫星数和观测时间。".to_string());
+        suggestions.push(
+            "仿真解未收敛。请检查卫星数、历元数和伪距噪声；这不是实测定位。".to_string(),
+        );
     }
     if sigma_h.is_finite() && sigma_h > 0.20 {
-        suggestions.push("水平精度较弱，建议增加历元或改善卫星几何。".to_string());
+        suggestions.push(
+            "形式水平精度较弱。该数值来自假定噪声，不是实测精度。".to_string(),
+        );
     }
     if max_ambiguity_fraction > 0.30 {
-        suggestions.push("浮点模糊度离散度较大，尚不能宣称固定厘米解。".to_string());
+        suggestions.push(
+            "浮点模糊度离散度较大，仿真结果不能说成厘米固定解。".to_string(),
+        );
+    } else if max_ambiguity_fraction >= 0.05 {
+        suggestions.push(
+            "模糊度仍是浮点。所示精度是仿真形式精度，不是实测精度。".to_string(),
+        );
     }
     if suggestions.is_empty() {
-        suggestions.push("单站自主解算稳定；结果不依赖参考站或外部星历。".to_string());
+        suggestions.push(
+            "仿真解已收敛。观测由同一模型生成，形式精度不是外符合实测。".to_string(),
+        );
     }
 
     Ok(SingleReceiverResult {

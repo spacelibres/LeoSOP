@@ -159,7 +159,17 @@ fn build_scene(tle_path: &Path, count: usize, samples: usize, full: bool) -> Res
             sgp4_points.push(sgp4_point);
 
             let (hpop_position, _) = hpop::state_at(&initial_position, &initial_velocity, seconds);
-            hpop_points.push([hpop_position.x, hpop_position.y, hpop_position.z]);
+            // Both numerical tracks must be expressed in the scene frame;
+            // the J2 integration runs in TEME like its initial state.
+            #[cfg(feature = "native")]
+            let hpop_point = if full {
+                full_hpop::teme_to_gcrf(&hpop_position, time)?
+            } else {
+                [hpop_position.x, hpop_position.y, hpop_position.z]
+            };
+            #[cfg(not(feature = "native"))]
+            let hpop_point = [hpop_position.x, hpop_position.y, hpop_position.z];
+            hpop_points.push(hpop_point);
         }
 
         let mut satellite = SceneSatellite {

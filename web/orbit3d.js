@@ -1,34 +1,11 @@
-import * as THREE from './three.module.min.js?v=0.1.36';
+import * as THREE from './three.module.min.js?v=0.1.37';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
 
-// Measured legacy_wideband 480 MS/s track (17 frames). No synthetic values.
-const RECEIVER = {
-  frameCount: 17,
-  frames: [
-    { pss: 0.9336, cfo: 45696.28, h1: '3048A060', q: 6, lat: 52.741023332, lon: 27.767446226 },
-    { pss: 0.9340, cfo: 46947.67, h1: '3048A0A0', q: 5, lat: 52.741035521, lon: 27.767577144 },
-    { pss: 0.9294, cfo: 46072.33, h1: '3048A0C0', q: 3, lat: 52.741047710, lon: 27.767708063 },
-    { pss: 0.9329, cfo: 45096.05, h1: '3048A060', q: 6, lat: 52.741059899, lon: 27.767838981 },
-    { pss: 0.9333, cfo: 43851.55, h1: '3048A060', q: 6, lat: 52.741072088, lon: 27.767969900 },
-    { pss: 0.9335, cfo: 43120.23, h1: '3048A0A0', q: 5, lat: 52.741084277, lon: 27.768100818 },
-    { pss: 0.9338, cfo: 46982.66, h1: '3048A0C0', q: 3, lat: 52.741096465, lon: 27.768231738 },
-    { pss: 0.9302, cfo: 44500.98, h1: '3048A060', q: 6, lat: 52.741108653, lon: 27.768362657 },
-    { pss: 0.9282, cfo: 46567.31, h1: '3048A060', q: 6, lat: 52.741120842, lon: 27.768493576 },
-    { pss: 0.9339, cfo: 42830.12, h1: '3048A0A0', q: 5, lat: 52.741133030, lon: 27.768624494 },
-    { pss: 0.9309, cfo: 43957.74, h1: '3048A0C0', q: 3, lat: 52.741145217, lon: 27.768755413 },
-    { pss: 0.9330, cfo: 46512.54, h1: '3048A060', q: 6, lat: 52.741157405, lon: 27.768886332 },
-    { pss: 0.9324, cfo: 45505.62, h1: '3048A060', q: 6, lat: 52.741169593, lon: 27.769017252 },
-    { pss: 0.9283, cfo: 44264.12, h1: '3048A0A0', q: 5, lat: 52.741181780, lon: 27.769148171 },
-    { pss: 0.9297, cfo: 47745.09, h1: '3048A0C0', q: 3, lat: 52.741193967, lon: 27.769279091 },
-    { pss: 0.9278, cfo: 44730.47, h1: '3048A0A0', q: 5, lat: 52.741206154, lon: 27.769410009 },
-    { pss: 0.9254, cfo: 45703.38, h1: '3048A060', q: 6, lat: 52.741218341, lon: 27.769540930 },
-  ],
-  slots: 301,
-  satellite: 2472,
-  alt_km: 552.752,
-};
+// The globe shows a propagated TLE orbit and a fixed demo station.
+// It does not replay a measured capture or a position solution.
+const DEMO_STATION = { lat: 59.92, lon: 10.79 };
 
 if (stage && canvas) init();
 
@@ -71,7 +48,7 @@ function init() {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
   earthGroup.add(earth);
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.36');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-night.jpg?v=0.1.37');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthMaterial.map = earthTexture;
   earthMaterial.color.set(0xffffff);
@@ -163,7 +140,6 @@ function init() {
 
   const primary = new THREE.Color(css('--primary', '#007BFF'));
   const accent = new THREE.Color(css('--accent', '#F4F764'));
-  const success = new THREE.Color(css('--success', '#176E55'));
   const satelliteMaterials = [];
   const ringMaterials = [];
   const lineMaterials = [];
@@ -291,7 +267,7 @@ function init() {
   const orbitStatus = document.querySelector('.orbit-status');
   if (orbitStatus) orbitStatus.appendChild(tleBadge);
 
-  fetch('data/orbit-scene.json?v=0.1.36')
+  fetch('data/orbit-scene.json?v=0.1.37')
     .then((response) => {
       if (!response.ok) throw new Error('TLE scene HTTP ' + response.status);
       return response.json();
@@ -301,15 +277,19 @@ function init() {
       earthGroup.rotation.y = data.earth_rotation_rad || 0;
       const epoch = (data.tle_epoch || '').slice(0, 10);
       const full = data.force_model && data.force_model.propagator && data.force_model.propagator.indexOf('SatKit') >= 0;
-      tleBadge.textContent =
-        'TLE ' + data.satellites.length + ' · ' + epoch + ' · ' + (full ? 'FULL HPOP' : 'HPOP-J2');
+      const model = full ? 'FULL HPOP' : 'J2';
+      tleBadge.textContent = 'TLE ' + data.satellites.length + ' · ' + epoch + ' · ' + model + ' · 传播轨道';
+      if (consoleLabels[1]) {
+        consoleLabels[1].value = data.satellites.length + ' SAT · ' + model;
+        paintConsoleLabel(consoleLabels[1], '#F8FAFC', '#C7D0DB');
+      }
     })
     .catch(() => {
       tleBadge.textContent = 'TLE OFFLINE';
     });
 
 
-  const receiverPoint = latLonToVector(59.92, 10.79, 1.006);
+  const receiverPoint = latLonToVector(DEMO_STATION.lat, DEMO_STATION.lon, 1.006);
   const receiverNormal = receiverPoint.clone().normalize();
   const receiverGroup = new THREE.Group();
   receiverGroup.position.copy(receiverPoint);
@@ -367,7 +347,7 @@ function init() {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = css('--accent', '#F4F764');
-    context.fillText('RX', 128, 64);
+    context.fillText('SIM', 128, 64);
     receiverLabelTexture.needsUpdate = true;
   }
   paintReceiverLabel();
@@ -407,7 +387,6 @@ function init() {
   consoleTitle.position.set(0, 0.56, 0.02);
   consoleGroup.add(consoleTitle);
 
-  let receiverFrame = 0;
   function paintConsoleTitle() {
     const context = consoleTitleCanvas.getContext('2d');
     context.clearRect(0, 0, 512, 96);
@@ -415,14 +394,10 @@ function init() {
     context.textAlign = 'left';
     context.textBaseline = 'middle';
     context.fillStyle = css('--accent', '#F4F764');
-    context.fillText('RECEIVER MODE', 16, 36);
+    context.fillText('SIM SCENE', 16, 36);
     context.font = '500 22px Consolas, monospace';
     context.fillStyle = css('--muted', '#B1B7BD');
-    context.fillText(
-      'LEGACY 480 · FRAME ' + String(receiverFrame + 1).padStart(2, '0') + ' / ' + RECEIVER.frameCount,
-      16,
-      72,
-    );
+    context.fillText('NOT A MEASURED FIX', 16, 72);
     consoleTitleTexture.needsUpdate = true;
   }
   paintConsoleTitle();
@@ -444,12 +419,11 @@ function init() {
     label.texture.needsUpdate = true;
   }
 
-  const first = RECEIVER.frames[0];
   const consoleDefinitions = [
-    { title: 'RF', value: 'PSS ' + first.pss.toFixed(3) + ' · ' + (first.cfo / 1000).toFixed(1) + ' kHz' },
-    { title: 'FRAME', value: RECEIVER.slots + ' SLOTS · Q' + first.q },
-    { title: 'DECODE', value: 'H1 ' + first.h1 },
-    { title: 'FIX', value: 'SAT ' + RECEIVER.satellite + ' · ' + first.lat.toFixed(3) + 'N' },
+    { title: 'STATION', value: 'DEMO ' + DEMO_STATION.lat.toFixed(2) + 'N ' + DEMO_STATION.lon.toFixed(2) + 'E' },
+    { title: 'ORBIT', value: 'TLE PROPAGATION' },
+    { title: 'LINK', value: 'SCHEMATIC, NOT A LOS' },
+    { title: 'RESULT', value: 'NO FIX ON THIS VIEW' },
   ];
 
   consoleDefinitions.forEach((definition, index) => {
@@ -511,23 +485,6 @@ function init() {
     consoleCubes.push(cube);
   }
 
-  function updateReceiverFrame(index) {
-    receiverFrame = (index + RECEIVER.frameCount) % RECEIVER.frameCount;
-    const frame = RECEIVER.frames[receiverFrame];
-    const values = [
-      'PSS ' + frame.pss.toFixed(3) + ' · ' + (frame.cfo / 1000).toFixed(1) + ' kHz',
-      RECEIVER.slots + ' SLOTS · Q' + frame.q,
-      'H1 ' + frame.h1,
-      'SAT ' + RECEIVER.satellite + ' · ' + frame.lat.toFixed(3) + 'N',
-    ];
-    consoleLabels.forEach((label, labelIndex) => {
-      label.value = values[labelIndex];
-      paintConsoleLabel(label, '#F1F5F9', '#B1B7BD');
-    });
-    paintConsoleTitle();
-  }
-  setInterval(() => updateReceiverFrame(receiverFrame + 1), 1600);
-
   const receiverRingMaterial = new THREE.LineBasicMaterial({
     color: accent,
     transparent: true,
@@ -540,25 +497,12 @@ function init() {
   receiverRing.rotation.x = -Math.PI / 2;
   receiverGroup.add(receiverRing);
 
-  const covarianceMaterial = new THREE.LineBasicMaterial({
-    color: success,
-    transparent: true,
-    opacity: 0.16,
-  });
-  const covariance = new THREE.LineLoop(
-    new THREE.BufferGeometry().setFromPoints(ellipsePoints(0.12, 0.055, 96)),
-    covarianceMaterial,
-  );
-  covariance.rotation.x = -Math.PI / 2;
-  covariance.position.y = 0.002;
-  receiverGroup.add(covariance);
-
   const stageLabel = document.getElementById('orbit-stage-label');
   const stageLabels = {
-    iq: 'IQ / PSS · SSS · FFT',
-    code5: 'CODE 5 / LDPC · PN15 · CRC',
-    solve: 'SOLVE / PHASE · DOPPLER · RATE',
-    fix: 'FIX / COVARIANCE · BOUNDARY',
+    iq: '示意 · IQ',
+    code5: '示意 · CODE 5',
+    solve: '示意 · 仿真求解',
+    fix: '示意 · 无定位解',
   };
   const stageButtons = [...document.querySelectorAll('.orbit-step')];
   let activeStage = 'iq';
@@ -648,7 +592,6 @@ function init() {
   function applyColors() {
     const colorPrimary = new THREE.Color(css('--primary', '#007BFF'));
     const colorAccent = new THREE.Color(css('--accent', '#F4F764'));
-    const colorSuccess = new THREE.Color(css('--success', '#176E55'));
     const colorDeep = new THREE.Color(css('--dark', '#0D1721'));
     const colorMuted = new THREE.Color(css('--muted', '#B1B7BD'));
     const colorNavy = new THREE.Color(css('--navy', '#F1F5F9'));
@@ -670,7 +613,6 @@ function init() {
     packetMaterials.forEach((material) => material.color.copy(colorAccent));
     pinMaterial.color.copy(colorAccent);
     receiverRingMaterial.color.copy(colorAccent);
-    covarianceMaterial.color.copy(colorSuccess);
     consoleBacking.material.color.copy(colorDeep);
     consoleBorder.material.color.copy(colorPrimary);
     paintConsoleTitle();
@@ -693,8 +635,6 @@ function init() {
       packet.mesh.visible = showPackets;
       packet.material.opacity = showPackets ? 0.95 : 0;
     });
-    covarianceMaterial.opacity = activeStage === 'fix' ? 0.9 : activeStage === 'solve' ? 0.28 : 0.14;
-    covariance.scale.setScalar(activeStage === 'fix' ? 1.35 : 1);
     receiverRingMaterial.opacity = activeStage === 'iq' ? 0.35 : 0.9;
 
     const stageIndex = { iq: 0, solve: 1, code5: 2, fix: 3 }[activeStage];
@@ -811,11 +751,3 @@ function ringPoints(inner, outer, segments) {
   return points;
 }
 
-function ellipsePoints(a, b, segments) {
-  const points = [];
-  for (let i = 0; i < segments; i += 1) {
-    const angle = (i / segments) * Math.PI * 2;
-    points.push(new THREE.Vector3(Math.cos(angle) * a, 0, Math.sin(angle) * b));
-  }
-  return points;
-}

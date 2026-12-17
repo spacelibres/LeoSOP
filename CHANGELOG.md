@@ -7,6 +7,44 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.37] — 2026-12-17
+
+### Changed
+
+- Homepage metrics no longer display unreproducible frame counts, PSS scores,
+  millimetre or centimetre figures. The four chips are simulation, absolute-PNT
+  readiness, formal uncertainty, and TLE propagation.
+- The 3D view no longer cycles an interpolated capture or draws a decorative
+  covariance ellipse. The station pin is the demo coordinate; the orbit is the
+  propagated TLE track.
+- Position labels name the output as a simulation: formal 95%, formal 1σ, and
+  error against the simulated truth. No explanatory paragraph was added.
+- The single-receiver solver starts from a pseudorange-only cold start. It no
+  longer centres the initial guess on the simulated truth.
+
+### Fixed
+
+- Restored valid UTF-8 in the single-receiver status strings. Those strings
+  state that the solve is a simulation.
+- ECEF velocity from SGP4 now includes the Earth-rotation transport term.
+  Rotating the TEME velocity alone omitted about 500 m/s.
+- The J2 display track is rotated into the same GCRF frame as SGP4 and full
+  HPOP. `web/data/orbit-scene.json` was regenerated so the three tracks start
+  in one frame.
+
+### Validation
+
+- `cargo test --offline --test propagator --test tle_scene --test single_receiver`:
+  8 passed.
+- Homepage HTML keeps controls, metrics and the 3D scene.
+- The local `web/pkg` build is version 0.1.8 and does not export
+  `localize_single_demo`. The page reports that and shows no position.
+
+### Limitations
+
+- `wasm-pack` is not installed here, so this version does not rebuild
+  `web/pkg`. The package remains gitignored.
+
 ## [0.1.36] — 2026-12-13
 
 ### Changed

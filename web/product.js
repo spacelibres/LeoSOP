@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.36";
+let wasm = null;
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "—");
@@ -56,20 +56,20 @@ function drawMap(r) {
       mode: "markers+text",
       lat: [r.true_lat_deg],
       lon: [r.true_lon_deg],
-      text: ["真值"],
+      text: ["仿真真值"],
       textposition: "top center",
       marker: { size: 11, color: css("--success", "#176E55") },
-      name: "真值",
+      name: "仿真真值",
     },
     {
       type: "scattergeo",
       mode: "markers+text",
       lat: [r.lat_deg],
       lon: [r.lon_deg],
-      text: ["单站解"],
+      text: ["仿真解"],
       textposition: "bottom center",
       marker: { size: 15, color: css("--primary", "#007BFF"), symbol: "x" },
-      name: "单站解",
+      name: "仿真解",
     },
   ];
   const layout = {
@@ -109,7 +109,7 @@ function render(r) {
   $("result-empty").hidden = true;
   $("result").hidden = false;
 
-  $("quality").textContent = "可信度 " + r.quality;
+  $("quality").textContent = "仿真质量 " + r.quality;
   $("quality").className = "quality " + qualityClass(r.quality);
 
   const acc = r.accuracy_95_m;
@@ -138,7 +138,7 @@ function locate() {
   const { rover, nSats, nEpochs, seed } = readInputs();
   const btn = $("btn-locate");
   btn.disabled = true;
-  btn.textContent = "定位中…";
+  btn.textContent = "仿真运行中…";
   setTimeout(() => {
     try {
       const r = wasm.localize_single_demo(
@@ -149,10 +149,10 @@ function locate() {
     } catch (e) {
       $("result-empty").hidden = false;
       $("result").hidden = true;
-      $("result-empty").textContent = "定位失败：" + (e && e.message ? e.message : e);
+      $("result-empty").textContent = "仿真失败：" + (e && e.message ? e.message : e);
     } finally {
       btn.disabled = false;
-      btn.textContent = "单站定位";
+      btn.textContent = "运行仿真";
     }
   }, 30);
 }
@@ -161,13 +161,21 @@ window.addEventListener("leosop-theme", () => {
   if (lastRender) drawMap(lastRender);
 });
 
-init()
-  .then(() => {
+import("./pkg/leosop_wasm.js?v=0.1.37")
+  .then(async (mod) => {
+    wasm = mod;
+    await mod.default();
     $("version").textContent = "v" + wasm.version();
+    if (typeof wasm.localize_single_demo !== "function") {
+      $("result-empty").textContent = "仿真包无单站求解";
+      $("btn-locate").disabled = true;
+      return;
+    }
     $("btn-locate").addEventListener("click", locate);
     locate();
   })
-  .catch((err) => {
-    $("version").textContent = "WASM 加载失败: " + err;
-    $("result-empty").textContent = "WASM 加载失败：" + err;
+  .catch(() => {
+    $("version").textContent = "仿真模块未加载";
+    $("result-empty").textContent = "仿真模块未加载";
+    $("btn-locate").disabled = true;
   });

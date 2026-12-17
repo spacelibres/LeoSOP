@@ -8,23 +8,23 @@
   <meta property="og:title" content="LeoSOP" />
   <meta property="og:description" content="Single-receiver autonomous positioning using LEO signals of opportunity." />
   <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.36" />
+  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.37" />
   <title>LeoSOP — 单站自主定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.36" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.36" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.36" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.37" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.37" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.37" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.36" />
-  <link rel="stylesheet" href="style.css?v=0.1.36" />
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.36" />
-  <script src="theme.js?v=0.1.36" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.37" />
+  <link rel="stylesheet" href="style.css?v=0.1.37" />
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.37" />
+  <script src="theme.js?v=0.1.37" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.36" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.36" alt="LeoSOP" />
-      <span>v0.1.36</span>
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.37" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.37" alt="LeoSOP" />
+      <span>v0.1.37</span>
     </a>
     <div class="topbar-actions">
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
@@ -45,15 +45,15 @@
     <div class="orbit-vignette" aria-hidden="true"></div>
 
     <div class="orbit-title">
-      <p class="orbit-kicker">3D WORKFLOW · SINGLE RECEIVER</p>
+      <p class="orbit-kicker">仿真工作流 · 不是实测定位</p>
       <h2>从信号到位置</h2>
     </div>
 
-    <div class="orbit-metrics" aria-label="实测指标">
-      <div><b>17/17</b><span>FRAMES</span></div>
-      <div><b>0.93</b><span>PSS</span></div>
-      <div><b>2.8 mm</b><span>SIM 3D</span></div>
-      <div><b>3 cm</b><span>HYBRID</span></div>
+    <div class="orbit-metrics" aria-label="数据性质">
+      <div><b>仿真</b><span>定位演示</span></div>
+      <div><b>未就绪</b><span>绝对定位</span></div>
+      <div><b>形式量</b><span>非实测精度</span></div>
+      <div><b>TLE</b><span>轨道传播</span></div>
     </div>
 
     <div class="orbit-bottom">
@@ -84,14 +84,14 @@
 
     <div class="orbit-status">
       <span class="orbit-dot" aria-hidden="true"></span>
-      <span id="orbit-stage-label">IQ / PSS · SSS · FFT</span>
+      <span id="orbit-stage-label">示意 · IQ</span>
     </div>
   </section>
 
   <main class="product-main">
     <section class="panel rule-card">
-      <p class="eyebrow">01 / SINGLE-RECEIVER</p>
-      <h2>观测参数</h2>
+      <p class="eyebrow">01 / SIMULATION</p>
+      <h2>仿真观测</h2>
       <div class="field-grid">
         <fieldset>
           <legend>测站（仿真真值）</legend>
@@ -100,7 +100,7 @@
           <label>海拔 [m] <input id="rover-alt" type="number" value="50" /></label>
         </fieldset>
         <fieldset>
-          <legend>观测</legend>
+          <legend>仿真规模</legend>
           <label>卫星数 <input id="n-sats" type="number" value="8" min="4" max="24" /></label>
           <label>历元数 <input id="n-epochs" type="number" value="80" min="10" max="500" /></label>
         </fieldset>
@@ -109,38 +109,38 @@
           <label>随机种子 <input id="seed" type="number" value="42" /></label>
         </details>
       </div>
-      <button id="btn-locate" class="primary primary-button">单站定位</button>
+      <button id="btn-locate" class="primary primary-button">运行仿真</button>
     </section>
 
     <section class="panel result-panel rule-card">
-      <p class="eyebrow">02 / POSITION</p>
-      <div id="result-empty" class="result-empty">点击“单站定位”</div>
+      <p class="eyebrow">02 / SIMULATION</p>
+      <div id="result-empty" class="result-empty">尚未运行</div>
       <div id="result" class="result-content" hidden>
         <div class="result-head">
           <span id="quality" class="quality">—</span>
           <span class="accuracy-block">
             <b id="accuracy">±—</b>
-            <small>水平 95%</small>
+            <small>仿真形式 95%</small>
           </span>
         </div>
 
         <div class="coord-main"><span id="lat">—</span><small>°N</small></div>
         <div class="coord-main"><span id="lon">—</span><small>°E</small></div>
-        <div class="alt">海拔 <b id="alt">—</b> m</div>
+        <div class="alt">仿真海拔 <b id="alt">—</b> m</div>
 
         <ul class="quick-facts">
           <li><span>使用卫星</span><b id="used">—</b></li>
           <li><span>历元</span><b id="epochs">—</b></li>
-          <li><span>水平 1σ</span><b id="sigma-h">—</b></li>
+          <li><span>形式水平 1σ</span><b id="sigma-h">—</b></li>
         </ul>
 
         <details class="result-details">
           <summary>精度与诊断细节</summary>
           <div class="metrics">
-            <div><span>水平 1σ</span><b id="det-h">—</b></div>
-            <div><span>垂直 1σ</span><b id="det-v">—</b></div>
-            <div><span>实际误差（仿真）</span><b id="error">—</b></div>
-            <div><span>水平 / 垂直误差</span><b id="err-hv">—</b></div>
+            <div><span>形式水平 1σ</span><b id="det-h">—</b></div>
+            <div><span>形式垂直 1σ</span><b id="det-v">—</b></div>
+            <div><span>相对仿真真值</span><b id="error">—</b></div>
+            <div><span>仿真水平 / 垂直误差</span><b id="err-hv">—</b></div>
             <div><span>解算状态</span><b id="fix">—</b></div>
             <div><span>模糊度离散</span><b id="amb">—</b></div>
             <div><span>站钟偏差</span><b id="clock">—</b></div>
@@ -153,7 +153,7 @@
 
 
   <footer>
-    <img class="footer-logo" src="assets/leosop-horizontal-reverse.svg?v=0.1.36" alt="LeoSOP" />
+    <img class="footer-logo" src="assets/leosop-horizontal-reverse.svg?v=0.1.37" alt="LeoSOP" />
     <div class="footer-copy">
       <div class="footer-tagline">LeoSOP · Signals of Opportunity · <span id="version">loading…</span></div>
       <div class="footer-meta">
@@ -162,8 +162,8 @@
     </div>
     <a class="footer-back" href="#top">返回顶部 ↑</a>
   </footer>
-  <script type="module" src="orbit3d.js?v=0.1.36"></script>
-  <script type="module" src="product.js?v=0.1.36"></script>
-  <script src="nav.js?v=0.1.36" defer></script>
+  <script type="module" src="orbit3d.js?v=0.1.37"></script>
+  <script type="module" src="product.js?v=0.1.37"></script>
+  <script src="nav.js?v=0.1.37" defer></script>
 </body>
 </html>

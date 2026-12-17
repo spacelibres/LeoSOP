@@ -52,8 +52,15 @@ pub fn propagate_teme(sat: &Satellite, dt: DateTime<Utc>) -> Result<(Vector3<f64
 pub fn propagate(sat: &Satellite, dt: DateTime<Utc>) -> Result<(Vector3<f64>, Vector3<f64>)> {
     let (r_teme, v_teme) = propagate_teme(sat, dt)?;
     let jd = julian_date(&dt);
-    Ok((teme_to_ecef(&r_teme, jd), teme_to_ecef(&v_teme, jd)))
+    let r_ecef = teme_to_ecef(&r_teme, jd);
+    // The Earth-fixed derivative of a rotating frame also carries the
+    // transport term omega x r (about 500 m/s at LEO altitude).
+    let v_ecef = teme_to_ecef(&v_teme, jd) - EARTH_ANGULAR_VELOCITY.cross(&r_ecef);
+    Ok((r_ecef, v_ecef))
 }
+
+/// Earth rotation rate [rad/s] (WGS-84 / IERS convention).
+pub const EARTH_ANGULAR_VELOCITY: Vector3<f64> = Vector3::new(0.0, 0.0, 7.292_115_855_3e-5);
 
 /// Propagate satellite over a time range.
 pub fn propagate_range(
