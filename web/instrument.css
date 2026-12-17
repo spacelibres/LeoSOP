@@ -14,7 +14,7 @@ body.instrument .topbar {
   border-bottom-color: transparent;
 }
 
-body.instrument footer {
+body.instrument .workspace-colophon {
   flex: 0 0 auto;
   padding: 6px 20px 8px;
   background: transparent;

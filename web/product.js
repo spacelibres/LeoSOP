@@ -161,7 +161,7 @@ window.addEventListener("leosop-theme", () => {
   if (lastRender) drawMap(lastRender);
 });
 
-import("./pkg/leosop_wasm.js?v=0.1.38")
+import("./pkg/leosop_wasm.js?v=0.1.39")
   .then(async (mod) => {
     wasm = mod;
     await mod.default();

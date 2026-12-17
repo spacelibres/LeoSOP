@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LeoSOP — WASM 自检</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.38" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.38" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.38" />
+  <title>LeoSOP — spacelibre · WASM 自检</title>
+  <link rel="icon" href="assets/favicon.svg?v=0.1.39" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.39" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.39" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.38" />
-  <link rel="stylesheet" href="style.css?v=0.1.38" />
-  <script src="theme.js?v=0.1.38" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.39" />
+  <link rel="stylesheet" href="style.css?v=0.1.39" />
+  <script src="theme.js?v=0.1.39" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.38" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.38" alt="LeoSOP" />
-      <span>v0.1.38</span>
+  <header class="topbar workspace-header">
+    <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.39" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.39" alt="" width="48" height="48" />
+      <span class="brand-caption">
+        <span class="brand-product">LeoSOP</span>
+        <small>spacelibre · 单站机会定位</small>
+      </span>
     </a>
     <div class="topbar-actions">
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
@@ -27,7 +30,9 @@
       </button>
     </div>
     <nav class="site-nav" id="site-nav">
-      <a href="index.html">产品页</a>
+      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
+      <a href="https://leopnt.net" target="_blank" rel="noreferrer">LEOPNT</a>
+      <a href="index.html">仪器</a>
       <a href="advanced.html">高级 / 诊断</a>
     </nav>
   </header>
@@ -39,20 +44,23 @@
     <pre id="out">running…</pre>
   </main>
 
-  <footer>
-    <div class="footer-copy">
-      <p class="footer-org">
-        <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
-        <span aria-hidden="true">·</span>
-        LeoSOP
-      </p>
-      <p class="footer-meta">WASM 自检</p>
+  <footer class="workspace-colophon">
+    <div class="workspace-signature">
+      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
+        <img src="assets/spacelibre-white.svg?v=0.1.39" width="98" height="24" alt="spacelibre" />
+      </a>
+      <span>LeoSOP</span>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.39">v0.1.39</a>
     </div>
-    <a class="footer-back" href="#top">返回顶部 ↑</a>
+    <nav class="workspace-links" aria-label="组织站点">
+      <a href="https://leopnt.net">LEOPNT</a>
+      <a href="index.html">仪器</a>
+    </nav>
+    <p class="footer-meta">WASM 自检</p>
   </footer>
 
   <script type="module">
-    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.38";
+    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.39";
 
     try {
       await init();
@@ -100,6 +108,6 @@
       document.getElementById("out").textContent = "ERROR: " + err;
     }
   </script>
-  <script src="nav.js?v=0.1.38" defer></script>
+  <script src="nav.js?v=0.1.39" defer></script>
 </body>
 </html>

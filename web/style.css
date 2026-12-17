@@ -87,6 +87,7 @@ body::before {
 .brand {
   display: flex;
   align-items: center;
+  gap: 12px;
   color: var(--navy);
   text-decoration: none;
 }
@@ -95,6 +96,19 @@ body::before {
    Never stretch, rotate, recolor or add effects to the mark. */
 .brand-wordmark { width: 240px; height: auto; display: block; }
 .brand-icon { display: none; width: 48px; height: auto; }
+.brand-caption {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  line-height: 1.35;
+}
+.brand-product { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-caption small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
 
 .sr-only {
   position: absolute;
@@ -335,45 +349,57 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 6%, transparent);
   margin-bottom: 16px;
 }
 
-footer {
+.workspace-colophon {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-1);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 18px max(24px, calc((100vw - 1328px) / 2 + 24px));
   border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--dark) 92%, transparent);
   color: var(--muted);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
   font-size: 13px;
-  font-family: var(--font-body);
-  letter-spacing: 0;
   margin-top: auto;
 }
-.footer-logo { width: 240px; height: auto; display: block; margin: 0; flex: 0 0 auto; }
-.footer-copy { flex: 1 1 auto; min-width: 0; text-align: left; }
-footer a { color: var(--primary); text-decoration: none; }
-
-.footer-tagline {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: left;
-  margin-bottom: var(--space-1);
+.workspace-signature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
-.footer-tagline span { color: var(--primary); }
-.footer-org {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+.workspace-signature img {
+  display: block;
+  width: 98px;
+  height: 24px;
+  object-fit: contain;
 }
-.footer-org a { color: var(--primary); text-decoration: none; }
-.footer-org span { margin: 0 8px; opacity: 0.55; }
-.footer-meta { color: var(--muted); font-size: 12px; text-align: left; line-height: 1.6; margin: 4px 0 0; }
-.footer-meta a { color: var(--primary); text-decoration: none; }
-.footer-back { font: 12px var(--font-mono); color: var(--primary); white-space: nowrap; }
+.workspace-signature > span {
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.workspace-version {
+  color: var(--muted);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.workspace-version:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.workspace-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.workspace-links a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+.workspace-links a:hover { color: var(--navy); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.footer-meta { width: 100%; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 
 /* ── Product page ─────────────────────────────────────────────── */
 .product-main {
@@ -585,13 +611,13 @@ button.primary {
   .site-header { flex-wrap: wrap; padding: var(--space-2) var(--space-3); }
   .brand-wordmark { display: none; }
   .brand-icon { display: block; }
+  .brand-caption { display: flex; }
   .header-links { width: auto; }
   nav#tabs { position: static; }
   h1 { font-size: 32px; }
   h2 { font-size: 28px; }
   .coord-main { font-size: 28px; }
-  footer { flex-wrap: wrap; }
-  .footer-logo { width: 200px; }
+  .workspace-colophon { gap: 12px; padding-inline: 16px; }
   .theme-select { height: 40px; font-size: 12px; max-width: 130px; }
   .topbar-actions { gap: 8px; }
 }

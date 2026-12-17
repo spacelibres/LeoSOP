@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="LeoSOP — 单站定位。" />
+  <meta name="description" content="spacelibre · LeoSOP — 单站机会定位仪器，Rust/WASM 求解与 TLE 星座示意。" />
   <meta name="theme-color" content="#007BFF" />
-  <meta property="og:title" content="LeoSOP" />
-  <meta property="og:description" content="Single-receiver autonomous positioning using LEO signals of opportunity." />
+  <meta property="og:title" content="spacelibre · LeoSOP" />
+  <meta property="og:description" content="spacelibre 旗下单站机会定位：观测模型、TLE 传播与形式协方差读数。" />
   <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.38" />
-  <title>LeoSOP — 单站自主定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.38" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.38" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.38" />
+  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.39" />
+  <title>LeoSOP — spacelibre · 单站机会定位</title>
+  <link rel="icon" href="assets/favicon.svg?v=0.1.39" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.39" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.39" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.38" />
-  <link rel="stylesheet" href="style.css?v=0.1.38" />
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.38" />
-  <link rel="stylesheet" href="instrument.css?v=0.1.38" />
-  <script src="theme.js?v=0.1.38" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.39" />
+  <link rel="stylesheet" href="style.css?v=0.1.39" />
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.39" />
+  <link rel="stylesheet" href="instrument.css?v=0.1.39" />
+  <script src="theme.js?v=0.1.39" defer></script>
 </head>
 <body class="instrument">
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.38" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.38" alt="LeoSOP" />
-      <span>v0.1.38</span>
+  <header class="topbar workspace-header">
+    <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.39" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.39" alt="" width="48" height="48" />
+      <span class="brand-caption">
+        <span class="brand-product">LeoSOP</span>
+        <small>spacelibre · 单站机会定位</small>
+      </span>
     </a>
     <div class="topbar-actions">
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
@@ -35,9 +38,11 @@
       </button>
     </div>
     <nav class="site-nav" id="site-nav">
-      <a href="#technology">技术</a>
+      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
+      <a href="https://leopnt.net" target="_blank" rel="noreferrer">LEOPNT</a>
+      <a href="#technology">仪器</a>
       <a href="advanced.html">高级 / 诊断</a>
-      <a href="https://github.com/spacelibres/LeoSOP" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://vi.spacelibre.cn/" target="_blank" rel="noreferrer">视觉规范</a>
     </nav>
   </header>
 
@@ -154,18 +159,22 @@
   </div>
 
 
-  <footer>
-    <div class="footer-copy">
-      <p class="footer-org">
-        <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
-        <span aria-hidden="true">·</span>
-        LeoSOP
-      </p>
+  <footer class="workspace-colophon">
+    <div class="workspace-signature">
+      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
+        <img src="assets/spacelibre-white.svg?v=0.1.39" width="98" height="24" alt="spacelibre" />
+      </a>
+      <span>LeoSOP</span>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.39">v0.1.39</a>
     </div>
-    <a class="footer-back" href="#top">返回顶部 ↑</a>
+    <nav class="workspace-links" aria-label="组织站点">
+      <a href="https://leopnt.net">LEOPNT</a>
+      <a href="https://vi.spacelibre.cn/" target="_blank" rel="noreferrer">视觉规范</a>
+      <a href="advanced.html">高级 / 诊断</a>
+    </nav>
   </footer>
-  <script type="module" src="orbit3d.js?v=0.1.38"></script>
-  <script type="module" src="product.js?v=0.1.38"></script>
-  <script src="nav.js?v=0.1.38" defer></script>
+  <script type="module" src="orbit3d.js?v=0.1.39"></script>
+  <script type="module" src="product.js?v=0.1.39"></script>
+  <script src="nav.js?v=0.1.39" defer></script>
 </body>
 </html>

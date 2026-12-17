@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.39] — 2026-12-17
+
+### Changed
+
+- Web chrome aligns with the spacelibre workspace: header caption
+  `spacelibre · 单站机会定位`, navigation to spacelibre.cn, LEOPNT and the
+  visual identity guide, and a shared `workspace-colophon` footer with the
+  spacelibre mark, product name and release-linked version.
+- Page titles and social meta descriptions are in Simplified Chinese and state
+  organization ownership explicitly.
+
 ## [0.1.38] — 2026-12-17
 
 ### Changed
