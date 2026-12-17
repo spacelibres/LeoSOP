@@ -1,3 +1,4 @@
+pub mod display_catalog;
 pub mod doppler;
 #[cfg(feature = "native")]
 pub mod full_hpop;

@@ -362,7 +362,16 @@ footer a { color: var(--primary); text-decoration: none; }
   margin-bottom: var(--space-1);
 }
 .footer-tagline span { color: var(--primary); }
-.footer-meta { color: var(--muted); font-size: 12px; text-align: left; line-height: 1.6; }
+.footer-org {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.footer-org a { color: var(--primary); text-decoration: none; }
+.footer-org span { margin: 0 8px; opacity: 0.55; }
+.footer-meta { color: var(--muted); font-size: 12px; text-align: left; line-height: 1.6; margin: 4px 0 0; }
 .footer-meta a { color: var(--primary); text-decoration: none; }
 .footer-back { font: 12px var(--font-mono); color: var(--primary); white-space: nowrap; }
 

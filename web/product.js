@@ -138,7 +138,7 @@ function locate() {
   const { rover, nSats, nEpochs, seed } = readInputs();
   const btn = $("btn-locate");
   btn.disabled = true;
-  btn.textContent = "仿真运行中…";
+  btn.textContent = "求解中";
   setTimeout(() => {
     try {
       const r = wasm.localize_single_demo(
@@ -152,7 +152,7 @@ function locate() {
       $("result-empty").textContent = "仿真失败：" + (e && e.message ? e.message : e);
     } finally {
       btn.disabled = false;
-      btn.textContent = "运行仿真";
+      btn.textContent = "仿真求解";
     }
   }, 30);
 }
@@ -161,11 +161,12 @@ window.addEventListener("leosop-theme", () => {
   if (lastRender) drawMap(lastRender);
 });
 
-import("./pkg/leosop_wasm.js?v=0.1.37")
+import("./pkg/leosop_wasm.js?v=0.1.38")
   .then(async (mod) => {
     wasm = mod;
     await mod.default();
-    $("version").textContent = "v" + wasm.version();
+    const versionEl = $("version");
+    if (versionEl) versionEl.textContent = "v" + wasm.version();
     if (typeof wasm.localize_single_demo !== "function") {
       $("result-empty").textContent = "仿真包无单站求解";
       $("btn-locate").disabled = true;
@@ -175,7 +176,8 @@ import("./pkg/leosop_wasm.js?v=0.1.37")
     locate();
   })
   .catch(() => {
-    $("version").textContent = "仿真模块未加载";
+    const versionEl = $("version");
+    if (versionEl) versionEl.textContent = "仿真模块未加载";
     $("result-empty").textContent = "仿真模块未加载";
     $("btn-locate").disabled = true;
   });

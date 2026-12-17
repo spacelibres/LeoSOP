@@ -1,0 +1,412 @@
+/* One viewport. The orbit is the field; the model and the formal
+   solution sit on it. No cards. */
+
+body.instrument {
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+body.instrument .topbar {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+body.instrument footer {
+  flex: 0 0 auto;
+  padding: 6px 20px 8px;
+  background: transparent;
+  border-top-color: color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+
+.instrument-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.instrument .orbit-stage {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+}
+
+.instrument .orbit-vignette {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--dark) 42%, transparent) 0%,
+    transparent 12%,
+    transparent 88%,
+    color-mix(in srgb, var(--dark) 55%, transparent) 100%
+  );
+}
+
+.instrument .orbit-status {
+  left: 28px;
+  bottom: 78px;
+  z-index: 3;
+}
+
+.model,
+.readout {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 58px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 22px 12px;
+  background: transparent;
+  border: 0;
+}
+
+.model {
+  left: 0;
+  width: min(420px, 36vw);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dark) 94%, transparent) 0%,
+    color-mix(in srgb, var(--dark) 78%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+.readout {
+  right: 0;
+  width: min(320px, 28vw);
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--dark) 92%, transparent) 0%,
+    color-mix(in srgb, var(--dark) 55%, transparent) 72%,
+    transparent 100%
+  );
+}
+
+.model-kicker,
+.model-note,
+.model-head,
+.method-row,
+.eq,
+.deck label,
+.register,
+.readout .result-empty {
+  font-family: var(--font-mono);
+}
+
+.model-kicker {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.model-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.method-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.instrument .orbit-step {
+  height: 30px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.instrument .orbit-step.is-active {
+  color: var(--dark);
+  background: var(--accent);
+}
+
+.eq {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  margin: 0;
+  padding: 5px 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.28;
+}
+
+.eq b {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.eq.is-hot {
+  opacity: 1;
+  font-size: 15px;
+  padding: 7px 0;
+}
+
+.eq.is-hot b {
+  color: var(--accent);
+}
+
+.eq.is-hot span {
+  color: var(--navy);
+}
+
+.model-note {
+  margin: auto 0 0;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.readout .result-empty {
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  text-align: left;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.register {
+  margin: 0;
+}
+
+.register div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.register dt {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.register dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.readout:has(#result:not([hidden])) .register {
+  display: none;
+}
+
+.readout .result-head {
+  align-items: flex-start;
+}
+
+.readout .accuracy-block b {
+  font-family: var(--font-mono);
+  font-size: 28px;
+}
+
+.readout .coord-main {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.readout .quick-facts {
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.readout .quick-facts li {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 7px 0;
+}
+
+.readout .metrics {
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.readout .metrics div {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 8px 8px 0;
+}
+
+.readout .map {
+  height: 160px;
+  margin-top: 12px;
+  border-radius: 0;
+}
+
+.deck {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  padding: 8px 22px 10px;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--dark) 88%, transparent),
+    transparent
+  );
+}
+
+.deck label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.deck input {
+  width: 88px;
+  padding: 2px 0 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--navy) 28%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.instrument .deck .primary-button {
+  width: auto;
+  min-width: 128px;
+  height: 38px;
+  margin: 0 0 0 auto;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.instrument .deck .primary-button:disabled {
+  opacity: 1;
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+  filter: none;
+}
+
+@media (max-width: 1100px) {
+  body.instrument {
+    height: auto;
+    overflow: auto;
+  }
+
+  .instrument-frame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .instrument .orbit-stage { order: 1; }
+  .model { order: 2; }
+  .readout { order: 3; }
+  .deck { order: 4; }
+
+  .instrument .orbit-stage {
+    position: relative;
+    inset: auto;
+    height: 62vh;
+    min-height: 420px;
+  }
+
+  .instrument .orbit-status {
+    left: 16px;
+    bottom: 14px;
+  }
+
+  .model,
+  .readout,
+  .deck {
+    position: relative;
+    inset: auto;
+    width: auto;
+    bottom: auto;
+    background: transparent;
+  }
+
+  .model,
+  .readout {
+    padding: 8px 16px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .deck {
+    flex-wrap: wrap;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .deck .primary-button,
+  .instrument .deck .primary-button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .deck input {
+    width: 76px;
+  }
+
+  .eq.is-hot {
+    font-size: 14px;
+  }
+
+  .readout .coord-main {
+    font-size: 18px;
+  }
+}

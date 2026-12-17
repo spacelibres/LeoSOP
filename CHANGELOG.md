@@ -7,6 +7,37 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.38] — 2026-12-17
+
+### Changed
+
+- The homepage is an instrument, not a form beside a result card. The left
+  rail is the simulation observation model actually solved, the centre is the
+  propagated TLE orbit, and the right rail is the simulation solution with
+  formal covariance.
+- Stage selection highlights the corresponding equation. It no longer
+  auto-advances, and the decorative receiver console is not drawn on this page.
+- No new numerical claim. Absolute positioning remains unready. The page still
+  refuses to show a position when the loaded WASM package has no
+  single-receiver solver.
+- The orbit sphere is a shaded land/ocean globe with a 30° graticule and a
+  limb, instead of the night photograph and surface speckle. The texture is
+  NASA's public-domain land/ocean/ice map. It is a drawing of the Earth, not
+  a measurement.
+- Web footers no longer repeat the LeoSOP wordmark, Signals of Opportunity
+  tagline, WASM package version or “独立项目”. LeoSOP is attributed as a
+  spacelibre project instead.
+- The globe draws the full CelesTrak Starlink GP catalog as small points.
+  Positions are SGP4 in TEME, sampled 121 times over one mean-motion
+  revolution and interpolated, at 24× the mean motion. The previous 12-satellite
+  octahedra, orbit lines and schematic links are not drawn on this view.
+  This is propagated TLE, not the numerical HPOP scene and not a measurement.
+
+### Validation
+
+- Homepage HTML and the instrument stylesheet parse.
+- Existing solver, scene-frame and ECEF-velocity tests are unchanged.
+
 ## [0.1.37] — 2026-12-17
 
 ### Changed

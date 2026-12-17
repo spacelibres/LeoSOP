@@ -18,6 +18,7 @@ Thumbs.db
 # Data / recordings
 *.iq
 *.bin
+!web/data/starlink-sgp4.bin
 *.hdf5
 
 # SatKit ephemeris / EOP / space-weather cache (downloaded, not source)

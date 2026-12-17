@@ -1,6 +1,21 @@
 # TLE scene data
 
-The 3D homepage is driven by a TLE subset, not by decorative orbits.
+The 3D homepage draws every satellite in the Starlink GP catalog as an SGP4 point. A separate 12-satellite file still feeds the numerical HPOP comparison scene.
+
+- Full catalog: `data/tle/starlink_gp_20261217.tle`, 10540 satellites, 0 SGP4 failures
+- Source: `https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle`
+- Downloaded: 2026-12-17
+- TLE epochs: 2026-12-14T00:23:05Z through 2026-12-16T22:00:01Z
+- Display epoch: 2026-12-16T22:00:01Z, frame TEME, Earth angle is GMST at that epoch
+- Globe file: `web/data/starlink-sgp4.bin`, 121 samples per revolution, interpolated, shown at 24× mean motion
+- SHA-256 TLE: `825a935c39fbb557b15ce1c2df5337c6e6f84d3fba1472152f06c66312414602`
+- SHA-256 globe file: `68a85420cf051aa189ce111ab02d8a8df7c27329cd326b1aa8dae6f0f00a3cd6`
+
+```bash
+cargo run --offline -- starlink-display
+```
+
+The historical homepage subset:
 
 - Source: CelesTrak Starlink GP elements,
   `https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle`

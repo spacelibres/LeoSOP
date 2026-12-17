@@ -8,23 +8,24 @@
   <meta property="og:title" content="LeoSOP" />
   <meta property="og:description" content="Single-receiver autonomous positioning using LEO signals of opportunity." />
   <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.37" />
+  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.38" />
   <title>LeoSOP — 单站自主定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.37" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.37" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.37" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.38" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.38" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.38" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.37" />
-  <link rel="stylesheet" href="style.css?v=0.1.37" />
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.37" />
-  <script src="theme.js?v=0.1.37" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.38" />
+  <link rel="stylesheet" href="style.css?v=0.1.38" />
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.38" />
+  <link rel="stylesheet" href="instrument.css?v=0.1.38" />
+  <script src="theme.js?v=0.1.38" defer></script>
 </head>
-<body>
+<body class="instrument">
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.37" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.37" alt="LeoSOP" />
-      <span>v0.1.37</span>
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.38" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.38" alt="LeoSOP" />
+      <span>v0.1.38</span>
     </a>
     <div class="topbar-actions">
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
@@ -40,130 +41,131 @@
     </nav>
   </header>
 
-  <section class="orbit-stage" id="technology" aria-label="3D 单站定位工作流">
-    <canvas id="orbit-canvas"></canvas>
-    <div class="orbit-vignette" aria-hidden="true"></div>
-
-    <div class="orbit-title">
-      <p class="orbit-kicker">仿真工作流 · 不是实测定位</p>
-      <h2>从信号到位置</h2>
-    </div>
-
-    <div class="orbit-metrics" aria-label="数据性质">
-      <div><b>仿真</b><span>定位演示</span></div>
-      <div><b>未就绪</b><span>绝对定位</span></div>
-      <div><b>形式量</b><span>非实测精度</span></div>
-      <div><b>TLE</b><span>轨道传播</span></div>
-    </div>
-
-    <div class="orbit-bottom">
-      <div class="orbit-steps" role="tablist" aria-label="定位流程">
-        <button class="orbit-step is-active" data-stage="iq" type="button" role="tab" aria-selected="true">
-          <span class="orbit-step-no">01</span>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16h4l3-9 4 18 4-18 3 9h10"/></svg>
-          <span class="orbit-step-name">IQ</span>
-        </button>
-        <button class="orbit-step" data-stage="code5" type="button" role="tab" aria-selected="false">
-          <span class="orbit-step-no">02</span>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14"/></svg>
-          <span class="orbit-step-name">CODE 5</span>
-        </button>
-        <button class="orbit-step" data-stage="solve" type="button" role="tab" aria-selected="false">
-          <span class="orbit-step-no">03</span>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="11"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6"/></svg>
-          <span class="orbit-step-name">SOLVE</span>
-        </button>
-        <button class="orbit-step" data-stage="fix" type="button" role="tab" aria-selected="false">
-          <span class="orbit-step-no">04</span>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-9.2 9-16a9 9 0 1 0-18 0c0 6.8 9 16 9 16z"/><circle cx="16" cy="13" r="3.2"/></svg>
-          <span class="orbit-step-name">FIX</span>
-        </button>
+  <div class="instrument-frame" id="technology">
+    <aside class="model" aria-label="仿真观测模型">
+      <p class="model-kicker">仿真模型 · 不是实测</p>
+      <div class="model-head">
+        <span class="orbit-dot" aria-hidden="true"></span>
+        <span id="orbit-stage-label">示意 · 观测</span>
       </div>
-      <div class="orbit-hint">拖动旋转 · 滚轮缩放</div>
-    </div>
-
-    <div class="orbit-status">
-      <span class="orbit-dot" aria-hidden="true"></span>
-      <span id="orbit-stage-label">示意 · IQ</span>
-    </div>
-  </section>
-
-  <main class="product-main">
-    <section class="panel rule-card">
-      <p class="eyebrow">01 / SIMULATION</p>
-      <h2>仿真观测</h2>
-      <div class="field-grid">
-        <fieldset>
-          <legend>测站（仿真真值）</legend>
-          <label>纬度 <input id="rover-lat" type="number" value="59.92" step="0.0001" /></label>
-          <label>经度 <input id="rover-lon" type="number" value="10.79" step="0.0001" /></label>
-          <label>海拔 [m] <input id="rover-alt" type="number" value="50" /></label>
-        </fieldset>
-        <fieldset>
-          <legend>仿真规模</legend>
-          <label>卫星数 <input id="n-sats" type="number" value="8" min="4" max="24" /></label>
-          <label>历元数 <input id="n-epochs" type="number" value="80" min="10" max="500" /></label>
-        </fieldset>
-        <details class="advanced-inputs">
-          <summary>演示高级设置</summary>
-          <label>随机种子 <input id="seed" type="number" value="42" /></label>
-        </details>
+      <div class="method-row" role="tablist" aria-label="计算阶段">
+        <button class="orbit-step is-active" data-stage="iq" type="button" role="tab" aria-selected="true">观测</button>
+        <button class="orbit-step" data-stage="code5" type="button" role="tab" aria-selected="false">状态</button>
+        <button class="orbit-step" data-stage="solve" type="button" role="tab" aria-selected="false">求解</button>
+        <button class="orbit-step" data-stage="fix" type="button" role="tab" aria-selected="false">协方差</button>
       </div>
-      <button id="btn-locate" class="primary primary-button">运行仿真</button>
+
+      <div class="eq is-hot" data-eq="iq">
+        <b>P</b>
+        <span>ρ + c(δt − δt<sup>s</sup>) + ε<sub>P</sub></span>
+      </div>
+      <div class="eq is-hot" data-eq="iq">
+        <b>L</b>
+        <span>ρ + c(δt − δt<sup>s</sup>) + λN + ε<sub>L</sub></span>
+      </div>
+      <div class="eq is-hot" data-eq="iq">
+        <b>D</b>
+        <span>−ρ̇ + c(δṫ − δṫ<sup>s</sup>) + ε<sub>D</sub></span>
+      </div>
+      <div class="eq is-hot" data-eq="iq">
+        <b>Ḋ</b>
+        <span>−ρ̈ + c δẗ + ε<sub>Ḋ</sub></span>
+      </div>
+      <div class="eq" data-eq="code5">
+        <b>s</b>
+        <span>广播 ECEF：r<sup>s</sup>, v<sup>s</sup>, δt<sup>s</sup>, δṫ<sup>s</sup></span>
+      </div>
+      <div class="eq" data-eq="solve">
+        <b>x</b>
+        <span>r, δt<sub>k</sub>, δṫ, δẗ, N</span>
+      </div>
+      <div class="eq" data-eq="solve">
+        <b>J</b>
+        <span>加权最小二乘 · Huber k = 3</span>
+      </div>
+      <div class="eq" data-eq="fix">
+        <b>Σ</b>
+        <span>(Jᵀ W J)⁻¹ → ENU</span>
+      </div>
+      <div class="eq" data-eq="fix">
+        <b>95</b>
+        <span>形式半径 = 3 √(σ<sub>E</sub>² + σ<sub>N</sub>²)</span>
+      </div>
+      <p class="model-note">TLE 传播 · 观测由上式生成</p>
+    </aside>
+
+    <section class="orbit-stage" aria-label="TLE 传播轨道">
+      <canvas id="orbit-canvas"></canvas>
+      <div class="orbit-vignette" aria-hidden="true"></div>
+      <div class="orbit-status">
+        <span class="orbit-dot" aria-hidden="true"></span>
+        <span>拖动旋转 · 滚轮缩放</span>
+      </div>
     </section>
 
-    <section class="panel result-panel rule-card">
-      <p class="eyebrow">02 / SIMULATION</p>
-      <div id="result-empty" class="result-empty">尚未运行</div>
+    <aside class="readout" aria-label="仿真解">
+      <p class="model-kicker">仿真解 · 形式量</p>
+      <div id="result-empty" class="result-empty">尚未求解</div>
+      <dl class="register">
+        <div><dt>r</dt><dd>位置，待解</dd></div>
+        <div><dt>δt<sub>k</sub></dt><dd>每历元钟差</dd></div>
+        <div><dt>δṫ δẗ</dt><dd>钟漂、钟漂率</dd></div>
+        <div><dt>N</dt><dd>浮点模糊度</dd></div>
+        <div><dt>Σ</dt><dd>形式协方差</dd></div>
+      </dl>
       <div id="result" class="result-content" hidden>
         <div class="result-head">
           <span id="quality" class="quality">—</span>
           <span class="accuracy-block">
             <b id="accuracy">±—</b>
-            <small>仿真形式 95%</small>
+            <small>形式 95%</small>
           </span>
         </div>
-
         <div class="coord-main"><span id="lat">—</span><small>°N</small></div>
         <div class="coord-main"><span id="lon">—</span><small>°E</small></div>
         <div class="alt">仿真海拔 <b id="alt">—</b> m</div>
-
         <ul class="quick-facts">
-          <li><span>使用卫星</span><b id="used">—</b></li>
+          <li><span>卫星</span><b id="used">—</b></li>
           <li><span>历元</span><b id="epochs">—</b></li>
-          <li><span>形式水平 1σ</span><b id="sigma-h">—</b></li>
+          <li><span>形式 1σ<sub>H</sub></span><b id="sigma-h">—</b></li>
         </ul>
-
-        <details class="result-details">
-          <summary>精度与诊断细节</summary>
-          <div class="metrics">
-            <div><span>形式水平 1σ</span><b id="det-h">—</b></div>
-            <div><span>形式垂直 1σ</span><b id="det-v">—</b></div>
-            <div><span>相对仿真真值</span><b id="error">—</b></div>
-            <div><span>仿真水平 / 垂直误差</span><b id="err-hv">—</b></div>
-            <div><span>解算状态</span><b id="fix">—</b></div>
-            <div><span>模糊度离散</span><b id="amb">—</b></div>
-            <div><span>站钟偏差</span><b id="clock">—</b></div>
-          </div>
-        </details>
+        <div class="metrics">
+          <div><span>形式水平 1σ</span><b id="det-h">—</b></div>
+          <div><span>形式垂直 1σ</span><b id="det-v">—</b></div>
+          <div><span>相对仿真真值</span><b id="error">—</b></div>
+          <div><span>水平 / 垂直</span><b id="err-hv">—</b></div>
+          <div><span>解算状态</span><b id="fix">—</b></div>
+          <div><span>模糊度离散</span><b id="amb">—</b></div>
+          <div><span>站钟</span><b id="clock">—</b></div>
+        </div>
+        <div id="map" class="map"></div>
       </div>
-      <div id="map" class="map"></div>
-    </section>
-  </main>
+    </aside>
+
+    <form class="deck" aria-label="仿真参数">
+      <label>纬度<input id="rover-lat" type="number" value="59.92" step="0.0001" /></label>
+      <label>经度<input id="rover-lon" type="number" value="10.79" step="0.0001" /></label>
+      <label>海拔 m<input id="rover-alt" type="number" value="50" /></label>
+      <label>卫星<input id="n-sats" type="number" value="8" min="4" max="24" /></label>
+      <label>历元<input id="n-epochs" type="number" value="80" min="10" max="500" /></label>
+      <label>种子<input id="seed" type="number" value="42" /></label>
+      <button id="btn-locate" class="primary primary-button" type="button">仿真求解</button>
+    </form>
+  </div>
 
 
   <footer>
-    <img class="footer-logo" src="assets/leosop-horizontal-reverse.svg?v=0.1.37" alt="LeoSOP" />
     <div class="footer-copy">
-      <div class="footer-tagline">LeoSOP · Signals of Opportunity · <span id="version">loading…</span></div>
-      <div class="footer-meta">
-        <a href="https://leosop.com">leosop.com</a> · 独立项目 · Rust/WASM
-      </div>
+      <p class="footer-org">
+        <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
+        <span aria-hidden="true">·</span>
+        LeoSOP
+      </p>
     </div>
     <a class="footer-back" href="#top">返回顶部 ↑</a>
   </footer>
-  <script type="module" src="orbit3d.js?v=0.1.37"></script>
-  <script type="module" src="product.js?v=0.1.37"></script>
-  <script src="nav.js?v=0.1.37" defer></script>
+  <script type="module" src="orbit3d.js?v=0.1.38"></script>
+  <script type="module" src="product.js?v=0.1.38"></script>
+  <script src="nav.js?v=0.1.38" defer></script>
 </body>
 </html>

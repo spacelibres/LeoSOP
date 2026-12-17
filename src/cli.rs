@@ -20,6 +20,7 @@ use crate::kalman::run_ekf_simulation;
 use crate::monte_carlo::{sweep_baseline, sweep_n_satellites, sweep_snr};
 use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
+use crate::orbit::display_catalog::write_display_catalog;
 use crate::orbit::scene::generate_scene_full;
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
@@ -138,6 +139,18 @@ enum Commands {
         snr_db: f64,
         #[arg(long, default_value_t = 42)]
         seed: u64,
+    },
+    /// Sample every TLE with SGP4 into the compact globe catalog.
+    #[command(name = "starlink-display")]
+    StarlinkDisplay {
+        #[arg(long, default_value = "data/tle/starlink_gp_20261217.tle")]
+        tle: std::path::PathBuf,
+        /// Intervals per mean-motion revolution. The file stores one extra
+        /// closing sample so the page can interpolate without a jump.
+        #[arg(long, default_value_t = 120)]
+        samples: usize,
+        #[arg(long, default_value = "web/data/starlink-sgp4.bin")]
+        out: std::path::PathBuf,
     },
     /// Generate the TLE/SGP4 + HPOP track JSON used by the 3D homepage.
     #[command(name = "orbit-scene")]
@@ -266,6 +279,9 @@ pub fn run() -> Result<()> {
             seed,
         } => cmd_sim_single(n_sats, n_epochs, seed),
         Commands::ReceiveFrames { frame } => cmd_receive_frames(frame.as_deref()),
+        Commands::StarlinkDisplay { tle, samples, out } => {
+            cmd_starlink_display(&tle, samples, &out)
+        }
         Commands::OrbitScene {
             tle,
             count,
@@ -822,6 +838,24 @@ fn cmd_data_audit() -> Result<()> {
         println!("  {}", capture.notes);
     }
     println!("{}", readiness_summary());
+    Ok(())
+}
+
+fn cmd_starlink_display(tle: &std::path::Path, samples: usize, out: &std::path::Path) -> Result<()> {
+    let stats = write_display_catalog(tle, out, samples)?;
+    println!(
+        "wrote {} satellites ({} skipped) to {}",
+        stats.written,
+        stats.skipped,
+        out.display()
+    );
+    println!(
+        "SGP4 TEME, {} points, display epoch {}, TLE epochs {} .. {}",
+        stats.points,
+        stats.epoch.to_rfc3339(),
+        stats.epoch_min.to_rfc3339(),
+        stats.epoch_max.to_rfc3339()
+    );
     Ok(())
 }
 

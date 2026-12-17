@@ -1,3 +1,4 @@
+use leosop::orbit::display_catalog::write_display_catalog;
 use leosop::orbit::hpop::state_at;
 use leosop::orbit::scene::generate_scene;
 use nalgebra::Vector3;
@@ -24,6 +25,39 @@ fn tle_scene_has_sgp4_and_hpop_tracks() {
         .sqrt();
         assert!(diff < 1000.0);
     }
+}
+
+#[test]
+fn display_catalog_samples_one_revolution_without_a_seam() {
+    let out = std::env::temp_dir().join("leosop-display-catalog-test.bin");
+    let stats = write_display_catalog(
+        Path::new("data/tle/starlink_scene_20261212.tle"),
+        &out,
+        16,
+    )
+    .unwrap();
+    assert_eq!(stats.written, 12);
+    assert_eq!(stats.skipped, 0);
+    assert_eq!(stats.points, 17);
+    let bytes = std::fs::read(&out).unwrap();
+    assert_eq!(&bytes[0..4], b"LSGP");
+    let points = u16::from_le_bytes([bytes[6], bytes[7]]) as usize;
+    let count = u32::from_le_bytes(bytes[8..12].try_into().unwrap()) as usize;
+    assert_eq!(points, 17);
+    assert_eq!(count, 12);
+    let tracks = 28 + count * 4;
+    let x0 = f32::from_le_bytes(bytes[tracks..tracks + 4].try_into().unwrap()) as f64;
+    let y0 = f32::from_le_bytes(bytes[tracks + 4..tracks + 8].try_into().unwrap()) as f64;
+    let z0 = f32::from_le_bytes(bytes[tracks + 8..tracks + 12].try_into().unwrap()) as f64;
+    let radius = (x0 * x0 + y0 * y0 + z0 * z0).sqrt();
+    assert!(radius > 6.5e6 && radius < 8.5e6, "radius {radius}");
+    let last = tracks + (points - 1) * 12;
+    let x1 = f32::from_le_bytes(bytes[last..last + 4].try_into().unwrap()) as f64;
+    let y1 = f32::from_le_bytes(bytes[last + 4..last + 8].try_into().unwrap()) as f64;
+    let z1 = f32::from_le_bytes(bytes[last + 8..last + 12].try_into().unwrap()) as f64;
+    let seam = ((x0 - x1).powi(2) + (y0 - y1).powi(2) + (z0 - z1).powi(2)).sqrt();
+    assert!(seam < 30_000.0, "orbit closure gap {seam} m");
+    let _ = std::fs::remove_file(&out);
 }
 
 #[test]

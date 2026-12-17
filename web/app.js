@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.37";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.38";
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => parseFloat($(id).value);
@@ -48,7 +48,8 @@ const chartLayout = (title, xt, yt) => ({
 });
 
 async function boot() {
-  $("version").textContent = "v" + wasm.version();
+  const versionEl = $("version");
+  if (versionEl) versionEl.textContent = "v" + wasm.version();
 
   const tleText = wasm.bundled_tle();
   document.querySelectorAll(".tle-input").forEach((el) => (el.value = tleText));
@@ -597,6 +598,7 @@ async function boot() {
 init()
   .then(boot)
   .catch((err) => {
-    $("version").textContent = "WASM 加载失败: " + err;
+    const versionEl = $("version");
+    if (versionEl) versionEl.textContent = "WASM 加载失败: " + err;
     console.error(err);
   });
