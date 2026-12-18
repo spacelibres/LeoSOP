@@ -7,6 +7,14 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.45] — 2026-12-18
+
+### Added
+
+- Join calibrated common-clock observations to signal-specific orbit and clock products with `solve-session`. Model transmit time, Earth rotation and clock derivatives. Keep optional survey scoring separate from estimation.
+- Check broadcast interpolation by withholding individual states with `check-orbit`. Document the results for the workbook and two independent IQ traces.
+- Verify the native CLI against an independent synthetic inertial model, including missing data, a cycle slip and invalid inputs, in CI.
+
 ## [0.1.44] — 2026-12-18
 
 ### Added

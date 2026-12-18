@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.44" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.45" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -25,6 +25,7 @@ an absolute receiver position against an independent surveyed location.
 | Input | What is checked | What remains untested |
 |---|---|---|
 | Synthetic constellation | Static weighted float estimator and error relative to generated truth | Atmospheric, propagation-time, hardware and orbit errors in the field |
+| Calibrated multi-track input | Independent synthetic light-time model, clock correction and survey isolation | Field accuracy with external orbit and beam clock products |
 | 31 archived Code 5 frames | Header, directory and state replay | RF acquisition, independent receiver truth |
 | External UT and legacy IQ | Anchored decoding and single-track replication | Simultaneous multi-satellite ranging |
 | Rotated 11.9 GHz broadcast track | Numerical stress test using 32 virtual tracks | Earth visibility and real simultaneous geometry |
@@ -65,6 +66,26 @@ met that threshold. Both runs assume known satellite states and clocks.
 The example generates simulated inputs. The `fit-batch` CLI accepts corrected
 observations without truth coordinates or simulated error labels.
 The original CLI estimator remains available without `--wnbls`.
+
+## Calibrated multi-satellite sessions
+
+The native CLI joins common-clock measurements to external satellite and
+signal-specific orbit/clock products. It iterates geometric light time and
+Earth rotation, fits a static site and optionally scores against a separate
+survey. See [input format, assumptions and replay results](docs/session.md).
+The example below generates synthetic data with an independent Python model.
+
+```sh
+cargo build --release --locked
+python scripts/check-session.py
+cargo run --release --locked -- solve-session target/session-demo/observations.json target/session-demo/products.json --survey target/session-demo/survey.json
+cargo run --release --locked -- check-orbit
+```
+
+`check-orbit --trace target/legacy.json` also accepts the IQ traces described
+below. Its leave-one-out error measures broadcast interpolation consistency.
+Neither the broadcast timestamps nor the wrapped phases provide calibrated
+absolute ranges for `solve-session`.
 
 ## Product web app
 
@@ -379,7 +400,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.44**.
+Current version: **0.1.45**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

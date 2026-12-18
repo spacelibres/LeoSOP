@@ -16,6 +16,7 @@ use rand::{Rng, SeedableRng};
 use rand_distr::{Distribution, Normal};
 
 mod estimator;
+pub use estimator::session;
 pub use estimator::{
     cold_start_position, solve_single_receiver, ClockProcess, CorrectedBatch, StaticFit,
 };

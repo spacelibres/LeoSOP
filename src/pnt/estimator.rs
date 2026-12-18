@@ -1,5 +1,6 @@
 //! Static float estimator. Only the scoring wrapper has access to simulated truth.
 use super::*;
+pub mod session;
 mod wnbls;
 use crate::core::coordinates::ecef_to_geodetic;
 use anyhow::Context;

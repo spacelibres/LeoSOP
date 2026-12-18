@@ -28,3 +28,6 @@ jobs:
           cargo build --release --locked
           python3 scripts/calibrate.py --trials 40
           python3 scripts/calibrate.py --precision --trials 10
+
+      - name: Cross-check transmit-time corrections and session integrity
+        run: python3 scripts/check-session.py

@@ -76,7 +76,7 @@ pub struct RealFrame {
 }
 
 /// Parsed first 0x00 state message.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Code5Message {
     pub message_type: u8,
     pub tail_zero_bits: u8,

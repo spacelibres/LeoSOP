@@ -47,6 +47,20 @@ enum Commands {
     FitBatch { input: PathBuf },
     /// Extract a per-frame acquisition trace. Never infers an absolute range from CFO.
     CaptureIq(crate::receiver::capture::Capture),
+    /// Jointly fit calibrated common-clock channels and a timed orbit/clock product.
+    SolveSession {
+        observations: PathBuf,
+        products: PathBuf,
+        /// Optional independent surveyed antenna coordinates, used only after fitting.
+        #[arg(long)]
+        survey: Option<PathBuf>,
+    },
+    /// Leave one broadcast state out, then interpolate it from its neighbours.
+    CheckOrbit {
+        /// JSON trace from capture-iq. Omit to replay the bundled Code 5 workbook.
+        #[arg(long)]
+        trace: Option<PathBuf>,
+    },
     /// Show system constants and configuration.
     Info,
     /// Download the latest active-satellite TLE set from CelesTrak.
@@ -248,6 +262,32 @@ pub fn run() -> Result<()> {
         }
         Commands::CaptureIq(input) => {
             println!("{}", serde_json::to_string(&input.run()?)?);
+            Ok(())
+        }
+        Commands::SolveSession {
+            observations,
+            products,
+            survey,
+        } => {
+            use crate::pnt::session::{Products, Session};
+            let session: Session = serde_json::from_reader(std::io::BufReader::new(
+                std::fs::File::open(observations)?,
+            ))?;
+            let products: Products =
+                serde_json::from_reader(std::io::BufReader::new(std::fs::File::open(products)?))?;
+            let mut report = session.solve(&products)?;
+            if let Some(path) = survey {
+                report.score(serde_json::from_reader(std::fs::File::open(path)?)?)?;
+            }
+            println!("{}", serde_json::to_string(&report)?);
+            Ok(())
+        }
+        Commands::CheckOrbit { trace } => {
+            let bytes = trace.map(std::fs::read).transpose()?;
+            println!(
+                "{}",
+                serde_json::to_string(&crate::pnt::session::check_orbit(bytes.as_deref())?)?
+            );
             Ok(())
         }
         Commands::Info => cmd_info(),
