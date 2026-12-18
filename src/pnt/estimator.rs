@@ -36,6 +36,8 @@ pub(super) fn validate_broadcast(
     Ok(())
 }
 
+// Persistent biased tracks can take many more IRLS steps than isolated spikes.
+const MAX_ITERATIONS: usize = 120;
 const STEP_TOLERANCE: f64 = 1e-7;
 
 struct Sample<'a> {
@@ -255,7 +257,7 @@ impl<'a> Batch<'a> {
 
     fn estimate(&self, offset: Vector3<f64>, sigma: [f64; 4], robust: bool) -> Result<Estimate> {
         let mut x = self.initial(offset)?;
-        for iterations in 1..=40 {
+        for iterations in 1..=MAX_ITERATIONS {
             let fit = self.linearize(&x, sigma, robust)?;
             let (step, cov) = fit.solve()?;
             // Report the current linearization, never an inverse carried over
@@ -276,7 +278,7 @@ impl<'a> Batch<'a> {
             }
             x += step;
         }
-        anyhow::bail!("joint fit did not converge in 40 iterations")
+        anyhow::bail!("joint fit did not converge in {MAX_ITERATIONS} iterations")
     }
 }
 

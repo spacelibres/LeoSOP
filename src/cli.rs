@@ -29,7 +29,7 @@ use crate::pnt::{run_single_receiver_pipeline, SingleReceiverOptions};
 use crate::receiver::legacy::{read_npy_complex64, track_legacy_adaptive, track_legacy_frames};
 use crate::receiver::pss::{acquire_pss_250, read_ci16};
 use crate::receiver::{receive_all_real_frames, receive_iq, receive_iq_autonomous};
-use crate::tdoa::correlator::simulate_tdoa;
+use crate::tdoa::correlator::simulate_tdoa_with_rng;
 use crate::tdoa::solver::solve_position_tdoa;
 
 #[derive(Parser)]
@@ -41,6 +41,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Run reproducible simulated trials and write a JSON report to stdout.
+    Experiment(crate::pnt::experiment::Experiment),
     /// Show system constants and configuration.
     Info,
     /// Download the latest active-satellite TLE set from CelesTrak.
@@ -229,6 +231,11 @@ enum Commands {
 pub fn run() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
+        Commands::Experiment(config) => {
+            let report = crate::pnt::experiment::run(config)?;
+            println!("{}", serde_json::to_string(&report)?);
+            Ok(())
+        }
         Commands::Info => cmd_info(),
         Commands::FetchTle { output_dir } => cmd_fetch_tle(output_dir),
         Commands::Visible {
@@ -478,7 +485,7 @@ fn cmd_sim_tdoa(
 
     let tdoa: Vec<f64> = sats
         .iter()
-        .map(|s| simulate_tdoa(&rover, &reference, s, noise_ns * 1e-9, 1e-9))
+        .map(|s| simulate_tdoa_with_rng(&rover, &reference, s, noise_ns * 1e-9, 1e-9, &mut rng))
         .collect();
 
     let sol = solve_position_tdoa(&sats, &reference, &tdoa, Some(&reference), None)?;

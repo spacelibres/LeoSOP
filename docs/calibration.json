@@ -1,0 +1,314 @@
+[
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "nominal",
+      "wls": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.010708007131057745,
+      "rmse_h_m": 0.006380785682183602,
+      "median_h_m": 0.004965287464829254,
+      "p95_h_m": 0.011297923106292056,
+      "mean_nees": 2.0608521864969656,
+      "covered": 468,
+      "coverage": 0.936,
+      "wilson95": [
+        0.911047591162316,
+        0.9543039839552107
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "nominal",
+      "wls": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.01069868269611155,
+      "rmse_h_m": 0.00637886265975579,
+      "median_h_m": 0.004889851853435195,
+      "p95_h_m": 0.0116489324459058,
+      "mean_nees": 2.0719457508476657,
+      "covered": 468,
+      "coverage": 0.936,
+      "wilson95": [
+        0.911047591162316,
+        0.9543039839552107
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "spike",
+      "wls": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.010820008582182355,
+      "rmse_h_m": 0.006417913983027863,
+      "median_h_m": 0.004951556235027252,
+      "p95_h_m": 0.011043109653702365,
+      "mean_nees": 2.0844520923593794,
+      "covered": 467,
+      "coverage": 0.934,
+      "wilson95": [
+        0.9087605988391466,
+        0.9526214736402262
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "spike",
+      "wls": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 6.272141596224231,
+      "rmse_h_m": 4.131221224273162,
+      "median_h_m": 3.531823064145848,
+      "p95_h_m": 6.613695849736026,
+      "mean_nees": 894897.6211180821,
+      "covered": 0,
+      "coverage": 0.0,
+      "wilson95": [
+        0.0,
+        0.007624340461552241
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "noise",
+      "wls": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.03382117525398118,
+      "rmse_h_m": 0.02002694912612745,
+      "median_h_m": 0.01565107803275819,
+      "p95_h_m": 0.03625727622811653,
+      "mean_nees": 12.520907763138117,
+      "covered": 200,
+      "coverage": 0.4,
+      "wilson95": [
+        0.35797899079473766,
+        0.44354587729757294
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "noise",
+      "wls": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.0320960473279935,
+      "rmse_h_m": 0.019136587619330597,
+      "median_h_m": 0.014669555816970822,
+      "p95_h_m": 0.03494690859218189,
+      "mean_nees": 18.64751100537972,
+      "covered": 152,
+      "coverage": 0.304,
+      "wilson95": [
+        0.2653020630572647,
+        0.34568667840366385
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "bias",
+      "wls": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.3479070675428047,
+      "rmse_h_m": 0.2356484793037611,
+      "median_h_m": 0.18258283521797852,
+      "p95_h_m": 0.41585587983486755,
+      "mean_nees": 2292.9599254003706,
+      "covered": 0,
+      "coverage": 0.0,
+      "wilson95": [
+        0.0,
+        0.007624340461552241
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.41",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "bias",
+      "wls": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.36715289237868454,
+      "rmse_h_m": 0.23724982608248787,
+      "median_h_m": 0.18427887875198468,
+      "p95_h_m": 0.4094564018592141,
+      "mean_nees": 2860.764490827664,
+      "covered": 1,
+      "coverage": 0.002,
+      "wilson95": [
+        0.00035313639455927494,
+        0.011240706705146758
+      ]
+    },
+    "failures": []
+  }
+]

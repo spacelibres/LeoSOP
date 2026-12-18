@@ -6,7 +6,7 @@ use rand::{Rng, SeedableRng};
 
 use crate::core::coordinates::{ecef_to_enu, geodetic_to_ecef};
 use crate::core::{EARTH_RADIUS_M, LEO_ALTITUDE_M};
-use crate::tdoa::correlator::simulate_tdoa;
+use crate::tdoa::correlator::simulate_tdoa_with_rng;
 use crate::tdoa::solver::solve_position_tdoa;
 
 /// Results from a Monte Carlo sweep.
@@ -58,6 +58,7 @@ fn run_trials(
     tdoa_noise_s: f64,
     rover_lat: f64,
     rover_lon: f64,
+    rng: &mut StdRng,
 ) -> TrialStats {
     let mut stats = TrialStats {
         errors_3d: Vec::new(),
@@ -69,7 +70,7 @@ fn run_trials(
     for _ in 0..n_trials {
         let tdoa_s: Vec<f64> = sat_positions
             .iter()
-            .map(|sat| simulate_tdoa(rover_ecef, ref_ecef, sat, tdoa_noise_s, 1e-10))
+            .map(|sat| simulate_tdoa_with_rng(rover_ecef, ref_ecef, sat, tdoa_noise_s, 1e-10, rng))
             .collect();
 
         if let Ok(sol) = solve_position_tdoa(sat_positions, ref_ecef, &tdoa_s, Some(ref_ecef), None)
@@ -110,7 +111,7 @@ fn percentile95(v: &[f64]) -> f64 {
     }
     let mut sorted = v.to_vec();
     sorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let idx = ((sorted.len() - 1) as f64 * 0.95).round() as usize;
+    let idx = (95 * sorted.len()).div_ceil(100) - 1;
     sorted[idx.min(sorted.len() - 1)]
 }
 
@@ -159,6 +160,7 @@ pub fn sweep_snr(
         .collect();
 
     let mut rng = StdRng::seed_from_u64(seed);
+    let mut noise_rng = StdRng::seed_from_u64(seed ^ 0xCC08_FE53_98BA_2026);
     let sat_positions = generate_satellite_geometry(n_sats, rover_lat, rover_lon, &mut rng);
     let mut results = empty_result("SNR [dB]", snr_values.clone(), n_trials);
     let bw = 56e6;
@@ -175,6 +177,7 @@ pub fn sweep_snr(
             tdoa_noise_s,
             rover_lat,
             rover_lon,
+            &mut noise_rng,
         );
         store(&mut results, i, &stats, n_trials);
     }
@@ -197,6 +200,7 @@ pub fn sweep_n_satellites(
     let values: Vec<f64> = (n_sat_range.0..=n_sat_range.1).map(|v| v as f64).collect();
     let mut results = empty_result("Number of satellites", values.clone(), n_trials);
     let mut rng = StdRng::seed_from_u64(seed);
+    let mut noise_rng = StdRng::seed_from_u64(seed ^ 0xCC08_FE53_98BA_2026);
 
     for (i, n) in values.iter().enumerate() {
         let sat_positions =
@@ -209,6 +213,7 @@ pub fn sweep_n_satellites(
             noise_ns * 1e-9,
             rover_lat,
             rover_lon,
+            &mut noise_rng,
         );
         store(&mut results, i, &stats, n_trials);
     }
@@ -239,6 +244,7 @@ pub fn sweep_baseline(
     let mut results = empty_result("Baseline [km]", values.clone(), n_trials);
 
     let mut rng = StdRng::seed_from_u64(seed);
+    let mut noise_rng = StdRng::seed_from_u64(seed ^ 0xCC08_FE53_98BA_2026);
     let sat_positions = generate_satellite_geometry(n_sats, rover_lat, rover_lon, &mut rng);
 
     for (i, bl_km) in values.iter().enumerate() {
@@ -251,6 +257,7 @@ pub fn sweep_baseline(
             noise_ns * 1e-9,
             rover_lat,
             rover_lon,
+            &mut noise_rng,
         );
         store(&mut results, i, &stats, n_trials);
     }

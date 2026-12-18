@@ -18,7 +18,12 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Test (native)
-        run: cargo test
+        run: cargo test --locked
 
       - name: Check (wasm)
-        run: cargo check --target wasm32-unknown-unknown --no-default-features --features wasm
+        run: cargo check --locked --target wasm32-unknown-unknown --no-default-features --features wasm
+
+      - name: Cross-check synthetic uncertainty and failure accounting
+        run: |
+          cargo build --release --locked
+          python3 scripts/calibrate.py --trials 40

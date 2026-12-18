@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.40" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.41" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -34,7 +34,7 @@ The single-station solver uses pseudorange, float carrier phase, Doppler
 and its time derivative. It estimates per-epoch clock offsets, starting
 drift and drift rate, position and one float offset per continuous arc.
 No reference station or TLE enters the solve. Truth enters scoring only.
-See [the measurement model](docs/system-explained.md).
+See [the measurement model](docs/system-explained.md) and [scientific audit](docs/scientific-audit.md).
 
 For seed 42, 8 satellites and 80 epochs the **single synthetic realization**
 has 12.9 mm 3D error and 1.5 mm horizontal error. A per-run horizontal DRMS
@@ -237,6 +237,10 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cargo test
 cargo run -- info
 cargo run -- sim-single --n-sats 8 --n-epochs 80
+# Matched trials for both estimators. Add --wls for ordinary weighting.
+cargo run --release --locked -- experiment --scenario nominal --trials 500 --seed 10000
+# Run all eight comparisons and recompute statistics with Python 3.10+
+python scripts/calibrate.py
 # legacy reference-station comparisons
 cargo run -- sim-tdoa --lat 59.92 --lon 10.79 --ref-lat 59.66 --ref-lon 10.77 --n-sats 12
 cargo run -- sim-e2e --n-sats 8 --snr-db 15
@@ -278,6 +282,7 @@ Prerequisites for WASM: `rustup target add wasm32-unknown-unknown` and `wasm-pac
 | `ionex_summary`, `ionex_tec_at` | IONEX TEC map parsing/interpolation |
 | `tomography_simulate(...)` | 3D wet-refractivity tomography |
 | `constellation_frames(...)` | ECEF frames for the 3D globe |
+| `experiment(config)` | Reproducible synthetic calibration, JSON-compatible report |
 | `localize_single_demo(...)` | **product API**: single-receiver coordinates + epochs → position, accuracy, fix status |
 | `localize_demo(...)` | legacy reference-station product API |
 
@@ -313,7 +318,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.40**.
+Current version: **0.1.41**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:

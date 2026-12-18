@@ -18,6 +18,7 @@ use rand_distr::{Distribution, Normal};
 mod estimator;
 pub use estimator::{cold_start_position, solve_single_receiver};
 pub mod data_audit;
+pub mod experiment;
 pub mod phase_counter;
 pub mod pilot;
 

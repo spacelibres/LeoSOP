@@ -1186,3 +1186,13 @@ pub fn localize_single_demo(
         suggestions: r.suggestions,
     })
 }
+
+/// Same validated input, simulation and summary as the CLI experiment.
+#[wasm_bindgen]
+pub fn experiment(input: JsValue) -> Result<JsValue, JsValue> {
+    let config =
+        serde_wasm_bindgen::from_value(input).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    let report =
+        crate::pnt::experiment::run(config).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    to_js(&report)
+}

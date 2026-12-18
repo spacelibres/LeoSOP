@@ -1,0 +1,258 @@
+//! Reproducible static receiver experiments shared by native and browser clients.
+use super::*;
+use crate::core::coordinates::{ecef_to_geodetic, elevation_azimuth};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+#[cfg_attr(feature = "native", derive(clap::ValueEnum))]
+pub enum Scenario {
+    Nominal,
+    /// One +1000 m pseudorange error in the first sample.
+    Spike,
+    /// One unmodelled, time-constant N(0, 0.25² m²) path bias per satellite.
+    Bias,
+    /// All four channels have three times the assumed standard deviation.
+    Noise,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+#[cfg_attr(feature = "native", derive(clap::Args))]
+pub struct Experiment {
+    #[cfg_attr(feature = "native", arg(long, default_value_t = 8))]
+    pub n_sats: usize,
+    #[cfg_attr(feature = "native", arg(long, default_value_t = 80))]
+    pub n_epochs: usize,
+    #[cfg_attr(feature = "native", arg(long, default_value_t = 42))]
+    pub seed: u32,
+    #[cfg_attr(feature = "native", arg(long, default_value_t = 100))]
+    pub trials: usize,
+    #[cfg_attr(
+        feature = "native",
+        arg(long, default_value_t = 59.92, allow_hyphen_values = true)
+    )]
+    pub lat: f64,
+    #[cfg_attr(
+        feature = "native",
+        arg(long, default_value_t = 10.79, allow_hyphen_values = true)
+    )]
+    pub lon: f64,
+    #[cfg_attr(
+        feature = "native",
+        arg(long, default_value_t = 50., allow_hyphen_values = true)
+    )]
+    pub alt: f64,
+    #[cfg_attr(feature = "native", arg(long, default_value = "nominal", value_enum))]
+    pub scenario: Scenario,
+    /// Disable Huber weights for a matched WLS comparison.
+    #[cfg_attr(feature = "native", arg(long))]
+    pub wls: bool,
+}
+
+#[derive(Serialize)]
+pub struct Sample {
+    pub seed: u32,
+    pub error_enu_m: [f64; 3],
+    pub error_h_m: f64,
+    pub error_3d_m: f64,
+    pub horizontal_nees: f64,
+    pub covered: bool,
+    pub ellipse: HorizontalEllipse,
+    pub sigma_v_m: f64,
+    pub lat_deg: f64,
+    pub lon_deg: f64,
+    pub alt_m: f64,
+    pub clock_bias_ns: f64,
+    pub max_ambiguity_fraction: f64,
+    pub diagnostics: FitDiagnostics,
+    /// First-epoch simulated sky positions, [elevation, azimuth] in degrees.
+    pub sky_deg: Vec<[f64; 2]>,
+}
+
+#[derive(Serialize)]
+pub struct Failure {
+    seed: u32,
+    reason: String,
+}
+
+#[derive(Serialize)]
+pub struct Statistics {
+    pub rmse_3d_m: f64,
+    pub rmse_h_m: f64,
+    pub median_h_m: f64,
+    pub p95_h_m: f64,
+    pub mean_nees: f64,
+    pub covered: usize,
+    pub coverage: f64,
+    pub wilson95: [f64; 2],
+}
+
+#[derive(Serialize)]
+pub struct Report {
+    pub version: &'static str,
+    pub source: &'static str,
+    pub config: Experiment,
+    pub epoch_interval_s: f64,
+    pub initial_offset_m: f64,
+    pub assumed_sigma: [f64; 4],
+    pub threshold: f64,
+    pub solved: usize,
+    pub statistics: Option<Statistics>,
+    pub failures: Vec<Failure>,
+    pub samples: Vec<Sample>,
+}
+
+fn trial(opts: &SingleReceiverOptions, scenario: Scenario) -> Result<Sample> {
+    let scene = generate_scene(opts)?;
+    let mut generator = opts.clone();
+    if matches!(scenario, Scenario::Noise) {
+        generator.sigma_pseudorange_m *= 3.;
+        generator.sigma_carrier_m *= 3.;
+        generator.sigma_doppler_m_s *= 3.;
+        generator.sigma_doppler_rate_m_s2 *= 3.;
+    }
+    let mut data = generate_observations(&scene, &generator)?;
+    match scenario {
+        Scenario::Spike => data.observations[0].pseudorange_m += 1000.,
+        Scenario::Bias => {
+            let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xA17B_1993_B1A5_F00D);
+            let biases: Vec<_> = (0..opts.n_satellites)
+                .map(|_| rng.sample::<f64, _>(rand_distr::StandardNormal) * 0.25)
+                .collect();
+            for o in &mut data.observations {
+                o.pseudorange_m += biases[o.satellite];
+                o.carrier_phase_m += biases[o.satellite];
+            }
+        }
+        _ => {}
+    }
+    let r = solve_single_receiver(&scene, &data, opts)?;
+    let p = r.position_ecef;
+    let (lat_deg, lon_deg, alt_m) = ecef_to_geodetic(p.x, p.y, p.z);
+    let sky_deg = scene
+        .satellites
+        .iter()
+        .map(|sat| {
+            let (el, az) = elevation_azimuth(
+                &scene.receiver_truth_ecef,
+                &sat[0].position_ecef,
+                opts.rover_lat,
+                opts.rover_lon,
+            );
+            [el, az]
+        })
+        .collect();
+    Ok(Sample {
+        seed: opts.seed as u32,
+        error_enu_m: r.error_enu_m.into(),
+        error_h_m: r.error_h_m,
+        error_3d_m: r.error_3d_m,
+        horizontal_nees: r.horizontal_nees,
+        covered: r.horizontal_nees <= CHI2_95_2D,
+        ellipse: r.horizontal,
+        sigma_v_m: r.sigma_v_m,
+        lat_deg,
+        lon_deg,
+        alt_m,
+        clock_bias_ns: r.clock_bias_s * 1e9,
+        max_ambiguity_fraction: r.max_ambiguity_fraction,
+        diagnostics: r.diagnostics,
+        sky_deg,
+    })
+}
+
+fn wilson(k: usize, n: usize) -> [f64; 2] {
+    let z = 1.959963984540054;
+    let n = n as f64;
+    let p = k as f64 / n;
+    let center = p + z * z / (2. * n);
+    let half = z * ((p * (1. - p) + z * z / (4. * n)) / n).sqrt();
+    let d = 1. + z * z / n;
+    [
+        ((center - half) / d).max(0.).min(p),
+        ((center + half) / d).min(1.).max(p),
+    ]
+}
+
+fn statistics(samples: &[Sample]) -> Option<Statistics> {
+    if samples.is_empty() {
+        return None;
+    }
+    let n = samples.len() as f64;
+    let mut h: Vec<_> = samples.iter().map(|r| r.error_h_m).collect();
+    h.sort_by(f64::total_cmp);
+    let covered = samples.iter().filter(|r| r.covered).count();
+    Some(Statistics {
+        rmse_3d_m: (samples.iter().map(|r| r.error_3d_m.powi(2)).sum::<f64>() / n).sqrt(),
+        rmse_h_m: (h.iter().map(|v| v * v).sum::<f64>() / n).sqrt(),
+        median_h_m: (h[h.len() / 2] + h[(h.len() - 1) / 2]) / 2.,
+        p95_h_m: h[(95 * h.len()).div_ceil(100) - 1],
+        mean_nees: samples.iter().map(|r| r.horizontal_nees).sum::<f64>() / n,
+        covered,
+        coverage: covered as f64 / n,
+        wilson95: wilson(covered, h.len()),
+    })
+}
+
+pub fn run(config: Experiment) -> Result<Report> {
+    ensure!(
+        (1..=10000).contains(&config.trials),
+        "trials must be in 1..=10000"
+    );
+    ensure!(
+        config.seed.checked_add(config.trials as u32 - 1).is_some(),
+        "seed range overflows u32"
+    );
+    let mut opts = SingleReceiverOptions {
+        n_satellites: config.n_sats,
+        n_epochs: config.n_epochs,
+        rover_lat: config.lat,
+        rover_lon: config.lon,
+        rover_alt: config.alt,
+        robust: !config.wls,
+        ..Default::default()
+    };
+    opts.validate()?;
+    let mut samples = Vec::new();
+    let mut failures = Vec::new();
+    for i in 0..config.trials as u32 {
+        let seed = config.seed + i;
+        opts.seed = u64::from(seed);
+        match trial(&opts, config.scenario) {
+            Ok(sample) => samples.push(sample),
+            Err(e) => failures.push(Failure {
+                seed,
+                reason: e.to_string(),
+            }),
+        }
+    }
+    Ok(Report {
+        version: env!("CARGO_PKG_VERSION"),
+        source: "synthetic",
+        config,
+        epoch_interval_s: opts.epoch_interval_s,
+        initial_offset_m: opts.initial_position_error_m,
+        assumed_sigma: opts.sigmas(),
+        threshold: CHI2_95_2D,
+        solved: samples.len(),
+        statistics: statistics(&samples),
+        failures,
+        samples,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn no_solutions_has_no_statistics() {
+        assert!(statistics(&[]).is_none());
+    }
+    #[test]
+    fn wilson_handles_extremes() {
+        assert_eq!(wilson(0, 10)[0], 0.);
+        assert_eq!(wilson(10, 10)[1], 1.);
+        assert!((wilson(0, 10)[1] - 0.2775328).abs() < 1e-6);
+    }
+}

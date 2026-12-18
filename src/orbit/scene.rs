@@ -172,6 +172,7 @@ fn build_scene(tle_path: &Path, count: usize, samples: usize, full: bool) -> Res
             hpop_points.push(hpop_point);
         }
 
+        #[cfg_attr(not(feature = "native"), allow(unused_mut))]
         let mut satellite = SceneSatellite {
             name: name.clone(),
             norad,

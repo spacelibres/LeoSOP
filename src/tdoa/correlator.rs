@@ -431,12 +431,29 @@ pub fn simulate_tdoa(
     clock_noise_s: f64,
     measurement_noise_s: f64,
 ) -> f64 {
+    simulate_tdoa_with_rng(
+        station_a_ecef,
+        station_b_ecef,
+        satellite_ecef,
+        clock_noise_s,
+        measurement_noise_s,
+        &mut rand::thread_rng(),
+    )
+}
+
+pub(crate) fn simulate_tdoa_with_rng(
+    station_a_ecef: &nalgebra::Vector3<f64>,
+    station_b_ecef: &nalgebra::Vector3<f64>,
+    satellite_ecef: &nalgebra::Vector3<f64>,
+    clock_noise_s: f64,
+    measurement_noise_s: f64,
+    rng: &mut impl Rng,
+) -> f64 {
     let range_a = (satellite_ecef - station_a_ecef).norm();
     let range_b = (satellite_ecef - station_b_ecef).norm();
     let true_tdoa = (range_a - range_b) / C;
 
     let sigma = (clock_noise_s * clock_noise_s + measurement_noise_s * measurement_noise_s).sqrt();
-    let mut rng = rand::thread_rng();
     let noise: f64 = rng.sample::<f64, _>(StandardNormal) * sigma;
     true_tdoa + noise
 }

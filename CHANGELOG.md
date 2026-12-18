@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.41] — 2026-12-18
+
+### Added
+
+- Reproducible single-station Monte Carlo experiments, paired failure scenarios and WLS / Huber comparisons. Both CLI and WASM return individual trials, failures, residuals, empirical horizontal P95 and ellipse coverage with a Wilson interval.
+- Independent Python recomputation of the experiment statistics and a scientific audit with a fixed 500-seed comparison.
+
+### Fixed
+
+- Seed TDOA sweep noise as well as geometry. Allow up to 120 IRLS steps for persistent biases without relaxing the stopping tolerance.
+
 ## [0.1.40] — 2026-12-18
 
 ### Fixed
