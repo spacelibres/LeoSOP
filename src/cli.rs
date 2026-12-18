@@ -18,9 +18,9 @@ use crate::core::coordinates::{ecef_to_geodetic, geodetic_to_ecef};
 use crate::core::{C, EARTH_RADIUS_M, KU_BAND_CENTER_HZ, LEO_ALTITUDE_M};
 use crate::kalman::run_ekf_simulation;
 use crate::monte_carlo::{sweep_baseline, sweep_n_satellites, sweep_snr};
+use crate::orbit::display_catalog::write_display_catalog;
 use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites, predict_passes};
-use crate::orbit::display_catalog::write_display_catalog;
 use crate::orbit::scene::generate_scene_full;
 use crate::orbit::tle::{extract_norad_id, fetch_tle_celestrak, get_latest_tle, parse_tle_file};
 use crate::pipeline::{run_e2e_pipeline, PipelineOptions};
@@ -622,9 +622,12 @@ fn cmd_sim_e2e(n_sats: usize, snr_db: f64, seed: u64) -> Result<()> {
         "  Satellites: {}/{} used",
         res.n_satellites_used, res.n_satellites
     );
-    println!("  Accuracy:   ±{:.2} m horizontal (95%)", res.accuracy_95_m);
     println!(
-        "              {:.2} m horizontal 1σ / {:.2} m vertical 1σ",
+        "  Legacy 3 × horizontal DRMS: {:.2} m (heuristic)",
+        res.accuracy_95_m
+    );
+    println!(
+        "              {:.2} m horizontal DRMS / {:.2} m vertical 1σ",
         res.accuracy_h_m, res.accuracy_v_m
     );
     println!("  Variance factor: {:.2}", res.variance_factor);
@@ -650,13 +653,13 @@ fn cmd_sim_single(n_sats: usize, n_epochs: usize, seed: u64) -> Result<()> {
         res.position_ecef.y,
         res.position_ecef.z,
     );
-    println!("Single-Receiver Autonomous PNT (no reference station)");
-    println!("  Solved:      {lat:.9}°N {lon:.9}°E {alt:.3}m");
+    println!("Synthetic single-receiver fit (float, no field accuracy claim)");
+    println!("  Solved:      lat {lat:.9}° lon {lon:.9}° h {alt:.3}m");
     println!("  3D error:    {:.4} m", res.error_3d_m);
     println!("  Horizontal:  {:.4} m", res.error_h_m);
     println!("  Vertical:    {:.4} m", res.error_v_m);
     println!(
-        "  Sigma H/V:   {:.4} / {:.4} m",
+        "  DRMS / σU:   {:.4} / {:.4} m",
         res.sigma_h_m, res.sigma_v_m
     );
     println!("  Clock bias:  {:.1} ns", res.clock_bias_s * 1e9);
@@ -670,7 +673,16 @@ fn cmd_sim_single(n_sats: usize, n_epochs: usize, seed: u64) -> Result<()> {
         "  Satellites:  {} / epochs {}",
         res.n_satellites, res.n_epochs
     );
-    println!("  Quality:     {}", res.quality);
+    println!(
+        "  Formal 95% ellipse: a={:.6} b={:.6} m, {:.2} deg from E toward N",
+        res.horizontal.major95_m, res.horizontal.minor95_m, res.horizontal.angle_deg
+    );
+    println!(
+        "  Horizontal NEES: {:.4} (nominal threshold {:.4})",
+        res.horizontal_nees,
+        crate::pnt::CHI2_95_2D
+    );
+    println!("  Fit: {:?}", res.diagnostics);
     println!("  Converged:   {}", res.converged);
     for note in &res.suggestions {
         println!("    - {note}");
@@ -824,12 +836,37 @@ fn cmd_track_legacy(
 }
 
 fn cmd_data_audit() -> Result<()> {
-    for capture in audit_captures() {
+    println!("Capture inventory (reported metadata, no runtime IQ probe)");
+    let file = crate::code5::load_real_frames()?;
+    let replay = receive_all_real_frames()?;
+    let ids = file
+        .frames
+        .iter()
+        .map(|f| f.sat_id)
+        .collect::<std::collections::BTreeSet<_>>();
+    let captures = audit_captures();
+    let capture = captures
+        .iter()
+        .find(|c| c.name.contains("workbook"))
+        .ok_or_else(|| anyhow::anyhow!("missing workbook metadata"))?;
+    anyhow::ensure!(
+        replay.len() == capture.frames && ids.len() == capture.satellites,
+        "workbook disagrees with inventory"
+    );
+    println!(
+        "Decoded workbook replay: {} frames, {} distinct IDs, source SHA256 {}",
+        replay.len(),
+        ids.len(),
+        file.source_sha256
+    );
+    for capture in captures {
         println!(
-            "{} | frames={} sats={} same_timebase={} receiver_truth={} raw_iq={} ready={}",
+            "{} | frames={} sats={} simultaneous={} timing_verified={} same_timebase={} receiver_truth={} raw_iq={} ready={}",
             capture.name,
             capture.frames,
             capture.satellites,
+            capture.simultaneous_satellites,
+            capture.timing_metadata,
             capture.same_timebase,
             capture.receiver_truth,
             capture.raw_iq,
@@ -841,7 +878,11 @@ fn cmd_data_audit() -> Result<()> {
     Ok(())
 }
 
-fn cmd_starlink_display(tle: &std::path::Path, samples: usize, out: &std::path::Path) -> Result<()> {
+fn cmd_starlink_display(
+    tle: &std::path::Path,
+    samples: usize,
+    out: &std::path::Path,
+) -> Result<()> {
     let stats = write_display_catalog(tle, out, samples)?;
     println!(
         "wrote {} satellites ({} skipped) to {}",

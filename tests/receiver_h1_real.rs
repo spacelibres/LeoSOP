@@ -1,14 +1,11 @@
 use leosop::receiver::frontend::{decode_h1, decode_pdu};
 use leosop::receiver::pss::read_ci16;
-use std::path::Path;
+mod common;
 
 #[test]
-#[ignore]
+#[ignore = "requires external recording under LEOSOP_IQ_ROOT"]
 fn real_ut_capture_h1_h2_decodes() {
-    let path = Path::new(r"D:\StarlinkBeacon\data\raw\ut_250msps\Starlink_Downlink_IQ_250MSps.bin");
-    if !path.exists() {
-        return;
-    }
+    let path = &common::recording("ut_250msps/Starlink_Downlink_IQ_250MSps.bin");
     let iq = read_ci16(path, 500_000).unwrap();
     let h1 = decode_h1(
         &iq,

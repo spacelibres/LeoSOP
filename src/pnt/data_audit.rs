@@ -1,8 +1,7 @@
 //! Capture readiness audit for absolute PNT.
 //!
-//! The audit only records what is actually present in the repository or was
-//! measured in this session. It never imputes a receiver truth or a missing
-//! satellite.
+//! Inventory metadata only. Unknown or unverified requirements fail closed.
+//! Raw IQ denotes a known external file, not a vendored recording.
 
 use serde::Serialize;
 
@@ -11,7 +10,10 @@ pub struct CaptureAudit {
     pub name: String,
     pub frames: usize,
     pub satellites: usize,
+    /// Maximum independently identified tracks inside one receiver epoch.
+    pub simultaneous_satellites: usize,
     pub same_timebase: bool,
+    pub timing_metadata: bool,
     pub receiver_truth: bool,
     pub raw_iq: bool,
     pub notes: String,
@@ -19,17 +21,24 @@ pub struct CaptureAudit {
 
 impl CaptureAudit {
     pub fn absolute_pnt_ready(&self) -> bool {
-        self.satellites >= 4 && self.same_timebase && self.receiver_truth
+        self.satellites >= self.simultaneous_satellites
+            && self.simultaneous_satellites >= 4
+            && self.same_timebase
+            && self.timing_metadata
+            && self.receiver_truth
+            && self.raw_iq
     }
 }
 
-/// Audited captures as of the current repository state.
+/// Static inventory of reported captures. No filesystem or live IQ probe.
 pub fn audit_captures() -> Vec<CaptureAudit> {
     vec![
         CaptureAudit {
             name: "legacy_wideband 480 MS/s".into(),
             frames: 17,
             satellites: 1,
+            simultaneous_satellites: 1,
+            timing_metadata: false,
             same_timebase: true,
             receiver_truth: false,
             raw_iq: true,
@@ -39,6 +48,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             name: "UT 250 MS/s".into(),
             frames: 10,
             satellites: 1,
+            simultaneous_satellites: 1,
+            timing_metadata: false,
             same_timebase: true,
             receiver_truth: false,
             raw_iq: true,
@@ -48,6 +59,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             name: "2025-02-23 Ku (workbook)".into(),
             frames: 31,
             satellites: 2,
+            simultaneous_satellites: 1,
+            timing_metadata: false,
             same_timebase: false,
             receiver_truth: false,
             raw_iq: false,
@@ -57,6 +70,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             name: "StarLoc obs_0 (3 receivers)".into(),
             frames: 17,
             satellites: 1,
+            simultaneous_satellites: 1,
+            timing_metadata: false,
             same_timebase: true,
             receiver_truth: false,
             raw_iq: false,

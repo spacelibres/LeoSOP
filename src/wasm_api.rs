@@ -1027,7 +1027,7 @@ struct LocalizeJs {
     error_3d_m: f64,
     error_h_m: f64,
     error_v_m: f64,
-    // Headline horizontal 95% radius, plus the underlying 1-sigma values.
+    // Legacy TDOA display heuristic, three times horizontal DRMS.
     accuracy_m: f64,
     accuracy_h_m: f64,
     accuracy_v_m: f64,
@@ -1104,6 +1104,10 @@ pub fn localize_demo(
 
 #[derive(Serialize)]
 struct SingleLocalizeJs {
+    horizontal: crate::pnt::HorizontalEllipse,
+    horizontal_nees: f64,
+    diagnostics: crate::pnt::FitDiagnostics,
+    error_enu_m: [f64; 3],
     lat_deg: f64,
     lon_deg: f64,
     alt_m: f64,
@@ -1166,7 +1170,12 @@ pub fn localize_single_demo(
         error_v_m: r.error_v_m,
         accuracy_h_m: r.sigma_h_m,
         accuracy_v_m: r.sigma_v_m,
-        accuracy_95_m: 3.0 * r.sigma_h_m,
+        // Compatibility scalar: radius of the circumscribed circle.
+        accuracy_95_m: r.horizontal.major95_m,
+        horizontal: r.horizontal,
+        horizontal_nees: r.horizontal_nees,
+        diagnostics: r.diagnostics,
+        error_enu_m: r.error_enu_m.into(),
         quality: r.quality,
         fix_status: r.fix_status,
         n_sats: r.n_satellites,

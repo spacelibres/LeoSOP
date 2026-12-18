@@ -11,7 +11,7 @@ use rand::rngs::StdRng;
 use rand::SeedableRng;
 use rand_distr::{Distribution, Normal};
 
-use crate::core::{C, KU_WAVELENGTH_M};
+use crate::core::C;
 use crate::pnt::{ObservationSet, SingleReceiverScene};
 
 #[derive(Debug, Clone)]
@@ -55,17 +55,26 @@ pub fn track_phase(
     observations: &ObservationSet,
     opts: &PhaseCounterOptions,
 ) -> Result<PhaseCounterResult> {
-    let lambda = KU_WAVELENGTH_M;
+    super::estimator::validate_complete(scene, observations)?;
+    let lambda = scene.wavelength_m;
     let n_epochs = scene.epoch_times_s.len();
     let n_sats = scene.satellites.len();
-    if n_epochs < 2 || opts.sample_interval_s <= 0.0 {
-        return Ok(PhaseCounterResult {
-            tracked_phase_m: vec![vec![0.0; n_epochs]; n_sats],
-            max_error_m: f64::NAN,
-            samples: 0,
-        });
-    }
+    anyhow::ensure!(
+        opts.sample_interval_s.is_finite()
+            && opts.sample_interval_s > 0.
+            && opts.phase_noise_m.is_finite()
+            && opts.phase_noise_m >= 0.,
+        "invalid phase counter sampling"
+    );
     let dt = scene.epoch_times_s[1] - scene.epoch_times_s[0];
+    anyhow::ensure!(
+        scene
+            .epoch_times_s
+            .windows(2)
+            .all(|w| (w[1] - w[0] - dt).abs() <= dt * 1e-8)
+            && dt / opts.sample_interval_s <= 1e7 / n_epochs as f64,
+        "phase counter needs a uniform bounded grid"
+    );
     let substeps = (dt / opts.sample_interval_s).round().max(1.0) as usize;
     let sample_dt = dt / substeps as f64;
     let total = (n_epochs - 1) * substeps + 1;
@@ -102,8 +111,9 @@ pub fn track_phase(
                 states[e0].position_ecef * (1.0 - frac) + states[e1].position_ecef * frac;
             let sat_clock = states[e0].clock_bias_s * (1.0 - frac) + states[e1].clock_bias_s * frac;
             let range = (position - scene.receiver_truth_ecef).norm();
-            let receiver_clock =
-                observations.receiver_clock_bias_s + observations.receiver_clock_drift_s_s * t_rel;
+            let receiver_clock = observations.receiver_clock_bias_s
+                + observations.receiver_clock_drift_s_s * t_rel
+                + 0.5 * observations.receiver_clock_drift_rate_s_s2 * t_rel * t_rel;
             let truth = range + C * (receiver_clock - sat_clock);
             let measured = wrap(truth + normal.sample(&mut rng) * opts.phase_noise_m, lambda);
 

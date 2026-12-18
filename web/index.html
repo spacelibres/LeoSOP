@@ -8,23 +8,23 @@
   <meta property="og:title" content="spacelibre · LeoSOP" />
   <meta property="og:description" content="spacelibre 旗下单站机会定位：观测模型、TLE 传播与形式协方差读数。" />
   <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.39" />
+  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.40" />
   <title>LeoSOP — spacelibre · 单站机会定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.39" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.39" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.39" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.40" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.40" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.40" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.39" />
-  <link rel="stylesheet" href="style.css?v=0.1.39" />
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.39" />
-  <link rel="stylesheet" href="instrument.css?v=0.1.39" />
-  <script src="theme.js?v=0.1.39" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.40" />
+  <link rel="stylesheet" href="style.css?v=0.1.40" />
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.40" />
+  <link rel="stylesheet" href="instrument.css?v=0.1.40" />
+  <script src="theme.js?v=0.1.40" defer></script>
 </head>
 <body class="instrument">
   <header class="topbar workspace-header">
     <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.39" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.39" alt="" width="48" height="48" />
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.40" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.40" alt="" width="48" height="48" />
       <span class="brand-caption">
         <span class="brand-product">LeoSOP</span>
         <small>spacelibre · 单站机会定位</small>
@@ -70,11 +70,11 @@
       </div>
       <div class="eq is-hot" data-eq="iq">
         <b>D</b>
-        <span>−ρ̇ + c(δṫ − δṫ<sup>s</sup>) + ε<sub>D</sub></span>
+        <span>−ρ̇ − c(δṫ₀ + t δẗ − δṫ<sup>s</sup>) + ε<sub>D</sub></span>
       </div>
       <div class="eq is-hot" data-eq="iq">
         <b>Ḋ</b>
-        <span>−ρ̈ + c δẗ + ε<sub>Ḋ</sub></span>
+        <span>−ρ̈ − c δẗ + ε<sub>Ḋ</sub></span>
       </div>
       <div class="eq" data-eq="code5">
         <b>s</b>
@@ -94,7 +94,7 @@
       </div>
       <div class="eq" data-eq="fix">
         <b>95</b>
-        <span>形式半径 = 3 √(σ<sub>E</sub>² + σ<sub>N</sub>²)</span>
+        <span>椭圆长半轴 = √(5.991 λₘₐₓ)</span>
       </div>
       <p class="model-note">TLE 传播 · 观测由上式生成</p>
     </aside>
@@ -123,7 +123,7 @@
           <span id="quality" class="quality">—</span>
           <span class="accuracy-block">
             <b id="accuracy">±—</b>
-            <small>形式 95%</small>
+            <small>形式 95% 椭圆长半轴</small>
           </span>
         </div>
         <div class="coord-main"><span id="lat">—</span><small>°N</small></div>
@@ -132,10 +132,10 @@
         <ul class="quick-facts">
           <li><span>卫星</span><b id="used">—</b></li>
           <li><span>历元</span><b id="epochs">—</b></li>
-          <li><span>形式 1σ<sub>H</sub></span><b id="sigma-h">—</b></li>
+          <li><span>水平 DRMS</span><b id="sigma-h">—</b></li>
         </ul>
         <div class="metrics">
-          <div><span>形式水平 1σ</span><b id="det-h">—</b></div>
+          <div><span>水平 DRMS</span><b id="det-h">—</b></div>
           <div><span>形式垂直 1σ</span><b id="det-v">—</b></div>
           <div><span>相对仿真真值</span><b id="error">—</b></div>
           <div><span>水平 / 垂直</span><b id="err-hv">—</b></div>
@@ -162,10 +162,10 @@
   <footer class="workspace-colophon">
     <div class="workspace-signature">
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.39" width="98" height="24" alt="spacelibre" />
+        <img src="assets/spacelibre-white.svg?v=0.1.40" width="98" height="24" alt="spacelibre" />
       </a>
       <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.39">v0.1.39</a>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.40">v0.1.40</a>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a>
@@ -173,8 +173,8 @@
       <a href="advanced.html">高级 / 诊断</a>
     </nav>
   </footer>
-  <script type="module" src="orbit3d.js?v=0.1.39"></script>
-  <script type="module" src="product.js?v=0.1.39"></script>
-  <script src="nav.js?v=0.1.39" defer></script>
+  <script type="module" src="orbit3d.js?v=0.1.40"></script>
+  <script type="module" src="product.js?v=0.1.40"></script>
+  <script src="nav.js?v=0.1.40" defer></script>
 </body>
 </html>

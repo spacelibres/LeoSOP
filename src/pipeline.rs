@@ -17,13 +17,8 @@ use crate::tdoa::correlator::{
 };
 use crate::tdoa::solver::{solve_position_tdoa_with_sigma, TdoaSolution};
 
-/// Radius factor for a conservative 95% horizontal error.
-///
-/// A Gaussian 2-D 95% radius is `sqrt(-2 ln 0.05) = 2.4477`. The headline uses
-/// `3.0` so that it stays conservative under residual mismatch: calibrated on
-/// the end-to-end simulation it covers about 98% of trials, while the 2.45
-/// radius covers about 94-95% (`examples/accuracy_calibration.rs`).
-const CIRCULAR_95: f64 = 3.0;
+/// Historical display multiplier. No coverage guarantee.
+const LEGACY_DRMS_FACTOR: f64 = 3.0;
 
 /// Minimum number of usable measurements for a solution with integrity.
 ///
@@ -48,13 +43,13 @@ pub struct PipelineResult {
     pub tdoa_rms_ns: f64,
     pub solver_rms_m: f64,
     pub gdop: f64,
-    /// Formal horizontal 1-sigma [m].
+    /// Horizontal DRMS [m].
     pub accuracy_h_m: f64,
     /// Formal vertical 1-sigma [m].
     pub accuracy_v_m: f64,
-    /// Horizontal 95% radius [m] (headline "±" number).
+    /// Legacy field, three times horizontal DRMS.
     pub accuracy_95_m: f64,
-    /// Backwards-compatible headline accuracy (= horizontal 95%).
+    /// Backwards-compatible headline accuracy.
     pub accuracy_m: f64,
     /// A-posteriori variance factor (>= 1).
     pub variance_factor: f64,
@@ -344,7 +339,7 @@ pub fn run_e2e_pipeline(opts: &PipelineOptions) -> Result<PipelineResult> {
         f64::NAN
     };
     let accuracy_v = solution.sigma_v_m;
-    let accuracy_95 = accuracy_h * CIRCULAR_95;
+    let accuracy_95 = accuracy_h * LEGACY_DRMS_FACTOR;
 
     let used = used_idx.len();
     let (quality, mut suggestions) = quality_and_suggestions(

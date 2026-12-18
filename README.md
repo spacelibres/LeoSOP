@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.39" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.40" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -15,62 +15,39 @@
   <a href="https://github.com/spacelibres/LeoSOP">GitHub</a>
 </p>
 
-## What it is
+## Evidence and scope
 
-LeoSOP turns LEO downlink signals into a **single-receiver** position solution:
+LeoSOP is a **simulation and receiver research instrument**. The main path
+generates synthetic states and observations for a static receiver. A separate
+receiver decodes archived IQ to broadcast state. No included capture validates
+an absolute receiver position against an independent surveyed location.
 
-- **Broadcast** — a self-contained satellite state: identity, ECEF position and
-  velocity, GPS time and clock corrections. The current build simulates this
-  broadcast; real Code 5 decoding is the next signal-level milestone.
-- **Signal** — TOA/pseudorange, carrier phase and Doppler. The estimator consumes
-  these measurements directly; the IQ/OFDM tools remain available for diagnostics.
-- **Position** — a joint weighted least-squares solve for receiver position,
-  per-epoch clock, clock drift and float carrier ambiguities. **No reference
-  station, RTK baseline or external TLE is required.**
-- **Accuracy** — the formal covariance from the same normal matrix, rotated to
-  ENU and reported as horizontal/vertical 1-sigma plus a conservative 95% radius.
-- **Product** — a focused web page reports position, accuracy, quality, fix
-  status and a short recommendation; algorithm diagnostics live on a separate page.
+| Input | What is checked | What remains untested |
+|---|---|---|
+| Synthetic constellation | Static weighted float estimator and error relative to generated truth | Atmospheric, propagation-time, hardware and orbit errors in the field |
+| 31 archived Code 5 frames | Header, directory and state replay | RF acquisition, independent receiver truth |
+| External UT and legacy IQ | Anchored decoding and single-track replication | Simultaneous multi-satellite ranging |
+| Rotated 11.9 GHz broadcast track | Numerical stress test using 32 virtual tracks | Earth visibility and real simultaneous geometry |
+| TLE catalog | SGP4 visualization | Independent orbit accuracy and receiver positioning |
+
+The single-station solver uses pseudorange, float carrier phase, Doppler
+and its time derivative. It estimates per-epoch clock offsets, starting
+drift and drift rate, position and one float offset per continuous arc.
+No reference station or TLE enters the solve. Truth enters scoring only.
+See [the measurement model](docs/system-explained.md).
+
+For seed 42, 8 satellites and 80 epochs the **single synthetic realization**
+has 12.9 mm 3D error and 1.5 mm horizontal error. A per-run horizontal DRMS
+of 6.8 mm is a covariance statistic. The nominal 95% ellipse uses both
+horizontal eigenvalues. Huber weights make the inverse information matrix
+an approximation. Near-integer labels never imply integer resolution.
 
 ## Product web app
 
-- **`web/index.html`** — an interactive 3D Earth/satellite workflow
-  (IQ → Code 5 → solve → fix) above the end-user inputs. The inputs feed
-  **position + accuracy + quality + fix status** and a map through one WASM
-  function, `localize_single_demo`.
-- The 3D scene is TLE-driven: 12 current CelesTrak Starlink TLEs, SGP4 plus a
-  full numerical HPOP track (EGM2008 70x70, NRLMSISE-00 + space weather, SRP,
-  Sun/Moon DE440, solid tides, relativity), regenerated with
-  `SATKIT_DATA=data/satkit-data cargo run -- orbit-scene`. The PNT estimator
-  itself still does not consume TLE.
-- **`web/advanced.html`** — developer console (11 tabs: spectrum, EKF, carrier
-  phase, tomography, 3D globe, …); the TDOA tab is retained as a legacy comparison.
-- **`web/selftest.html`** — WASM smoke test across the exported API.
-
-The single-receiver pipeline applies, entirely inside Rust/WASM:
-
-1. **Self-contained state** — each satellite's position, velocity and clock come
-   from the broadcast snapshot at that epoch.
-2. **Pseudorange + carrier phase + Doppler** — pseudorange anchors the absolute
-   range; carrier phase provides the millimetre-level range change; Doppler
-   constrains clock drift and geometry.
-3. **Joint estimation** — one weighted least-squares system over all epochs
-   estimates receiver position, per-epoch receiver clock, clock drift and one
-   float ambiguity per satellite.
-4. **Covariance** — the inverse normal matrix is rotated to ENU; the page reports
-   formal 1-sigma and a conservative 3-sigma horizontal radius.
-5. **Honest fix status** — `float-near-integer`, `float` and `float-weak` are
-   reported separately; a centimetre claim is never made when the float
-   ambiguities are not converged.
-
-### Evidence in this repository
-
-The current single-receiver numbers are **simulation** results. In the default
-8-satellite / 80-epoch case the solver recovers the receiver at about **1.4 cm
-3D** (3 mm horizontal) with a formal horizontal 1-sigma of about 6.7 mm. This
-demonstrates the estimator and covariance, **not** real Ku-band centimetre
-positioning: the broadcast states are synthetic and the carrier-phase chain is
-not yet decoded from live IQ.
+- [Instrument](web/index.html) runs the synthetic fit in Rust/WASM.
+- [Advanced diagnostics](web/advanced.html) covers spectrum, EKF, atmosphere,
+  carrier phase, the globe and legacy TDOA comparisons.
+- [WASM smoke test](web/selftest.html) exercises browser exports.
 
 ### Phase 2 status
 
@@ -78,13 +55,13 @@ not yet decoded from live IQ.
   carrier phase and Doppler. In the 20-epoch test the maximum wrapped phase
   error is about **1.2 mm** and the maximum Doppler error about **0.63 m/s**.
 - The estimator now starts a new ambiguity arc when the receiver reports a
-  loss of lock. A 7-cycle slip at epoch 40 still converges to **1.5 cm 3D**
-  (3.2 mm horizontal).
+  loss of lock. A 7-cycle slip at epoch 40 still converges to **1.18 cm 3D**
+  (1.59 mm horizontal).
 - `src/pnt/phase_counter.rs` carries wrapped phase across a 1 ms grid using
   Doppler prediction and integer-cycle selection. On 80 epochs / 7901 samples
   the maximum deviation from truth is **3.2 mm**.
 - Still missing: feeding the high-rate counter from the real pilot IQ, the real
-  302-slot OFDM/PSS/SSS waveform, and Code 5 decoding.
+  302-slot OFDM/PSS/SSS waveform, and simultaneous clock-calibrated multi-satellite observations.
 
 ### Real 2025-02-23 Code 5 evidence
 
@@ -120,20 +97,19 @@ MCS-5 base matrix, which removes the main blocker for the Code 5 decode step.
 
 `code5::real_scene` builds a single-receiver scene from the real 11.9 GHz
 states: the real epoch spacing and ECEF position/velocity are kept, and the
-single real track is rotated into 16 virtual satellites. The receiver is placed
+single real track is rotated into 32 virtual satellites. The receiver is placed
 at the decoded ground reference. Synthetic pseudorange/carrier-phase/Doppler
 observations then go through the same estimator.
 
 With 32 virtual satellites and 14 real epochs the closed loop converges at
-**3.0 cm 3D** and **3.0 cm horizontal** (formal horizontal 1-sigma 7.2 cm,
-deliberately conservative because the rotated geometry is weak). This is a
+**11.39 cm 3D** and **11.24 cm horizontal** (formal horizontal DRMS 7.19 cm, seed 42). This is a
 real-broadcast-state/synthetic-observation test, not a real simultaneous
 32-satellite capture.
 
 ### Data readiness audit
 
-`cargo run -- data-audit` checks every capture currently available against the
-absolute-PNT requirements:
+`cargo run -- data-audit` replays the included workbook and checks reported capture metadata against the
+end-to-end validation requirements. It does not scan for recordings or verify external files.
 
 | Capture | Frames | Satellites | Same time base | Receiver truth | Absolute PNT ready |
 |---|---:|---:|---|---|---|
@@ -144,20 +120,16 @@ absolute-PNT requirements:
 
 Result: **0 of 4 captures are absolute-PNT-ready**.
 
-Public sources checked:
+For this validation protocol, require four or more simultaneous tracks at a
+single receiver, common timing with verified metadata, raw IQ and an
+independent receiver truth. These are necessary screening criteria. Good
+geometry, clock corrections and observable integrity still require review.
 
-- Qin/UT exemplar dataset: 1009 decoded frames of **one** satellite
-  (STARLINK-31848); the guide gives frame data, not a receiver position.
-- StarLoc: three synchronized 2 MHz receivers, designed to localize the
-  transmitting satellite; the selected snapshots do not include a receiver
-  truth for rover PNT.
-- OSU Modern Northstar reports six Starlink satellites and about 10 m real
-  positioning, but the raw IQ and receiver truth are not in this repository.
-
-The next capture must provide **at least four simultaneously decoded
-satellites on one receiver time base**, the **receiver ECEF/geodetic truth**,
-raw IQ, and timing metadata. Without those, any centimetre PNT output would be
-fabricated.
+To replay external IQ tests, set `LEOSOP_IQ_ROOT` to the directory containing
+`legacy_wideband/Starlink_Downlink_IQ.npy` and
+`ut_250msps/Starlink_Downlink_IQ_250MSps.bin`, then run
+`cargo test --locked --release -- --include-ignored`. Explicit replays fail
+on missing inputs. Normal CI skips the external recordings.
 
 ### Continuous 17-frame tracking
 
@@ -247,20 +219,14 @@ All 31 frames and 110 codewords pass. This is the decoded-artifact half of the
 receiver: the PSS/SSS/FFT stages are represented by their recorded anchors, and
 the bytes are the decoded on-air artifacts. It does not re-run the RF front end.
 
-### Doppler-rate and robust MAP
+### Robust estimation
 
-- Each observation now carries a Doppler-rate [m/s^2] derived from the broadcast
-  ECEF state and velocity; the estimator adds one receiver clock-drift-rate
-  state and a Doppler-rate factor per satellite/epoch.
-- The batch normal equations use Huber re-weighting (k = 3) as an IRLS form of
-  the factor-graph MAP. A 1000 m pseudorange outlier still converges at **2.9 mm
-  3D**.
-- The default single-receiver test reaches **2.8 mm 3D** and **1.8 mm
-  horizontal**.
-
-The legacy reference-station TDOA pipeline remains in the codebase and on the
-advanced page. It is useful as a comparison, but it is no longer the product
-default.
+A Huber weight (k = 3) applies to the standardized four-component residual
+per track and epoch. An injected +1000 m pseudorange spike in the first
+observation gives 13.5 mm 3D error on seed 42. This single regression case
+does not establish general robustness. The comparison TDOA path retains
+a legacy field called `accuracy_95_m` equal to three times horizontal DRMS.
+That heuristic has no nominal coverage interpretation.
 
 ## Quick start
 
@@ -347,7 +313,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.39**.
+Current version: **0.1.40**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:

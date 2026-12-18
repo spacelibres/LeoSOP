@@ -1,5 +1,5 @@
 use leosop::receiver::pss::{acquire_pss_250, pss_reference_480, read_ci16};
-use std::path::Path;
+mod common;
 
 #[test]
 fn pss_template_length_is_2112() {
@@ -7,12 +7,9 @@ fn pss_template_length_is_2112() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "requires external recording under LEOSOP_IQ_ROOT"]
 fn real_ut_capture_pss_acquires_at_known_epoch() {
-    let path = Path::new(r"D:\StarlinkBeacon\data\raw\ut_250msps\Starlink_Downlink_IQ_250MSps.bin");
-    if !path.exists() {
-        return;
-    }
+    let path = &common::recording("ut_250msps/Starlink_Downlink_IQ_250MSps.bin");
     let iq = read_ci16(path, 140_000).unwrap();
     let result = acquire_pss_250(&iq, 238_000.0, 242_000.0, 1.0, -171_096.296_875);
     println!("pss acquisition {:?}", result);

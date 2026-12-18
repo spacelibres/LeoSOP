@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.40] — 2026-12-18
+
+### Fixed
+
+- Keep valid cold starts when later candidates diverge. Eliminate epoch clocks in the pseudorange initialization and reject invalid geometry or unconverged joint fits.
+- Align rotating-frame orbit derivatives, clock polynomial, Doppler signs and carrier conventions. Preserve nanosecond offsets when differencing recorded times.
+- Isolate simulated truth from the float estimator, expose post-fit diagnostics and report the nominal 2D confidence ellipse. Clarify legacy TDOA output.
+- Verify the workbook against the capture inventory and require external IQ for explicit recording tests. Add invalid-input and covariance regressions.
+
 ## [0.1.39] — 2026-12-17
 
 ### Changed

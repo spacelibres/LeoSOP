@@ -1,15 +1,12 @@
 use leosop::code5::pn15::descramble_frozen_word;
 use leosop::receiver::frontend::{decode_h1, decode_mcs5_word};
 use leosop::receiver::pss::read_ci16;
-use std::path::Path;
+mod common;
 
 #[test]
-#[ignore]
+#[ignore = "requires external recording under LEOSOP_IQ_ROOT"]
 fn real_ut_capture_full_mcs5_payload() {
-    let path = Path::new(r"D:\StarlinkBeacon\data\raw\ut_250msps\Starlink_Downlink_IQ_250MSps.bin");
-    if !path.exists() {
-        return;
-    }
+    let path = &common::recording("ut_250msps/Starlink_Downlink_IQ_250MSps.bin");
     let iq = read_ci16(path, 500_000).unwrap();
     let h1 = decode_h1(
         &iq,
@@ -41,6 +38,7 @@ fn real_ut_capture_full_mcs5_payload() {
                     "message len={} sat={} ecef={:?}",
                     length, message.satellite_id, message.ecef_m
                 );
+                assert_eq!(message.satellite_id, 31848);
                 return;
             }
         }

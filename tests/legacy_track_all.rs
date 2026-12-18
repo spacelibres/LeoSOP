@@ -1,13 +1,10 @@
 use leosop::receiver::legacy::{read_npy_complex64, track_legacy_frames};
-use std::path::Path;
+mod common;
 
 #[test]
-#[ignore]
+#[ignore = "requires external recording under LEOSOP_IQ_ROOT"]
 fn legacy_wideband_tracks_all_frames() {
-    let path = Path::new(r"D:\StarlinkBeacon\data\raw\legacy_wideband\Starlink_Downlink_IQ.npy");
-    if !path.exists() {
-        return;
-    }
+    let path = &common::recording("legacy_wideband/Starlink_Downlink_IQ.npy");
     let iq = read_npy_complex64(path, 11_520_180).unwrap();
     let frames = track_legacy_frames(&iq, 639_992.0, 640_010.0, 17, 45_170.388).unwrap();
     for (index, frame) in frames.iter().enumerate() {

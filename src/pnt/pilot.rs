@@ -12,7 +12,6 @@ use rand::SeedableRng;
 use rand_distr::{Distribution, Normal};
 use rustfft::FftPlanner;
 
-use crate::core::KU_WAVELENGTH_M;
 use crate::pnt::{ObservationSet, SingleObservation, SingleReceiverOptions, SingleReceiverScene};
 
 #[derive(Debug, Clone)]
@@ -48,16 +47,28 @@ fn wrap_pi(mut value: f64) -> f64 {
 
 /// Replace synthetic phase/Doppler with values extracted from a pilot waveform.
 pub fn extract_observations(
-    _scene: &SingleReceiverScene,
+    scene: &SingleReceiverScene,
     observations: &ObservationSet,
     opts: &SingleReceiverOptions,
     iq: &PilotIqOptions,
 ) -> Result<ObservationSet> {
-    let lambda = KU_WAVELENGTH_M;
+    super::estimator::validate_complete(scene, observations)?;
+    let lambda = scene.wavelength_m;
+    anyhow::ensure!(
+        iq.sample_rate_hz > 0.
+            && iq.duration_s > 0.
+            && iq.snr_db.is_finite()
+            && iq.tone_base_hz > 1.8e5
+            && iq.tone_spacing_hz > 3.6e5
+            && iq.tone_base_hz + iq.tone_spacing_hz * (scene.satellites.len() - 1) as f64 + 1.8e5
+                < iq.sample_rate_hz,
+        "invalid sampling or overlapping pilot search windows"
+    );
     let n = (iq.duration_s * iq.sample_rate_hz).round() as usize;
-    if n < 256 {
-        return Ok(observations.clone());
-    }
+    anyhow::ensure!(
+        (256..=4_194_304).contains(&n),
+        "pilot window needs 256 to 4194304 samples"
+    );
     let nfft = n.next_power_of_two();
     let mut planner = FftPlanner::<f64>::new();
     let fft = planner.plan_fft_forward(nfft);
@@ -83,7 +94,7 @@ pub fn extract_observations(
         for obs in &epoch_obs {
             let tone = iq.tone_base_hz + iq.tone_spacing_hz * obs.satellite as f64;
             let fd = obs.doppler_m_s / lambda;
-            let phase = 2.0 * std::f64::consts::PI * (obs.carrier_phase_m / lambda);
+            let phase = -2.0 * std::f64::consts::PI * (obs.carrier_phase_m / lambda);
             for (index, sample) in signal.iter_mut().enumerate() {
                 let t = index as f64 / iq.sample_rate_hz;
                 let angle = phase + 2.0 * std::f64::consts::PI * (tone + fd) * t;
@@ -108,6 +119,10 @@ pub fn extract_observations(
             let search = (1.8e5 * nfft as f64 / iq.sample_rate_hz).ceil() as isize;
             let lo = (expected as isize - search).max(1) as usize;
             let hi = (expected as isize + search).min(nfft as isize - 2) as usize;
+            anyhow::ensure!(
+                lo <= hi && lo > 0 && hi + 1 < nfft,
+                "empty pilot search window"
+            );
             let mut peak = lo;
             for index in lo..=hi {
                 if magnitude[index] > magnitude[peak] {
@@ -128,7 +143,7 @@ pub fn extract_observations(
             let phase = buffer[peak].arg()
                 - std::f64::consts::PI * (f_est - bin_freq) * (n - 1) as f64 / iq.sample_rate_hz;
             let phase = wrap_pi(phase);
-            let phase_m = wrap_pi(phase) / (2.0 * std::f64::consts::PI) * lambda;
+            let phase_m = -wrap_pi(phase) / (2.0 * std::f64::consts::PI) * lambda;
             let doppler_hz = f_est - tone;
 
             extracted.push(SingleObservation {

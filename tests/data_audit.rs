@@ -12,3 +12,18 @@ fn no_capture_is_absolute_pnt_ready() {
         .any(|capture| capture.name.contains("2025-02-23")));
     println!("{}", readiness_summary());
 }
+
+#[test]
+fn metadata_without_iq_cannot_qualify_as_end_to_end_evidence() {
+    let mut c = audit_captures().remove(2);
+    c.same_timebase = true;
+    c.satellites = 4;
+    c.receiver_truth = true;
+    c.simultaneous_satellites = 4;
+    c.timing_metadata = true;
+    assert!(!c.absolute_pnt_ready());
+    c.raw_iq = true;
+    assert!(c.absolute_pnt_ready());
+    c.simultaneous_satellites = 1;
+    assert!(!c.absolute_pnt_ready());
+}

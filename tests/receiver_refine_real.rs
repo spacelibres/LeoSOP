@@ -1,14 +1,11 @@
 use leosop::receiver::frontend::{decode_h1, refine_anchors};
 use leosop::receiver::pss::read_ci16;
-use std::path::Path;
+mod common;
 
 #[test]
-#[ignore]
+#[ignore = "requires external recording under LEOSOP_IQ_ROOT"]
 fn real_ut_capture_refines_cfo_and_scale() {
-    let path = Path::new(r"D:\StarlinkBeacon\data\raw\ut_250msps\Starlink_Downlink_IQ_250MSps.bin");
-    if !path.exists() {
-        return;
-    }
+    let path = &common::recording("ut_250msps/Starlink_Downlink_IQ_250MSps.bin");
     let iq = read_ci16(path, 500_000).unwrap();
     let (scale, cfo, residual) =
         refine_anchors(&iq, 240_000.132_751_980_19, 1.0, -171_096.296_875).unwrap();

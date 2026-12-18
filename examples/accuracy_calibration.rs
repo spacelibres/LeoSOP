@@ -1,6 +1,6 @@
 //! Accuracy calibration: coverage of the predicted horizontal sigma.
 //!
-//! This is the empirical check behind the conservative 95% radius (3.0 sigma)
+//! This is the empirical check behind the legacy 3 × DRMS heuristic
 //! and the formal covariance in the solver. For each SNR it runs the full
 //! pipeline on many seeds and reports how often the true horizontal error
 //! stays inside k * sigma_h, with a 95% Wilson interval, plus the number of

@@ -23,10 +23,12 @@ pub fn build_scene(
         return None;
     }
 
-    let t0 = selected[0].gps_second as f64 + selected[0].gps_nano as f64 * 1.0e-9;
+    // Difference integer timestamps before converting to seconds.
+    let ns = |frame: &RealFrame| frame.gps_second as i128 * 1_000_000_000 + frame.gps_nano as i128;
+    let t0 = ns(selected[0]);
     let epoch_times_s: Vec<f64> = selected
         .iter()
-        .map(|frame| frame.gps_second as f64 + frame.gps_nano as f64 * 1.0e-9 - t0)
+        .map(|frame| (ns(frame) - t0) as f64 * 1.0e-9)
         .collect();
     let receiver = geodetic_to_ecef(
         selected[0].ground_lat_deg,
