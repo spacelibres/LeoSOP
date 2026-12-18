@@ -16,6 +16,7 @@ Thumbs.db
 .DS_Store
 
 # Data / recordings
+/data/field/
 *.iq
 *.bin
 !web/data/starlink-sgp4.bin

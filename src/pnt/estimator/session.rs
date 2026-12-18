@@ -485,6 +485,7 @@ impl Session {
 #[derive(Serialize)]
 pub struct OrbitCheck {
     satellite_id: u16,
+    repeated_states: usize,
     tested: usize,
     rms_3d_m: f64,
     max_3d_m: f64,
@@ -541,9 +542,13 @@ pub fn check_orbit(trace: Option<&[u8]>) -> Result<Vec<OrbitCheck>> {
     let mut checks = Vec::new();
     for (id, mut rows) in tracks {
         rows.sort_by_key(|m| m.0);
+        let count = rows.len();
+        // A single broadcast state can be reused in multiple RF frames.
+        // Collapse only identical time/position/velocity tuples.
+        rows.dedup();
         ensure!(
             rows.windows(2).all(|w| w[1].0 > w[0].0),
-            "duplicate state time"
+            "conflicting states at the same time"
         );
         let mut errors = Vec::new();
         for w in rows.windows(3) {
@@ -565,6 +570,7 @@ pub fn check_orbit(trace: Option<&[u8]>) -> Result<Vec<OrbitCheck>> {
         if !errors.is_empty() {
             checks.push(OrbitCheck {
                 satellite_id: id,
+                repeated_states: count - rows.len(),
                 tested: errors.len(),
                 rms_3d_m: (errors.iter().sum::<f64>() / errors.len() as f64).sqrt(),
                 max_3d_m: errors.into_iter().fold(0., f64::max).sqrt(),

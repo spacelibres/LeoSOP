@@ -260,6 +260,9 @@ pub fn decode_mcs5_word(normalized: &[Complex<f64>], start: usize) -> Result<Vec
         .collect();
     let code = crate::code5::ldpc::LdpcCode::mcs5();
     let bits = code.decode_min_sum(&llr, 60, 0.8);
+    if code.unsatisfied(&bits) != 0 {
+        bail!("MCS-5 parity failed at offset {start}");
+    }
     Ok(bits)
 }
 
@@ -438,6 +441,36 @@ pub fn decode_h1_with_ratio(
         equalized.extend(corrected);
     }
 
+    header_from_resources(&equalized, grid.spectra.len())
+}
+
+/// The Qin MAT contains equalized FFT bins in native, unshifted order.
+/// The adapter omits the SSS and passes 20 data slots, enough for H1,
+/// eight MCS-5 words and the longest H2. Never pad a larger allocation.
+pub fn qin_header(bins: &[Complex<f64>]) -> Result<H1Result> {
+    if bins.len() != 20 * 1024 {
+        bail!("expected 20 data symbols");
+    }
+    let pilots = pilot_carriers();
+    let bits = pn_bits();
+    let mut resources = Vec::with_capacity(20 * 1004);
+    let carriers: Vec<_> = loaded_carriers()
+        .into_iter()
+        .filter(|k| !pilots.contains(k))
+        .collect();
+    for (i, row) in bins.chunks_exact(1024).enumerate() {
+        for &k in &carriers {
+            let v = row[k.rem_euclid(1024) as usize];
+            if !v.re.is_finite() || !v.im.is_finite() {
+                bail!("nonfinite data symbol");
+            }
+            resources.push(v * pn_reference(&bits, k, i + 2).conj());
+        }
+    }
+    header_from_resources(&resources, 20)
+}
+
+fn header_from_resources(equalized: &[Complex<f64>], slots: usize) -> Result<H1Result> {
     let prefix = 0x3048u32;
     let mut known_bits = Vec::with_capacity(32);
     for shift in (0..16).rev() {
@@ -470,7 +503,7 @@ pub fn decode_h1_with_ratio(
         header,
         words,
         pilot_evm: 0.0,
-        slots: grid.spectra.len(),
+        slots,
         normalized,
     })
 }

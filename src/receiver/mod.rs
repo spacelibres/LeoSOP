@@ -10,6 +10,8 @@ pub mod capture;
 pub mod frontend;
 pub mod legacy;
 pub mod pss;
+#[cfg(feature = "native")]
+pub mod qin;
 pub mod sss;
 
 use anyhow::{bail, Result};

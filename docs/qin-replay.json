@@ -1,0 +1,42 @@
+{
+  "source": "Qin et al., doi:10.1038/s44459-026-00075-6",
+  "mat_sha256": "86ca4b20970e79d4ab5b6612262b1dc0a1335f4e6e54bf8b381aedcc6054c77b",
+  "frames": 1009,
+  "rejected": {},
+  "accepted": 1009,
+  "distinct_states": 993,
+  "satellite_ids": [
+    31848
+  ],
+  "toa_span_s": 7.605335102386,
+  "sinr_range_db": [
+    9.425043859264306,
+    19.392245800716637
+  ],
+  "interpolation": [
+    {
+      "satellite_id": 31848,
+      "repeated_states": 16,
+      "tested": 991,
+      "rms_3d_m": 0.0006858468439149274,
+      "max_3d_m": 0.0055012928443348465
+    }
+  ],
+  "iq_slice": {
+    "sha256": "c69e82022d45173cdcaf1a5fdc8a2b864e2d61e85ae819af54b16002044adae3",
+    "accepted": 9,
+    "candidates": 41,
+    "author_whole_frames": 7,
+    "matched_1_based": [
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256
+    ],
+    "tolerance_s": 4e-09
+  },
+  "receiver_fix": null
+}

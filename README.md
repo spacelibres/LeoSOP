@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.46" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.47" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -93,6 +93,35 @@ at a single simulated site.
 below. Its leave-one-out error measures broadcast interpolation consistency.
 Neither the broadcast timestamps nor the wrapped phases provide calibrated
 absolute ranges for `solve-session`.
+
+## Qin exemplar replay
+
+[Qin et al. (2026)](https://doi.org/10.1038/s44459-026-00075-6) released
+[exemplar frames and IQ](https://rnl-data.ae.utexas.edu/datastore/supplementaryMaterial/qin-starlink-pilots/).
+Place the MAT from `exemplar-frames-data/` and `raw-iq-data/exemplar250-257.zip`
+under `data/field/qin/`. Python 3.11+, numpy and h5py are required.
+
+```sh
+cargo build --release --locked
+python scripts/replay-qin.py
+```
+
+The adapter reads only the first 20 data slots after SSS from `yDataSoft`.
+Rust removes pilot bins and PN rotation, estimates header gain, and verifies
+both headers, MCS-5 parity and the directory CRC before parsing the leading
+state fields. No hard decisions, TLE, station coordinates or expected ID
+are supplied to the decoder. All 1009 frames yielded ID 31848. The
+[replay summary](docs/qin-replay.json) records 993 distinct states over
+7.61 s of receive time. Repeated identical states count once for orbit
+interpolation. Conflicting states at one timestamp are rejected.
+
+Independent processing of the author's 50 ms IQ slice matched all seven
+complete exemplar frames by ID, time, position, velocity and arrival to
+within one sample. Frame 257 is incomplete. The two paths overlap and
+provide one satellite. Interpolation residuals do not measure absolute
+position accuracy. The full trace stays in `target/qin-replay/`.
+Data credit (CC BY 4.0): Wenkai Qin, Mark L. Psiaki, John R. Bowman and
+Todd E. Humphreys, UT Austin. The summary is derived by LeoSOP.
 
 ## Product web app
 
@@ -407,7 +436,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.46**.
+Current version: **0.1.47**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

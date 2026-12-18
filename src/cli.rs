@@ -47,6 +47,8 @@ enum Commands {
     FitBatch { input: PathBuf },
     /// Extract a per-frame acquisition trace. Never infers an absolute range from CFO.
     CaptureIq(crate::receiver::capture::Capture),
+    /// Decode Qin soft symbols prepared by scripts/replay-qin.py.
+    ReplayQin { input: PathBuf },
     /// Jointly fit calibrated common-clock channels and a timed orbit/clock product.
     SolveSession {
         observations: PathBuf,
@@ -262,6 +264,14 @@ pub fn run() -> Result<()> {
         }
         Commands::CaptureIq(input) => {
             println!("{}", serde_json::to_string(&input.run()?)?);
+            Ok(())
+        }
+        Commands::ReplayQin { input } => {
+            let reader = std::io::BufReader::new(std::fs::File::open(input)?);
+            println!(
+                "{}",
+                serde_json::to_string(&crate::receiver::qin::replay(reader)?)?
+            );
             Ok(())
         }
         Commands::SolveSession {

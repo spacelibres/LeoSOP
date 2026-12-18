@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.47] — 2026-12-18
+
+### Added
+
+- Replay all 1009 Qin exemplar frames from equalized soft symbols and cross-check their overlap with the author's IQ slice. Enforce parity on MCS-5 words.
+- Count repeated identical broadcast states once in leave-one-out interpolation. Reject conflicting states at a common time.
+
 ## [0.1.46] — 2026-12-18
 
 ### Added
