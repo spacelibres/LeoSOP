@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.46] — 2026-12-18
+
+### Added
+
+- Replay paired noisy multi-satellite sessions with and without a common 20 mm orbit translation. Archive all 100 pairs, report 3D quantiles and hit counts, and verify the response to the injected bias in CI.
+
 ## [0.1.45] — 2026-12-18
 
 ### Added

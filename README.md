@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.45" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.46" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -78,9 +78,16 @@ The example below generates synthetic data with an independent Python model.
 ```sh
 cargo build --release --locked
 python scripts/check-session.py
+python scripts/check-session.py --paired-trials 100
 cargo run --release --locked -- solve-session target/session-demo/observations.json target/session-demo/products.json --survey target/session-demo/survey.json
 cargo run --release --locked -- check-orbit
 ```
+
+In the [paired synthetic test](docs/session-paired.json), 97/100 solutions
+were within 10 mm in 3D with nominal products. With the same observations and
+a common 20 mm shift along the ECEF Z axis in the orbit products, 0/100 met
+the threshold. All fits converged. The test isolates one systematic error
+at a single simulated site.
 
 `check-orbit --trace target/legacy.json` also accepts the IQ traces described
 below. Its leave-one-out error measures broadcast interpolation consistency.
@@ -400,7 +407,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.45**.
+Current version: **0.1.46**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

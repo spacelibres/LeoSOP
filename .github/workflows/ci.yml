@@ -30,4 +30,4 @@ jobs:
           python3 scripts/calibrate.py --precision --trials 10
 
       - name: Cross-check transmit-time corrections and session integrity
-        run: python3 scripts/check-session.py
+        run: python3 scripts/check-session.py --paired-trials 5

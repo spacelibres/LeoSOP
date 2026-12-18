@@ -8,6 +8,8 @@ import copy
 import json
 import math
 import os
+import random
+import statistics
 import subprocess
 import tempfile
 from pathlib import Path
@@ -111,11 +113,75 @@ def generate():
     return session, products, survey
 
 
+def paired_trials(n, command, survey, obs, products, version, output):
+    """Perturb the published orbit only. Hold the receiver and RF data fixed."""
+    shift = 0.02
+    displaced = copy.deepcopy(products)
+    for track in displaced["tracks"]:
+        for k in track["knots"]:
+            x, y, z = k["ecef_m"]
+            k["ecef_m"] = (x, y, z + shift)
+
+    keys = ("code_m", "phase_cycles", "doppler_hz", "doppler_rate_hz_s")
+    scales = (1., FREQ/C, FREQ/C, FREQ/C)
+    samples = []
+    failures = []
+    with tempfile.TemporaryDirectory() as folder:
+        alt = Path(folder) / "shifted.json"
+        alt.write_text(json.dumps(displaced, allow_nan=False), encoding="utf-8")
+        path = Path(folder) / "noisy.json"
+        for seed in range(n):
+            rng = random.Random(seed)
+            noisy = copy.deepcopy(obs)
+            for track in noisy["tracks"]:
+                for row in track["observations"]:
+                    for key, scale, sigma in zip(keys, scales, obs["sigma"]):
+                        row[key] += rng.gauss(0., sigma) * scale
+            path.write_text(json.dumps(noisy, allow_nan=False), encoding="utf-8")
+            sample = {"seed": seed}
+            positions = []
+            for case, product_path in (("nominal", command[3]), ("shifted", alt)):
+                proc = subprocess.run(command[:2] + [path, product_path, "--survey", survey],
+                                      capture_output=True, text=True)
+                if proc.returncode:
+                    failures.append(dict(seed=seed, case=case, error=proc.stderr.strip()[:300]))
+                    sample[case] = None
+                    continue
+                result = json.loads(proc.stdout)
+                assert result["version"] == version and result["kind"] == "synthetic"
+                sample[case] = result["score"]["error_3d_m"]
+                positions.append(result["fit"]["position_ecef_m"])
+            if len(positions) == 2:
+                delta = [b-a for a, b in zip(*positions)]
+                sample["translation_residual_m"] = math.dist(delta, (0., 0., shift))
+            samples.append(sample)
+
+    def summarize(case):
+        errors = sorted(row[case] for row in samples if row[case] is not None)
+        return dict(attempts=n, solved=len(errors), within_1cm=sum(e <= 0.01 for e in errors),
+                    median_3d_m=statistics.median(errors) if errors else None,
+                    p95_3d_m=errors[math.ceil(0.95*len(errors))-1] if errors else None)
+
+    summary = dict(version=version, kind="synthetic", common_z_shift_m=shift,
+                   sigma=obs["sigma"], nominal=summarize("nominal"),
+                   shifted=summarize("shifted"), failures=failures)
+    report = dict(summary=summary, samples=samples)
+    output.write_text(json.dumps(report, allow_nan=False, indent=2)+"\n", encoding="utf-8")
+    print("Paired orbit sensitivity (3D errors in m):", summary)
+    # A common z translation is invisible to the relative measurements.
+    # Check the signed vector, independent of the hit rates for these seeds.
+    assert not failures and all(row["translation_residual_m"] < 1e-5 for row in samples)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--binary", type=Path, default=Path("target/release/leosop" + (".exe" if os.name == "nt" else "")))
     parser.add_argument("--out", type=Path, default=Path("target/session-demo"))
+    parser.add_argument("--paired-trials", type=int, default=0,
+                        help="Test common orbit error with N paired noise seeds (default: skip)")
     args = parser.parse_args()
+    if args.paired_trials < 0:
+        parser.error("--paired-trials must be nonnegative")
     args.out.mkdir(parents=True, exist_ok=True)
     def save(name, data, root=args.out):
         path = root / (name + ".json")
@@ -172,6 +238,9 @@ def main():
     reject(1, ["tracks", 0, "knots"], reset, "discontinuity")
     reject(0, ["kind"], "recorded", "survey")
     print(checked, "invalid-input checks passed")
+    if args.paired_trials:
+        paired_trials(args.paired_trials, command, survey, obs, product, scored["version"],
+                      args.out / "paired.json")
 
 
 if __name__ == "__main__":
