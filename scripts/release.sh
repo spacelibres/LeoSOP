@@ -63,6 +63,19 @@ if [[ -n "$latest" ]] && [[ "$(git rev-parse "$latest")" == "$(git rev-parse HEA
   exit 1
 fi
 
+if [[ "$(git branch --show-current)" != main ]]; then
+  echo "error: release from main so the commit and tag agree" >&2
+  exit 1
+fi
+
 git tag -a "$tag" -m "LeoSOP $version"
-GIT_TERMINAL_PROMPT=0 git push origin main --tags
-echo "released $tag"
+export GIT_TERMINAL_PROMPT=0
+git push --atomic origin refs/heads/main:refs/heads/main "refs/tags/$tag"
+remote="$(git ls-remote origin refs/heads/main "refs/tags/$tag" "refs/tags/$tag^{}")"
+for ref in refs/heads/main "refs/tags/$tag" "refs/tags/$tag^{}"; do
+  if ! grep -Fxq "$(git rev-parse "$ref")"$'\t'"$ref" <<<"$remote"; then
+    echo "error: remote mismatch for $ref" >&2
+    exit 1
+  fi
+done
+echo "verified $tag on origin/main"

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.43" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.44" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -158,6 +158,31 @@ To replay external IQ tests, set `LEOSOP_IQ_ROOT` to the directory containing
 `ut_250msps/Starlink_Downlink_IQ_250MSps.bin`, then run
 `cargo test --locked --release -- --include-ignored`. Explicit replays fail
 on missing inputs. Normal CI skips the external recordings.
+
+### Windowed IQ replay and frame discovery
+
+```sh
+cargo run --release --locked -- capture-iq "$LEOSOP_IQ_ROOT/legacy_wideband/Starlink_Downlink_IQ.npy" --profile legacy --scan --search-radius 4 > target/legacy.json
+cargo run --release --locked -- capture-iq "$LEOSOP_IQ_ROOT/ut_250msps/Starlink_Downlink_IQ_250MSps.bin" --profile ut --scan --search-radius 4 > target/ut.json
+```
+
+The native scanner processes bounded windows, with a 32,768-point FFT and a
+PSS template resampled to the recording rate. Five CFO bins spaced 150 kHz
+apart are centered on the profile's coarse oscillator estimate. Supplying
+`--cfo` searches just one bin. The 0.36 coarse gate and 0.55 refined gate
+are engineering settings. Local suppression within one PSS duration can miss
+overlapping signals. Without `--scan`, the supplied or profile-specific
+`--first-epoch`, `--period` and `--frames` select anchored windows instead.
+
+On the two [archived input hashes](docs/scientific-audit.md), full scans
+accepted 17 of 18 candidates on legacy (ID 2472) and 9 of 41 candidates on UT
+(ID 31848). These are candidate counts from this detector. The inventory of
+10 previously reported UT frames is a different source. The trace includes
+rejected candidates and preserves the decoded satellite state, file-relative
+time and PSS angle referenced to the peak. A payload state epoch is not a
+verified transmit time. Wrapped phase includes hardware and channel phase.
+CFO includes oscillator offsets. Neither recording supplies absolute range
+or common multi-satellite timing. Keep recording-specific outputs local.
 
 ### Continuous 17-frame tracking
 
@@ -354,13 +379,15 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.43**.
+Current version: **0.1.44**.
 
-After committing the version bump and changelog entry, create and push the tag
-with the release guard:
+For each verified change, commit the patch version bump and changelog entry,
+then push the commit and its annotated tag to GitHub. Check that the remote
+branch and tag resolve to the local commit before reporting completion.
+From a clean main checkout after committing, run the release guard
 
 ```bash
-./scripts/release.sh 0.1.38
+./scripts/release.sh "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
 ```
 
 The script refuses to tag when the working tree is dirty, when the `Cargo.toml`

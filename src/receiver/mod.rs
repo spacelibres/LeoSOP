@@ -5,6 +5,8 @@
 //! WGS-84. The IQ/PSS/SSS/FFT stages are represented by their recorded anchors;
 //! the bytes below are the decoded on-air artifacts, not a fresh RF decode.
 
+#[cfg(feature = "native")]
+pub mod capture;
 pub mod frontend;
 pub mod legacy;
 pub mod pss;
@@ -264,9 +266,17 @@ pub fn receive_iq_480(
 }
 
 fn decode_with_h1(h1: crate::receiver::frontend::H1Result) -> Result<ReceivedIq> {
+    anyhow::ensure!(
+        h1.header.crc_ok && h1.header.second_header_role == 0 && h1.header.mcs == 5,
+        "invalid H1 CRC, role or MCS"
+    );
     let q = h1.header.quantity as u32;
     let h2_start = 228 + 2048 * q as usize;
     let h2 = decode_pdu(&h1.normalized, h2_start, "h2")?;
+    anyhow::ensure!(
+        h2.header.crc_ok && h2.header.second_header_role == 1,
+        "invalid H2 CRC or role"
+    );
 
     let mut bytes = Vec::new();
     for word in 0..q as usize {

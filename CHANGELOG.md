@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.44] — 2026-12-18
+
+### Added
+
+- Replay both external IQ formats with bounded disk windows, FFT-based PSS discovery, frequency search and per-candidate JSON diagnostics. Retain rejected frames and verify both header CRCs before accepting a broadcast state.
+- Push only the verified main branch and its corresponding annotated tag atomically. Verify both remote objects and the peeled tag on each release.
+
 ## [0.1.43] — 2026-12-18
 
 ### Added

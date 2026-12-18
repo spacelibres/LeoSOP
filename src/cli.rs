@@ -45,6 +45,8 @@ enum Commands {
     Experiment(crate::pnt::experiment::Experiment),
     /// Fit a corrected static batch (JSON) without a truth position.
     FitBatch { input: PathBuf },
+    /// Extract a per-frame acquisition trace. Never infers an absolute range from CFO.
+    CaptureIq(crate::receiver::capture::Capture),
     /// Show system constants and configuration.
     Info,
     /// Download the latest active-satellite TLE set from CelesTrak.
@@ -242,6 +244,10 @@ pub fn run() -> Result<()> {
             let batch: crate::pnt::CorrectedBatch =
                 serde_json::from_reader(std::io::BufReader::new(std::fs::File::open(input)?))?;
             println!("{}", serde_json::to_string(&batch.solve()?)?);
+            Ok(())
+        }
+        Commands::CaptureIq(input) => {
+            println!("{}", serde_json::to_string(&input.run()?)?);
             Ok(())
         }
         Commands::Info => cmd_info(),
