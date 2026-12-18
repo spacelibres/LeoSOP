@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.42] — 2026-12-18
+
+### Changed
+
+- Redesign the instrument around reproducible batches, per-seed ENU errors and ellipses, standardized coverage and first-epoch simulated sky plots. Offload Rust/WASM fits to a cancellable worker. Export the report and replay archived comparisons.
+- Keep the SGP4 catalog as an independent on-demand demonstration. Bind full-colour logos and chart roles to all six VI palettes while keeping the monochrome signature untouched.
+- Add a locked Windows WASM build and exercise the single-station endpoints in the browser smoke test.
+- Check CLI and WebAssembly results across 4,000 paired trials. Document simulation priors for TDOA, full-state EKF and tomography in the audit and advanced views.
+
 ## [0.1.41] — 2026-12-18
 
 ### Added

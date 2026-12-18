@@ -7,9 +7,8 @@
   https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg
 
 - `satkit` 0.25 — MIT OR Apache-2.0, https://satkit.dev/. Used natively to
-  generate the full-HPOP track; the deployed page only reads the resulting
-  JSON.
+  generate the full-HPOP track; this track is an offline diagnostic.
 
-These assets are used only by the 3D homepage stage. The HPOP force-model
+The optional 3D view loads Three.js, the Earth texture and the SGP4 binary catalog. The HPOP force-model
 data (JPL DE440, IERS EOP, GFZ/NOAA space weather, MSAFE) is downloaded to
 `data/satkit-data` and is not distributed in this repository.

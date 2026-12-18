@@ -1,6 +1,6 @@
 # LeoSOP 科学审核与复现实验
 
-2026-12-18 · 基线 `ea91795` · 估计器 `v0.1.40` · 配对实验 `v0.1.41`
+2026-12-18 · 基线 `ea91795` · 估计器 `v0.1.40` · 配对实验 `v0.1.41` · 浏览器复验 `v0.1.42`
 
 **结论**　现有数据支持部分 Ku 下行信号解码复现、广播载荷回放和静态估计器仿真。缺少独立测量的接收机坐标和单机共时多星观测，无法给出真实绝对定位精度。当前试验也没有验证动态导航或独立授时。程序成功收敛只表示数值迭代满足停止条件。
 
@@ -49,7 +49,9 @@ cargo run --release --locked -- experiment --scenario bias --trials 500 --seed 1
 python scripts/calibrate.py --seed 10000 --trials 500
 ```
 
-Windows 使用 `python scripts/calibrate.py --binary target/release/leosop.exe`。原始逐次 JSON 和汇总写入 `target/calibration/`，仓库保留[基准汇总](calibration.json)。Python 使用椭圆主轴旋转重算每次覆盖事件、NEES、分位数、水平 RMSE 及种子完整性，不会独立重新生成观测。锁文件、Rust 工具链和浮点平台可能影响末位。审核环境为 Windows x86-64，Cargo 1.99.1，release 模式。
+Windows 使用 `python scripts/calibrate.py --binary target/release/leosop.exe`。原始逐次 JSON 和汇总写入 `target/calibration/`，仓库保留[基准汇总](../web/data/calibration.json)。Python 使用椭圆主轴旋转重算每次覆盖事件、NEES、分位数、水平 RMSE 及种子完整性，不会独立重新生成观测。锁文件、Rust 工具链和浮点平台可能影响末位。审核环境为 Windows x86-64，Cargo 1.99.1，release 模式。
+
+按 [README](../README.md) 构建原生程序和 WebAssembly 包，再用 Node.js 24 运行 `node scripts/check-wasm.mjs`。本次 v0.1.42 复算 8 组，逐次覆盖判定 4000/4000 一致，两端三维误差数值之差最大约 5.60 × 10⁻⁸ m。各组覆盖次数与 v0.1.41 存档一致，水平 P95 差异均小于 10⁻⁶ m。两端共享同一份 Rust 代码，这项检查只能验证跨平台复现性。
 
 外部录波按 [README](../README.md) 设置 `LEOSOP_IQ_ROOT`，显式运行 `cargo test --locked --release -- --include-ignored`。下表是本次输入文件的 SHA-256，工作簿原件的哈希另由衍生文件声明。两者须分开追溯。
 
@@ -66,3 +68,12 @@ Windows 使用 `python scripts/calibrate.py --binary target/release/leosop.exe`�
 3. **可辨识性**　逐历元钟差和漂移通道没有施加动力学一致性约束。独立的每星钟偏可能与几何、整周混淆。不能直接增加自由参数后声称已消除偏差。应以外部校准或独立约束检验增广系统的秩。
 4. **验证协议**　按日期、站点和轨迹切分标定集与盲测集，冻结参数后保留失败时段。分别报告可用率、水平与垂直误差分布、钟偏、失锁频率、分组覆盖率及时间相关性。重复帧不能作为独立场次。现场验收阈值须由应用需求确定。
 5. **其余模块**　运行了 TDOA、SGP4/HPOP、频谱、EKF、层析和大气模块的项目测试。这些测试主要检查内部一致性，未独立比对精密星历、硬件计量或气象真值。部署脚本、网络服务和历史硬件选型不属于此次数值验证。
+
+## 5　高级诊断的适用范围
+
+| 模块 | 仿真假设 | 尚需独立验证 |
+|---|---|---|
+| [双站 IQ 与时差](../src/pipeline.rs) | 用流动站真值和模拟卫星坐标预测相关峰搜索窗 | 用独立的粗略站址和轨道先验测量捕获率、假峰率和可容忍的先验误差 |
+| [双站参数扫描](../src/monte_carlo.rs) | 合成几何没有双站共视筛选，基线扫描只沿地固系 X 轴平移参考站 | 在地表设置站对，按共视、方向、距离和遮挡分层测试 |
+| [全状态 EKF](../src/kalman_full.rs) | 从真值加地固系偏移 (50, −40, 30) m 起步，定期加入合成大气和卫星钟约束 | 用独立初值及带真实延迟、缺测和相关性的改正数据测试收敛时间 |
+| [大气层析](../src/gnss/tomography.rs) | 生成观测与反演共用射线映射 | 以独立场模型和未参与反演的测站检验预测误差 |

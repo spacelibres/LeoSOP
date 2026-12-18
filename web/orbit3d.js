@@ -1,4 +1,4 @@
-import * as THREE from './three.module.min.js?v=0.1.41';
+import * as THREE from './three.module.min.js?v=0.1.42';
 
 const stage = document.querySelector('.orbit-stage');
 const canvas = document.getElementById('orbit-canvas');
@@ -98,7 +98,7 @@ function init() {
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 128), earthMaterial);
   earthGroup.add(earth);
   // NASA public-domain land/ocean/ice map. A drawing of the Earth, not a measurement.
-  const earthTexture = new THREE.TextureLoader().load('assets/earth-day.jpg?v=0.1.41');
+  const earthTexture = new THREE.TextureLoader().load('assets/earth-day.jpg?v=0.1.42');
   earthTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
   earthTexture.wrapS = THREE.RepeatWrapping;
   earthTexture.minFilter = THREE.LinearMipmapLinearFilter;
@@ -261,7 +261,7 @@ function init() {
   const orbitStatus = document.querySelector('.orbit-status');
   if (orbitStatus) orbitStatus.appendChild(tleBadge);
 
-  fetch('data/starlink-sgp4.bin?v=0.1.41')
+  fetch('data/starlink-sgp4.bin?v=0.1.42')
     .then((response) => {
       if (!response.ok) throw new Error('TLE catalog HTTP ' + response.status);
       return response.arrayBuffer();
@@ -638,6 +638,10 @@ function init() {
   let elapsed = 0;
 
   function animate() {
+    if (!stage.getClientRects().length) {
+      requestAnimationFrame(animate);
+      return;
+    }
     const delta = Math.min(clock.getDelta(), 0.05);
     elapsed += delta;
 

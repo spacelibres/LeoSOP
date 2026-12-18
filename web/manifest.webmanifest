@@ -1,26 +1,26 @@
 {
   "name": "LeoSOP",
   "short_name": "LeoSOP",
-  "description": "Passive positioning using LEO signals of opportunity.",
+  "description": "低轨机会信号单站定位仿真实验室，可复现误差分布和覆盖率试验。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#071424",
   "theme_color": "#007BFF",
   "icons": [
     {
-      "src": "assets/favicon-32.png?v=0.1.41",
+      "src": "assets/favicon-32.png?v=0.1.42",
       "sizes": "32x32",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/apple-touch-icon.png?v=0.1.41",
+      "src": "assets/apple-touch-icon.png?v=0.1.42",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/favicon.svg?v=0.1.41",
+      "src": "assets/favicon.svg?v=0.1.42",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

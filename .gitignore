@@ -29,3 +29,6 @@ data/satkit-data/
 
 # Research docs
 *.pdf
+
+# Local UI verification artifacts
+/output/playwright/

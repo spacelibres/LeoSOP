@@ -24,9 +24,23 @@
       "--theme-primary-rgb": "0,123,255",
       "--theme-deep-rgb": "13,23,33"
     },
-    "logo": {
-      "ink": "#F1F5F9",
-      "primary": "#007BFF"
+    "palette": {
+      "primary": "#007BFF",
+      "secondary": "#FF3733",
+      "accent": "#F4F764",
+      "deep": "#0D1721",
+      "surface": "#F1F5F9",
+      "ink": "#122A44",
+      "card": "#FCFDFE",
+      "muted": "#627180",
+      "line": "#C9D0D8",
+      "success": "#176E55",
+      "warning": "#845A0B",
+      "danger": "#C01C34",
+      "primaryOnLight": "#006CE0",
+      "primaryOnDark": "#007BFF",
+      "planetOnLight": "#E00400",
+      "planetOnDark": "#FF3733"
     }
   },
   "aurora-jump": {
@@ -51,9 +65,23 @@
       "--theme-primary-rgb": "18,214,176",
       "--theme-deep-rgb": "13,33,29"
     },
-    "logo": {
-      "ink": "#F1F9F7",
-      "primary": "#12D6B0"
+    "palette": {
+      "primary": "#12D6B0",
+      "secondary": "#CE43EF",
+      "accent": "#F7DA64",
+      "deep": "#0D211D",
+      "surface": "#F1F9F7",
+      "ink": "#12443B",
+      "card": "#FCFEFD",
+      "muted": "#597570",
+      "line": "#C9D8D5",
+      "success": "#18724E",
+      "warning": "#7B610A",
+      "danger": "#C01C2E",
+      "primaryOnLight": "#0B816A",
+      "primaryOnDark": "#12D6B0",
+      "planetOnLight": "#BA13E2",
+      "planetOnDark": "#CE43EF"
     }
   },
   "nebula-spectrum": {
@@ -78,9 +106,23 @@
       "--theme-primary-rgb": "161,90,255",
       "--theme-deep-rgb": "22,13,33"
     },
-    "logo": {
-      "ink": "#F4F1F9",
-      "primary": "#A15AFF"
+    "palette": {
+      "primary": "#A15AFF",
+      "secondary": "#FF33FC",
+      "accent": "#647AF7",
+      "deep": "#160D21",
+      "surface": "#F4F1F9",
+      "ink": "#281244",
+      "card": "#FDFCFE",
+      "muted": "#776989",
+      "line": "#CFC9D8",
+      "success": "#176E56",
+      "warning": "#7B5C0A",
+      "danger": "#BC1D1B",
+      "primaryOnLight": "#8D36FF",
+      "primaryOnDark": "#A15AFF",
+      "planetOnLight": "#C200BF",
+      "planetOnDark": "#FF33FC"
     }
   },
   "solar-storm": {
@@ -105,9 +147,23 @@
       "--theme-primary-rgb": "255,106,61",
       "--theme-deep-rgb": "33,18,13"
     },
-    "logo": {
-      "ink": "#F9F3F1",
-      "primary": "#FF6A3D"
+    "palette": {
+      "primary": "#FF6A3D",
+      "secondary": "#33FFC8",
+      "accent": "#648BF7",
+      "deep": "#21120D",
+      "surface": "#F9F3F1",
+      "ink": "#441E12",
+      "card": "#FEFDFC",
+      "muted": "#806A62",
+      "line": "#D8CDC9",
+      "success": "#176E56",
+      "warning": "#7F5C0A",
+      "danger": "#BC251B",
+      "primaryOnLight": "#D13000",
+      "primaryOnDark": "#FF6A3D",
+      "planetOnLight": "#00805D",
+      "planetOnDark": "#33FFC8"
     }
   },
   "deep-space-oasis": {
@@ -132,9 +188,23 @@
       "--theme-primary-rgb": "21,189,173",
       "--theme-deep-rgb": "13,33,31"
     },
-    "logo": {
-      "ink": "#F1F9F8",
-      "primary": "#15BDAD"
+    "palette": {
+      "primary": "#15BDAD",
+      "secondary": "#EB47A9",
+      "accent": "#F79F64",
+      "deep": "#0D211F",
+      "surface": "#F1F9F8",
+      "ink": "#124440",
+      "card": "#FCFEFE",
+      "muted": "#597573",
+      "line": "#C9D8D7",
+      "success": "#176E54",
+      "warning": "#7F5D0A",
+      "danger": "#C51C1E",
+      "primaryOnLight": "#0E7D72",
+      "primaryOnDark": "#15BDAD",
+      "planetOnLight": "#D41788",
+      "planetOnDark": "#EB47A9"
     }
   },
   "acid-future": {
@@ -159,15 +229,29 @@
       "--theme-primary-rgb": "203,234,53",
       "--theme-deep-rgb": "30,33,13"
     },
-    "logo": {
-      "ink": "#F7F9F1",
-      "primary": "#CBEA35"
+    "palette": {
+      "primary": "#CBEA35",
+      "secondary": "#46CFEC",
+      "accent": "#F764DE",
+      "deep": "#1E210D",
+      "surface": "#F7F9F1",
+      "ink": "#3C4412",
+      "card": "#FDFEFC",
+      "muted": "#717559",
+      "line": "#D5D8C9",
+      "success": "#176E5A",
+      "warning": "#895B0B",
+      "danger": "#C51C1C",
+      "primaryOnLight": "#67790D",
+      "primaryOnDark": "#CBEA35",
+      "planetOnLight": "#0F7D94",
+      "planetOnDark": "#46CFEC"
     }
   }
 };
   const STORAGE_KEY = "leosop.theme";
   const DEFAULT_THEME = "electric-orbit";
-  const SVG_COLORS = { ink: "#edf4ff", primary: "#2997ff" };
+  // Approved VI preset roles are kept separate from the legacy dark UI aliases.
   let current = DEFAULT_THEME;
   const svgCache = new Map();
 
@@ -191,14 +275,21 @@
     const key = url + "|" + current;
     if (svgCache.has(key)) return svgCache.get(key);
     let text = await fetchText(url);
-    text = text
-      .split(SVG_COLORS.ink).join(theme.logo.ink)
-      .split(SVG_COLORS.ink.toUpperCase()).join(theme.logo.ink)
-      .split(SVG_COLORS.primary).join(theme.logo.primary)
-      .split(SVG_COLORS.primary.toUpperCase()).join(theme.logo.primary)
-      .split("#002044").join(theme.logo.ink)
-      .split("#007BFF").join(theme.logo.primary)
-      .split("#007bff").join(theme.logo.primary);
+    const documentSvg = new DOMParser().parseFromString(text, "image/svg+xml");
+    const svg = documentSvg.documentElement;
+    if (svg.dataset.colorMode === "monochrome") return url;
+    const roles = theme.palette;
+    const light = url.endsWith("favicon.svg");
+    const orbit = light ? roles.primaryOnLight : roles.primaryOnDark;
+    const planet = light ? roles.planetOnLight : roles.planetOnDark;
+    for (const el of svg.querySelectorAll("[fill], [stroke]")) {
+      if (el.closest("mask")) continue;
+      if (el.dataset.strokeRole === "planet") el.setAttribute("stroke", planet);
+      const fill = el.getAttribute("fill")?.toLowerCase();
+      if (fill === "#edf4ff") el.setAttribute("fill", roles.surface);
+      if (["#007bff", "#006ce0", "#2997ff"].includes(fill)) el.setAttribute("fill", orbit);
+    }
+    text = new XMLSerializer().serializeToString(svg);
     const blob = new Blob([text], { type: "image/svg+xml" });
     const objectUrl = URL.createObjectURL(blob);
     svgCache.set(key, objectUrl);
@@ -207,15 +298,18 @@
 
   async function recolorLogos(theme) {
     try {
-      const horizontal = await themedSvg("assets/leosop-horizontal-reverse.svg", theme);
-      const icon = await themedSvg("assets/leosop-icon-reverse.svg", theme);
+      const [horizontal, icon, favicon] = await Promise.all(
+        ["leosop-horizontal-reverse", "leosop-icon-reverse", "favicon"].map(
+          name => themedSvg("assets/" + name + ".svg", theme)
+        )
+      );
+      if (theme !== themeFor(current)) return;
       document.querySelectorAll(".brand-wordmark, .footer-logo").forEach((img) => {
         img.src = horizontal;
       });
       document.querySelectorAll(".brand-icon").forEach((img) => {
         img.src = icon;
       });
-      const favicon = await themedSvg("assets/favicon.svg", theme);
       document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach((link) => {
         link.href = favicon;
       });
@@ -246,6 +340,9 @@
     current = Object.keys(THEMES).find((name) => THEMES[name] === theme) || DEFAULT_THEME;
     for (const [name, value] of Object.entries(theme.tokens)) {
       root.style.setProperty(name, value);
+    }
+    for (const [role, value] of Object.entries(theme.palette)) {
+      root.style.setProperty("--vi-" + role, value);
     }
     root.dataset.theme = current;
     const meta = document.querySelector('meta[name="theme-color"]');

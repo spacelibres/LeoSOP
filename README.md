@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.41" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.42" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -44,7 +44,10 @@ an approximation. Near-integer labels never imply integer resolution.
 
 ## Product web app
 
-- [Instrument](web/index.html) runs the synthetic fit in Rust/WASM.
+- [Instrument](web/index.html) runs paired synthetic trials in a local WASM worker.
+  Change the error scenario or weights, then inspect individual seeds in the
+  ENU plane, whitened coverage plot and sky view. Download the full JSON
+  report or rerun a group from the 4000-trial archive.
 - [Advanced diagnostics](web/advanced.html) covers spectrum, EKF, atmosphere,
   carrier phase, the globe and legacy TDOA comparisons.
 - [WASM smoke test](web/selftest.html) exercises browser exports.
@@ -251,7 +254,15 @@ npx --yes http-server web -p 8080 -a 127.0.0.1
 # open http://127.0.0.1:8080
 ```
 
-Prerequisites for WASM: `rustup target add wasm32-unknown-unknown` and `wasm-pack`.
+Install `rustup target add wasm32-unknown-unknown`. The shell build needs
+`wasm-pack`. On Windows, `./scripts/build-web.ps1` builds with a local
+`wasm-bindgen` CLI matching Cargo.lock. Serve the resulting web directory
+with `python -m http.server 8080 --bind 127.0.0.1 --directory web`.
+
+After building the release CLI and web package, run `node scripts/check-wasm.mjs`
+from the repository root (tested on Node.js 24). It reruns all eight archived
+comparisons, checks per-seed coverage and 3D errors across both builds, and
+checks coverage counts and horizontal P95 against the archived results.
 
 ## WASM API (`src/wasm_api.rs`)
 
@@ -318,7 +329,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.41**.
+Current version: **0.1.42**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
@@ -332,21 +343,10 @@ version or changelog entry does not match, or when `HEAD` is already tagged.
 
 ## Brand
 
-The web app loads the vendored spacelibre VI stylesheet `web/vi.css`
-(VI 1.5.34) and uses its topbar, rule-card, eyebrow, primary-button, table and
-footer patterns. The LeoSOP lockup in `web/assets/leosop-horizontal-*.svg`
-combines the official spacelibre planet/orbit icon (unchanged) with the LEOSOP
-wordmark. Keep the 25% clear space, the 240 px (horizontal) / 48 px (icon)
-minimum sizes and the electric-orbit palette, Arial/Consolas typography and
-8 px spacing from [vi.spacelibre.cn](https://vi.spacelibre.cn/); do not stretch,
-rotate, recolor or add effects to the mark.
-
-### Themes
-
-The header palette selector offers all six VI palettes: 01 电光轨道, 02 极光跃迁,
-03 星云光谱, 04 太阳风暴, 05 深空绿洲 and 06 酸性未来. Each palette is generated
-from the VI algorithm and updates the CSS tokens, the LeoSOP lockup, the map and
-subsequently rendered charts. The selection is stored in `localStorage`.
+The experiment workspace binds the six approved spacelibre palettes to its
+display, chart and logo roles. Full-colour marks use a contextual orbit and
+auxiliary planet. The monochrome signature keeps its original ink. The
+advanced console retains the vendored VI stylesheet. See [spacelibre VI](https://vi.spacelibre.cn/).
 
 ## Disclaimer
 

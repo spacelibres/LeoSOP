@@ -92,8 +92,7 @@ body::before {
   text-decoration: none;
 }
 
-/* LeoSOP lockup: spacelibre planet/orbit icon + LEOSOP wordmark.
-   Never stretch, rotate, recolor or add effects to the mark. */
+/* Preserve the logo geometry. Only theme.js binds the palette roles. */
 .brand-wordmark { width: 240px; height: auto; display: block; }
 .brand-icon { display: none; width: 48px; height: auto; }
 .brand-caption {

@@ -1,180 +1,174 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="spacelibre · LeoSOP — 单站机会定位仪器，Rust/WASM 求解与 TLE 星座示意。" />
-  <meta name="theme-color" content="#007BFF" />
-  <meta property="og:title" content="spacelibre · LeoSOP" />
-  <meta property="og:description" content="spacelibre 旗下单站机会定位：观测模型、TLE 传播与形式协方差读数。" />
-  <meta property="og:url" content="https://leosop.com/" />
-  <meta property="og:image" content="https://leosop.com/assets/leosop-horizontal-primary.svg?v=0.1.41" />
-  <title>LeoSOP — spacelibre · 单站机会定位</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.41" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.41" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.41" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.41" />
-  <link rel="stylesheet" href="style.css?v=0.1.41" />
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.41" />
-  <link rel="stylesheet" href="instrument.css?v=0.1.41" />
-  <script src="theme.js?v=0.1.41" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeoSOP 单站定位实验室。用可复现的合成观测比较定位误差、置信椭圆覆盖率和稳健估计。">
+  <meta name="theme-color" content="#0D1721">
+  <title>单站定位实验室 · LeoSOP / spacelibre</title>
+  <link rel="icon" href="assets/favicon.svg?v=0.1.42" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.42">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=0.1.42">
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.42">
+  <link rel="stylesheet" href="instrument.css?v=0.1.42">
+  <script src="theme.js?v=0.1.42" defer></script>
 </head>
-<body class="instrument">
-  <header class="topbar workspace-header">
-    <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.41" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.41" alt="" width="48" height="48" />
-      <span class="brand-caption">
-        <span class="brand-product">LeoSOP</span>
-        <small>spacelibre · 单站机会定位</small>
-      </span>
-    </a>
-    <div class="topbar-actions">
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
+<body class="instrument" id="technology">
+  <header class="lab-header">
+    <div class="wrap">
+      <a class="lab-brand" href="index.html" aria-label="LeoSOP">
+        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.42" width="48" height="48" alt="">
+        LeoSOP
+      </a>
+      <nav aria-label="主导航">
+        <a href="#technology" aria-current="page">单站实验</a>
+        <a href="#reference">基准对照</a>
+        <a href="#evidence">数据与方法</a>
+        <button id="globe-open" type="button">轨道演示</button>
+        <a href="advanced.html">高级诊断 ↗</a>
+      </nav>
+      <div class="topbar-actions"></div>
     </div>
-    <nav class="site-nav" id="site-nav">
-      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
-      <a href="https://leopnt.net" target="_blank" rel="noreferrer">LEOPNT</a>
-      <a href="#technology">仪器</a>
-      <a href="advanced.html">高级 / 诊断</a>
-      <a href="https://vi.spacelibre.cn/" target="_blank" rel="noreferrer">视觉规范</a>
-    </nav>
   </header>
 
-  <div class="instrument-frame" id="technology">
-    <aside class="model" aria-label="仿真观测模型">
-      <p class="model-kicker">仿真模型 · 不是实测</p>
-      <div class="model-head">
-        <span class="orbit-dot" aria-hidden="true"></span>
-        <span id="orbit-stage-label">示意 · 观测</span>
+  <main class="wrap">
+    <div class="intro">
+      <svg class="orbits" viewBox="0 -42 800 224" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="arc"><stop stop-color="var(--primary)" stop-opacity="0"/><stop offset=".46" stop-color="var(--primary)"/><stop offset=".69" stop-color="var(--vi-planetOnLight)"/><stop offset="1" stop-color="var(--primary)" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#arc)" transform="rotate(-10 400 70)">
+          <ellipse cx="400" cy="70" rx="383" ry="49"/>
+          <ellipse cx="400" cy="70" rx="349" ry="60" opacity=".55"/>
+          <ellipse cx="400" cy="70" rx="312" ry="70" opacity=".3"/>
+        </g>
+      </svg>
+      <div>
+        <h1>单站定位实验室 <span>合成观测</span></h1>
+        <p>每次试验重新生成卫星几何与噪声，检验定位误差和不确定度。</p>
       </div>
-      <div class="method-row" role="tablist" aria-label="计算阶段">
-        <button class="orbit-step is-active" data-stage="iq" type="button" role="tab" aria-selected="true">观测</button>
-        <button class="orbit-step" data-stage="code5" type="button" role="tab" aria-selected="false">状态</button>
-        <button class="orbit-step" data-stage="solve" type="button" role="tab" aria-selected="false">求解</button>
-        <button class="orbit-step" data-stage="fix" type="button" role="tab" aria-selected="false">协方差</button>
-      </div>
+      <button id="download" type="button" disabled>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>导出 JSON
+      </button>
+    </div>
+    <div class="workspace">
+      <form id="settings" aria-label="实验设置">
+        <div class="between"><h2>实验设置</h2><button type="reset" class="link">恢复默认</button></div>
+        <label>误差场景
+          <select name="scenario" id="scenario">
+            <option value="nominal">基准 · 噪声匹配</option>
+            <option value="spike">单次伪距粗差</option>
+            <option value="noise">噪声低估</option>
+            <option value="bias">持续路径偏差</option>
+          </select>
+        </label>
+        <p id="scenario-note"></p>
+        <label>估计方法
+          <select name="method">
+            <option value="huber">Huber 稳健加权</option>
+            <option value="wls">WLS 最小二乘</option>
+          </select>
+        </label>
+        <div class="pairs">
+          <label>卫星数<input name="n_sats" id="n-sats" type="number" value="8" min="4" max="24" required></label>
+          <label>历元数<input name="n_epochs" id="n-epochs" type="number" value="80" min="2" max="500" required></label>
+          <label>试验次数<input name="trials" id="trials" type="number" value="100" min="1" max="500" required></label>
+          <label>起始种子<input name="seed" id="seed" type="number" value="42" min="0" max="4294967295" required></label>
+        </div>
+        <details id="site">
+          <summary>仿真站点 · WGS84</summary>
+          <label>纬度 °<input name="lat" id="rover-lat" type="number" value="59.92" min="-90" max="90" step="any" required></label>
+          <label>经度 °<input name="lon" id="rover-lon" type="number" value="10.79" min="-180" max="180" step="any" required></label>
+          <label>椭球高 m<input name="alt" id="rover-alt" type="number" value="50" min="-10000" max="100000" step="any" required></label>
+        </details>
+        <button id="btn-locate" type="submit">运行实验</button>
+        <p id="status" role="status">正在载入计算模块…</p>
+      </form>
 
-      <div class="eq is-hot" data-eq="iq">
-        <b>P</b>
-        <span>ρ + c(δt − δt<sup>s</sup>) + ε<sub>P</sub></span>
-      </div>
-      <div class="eq is-hot" data-eq="iq">
-        <b>L</b>
-        <span>ρ + c(δt − δt<sup>s</sup>) + λN + ε<sub>L</sub></span>
-      </div>
-      <div class="eq is-hot" data-eq="iq">
-        <b>D</b>
-        <span>−ρ̇ − c(δṫ₀ + t δẗ − δṫ<sup>s</sup>) + ε<sub>D</sub></span>
-      </div>
-      <div class="eq is-hot" data-eq="iq">
-        <b>Ḋ</b>
-        <span>−ρ̈ − c δẗ + ε<sub>Ḋ</sub></span>
-      </div>
-      <div class="eq" data-eq="code5">
-        <b>s</b>
-        <span>广播 ECEF：r<sup>s</sup>, v<sup>s</sup>, δt<sup>s</sup>, δṫ<sup>s</sup></span>
-      </div>
-      <div class="eq" data-eq="solve">
-        <b>x</b>
-        <span>r, δt<sub>k</sub>, δṫ, δẗ, N</span>
-      </div>
-      <div class="eq" data-eq="solve">
-        <b>J</b>
-        <span>加权最小二乘 · Huber k = 3</span>
-      </div>
-      <div class="eq" data-eq="fix">
-        <b>Σ</b>
-        <span>(Jᵀ W J)⁻¹ → ENU</span>
-      </div>
-      <div class="eq" data-eq="fix">
-        <b>95</b>
-        <span>椭圆长半轴 = √(5.991 λₘₐₓ)</span>
-      </div>
-      <p class="model-note">TLE 传播 · 观测由上式生成</p>
-    </aside>
+      <section id="results" aria-label="实验结果">
+        <div id="empty">正在生成合成观测…</div>
+        <div id="complete" hidden>
+          <div class="measures">
+            <div><span>水平误差 P95</span><b id="p95"></b><small id="median"></small></div>
+            <div><span>水平 RMSE</span><b id="rmse"></b><small id="rmse3"></small></div>
+            <div><span>95% 椭圆覆盖率</span><b id="coverage"></b><small id="interval"></small></div>
+            <div><span>收敛次数</span><b id="count"></b><small id="fails"></small></div>
+          </div>
+          <div class="analysis">
+            <div class="figure">
+              <div class="switches" role="group" aria-label="图表">
+                <button type="button" data-mode="plane" aria-pressed="true">水平误差</button>
+                <button type="button" data-mode="coverage" aria-pressed="false">覆盖检验</button>
+                <button type="button" data-mode="sky" aria-pressed="false">卫星分布</button>
+              </div>
+              <div id="plot"></div>
+              <div class="legend" id="legend"></div>
+              <p id="caption"></p>
+            </div>
+            <section class="selected" aria-label="单次试验">
+              <div class="between">
+                <h2>单次试验</h2>
+                <div class="step">
+                  <button type="button" id="prev" aria-label="上一次试验">‹</button>
+                  <select id="sample" aria-label="选择种子"></select>
+                  <button type="button" id="next" aria-label="下一次试验">›</button>
+                </div>
+              </div>
+              <div class="between"><span id="hit"></span><small>浮点解</small></div>
+              <dl id="detail"></dl>
+              <details><summary>坐标与残差</summary><dl id="residuals"></dl></details>
+            </section>
+          </div>
+        </div>
+        <details id="fail-list" hidden><summary>失败记录</summary><pre></pre></details>
+      </section>
+    </div>
 
-    <section class="orbit-stage" aria-label="TLE 传播轨道">
-      <canvas id="orbit-canvas"></canvas>
-      <div class="orbit-vignette" aria-hidden="true"></div>
-      <div class="orbit-status">
-        <span class="orbit-dot" aria-hidden="true"></span>
-        <span>拖动旋转 · 滚轮缩放</span>
+    <details id="reference">
+      <summary>基准对照 · 4,000 次配对仿真</summary>
+      <p>每组使用种子 10000 至 10499，8 颗星、80 历元。单次粗差场景中，Huber 降低了水平误差。持续偏差场景中，两种方法的椭圆覆盖率都接近零。</p>
+      <div class="table-wrap">
+        <table aria-label="合成观测基准结果">
+          <thead><tr><th>场景</th><th>方法</th><th>收敛次数</th><th>水平 RMSE</th><th>水平 P95</th><th>椭圆覆盖率</th><th>95% 置信区间</th><th>操作</th></tr></thead>
+          <tbody id="benchmarks"></tbody>
+        </table>
+      </div>
+      <p id="benchmark-info" role="status"></p>
+    </details>
+    <section id="evidence">
+      <div class="between"><h2>数据与方法</h2><a class="link" href="selftest.html">WASM 自检 ↗</a></div>
+      <div class="notes">
+        <div><h3>观测模型</h3><p>静态接收机，历元间隔 0.1 s。伪距、相位、多普勒和多普勒率的假设标准差依次为 50 mm、2 mm、10 mm/s 和 10 mm/s²。</p>
+          <details><summary>查看观测方程</summary><pre>P = ρ + bₖ − cδtˢ + εₚ
+L = ρ + bₖ − cδtˢ + λN + εₗ
+D = −ρ̇ − d₀ − tg + cδṫˢ + εᴅ
+A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始钟漂和钟漂率。稳健估计对每个星历元的四维标准化残差整组加权，Huber 阈值为 3。</p></details>
+        </div>
+        <div><h3>统计口径</h3><p>仅统计收敛样本。P95 为水平误差的第 95 百分位数。每次试验用自己的协方差检验真值是否落在名义 95% 椭圆内。</p>
+          <details><summary>如何解读覆盖率</summary><p>水平误差 e 和水平协方差 S 满足 eᵀS⁻¹e ≤ 5.991 时记为覆盖。比例区间用 Wilson 法计算。Huber 权重依赖数据，形式协方差只是近似。持续偏差可能让解收敛而覆盖率接近零。</p></details>
+        </div>
+        <div><h3>实测证据</h3><p>工作簿可回放 31 帧、110 个码字。四组采集均缺少独立接收机真值和单机共时四星观测，无法验证现场定位精度。</p>
+          <details><summary>查看采集记录</summary><p>480 MS/s 与 250 MS/s 录波各跟踪一颗星。工作簿的两颗星来自不同时段。StarLoc 样本是三台接收机观测一颗星。轨道演示单独使用 TLE，仅供参考。</p></details>
+        </div>
       </div>
     </section>
-
-    <aside class="readout" aria-label="仿真解">
-      <p class="model-kicker">仿真解 · 形式量</p>
-      <div id="result-empty" class="result-empty">尚未求解</div>
-      <dl class="register">
-        <div><dt>r</dt><dd>位置，待解</dd></div>
-        <div><dt>δt<sub>k</sub></dt><dd>每历元钟差</dd></div>
-        <div><dt>δṫ δẗ</dt><dd>钟漂、钟漂率</dd></div>
-        <div><dt>N</dt><dd>浮点模糊度</dd></div>
-        <div><dt>Σ</dt><dd>形式协方差</dd></div>
-      </dl>
-      <div id="result" class="result-content" hidden>
-        <div class="result-head">
-          <span id="quality" class="quality">—</span>
-          <span class="accuracy-block">
-            <b id="accuracy">±—</b>
-            <small>形式 95% 椭圆长半轴</small>
-          </span>
-        </div>
-        <div class="coord-main"><span id="lat">—</span><small>°N</small></div>
-        <div class="coord-main"><span id="lon">—</span><small>°E</small></div>
-        <div class="alt">仿真海拔 <b id="alt">—</b> m</div>
-        <ul class="quick-facts">
-          <li><span>卫星</span><b id="used">—</b></li>
-          <li><span>历元</span><b id="epochs">—</b></li>
-          <li><span>水平 DRMS</span><b id="sigma-h">—</b></li>
-        </ul>
-        <div class="metrics">
-          <div><span>水平 DRMS</span><b id="det-h">—</b></div>
-          <div><span>形式垂直 1σ</span><b id="det-v">—</b></div>
-          <div><span>相对仿真真值</span><b id="error">—</b></div>
-          <div><span>水平 / 垂直</span><b id="err-hv">—</b></div>
-          <div><span>解算状态</span><b id="fix">—</b></div>
-          <div><span>模糊度离散</span><b id="amb">—</b></div>
-          <div><span>站钟</span><b id="clock">—</b></div>
-        </div>
-        <div id="map" class="map"></div>
-      </div>
-    </aside>
-
-    <form class="deck" aria-label="仿真参数">
-      <label>纬度<input id="rover-lat" type="number" value="59.92" step="0.0001" /></label>
-      <label>经度<input id="rover-lon" type="number" value="10.79" step="0.0001" /></label>
-      <label>海拔 m<input id="rover-alt" type="number" value="50" /></label>
-      <label>卫星<input id="n-sats" type="number" value="8" min="4" max="24" /></label>
-      <label>历元<input id="n-epochs" type="number" value="80" min="10" max="500" /></label>
-      <label>种子<input id="seed" type="number" value="42" /></label>
-      <button id="btn-locate" class="primary primary-button" type="button">仿真求解</button>
-    </form>
-  </div>
-
-
+  </main>
+  <dialog id="globe">
+    <div class="between"><h2>SGP4 轨道演示</h2><button type="button" id="globe-close">关闭 ×</button></div>
+    <p>固定示例站点与 TLE 传播星座，独立于本次试验。拖动旋转，滚轮缩放。</p>
+    <div class="orbit-stage"><canvas id="orbit-canvas"></canvas><div class="orbit-status"></div></div>
+  </dialog>
   <footer class="workspace-colophon">
     <div class="workspace-signature">
-      <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.41" width="98" height="24" alt="spacelibre" />
-      </a>
-      <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.41">v0.1.41</a>
+      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.42" alt="spacelibre"></a>
+      <span>LeoSOP · v0.1.42</span>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
-      <a href="https://leopnt.net">LEOPNT</a>
-      <a href="https://vi.spacelibre.cn/" target="_blank" rel="noreferrer">视觉规范</a>
-      <a href="advanced.html">高级 / 诊断</a>
+      <a href="https://leopnt.net">LEOPNT</a><a href="https://vi.spacelibre.cn/">视觉规范</a>
+      <a href="https://github.com/spacelibres/LeoSOP">GitHub ↗</a>
     </nav>
   </footer>
-  <script type="module" src="orbit3d.js?v=0.1.41"></script>
-  <script type="module" src="product.js?v=0.1.41"></script>
-  <script src="nav.js?v=0.1.41" defer></script>
+  <script type="module" src="product.js?v=0.1.42"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ rm -rf web/pkg
 
 wasm-pack build --target web \
   --out-dir web/pkg --out-name leosop_wasm \
-  --no-default-features --features wasm
+  --locked --no-default-features --features wasm
 
 # Cache-bust the generated WASM URL so browsers cannot keep an old build.
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
