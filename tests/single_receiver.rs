@@ -33,7 +33,11 @@ fn single_receiver_converges_from_pseudorange_cold_start() {
         };
         let r = run_single_receiver_pipeline(&opts).unwrap();
         assert!(r.converged, "seed {seed} did not converge");
-        assert!(r.error_3d_m < 0.05, "seed {seed} 3D error {:.4} m", r.error_3d_m);
+        assert!(
+            r.error_3d_m < 0.05,
+            "seed {seed} 3D error {:.4} m",
+            r.error_3d_m
+        );
     }
 }
 

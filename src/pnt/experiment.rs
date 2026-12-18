@@ -14,6 +14,14 @@ pub enum Scenario {
     Bias,
     /// All four channels have three times the assumed standard deviation.
     Noise,
+    /// Unflagged seven-cycle phase slip and independent 30 m code step.
+    Jump,
+    /// Per-track range ramp, 5 mm/s standard deviation, with consistent Doppler.
+    Drift,
+    /// Stochastic common oscillator plus unknown constant track delays.
+    Wander,
+    /// Superpose offsets, stochastic clock, code and carrier steps and range ramps.
+    Combined,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -48,6 +56,14 @@ pub struct Experiment {
     /// Disable Huber weights for a matched WLS comparison.
     #[cfg_attr(feature = "native", arg(long))]
     pub wls: bool,
+    /// Fit per-arc biases and a stochastic two-state clock with jump detection.
+    #[serde(default)]
+    #[cfg_attr(feature = "native", arg(long))]
+    pub wnbls: bool,
+    /// Also estimate a constant relative range rate on each arc.
+    #[serde(default)]
+    #[cfg_attr(feature = "native", arg(long, requires = "wnbls"))]
+    pub arc_drift: bool,
 }
 
 #[derive(Serialize)]
@@ -82,6 +98,9 @@ pub struct Statistics {
     pub rmse_h_m: f64,
     pub median_h_m: f64,
     pub p95_h_m: f64,
+    pub p95_3d_m: f64,
+    pub within_1cm_3d: usize,
+    pub drift_warnings: usize,
     pub mean_nees: f64,
     pub covered: usize,
     pub coverage: f64,
@@ -97,6 +116,7 @@ pub struct Report {
     pub initial_offset_m: f64,
     pub assumed_sigma: [f64; 4],
     pub threshold: f64,
+    pub clock_process: Option<ClockProcess>,
     pub solved: usize,
     pub statistics: Option<Statistics>,
     pub failures: Vec<Failure>,
@@ -113,19 +133,69 @@ fn trial(opts: &SingleReceiverOptions, scenario: Scenario) -> Result<Sample> {
         generator.sigma_doppler_rate_m_s2 *= 3.;
     }
     let mut data = generate_observations(&scene, &generator)?;
-    match scenario {
-        Scenario::Spike => data.observations[0].pseudorange_m += 1000.,
-        Scenario::Bias => {
-            let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xA17B_1993_B1A5_F00D);
-            let biases: Vec<_> = (0..opts.n_satellites)
-                .map(|_| rng.sample::<f64, _>(rand_distr::StandardNormal) * 0.25)
-                .collect();
-            for o in &mut data.observations {
-                o.pseudorange_m += biases[o.satellite];
-                o.carrier_phase_m += biases[o.satellite];
+    if matches!(scenario, Scenario::Spike) {
+        data.observations[0].pseudorange_m += 1000.;
+    }
+    if matches!(scenario, Scenario::Jump | Scenario::Combined) {
+        for o in &mut data.observations {
+            if o.satellite == 0 && o.epoch >= opts.n_epochs / 2 {
+                o.carrier_phase_m += 7. * scene.wavelength_m;
+            }
+            if o.satellite == 1 && o.epoch >= (opts.n_epochs / 3).max(1) {
+                o.pseudorange_m += 30.;
             }
         }
-        _ => {}
+    }
+    if matches!(scenario, Scenario::Drift | Scenario::Combined) {
+        let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xA123_7165_CBEA_8A51);
+        let rates: Vec<f64> = (0..opts.n_satellites)
+            .map(|_| rng.sample::<f64, _>(rand_distr::StandardNormal) * 0.005)
+            .collect();
+        for o in &mut data.observations {
+            let rate = rates[o.satellite];
+            let delay = rate * scene.epoch_times_s[o.epoch];
+            o.pseudorange_m += delay;
+            o.carrier_phase_m += delay;
+            o.doppler_m_s -= rate;
+        }
+    }
+    if matches!(
+        scenario,
+        Scenario::Bias | Scenario::Wander | Scenario::Combined
+    ) {
+        let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xA17B_1993_B1A5_F00D);
+        let biases: Vec<_> = (0..opts.n_satellites)
+            .map(|_| rng.sample::<f64, _>(rand_distr::StandardNormal) * 0.25)
+            .collect();
+        for o in &mut data.observations {
+            o.pseudorange_m += biases[o.satellite];
+            o.carrier_phase_m += biases[o.satellite];
+        }
+    }
+    if matches!(scenario, Scenario::Wander | Scenario::Combined) {
+        // Simulate integrated white frequency noise and random-walk drift
+        // using their full 2x2 covariance, independently of the solver.
+        let mut rng = StdRng::seed_from_u64(opts.seed ^ 0x01EC_D18F_2C3E_55AC);
+        let dt = opts.epoch_interval_s;
+        let q = ClockProcess::default();
+        let sd_b = (q.bias_psd_m2_s * dt + q.drift_psd_m2_s3 * dt.powi(3) / 3.).sqrt();
+        let cross = q.drift_psd_m2_s3 * dt.powi(2) / (2. * sd_b);
+        let sd_d = (q.drift_psd_m2_s3 * dt - cross * cross).sqrt();
+        let (mut b, mut d) = (0., 0.);
+        for row in data
+            .observations
+            .chunks_exact_mut(opts.n_satellites)
+            .skip(1)
+        {
+            let u = rng.sample::<f64, _>(rand_distr::StandardNormal);
+            b += dt * d + sd_b * u;
+            d += cross * u + sd_d * rng.sample::<f64, _>(rand_distr::StandardNormal);
+            for o in row {
+                o.pseudorange_m += b;
+                o.carrier_phase_m += b;
+                o.doppler_m_s -= d;
+            }
+        }
     }
     let r = solve_single_receiver(&scene, &data, opts)?;
     let p = r.position_ecef;
@@ -182,12 +252,20 @@ fn statistics(samples: &[Sample]) -> Option<Statistics> {
     let n = samples.len() as f64;
     let mut h: Vec<_> = samples.iter().map(|r| r.error_h_m).collect();
     h.sort_by(f64::total_cmp);
+    let mut spatial: Vec<_> = samples.iter().map(|r| r.error_3d_m).collect();
+    spatial.sort_by(f64::total_cmp);
     let covered = samples.iter().filter(|r| r.covered).count();
     Some(Statistics {
         rmse_3d_m: (samples.iter().map(|r| r.error_3d_m.powi(2)).sum::<f64>() / n).sqrt(),
         rmse_h_m: (h.iter().map(|v| v * v).sum::<f64>() / n).sqrt(),
         median_h_m: (h[h.len() / 2] + h[(h.len() - 1) / 2]) / 2.,
         p95_h_m: h[(95 * h.len()).div_ceil(100) - 1],
+        p95_3d_m: spatial[(95 * spatial.len()).div_ceil(100) - 1],
+        within_1cm_3d: spatial.partition_point(|&x| x <= 0.01),
+        drift_warnings: samples
+            .iter()
+            .filter(|s| s.diagnostics.drift_warning)
+            .count(),
         mean_nees: samples.iter().map(|r| r.horizontal_nees).sum::<f64>() / n,
         covered,
         coverage: covered as f64 / n,
@@ -204,6 +282,10 @@ pub fn run(config: Experiment) -> Result<Report> {
         config.seed.checked_add(config.trials as u32 - 1).is_some(),
         "seed range overflows u32"
     );
+    ensure!(
+        config.wnbls || !config.arc_drift,
+        "arc_drift requires wnbls"
+    );
     let mut opts = SingleReceiverOptions {
         n_satellites: config.n_sats,
         n_epochs: config.n_epochs,
@@ -211,6 +293,10 @@ pub fn run(config: Experiment) -> Result<Report> {
         rover_lon: config.lon,
         rover_alt: config.alt,
         robust: !config.wls,
+        clock_process: config.wnbls.then_some(ClockProcess {
+            arc_drift: config.arc_drift,
+            ..Default::default()
+        }),
         ..Default::default()
     };
     opts.validate()?;
@@ -235,6 +321,7 @@ pub fn run(config: Experiment) -> Result<Report> {
         initial_offset_m: opts.initial_position_error_m,
         assumed_sigma: opts.sigmas(),
         threshold: CHI2_95_2D,
+        clock_process: opts.clock_process,
         solved: samples.len(),
         statistics: statistics(&samples),
         failures,

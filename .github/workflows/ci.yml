@@ -27,3 +27,4 @@ jobs:
         run: |
           cargo build --release --locked
           python3 scripts/calibrate.py --trials 40
+          python3 scripts/calibrate.py --precision --trials 10

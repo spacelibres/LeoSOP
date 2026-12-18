@@ -1,8 +1,10 @@
 //! Static float estimator. Only the scoring wrapper has access to simulated truth.
 use super::*;
+mod wnbls;
 use crate::core::coordinates::ecef_to_geodetic;
 use anyhow::Context;
 use nalgebra::{DMatrix, DVector, Matrix3};
+pub use wnbls::{ClockProcess, CorrectedBatch, StaticFit};
 
 pub(super) fn validate_broadcast(
     sats: &[Vec<SatelliteState>],
@@ -270,6 +272,10 @@ impl<'a> Batch<'a> {
                         iterations,
                         observations: self.count,
                         arcs: self.arcs,
+                        automatic_splits: 0,
+                        sigma_scale: 1.,
+                        phase_trend: None,
+                        drift_warning: false,
                         degrees_of_freedom: 4 * self.count - fit.rhs.len(),
                         downweighted_blocks: fit.downweighted,
                         rms: fit.squares.map(|v| (v / self.count as f64).sqrt()),
@@ -376,27 +382,10 @@ pub fn cold_start_position(
     .cold_start()
 }
 
-pub fn solve_single_receiver(
-    scene: &SingleReceiverScene,
-    observations: &ObservationSet,
-    opts: &SingleReceiverOptions,
-) -> Result<SingleReceiverResult> {
-    opts.validate_fit()?;
-    let data = Batch::new(
-        &scene.satellites,
-        &scene.epoch_times_s,
-        scene.wavelength_m,
-        &observations.observations,
-    )?;
-    let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
-    let offset = Vector3::new(rng.gen::<f64>(), rng.gen::<f64>(), rng.gen::<f64>()).normalize()
-        * opts.initial_position_error_m;
-    let Estimate {
-        x,
-        cov,
-        diagnostics,
-    } = data.estimate(offset, opts.sigmas(), opts.robust)?;
-    let position = x.fixed_rows::<3>(0).into_owned();
+fn project_covariance(
+    position: Vector3<f64>,
+    cov: Matrix3<f64>,
+) -> Result<(Matrix3<f64>, Matrix3<f64>, HorizontalEllipse)> {
     let (lat, lon, _) = ecef_to_geodetic(position.x, position.y, position.z);
     let rot = enu_rotation(lat, lon);
     let enu = rot * cov * rot.transpose();
@@ -414,6 +403,42 @@ pub fn solve_single_receiver(
             .to_degrees()
             .rem_euclid(180.),
     };
+    Ok((rot, enu, horizontal))
+}
+
+pub fn solve_single_receiver(
+    scene: &SingleReceiverScene,
+    observations: &ObservationSet,
+    opts: &SingleReceiverOptions,
+) -> Result<SingleReceiverResult> {
+    opts.validate_fit()?;
+    let mut data = Batch::new(
+        &scene.satellites,
+        &scene.epoch_times_s,
+        scene.wavelength_m,
+        &observations.observations,
+    )?;
+    let mut rng = StdRng::seed_from_u64(opts.seed ^ 0xDEAD_BEEF_CAFE_1234);
+    let offset = Vector3::new(rng.gen::<f64>(), rng.gen::<f64>(), rng.gen::<f64>()).normalize()
+        * opts.initial_position_error_m;
+    let Estimate {
+        x,
+        cov,
+        diagnostics,
+    } = if let Some(clock) = opts.clock_process {
+        data.estimate_clock_batch(offset, opts.sigmas(), opts.robust, clock)?
+    } else {
+        data.estimate(offset, opts.sigmas(), opts.robust)?
+    };
+    let position = x.fixed_rows::<3>(0).into_owned();
+    let (rot, enu, horizontal) = project_covariance(position, cov)?;
+    let HorizontalEllipse {
+        east_var_m2: ee,
+        north_var_m2: nn,
+        east_north_cov_m2: en,
+        ..
+    } = horizontal;
+    let det = ee * nn - en * en;
     let sigma_h = (ee + nn).sqrt();
     let n_epochs = data.epochs.len();
     let frac = x
@@ -432,7 +457,9 @@ pub fn solve_single_receiver(
     } else {
         "float-weak"
     };
-    let quality = if sigma_h < 0.02 {
+    let quality = if diagnostics.drift_warning {
+        "相位趋势异常"
+    } else if sigma_h < 0.02 {
         "优"
     } else if sigma_h < 0.2 {
         "良"
@@ -470,9 +497,11 @@ pub fn solve_single_receiver(
         quality: quality.into(),
         fix_status: fix_status.into(),
         max_ambiguity_fraction: frac,
-        suggestions: vec![
-            "合成观测，浮点解。形式协方差取决于噪声假设，需用独立数据验证覆盖率。".into(),
-        ],
+        suggestions: if opts.clock_process.is_some() {
+            vec!["弧段偏差浮点解。钟差以参考弧段为基准，不能用于绝对授时。".into()]
+        } else {
+            vec!["合成观测，浮点解。形式协方差取决于噪声假设，需用独立数据验证覆盖率。".into()]
+        },
     })
 }
 

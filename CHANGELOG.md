@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.43] — 2026-12-18
+
+### Added
+
+- Add clock-constrained batch estimation with a stochastic bias/drift process, block elimination, per-arc range offsets, optional slopes, adaptive noise scaling and unflagged discontinuity detection.
+- Fit corrected static measurements without supplying a truth location via `fit-batch`. Provide a synthetic JSON example.
+- Report empirical 3D P95, hits within 1 cm across all attempts and post-fit phase trend warnings. Archive 8,000 additional synthetic trials, including short-window failures, and cross-check 12,000 trials on native and WASM builds.
+- Document the research basis and the missing field evidence. No absolute timing or real-world centimetre accuracy is inferred from synthetic trials.
+
 ## [0.1.42] — 2026-12-18
 
 ### Changed

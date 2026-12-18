@@ -1,0 +1,1072 @@
+[
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "nominal",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.022995389327819825,
+      "rmse_h_m": 0.016540860943481953,
+      "median_h_m": 0.011505489563287664,
+      "p95_h_m": 0.029770834147090964,
+      "p95_3d_m": 0.04243713711765071,
+      "within_1cm_3d": 91,
+      "drift_warnings": 0,
+      "mean_nees": 1.900017353628391,
+      "covered": 474,
+      "coverage": 0.948,
+      "wilson95": [
+        0.9248988560621544,
+        0.9642697348842947
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "bias",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.02299538938330761,
+      "rmse_h_m": 0.016540860940866795,
+      "median_h_m": 0.011505488985260517,
+      "p95_h_m": 0.02977083366943271,
+      "p95_3d_m": 0.04243713714714302,
+      "within_1cm_3d": 91,
+      "drift_warnings": 0,
+      "mean_nees": 1.9000173493948687,
+      "covered": 474,
+      "coverage": 0.948,
+      "wilson95": [
+        0.9248988560621544,
+        0.9642697348842947
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "wander",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.022984815287266952,
+      "rmse_h_m": 0.016530580599124878,
+      "median_h_m": 0.011551963386877764,
+      "p95_h_m": 0.029827250178742284,
+      "p95_3d_m": 0.04259950586614635,
+      "within_1cm_3d": 91,
+      "drift_warnings": 0,
+      "mean_nees": 1.8941091959946708,
+      "covered": 474,
+      "coverage": 0.948,
+      "wilson95": [
+        0.9248988560621544,
+        0.9642697348842947
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "noise",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.06900695253151251,
+      "rmse_h_m": 0.049629440818216713,
+      "median_h_m": 0.034662568607918665,
+      "p95_h_m": 0.08946386091493415,
+      "p95_3d_m": 0.12778843344192098,
+      "within_1cm_3d": 3,
+      "drift_warnings": 0,
+      "mean_nees": 1.9710497253580215,
+      "covered": 474,
+      "coverage": 0.948,
+      "wilson95": [
+        0.9248988560621544,
+        0.9642697348842947
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "spike",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.023200625239997184,
+      "rmse_h_m": 0.01672817247947831,
+      "median_h_m": 0.011759682709770326,
+      "p95_h_m": 0.030424641179758235,
+      "p95_3d_m": 0.04309945460913236,
+      "within_1cm_3d": 87,
+      "drift_warnings": 0,
+      "mean_nees": 1.908500039905546,
+      "covered": 475,
+      "coverage": 0.95,
+      "wilson95": [
+        0.9272318388284524,
+        0.9659062547561506
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "jump",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.027286106335088572,
+      "rmse_h_m": 0.019584959773995745,
+      "median_h_m": 0.013385526397640186,
+      "p95_h_m": 0.03728439163717299,
+      "p95_3d_m": 0.05208579011872529,
+      "within_1cm_3d": 62,
+      "drift_warnings": 0,
+      "mean_nees": 1.8969744309535166,
+      "covered": 475,
+      "coverage": 0.95,
+      "wilson95": [
+        0.9272318388284524,
+        0.9659062547561506
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 80,
+      "seed": 10000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "drift",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 499,
+    "statistics": {
+      "rmse_3d_m": 1.4087082420960872,
+      "rmse_h_m": 0.9559426393668141,
+      "median_h_m": 0.6447467619414499,
+      "p95_h_m": 1.8492939106775694,
+      "p95_3d_m": 2.5786599285327596,
+      "within_1cm_3d": 0,
+      "drift_warnings": 499,
+      "mean_nees": 4451.379484777211,
+      "covered": 1,
+      "coverage": 0.002004008016032064,
+      "wilson95": [
+        0.00035384425808273695,
+        0.011263055498739231
+      ]
+    },
+    "failures": [
+      {
+        "seed": 10052,
+        "reason": "clock batch did not converge in 120 iterations"
+      }
+    ]
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "bias",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.003215150894179827,
+      "rmse_h_m": 0.0023156899404876293,
+      "median_h_m": 0.0015315429680289017,
+      "p95_h_m": 0.004169181244740377,
+      "p95_3d_m": 0.005853627959670223,
+      "within_1cm_3d": 496,
+      "drift_warnings": 0,
+      "mean_nees": 1.9490058107108017,
+      "covered": 473,
+      "coverage": 0.946,
+      "wilson95": [
+        0.9225734384893529,
+        0.9626256498189425
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "wander",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.0032153793322639056,
+      "rmse_h_m": 0.0023145565198360966,
+      "median_h_m": 0.0015286142159485218,
+      "p95_h_m": 0.004186258013230393,
+      "p95_3d_m": 0.0059611804635713765,
+      "within_1cm_3d": 496,
+      "drift_warnings": 0,
+      "mean_nees": 1.9428114405736705,
+      "covered": 473,
+      "coverage": 0.946,
+      "wilson95": [
+        0.9225734384893529,
+        0.9626256498189425
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "jump",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.0037153750926544583,
+      "rmse_h_m": 0.0027051641587758544,
+      "median_h_m": 0.0019290225206030722,
+      "p95_h_m": 0.004785435007384375,
+      "p95_3d_m": 0.006915629813563488,
+      "within_1cm_3d": 492,
+      "drift_warnings": 0,
+      "mean_nees": 1.997732111754921,
+      "covered": 480,
+      "coverage": 0.96,
+      "wilson95": [
+        0.9390264041651492,
+        0.9739592026102227
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "noise",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.009646258285610955,
+      "rmse_h_m": 0.006948955824026966,
+      "median_h_m": 0.004627472838981607,
+      "p95_h_m": 0.0125359464555596,
+      "p95_3d_m": 0.017631595261798676,
+      "within_1cm_3d": 377,
+      "drift_warnings": 0,
+      "mean_nees": 1.9828338890000088,
+      "covered": 473,
+      "coverage": 0.946,
+      "wilson95": [
+        0.9225734384893529,
+        0.9626256498189425
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "drift",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": false
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": false
+    },
+    "solved": 430,
+    "statistics": {
+      "rmse_3d_m": 1.375735021706314,
+      "rmse_h_m": 1.0362056821303165,
+      "median_h_m": 0.7282879025967822,
+      "p95_h_m": 1.9176039363009925,
+      "p95_3d_m": 2.569959528558224,
+      "within_1cm_3d": 0,
+      "drift_warnings": 430,
+      "mean_nees": 242476.54128149405,
+      "covered": 0,
+      "coverage": 0.0,
+      "wilson95": [
+        0.0,
+        0.008854522182219089
+      ]
+    },
+    "failures": [
+      {
+        "seed": 32014,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32015,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32019,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32028,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32029,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32052,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32071,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32072,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32078,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32096,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32103,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32109,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32110,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32113,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32115,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32124,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32135,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32143,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32150,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32152,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32164,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32166,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32167,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32170,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32171,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32180,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32181,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32182,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32186,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32192,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32198,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32199,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32206,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32213,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32215,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32216,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32226,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32234,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32235,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32238,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32245,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32259,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32264,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32265,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32269,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32301,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32315,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32319,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32329,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32332,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32340,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32345,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32360,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32381,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32388,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32389,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32394,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32395,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32397,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32404,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32407,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32416,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32422,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32428,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32433,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32447,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32465,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32472,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32484,
+        "reason": "clock batch did not converge in 120 iterations"
+      },
+      {
+        "seed": 32489,
+        "reason": "clock batch did not converge in 120 iterations"
+      }
+    ]
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "drift",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": true
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.04851382306313667,
+      "rmse_h_m": 0.03992810597553341,
+      "median_h_m": 0.027700365118184293,
+      "p95_h_m": 0.07596883532534258,
+      "p95_3d_m": 0.08699899675728376,
+      "within_1cm_3d": 16,
+      "drift_warnings": 0,
+      "mean_nees": 1.99419904642105,
+      "covered": 476,
+      "coverage": 0.952,
+      "wilson95": [
+        0.92957280316411,
+        0.9675347930586468
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 8,
+      "n_epochs": 320,
+      "seed": 32000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "combined",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": true
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.06156473973731206,
+      "rmse_h_m": 0.051624662462113495,
+      "median_h_m": 0.03203480810905285,
+      "p95_h_m": 0.09467030457830666,
+      "p95_3d_m": 0.1105582748006057,
+      "within_1cm_3d": 3,
+      "drift_warnings": 0,
+      "mean_nees": 1.9969682311471888,
+      "covered": 479,
+      "coverage": 0.958,
+      "wilson95": [
+        0.9366484142456698,
+        0.9723676898915483
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 12,
+      "n_epochs": 320,
+      "seed": 46000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "combined",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": true
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.03747633860057638,
+      "rmse_h_m": 0.030170726163307716,
+      "median_h_m": 0.023286748735386657,
+      "p95_h_m": 0.05604413920755771,
+      "p95_3d_m": 0.06946049442923559,
+      "within_1cm_3d": 13,
+      "drift_warnings": 0,
+      "mean_nees": 1.967682484961753,
+      "covered": 479,
+      "coverage": 0.958,
+      "wilson95": [
+        0.9366484142456698,
+        0.9723676898915483
+      ]
+    },
+    "failures": []
+  },
+  {
+    "version": "0.1.43",
+    "source": "synthetic",
+    "config": {
+      "n_sats": 12,
+      "n_epochs": 800,
+      "seed": 46000,
+      "trials": 500,
+      "lat": 59.92,
+      "lon": 10.79,
+      "alt": 50.0,
+      "scenario": "combined",
+      "wls": false,
+      "wnbls": true,
+      "arc_drift": true
+    },
+    "epoch_interval_s": 0.1,
+    "initial_offset_m": 1000.0,
+    "assumed_sigma": [
+      0.05,
+      0.002,
+      0.01,
+      0.01
+    ],
+    "threshold": 5.991464547107982,
+    "clock_process": {
+      "bias_psd_m2_s": 1e-06,
+      "drift_psd_m2_s3": 2.5e-07,
+      "arc_drift": true
+    },
+    "solved": 500,
+    "statistics": {
+      "rmse_3d_m": 0.003927874830042879,
+      "rmse_h_m": 0.0031949110025540203,
+      "median_h_m": 0.002474279330549339,
+      "p95_h_m": 0.005794446126660165,
+      "p95_3d_m": 0.006763417514287153,
+      "within_1cm_3d": 500,
+      "drift_warnings": 0,
+      "mean_nees": 1.9508110671256471,
+      "covered": 475,
+      "coverage": 0.95,
+      "wilson95": [
+        0.9272318388284524,
+        0.9659062547561506
+      ]
+    },
+    "failures": []
+  }
+]

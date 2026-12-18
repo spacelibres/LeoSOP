@@ -73,6 +73,10 @@
 .measures b i { font:normal 15px var(--font-mono); letter-spacing:0; margin-left:5px; color:var(--sub) }
 .measures #coverage { color:var(--action) }
 .measures #coverage.low { color:var(--danger) }
+#precision-summary { display:flex; flex-wrap:wrap; gap:6px 24px; padding:12px 20px; border-top:1px solid var(--edge); background:var(--vi-surface); color:var(--sub); font-size:13px }
+#precision-summary b { margin-left:5px; color:var(--ink); font:600 14px var(--font-mono) }
+#trend-alert { margin-left:auto }
+#trend-alert.low { color:var(--danger) }
 .analysis { display:grid; grid-template-columns:minmax(0,1fr) clamp(255px,22vw,322px); border-top:1px solid var(--edge) }
 .figure { background:var(--vi-deep); color:var(--navy); padding:14px 22px 16px; min-width:0; display:flex; flex-direction:column }
 .switches { display:flex; border-bottom:1px solid var(--line); gap:26px }

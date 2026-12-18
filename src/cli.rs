@@ -43,6 +43,8 @@ struct Cli {
 enum Commands {
     /// Run reproducible simulated trials and write a JSON report to stdout.
     Experiment(crate::pnt::experiment::Experiment),
+    /// Fit a corrected static batch (JSON) without a truth position.
+    FitBatch { input: PathBuf },
     /// Show system constants and configuration.
     Info,
     /// Download the latest active-satellite TLE set from CelesTrak.
@@ -234,6 +236,12 @@ pub fn run() -> Result<()> {
         Commands::Experiment(config) => {
             let report = crate::pnt::experiment::run(config)?;
             println!("{}", serde_json::to_string(&report)?);
+            Ok(())
+        }
+        Commands::FitBatch { input } => {
+            let batch: crate::pnt::CorrectedBatch =
+                serde_json::from_reader(std::io::BufReader::new(std::fs::File::open(input)?))?;
+            println!("{}", serde_json::to_string(&batch.solve()?)?);
             Ok(())
         }
         Commands::Info => cmd_info(),

@@ -16,7 +16,9 @@ use rand::{Rng, SeedableRng};
 use rand_distr::{Distribution, Normal};
 
 mod estimator;
-pub use estimator::{cold_start_position, solve_single_receiver};
+pub use estimator::{
+    cold_start_position, solve_single_receiver, ClockProcess, CorrectedBatch, StaticFit,
+};
 pub mod data_audit;
 pub mod experiment;
 pub mod phase_counter;
@@ -28,14 +30,28 @@ use crate::core::{
 };
 
 /// One self-contained broadcast state (what Code 5 would carry).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct SatelliteState {
     pub id: usize,
     pub time_s: f64,
+    #[serde(with = "xyz")]
     pub position_ecef: Vector3<f64>,
+    #[serde(with = "xyz")]
     pub velocity_ecef: Vector3<f64>,
     pub clock_bias_s: f64,
     pub clock_drift_s_s: f64,
+}
+
+mod xyz {
+    use super::Vector3;
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    pub fn serialize<S: Serializer>(v: &Vector3<f64>, s: S) -> Result<S::Ok, S::Error> {
+        [v.x, v.y, v.z].serialize(s)
+    }
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Vector3<f64>, D::Error> {
+        <[f64; 3]>::deserialize(d).map(Vector3::from)
+    }
 }
 
 /// Synthetic scene used to exercise the estimator.
@@ -49,7 +65,8 @@ pub struct SingleReceiverScene {
 }
 
 /// One measurement of one satellite at one epoch.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct SingleObservation {
     pub satellite: usize,
     pub epoch: usize,
@@ -100,6 +117,8 @@ pub struct SingleReceiverOptions {
     pub cycle_slip: Option<CycleSlip>,
     /// Huber re-weighting of each standardized four-channel block.
     pub robust: bool,
+    /// Estimate a stochastic two-state clock plus relative range biases per arc.
+    pub clock_process: Option<ClockProcess>,
 }
 
 impl Default for SingleReceiverOptions {
@@ -119,6 +138,7 @@ impl Default for SingleReceiverOptions {
             initial_position_error_m: 1000.0,
             cycle_slip: None,
             robust: true,
+            clock_process: None,
         }
     }
 }
@@ -170,6 +190,13 @@ pub struct FitDiagnostics {
     pub iterations: usize,
     pub observations: usize,
     pub arcs: usize,
+    /// Continuity breaks inferred without receiver flags.
+    pub automatic_splits: usize,
+    /// Multiplier on the four observation standard deviations.
+    pub sigma_scale: f64,
+    /// Largest absolute standardized phase trend. Absent for the baseline.
+    pub phase_trend: Option<f64>,
+    pub drift_warning: bool,
     pub degrees_of_freedom: usize,
     pub downweighted_blocks: usize,
     /// Unweighted post-fit residual RMS, in the four native units.

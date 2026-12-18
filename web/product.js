@@ -3,7 +3,7 @@
 if (typeof document === "undefined") {
   self.onmessage = async ({ data }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.42");
+      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.43");
       await wasm.default();
       self.postMessage({ report: wasm.experiment(data) });
     } catch (error) {
@@ -20,9 +20,15 @@ function init() {
   const scenarios = {
     nominal: "四种观测的生成噪声与求解假设一致。",
     spike: "只给首历元第一颗星的伪距增加 1,000 m。",
-    noise: "实际噪声标准差为假设值的 3 倍，求解权重不变。",
+    noise: "四通道噪声均放大 3 倍。WNBLS 依据相邻观测增量估计噪声尺度。",
     bias: "每星抽取一个标准差 0.25 m 的固定偏差，同时加到伪距和相位。",
+    wander: "各星带固定偏差，接收机钟差和钟漂随机变化。模拟静止测站。",
+    jump: "一颗星相位跳变 7 周，另一颗星伪距跳变 30 m，均不提供失锁标记。",
+    drift: "每颗星路径变化率标准差为 5 mm/s，伪距、相位及多普勒同步变化。",
+    combined: "叠加固定偏差、时钟游走、两次跳变和每星线性漂移。",
   };
+  const methodKey = cfg => cfg.arc_drift ? "slopes" : cfg.wnbls ? "clock" : cfg.wls ? "wls" : "huber";
+  const methodName = cfg => ({slopes:"弧段偏差与漂移",clock:"弧段偏差",huber:"Huber",wls:"WLS"})[methodKey(cfg)];
   let worker, report, current = 0, mode = "plane";
   const plot = $("plot");
   const pick = $("sample");
@@ -48,7 +54,9 @@ function init() {
     if (worker) return resetView("已取消，可重新运行。");
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const config = { scenario: data.get("scenario"), wls: data.get("method") === "wls" };
+    const method = data.get("method");
+    const config = { scenario:data.get("scenario"), wls:method==="wls",
+      wnbls:method==="clock" || method==="slopes", arc_drift:method==="slopes" };
     for (const key of ["lat","lon","alt","n_sats","n_epochs","seed","trials"]) {
       config[key] = Number(data.get(key));
     }
@@ -88,7 +96,7 @@ function init() {
     $("download").disabled = false;
     $("fail-list").hidden = !failures.length;
     $("fail-list").querySelector("pre").textContent = failures.map(f => "#" + f.seed + " · " + f.reason).join("\n");
-    status("种子 " + config.seed + " – " + (config.seed + config.trials - 1) + " · " + (config.wls ? "WLS" : "Huber"));
+    status("种子 " + config.seed + " – " + (config.seed + config.trials - 1) + " · " + methodName(config));
     if (!s) {
       $("empty").textContent = "全部 " + failures.length + " 次试验失败，无法计算统计量。";
       return;
@@ -111,6 +119,12 @@ function init() {
     $("interval").textContent = "95% CI " + s.wilson95.map(percent).join(" – ");
     metric("count",solved.toString(),"/ " + config.trials);
     $("fails").textContent = "失败 " + failures.length + " 次 · 覆盖 " + s.covered + " 次";
+    $("spatial").textContent = fmt(s.p95_3d_m);
+    $("cm-hits").textContent = s.within_1cm_3d+" / "+config.trials;
+    const warning = $("trend-alert");
+    warning.textContent = s.drift_warnings ? s.drift_warnings+" 次相位趋势异常，请检查漂移模型" :
+      config.n_sats+" 星 · "+((config.n_epochs-1)*report.epoch_interval_s).toFixed(1)+" s";
+    warning.classList.toggle("low",s.drift_warnings>0);
     pick.replaceChildren(...samples.map((row,i) => new Option("#"+row.seed,i)));
     select(0);
   }
@@ -136,6 +150,10 @@ function init() {
     const { covered, ellipse:h, diagnostics:d, error_enu_m:[east,north,up] } = sample;
     $("hit").textContent = covered ? "真值在 95% 椭圆内" : "真值在 95% 椭圆外";
     $("hit").classList.toggle("miss",!covered);
+    if (d.drift_warning) {
+      $("hit").textContent="相位趋势异常 · 谨慎使用";
+      $("hit").classList.add("miss");
+    }
     rows("detail",[
       ["东向误差",fmt(east)],["北向误差",fmt(north)],["垂直误差",fmt(up)],
       ["三维误差",fmt(sample.error_3d_m)],["长半轴 / 短半轴",fmt(h.major95_m)+" / "+fmt(h.minor95_m)],
@@ -144,7 +162,9 @@ function init() {
     ]);
     rows("residuals",[
       ["纬度",sample.lat_deg.toFixed(9)+"°"],["经度",sample.lon_deg.toFixed(9)+"°"],["椭球高",sample.alt_m.toFixed(3)+" m"],
-      ["首历元钟差",sample.clock_bias_ns.toFixed(2)+" ns"],["最大近整偏差",sample.max_ambiguity_fraction.toFixed(3)+" 周"],
+      [report.config.wnbls ? "相对钟差" : "首历元钟差",sample.clock_bias_ns.toFixed(2)+" ns"],["最大近整偏差",sample.max_ambiguity_fraction.toFixed(3)+" 周"],
+      ...(report.config.wnbls ? [["弧段 / 自动切分",d.arcs+" / "+d.automatic_splits],
+        ["噪声尺度",d.sigma_scale.toFixed(2)+" ×"],["相位趋势分数",d.phase_trend.toFixed(2)]] : []),
       ["伪距 RMS",fmt(d.rms[0])],["相位 RMS",fmt(d.rms[1])],
       ["多普勒 RMS",fmt(d.rms[2])+"/s"],["变化率 RMS",fmt(d.rms[3])+"/s²"],
     ]);
@@ -187,7 +207,7 @@ function init() {
     if (!report) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
-    link.download = ["leosop",report.version,report.config.scenario,report.config.wls?"wls":"huber",report.config.seed].join("-")+".json";
+    link.download = ["leosop",report.version,report.config.scenario,methodKey(report.config),report.config.n_sats,report.config.n_epochs,report.config.seed].join("-")+".json";
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   };
@@ -204,34 +224,37 @@ function init() {
     reference.dataset.loading = "true";
     info.textContent = "读取基准结果…";
     try {
-      const resp = await fetch("./data/calibration.json?v=0.1.42");
-      if (!resp.ok) throw Error(resp.status);
-      const baseline = await resp.json();
-      for (const { config:cfg, statistics:stats, solved } of baseline) {
+      const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
+        const resp = await fetch("./data/"+file+".json?v=0.1.43");
+        if (!resp.ok) throw Error(resp.status);
+        return resp.json();
+      }));
+      for (const { config:cfg, statistics:stats, solved,epoch_interval_s:dt } of [...precision,...baseline]) {
         const row = body.insertRow();
         const name = Array.from($("scenario").options).find(opt=>opt.value===cfg.scenario).text;
-        const method = cfg.wls ? "WLS" : "Huber";
+        const method = methodName(cfg);
         const pct = p => (p*100).toFixed(1)+"%";
-        for (const val of [name, method, solved+" / "+cfg.trials,fmt(stats.rmse_h_m),
-          fmt(stats.p95_h_m),pct(stats.coverage),stats.wilson95.map(pct).join(" – ")]) {
+        for (const val of [name, method,cfg.n_sats+" / "+((cfg.n_epochs-1)*dt).toFixed(1),solved,
+          fmt(stats.p95_h_m),stats.p95_3d_m==null ? "—" : fmt(stats.p95_3d_m),
+          stats.within_1cm_3d ?? "—",pct(stats.coverage)]) {
           row.insertCell().textContent = val;
         }
         const button = document.createElement("button");
         button.className = "link";
         button.textContent = "复跑";
-        button.setAttribute("aria-label","复跑"+name+" "+method);
+        button.setAttribute("aria-label","复跑"+name+" "+method+" "+cfg.n_sats+" 星 "+cfg.n_epochs+" 历元");
         button.onclick = () => {
           for (const [key,val] of Object.entries(cfg)) {
-            if (key !== "wls") form.elements.namedItem(key).value = val;
+            if (typeof val !== "boolean") form.elements.namedItem(key).value = val;
           }
-          form.elements.namedItem("method").value = method.toLowerCase();
+          form.elements.namedItem("method").value = methodKey(cfg);
           $("site").open = false;
           document.getElementById("results").scrollIntoView({block:"center"});
           runDefaults();
         };
         row.insertCell().appendChild(button);
       }
-      info.textContent = "归档版本 v"+baseline[0].version+" · 复跑使用本机当前版本。";
+      info.textContent = "WNBLS 归档 v"+precision[0].version+" · 旧基线 v"+baseline[0].version+" 未存三维分位数和达标次数，复跑可查看。滚动表格可见复跑按钮。";
     } catch (err) {
       body.replaceChildren();
       info.textContent = "基准结果载入失败，关闭后重新打开可重试。";
@@ -242,7 +265,7 @@ function init() {
   const dialog = $("globe");
   $("globe-open").onclick = async () => {
     dialog.showModal();
-    try { await import("./orbit3d.js?v=0.1.42"); }
+    try { await import("./orbit3d.js?v=0.1.43"); }
     catch { dialog.querySelector("p").textContent = "轨道模块加载失败。"; }
     if (dialog.querySelector(".orbit-no-webgl")) dialog.querySelector("p").textContent = "当前浏览器不支持 WebGL。";
   };

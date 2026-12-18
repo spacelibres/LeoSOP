@@ -6,19 +6,19 @@
   <meta name="description" content="LeoSOP 单站定位实验室。用可复现的合成观测比较定位误差、置信椭圆覆盖率和稳健估计。">
   <meta name="theme-color" content="#0D1721">
   <title>单站定位实验室 · LeoSOP / spacelibre</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.42" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.42">
+  <link rel="icon" href="assets/favicon.svg?v=0.1.43" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.43">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=0.1.42">
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.42">
-  <link rel="stylesheet" href="instrument.css?v=0.1.42">
-  <script src="theme.js?v=0.1.42" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.1.43">
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.43">
+  <link rel="stylesheet" href="instrument.css?v=0.1.43">
+  <script src="theme.js?v=0.1.43" defer></script>
 </head>
 <body class="instrument" id="technology">
   <header class="lab-header">
     <div class="wrap">
       <a class="lab-brand" href="index.html" aria-label="LeoSOP">
-        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.42" width="48" height="48" alt="">
+        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.43" width="48" height="48" alt="">
         LeoSOP
       </a>
       <nav aria-label="主导航">
@@ -46,7 +46,7 @@
       </svg>
       <div>
         <h1>单站定位实验室 <span>合成观测</span></h1>
-        <p>每次试验重新生成卫星几何与噪声，检验定位误差和不确定度。</p>
+        <p>检验静态定位的三维误差、厘米级达标次数与置信椭圆覆盖率。</p>
       </div>
       <button id="download" type="button" disabled>
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>导出 JSON
@@ -61,18 +61,24 @@
             <option value="spike">单次伪距粗差</option>
             <option value="noise">噪声低估</option>
             <option value="bias">持续路径偏差</option>
+            <option value="wander" selected>持续偏差与时钟游走</option>
+            <option value="jump">未标记的伪距与相位跳变</option>
+            <option value="drift">各星路径线性漂移</option>
+            <option value="combined">偏差、游走、跳变与漂移</option>
           </select>
         </label>
         <p id="scenario-note"></p>
         <label>估计方法
           <select name="method">
-            <option value="huber">Huber 稳健加权</option>
+            <option value="clock" selected>WNBLS · 弧段偏差</option>
+            <option value="slopes">WNBLS · 偏差与漂移</option>
+            <option value="huber">基线 · Huber 稳健加权</option>
             <option value="wls">WLS 最小二乘</option>
           </select>
         </label>
         <div class="pairs">
           <label>卫星数<input name="n_sats" id="n-sats" type="number" value="8" min="4" max="24" required></label>
-          <label>历元数<input name="n_epochs" id="n-epochs" type="number" value="80" min="2" max="500" required></label>
+          <label>历元数<input name="n_epochs" id="n-epochs" type="number" value="320" min="2" max="900" required></label>
           <label>试验次数<input name="trials" id="trials" type="number" value="100" min="1" max="500" required></label>
           <label>起始种子<input name="seed" id="seed" type="number" value="42" min="0" max="4294967295" required></label>
         </div>
@@ -94,6 +100,11 @@
             <div><span>水平 RMSE</span><b id="rmse"></b><small id="rmse3"></small></div>
             <div><span>95% 椭圆覆盖率</span><b id="coverage"></b><small id="interval"></small></div>
             <div><span>收敛次数</span><b id="count"></b><small id="fails"></small></div>
+          </div>
+          <div id="precision-summary" role="status">
+            <span>三维误差 P95 <b id="spatial"></b></span>
+            <span>三维误差 ≤ 1 cm <b id="cm-hits"></b></span>
+            <span id="trend-alert"></span>
           </div>
           <div class="analysis">
             <div class="figure">
@@ -126,11 +137,11 @@
     </div>
 
     <details id="reference">
-      <summary>基准对照 · 4,000 次配对仿真</summary>
-      <p>每组使用种子 10000 至 10499，8 颗星、80 历元。单次粗差场景中，Huber 降低了水平误差。持续偏差场景中，两种方法的椭圆覆盖率都接近零。</p>
+      <summary>基准对照 · 12,000 次仿真</summary>
+      <p>每组 500 次。同一星数和时长使用相同种子。12 星两组共用种子，便于比较 31.9 秒与 79.9 秒的效果。所有结果均来自仿真。</p>
       <div class="table-wrap">
         <table aria-label="合成观测基准结果">
-          <thead><tr><th>场景</th><th>方法</th><th>收敛次数</th><th>水平 RMSE</th><th>水平 P95</th><th>椭圆覆盖率</th><th>95% 置信区间</th><th>操作</th></tr></thead>
+          <thead><tr><th>场景</th><th>方法</th><th>星数 / 秒</th><th>收敛</th><th>水平 P95</th><th>三维 P95</th><th>≤ 1 cm</th><th>覆盖率</th><th>操作</th></tr></thead>
           <tbody id="benchmarks"></tbody>
         </table>
       </div>
@@ -143,9 +154,9 @@
           <details><summary>查看观测方程</summary><pre>P = ρ + bₖ − cδtˢ + εₚ
 L = ρ + bₖ − cδtˢ + λN + εₗ
 D = −ρ̇ − d₀ − tg + cδṫˢ + εᴅ
-A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始钟漂和钟漂率。稳健估计对每个星历元的四维标准化残差整组加权，Huber 阈值为 3。</p></details>
+A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始钟漂和钟漂率。以上是基线方程。WNBLS 按历元联估钟差与钟漂，在伪距和相位中加入相对弧段偏差。漂移模式还估计各弧段的线性项，并修正多普勒。两者都使用 Huber 加权，不提供绝对授时。</p></details>
         </div>
-        <div><h3>统计口径</h3><p>仅统计收敛样本。P95 为水平误差的第 95 百分位数。每次试验用自己的协方差检验真值是否落在名义 95% 椭圆内。</p>
+        <div><h3>统计口径</h3><p>P95 和覆盖率按收敛样本计算。厘米级次数以全部尝试为分母，失败计为未达标。95% 的尝试三维误差不超过 1 cm 是本次仿真目标。</p>
           <details><summary>如何解读覆盖率</summary><p>水平误差 e 和水平协方差 S 满足 eᵀS⁻¹e ≤ 5.991 时记为覆盖。比例区间用 Wilson 法计算。Huber 权重依赖数据，形式协方差只是近似。持续偏差可能让解收敛而覆盖率接近零。</p></details>
         </div>
         <div><h3>实测证据</h3><p>工作簿可回放 31 帧、110 个码字。四组采集均缺少独立接收机真值和单机共时四星观测，无法验证现场定位精度。</p>
@@ -161,14 +172,14 @@ A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始�
   </dialog>
   <footer class="workspace-colophon">
     <div class="workspace-signature">
-      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.42" alt="spacelibre"></a>
-      <span>LeoSOP · v0.1.42</span>
+      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.43" alt="spacelibre"></a>
+      <span>LeoSOP · v0.1.43</span>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a><a href="https://vi.spacelibre.cn/">视觉规范</a>
       <a href="https://github.com/spacelibres/LeoSOP">GitHub ↗</a>
     </nav>
   </footer>
-  <script type="module" src="product.js?v=0.1.42"></script>
+  <script type="module" src="product.js?v=0.1.43"></script>
 </body>
 </html>

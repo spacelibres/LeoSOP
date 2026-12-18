@@ -1,5 +1,7 @@
 use chrono::{Duration, Utc};
-use leosop::orbit::propagator::{create_satellite, propagate, propagate_teme, teme_to_ecef, julian_date};
+use leosop::orbit::propagator::{
+    create_satellite, julian_date, propagate, propagate_teme, teme_to_ecef,
+};
 use leosop::orbit::tle::parse_tle_text;
 
 fn first_satellite() -> leosop::orbit::propagator::Satellite {

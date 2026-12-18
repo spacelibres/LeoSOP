@@ -30,12 +30,8 @@ fn tle_scene_has_sgp4_and_hpop_tracks() {
 #[test]
 fn display_catalog_samples_one_revolution_without_a_seam() {
     let out = std::env::temp_dir().join("leosop-display-catalog-test.bin");
-    let stats = write_display_catalog(
-        Path::new("data/tle/starlink_scene_20261212.tle"),
-        &out,
-        16,
-    )
-    .unwrap();
+    let stats =
+        write_display_catalog(Path::new("data/tle/starlink_scene_20261212.tle"), &out, 16).unwrap();
     assert_eq!(stats.written, 12);
     assert_eq!(stats.skipped, 0);
     assert_eq!(stats.points, 17);
@@ -107,7 +103,11 @@ fn committed_scene_tracks_share_one_frame() {
     for satellite in scene["satellites"].as_array().unwrap() {
         for track in ["hpop", "hpop_full"] {
             let d = distance(&satellite[track][0], &satellite["sgp4"][0]);
-            assert!(d < 2_000.0, "{} {track} starts {d:.0} m from SGP4", satellite["name"]);
+            assert!(
+                d < 2_000.0,
+                "{} {track} starts {d:.0} m from SGP4",
+                satellite["name"]
+            );
         }
     }
 }

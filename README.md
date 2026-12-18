@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.42" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.43" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -30,7 +30,7 @@ an absolute receiver position against an independent surveyed location.
 | Rotated 11.9 GHz broadcast track | Numerical stress test using 32 virtual tracks | Earth visibility and real simultaneous geometry |
 | TLE catalog | SGP4 visualization | Independent orbit accuracy and receiver positioning |
 
-The single-station solver uses pseudorange, float carrier phase, Doppler
+The baseline single-station solver uses pseudorange, float carrier phase, Doppler
 and its time derivative. It estimates per-epoch clock offsets, starting
 drift and drift rate, position and one float offset per continuous arc.
 No reference station or TLE enters the solve. Truth enters scoring only.
@@ -42,12 +42,37 @@ of 6.8 mm is a covariance statistic. The nominal 95% ellipse uses both
 horizontal eigenvalues. Huber weights make the inverse information matrix
 an approximation. Near-integer labels never imply integer resolution.
 
+## Clock-constrained batch positioning
+
+See the [research review, equations, input format and results](docs/precision.md)
+and [16-group benchmark](web/data/precision.json). The optional WNBLS model
+estimates a stochastic two-state clock at each epoch, detects discontinuities,
+and fits one relative delay per arc. Use `--arc-drift` to estimate relative
+slopes as well. The clock datum is an arbitrary reference arc. These clock
+outputs cannot establish absolute time.
+
+```sh
+cargo run --release --locked -- experiment --wnbls --arc-drift --scenario combined --n-sats 12 --n-epochs 800 --seed 46000 --trials 500
+cargo run --release --locked --example corrected_batch > target/demo-corrected.json
+cargo run --release --locked -- fit-batch target/demo-corrected.json
+python scripts/calibrate.py --precision
+```
+
+The synthetic combined test spans 79.9 s at 10 Hz with twelve uninterrupted
+tracks except for injected jumps. 500/500 attempts had 3D error at most
+10 mm (P95 6.76 mm). With the same seeds and a 31.9 s window, only 13/500
+met that threshold. Both runs assume known satellite states and clocks.
+The example generates simulated inputs. The `fit-batch` CLI accepts corrected
+observations without truth coordinates or simulated error labels.
+The original CLI estimator remains available without `--wnbls`.
+
 ## Product web app
 
 - [Instrument](web/index.html) runs paired synthetic trials in a local WASM worker.
   Change the error scenario or weights, then inspect individual seeds in the
   ENU plane, whitened coverage plot and sky view. Download the full JSON
-  report or rerun a group from the 4000-trial archive.
+  report or rerun a group from the 12,000-trial archive. The web default
+  uses clock-constrained estimation on a synthetic static 31.9 s batch.
 - [Advanced diagnostics](web/advanced.html) covers spectrum, EKF, atmosphere,
   carrier phase, the globe and legacy TDOA comparisons.
 - [WASM smoke test](web/selftest.html) exercises browser exports.
@@ -260,7 +285,7 @@ Install `rustup target add wasm32-unknown-unknown`. The shell build needs
 with `python -m http.server 8080 --bind 127.0.0.1 --directory web`.
 
 After building the release CLI and web package, run `node scripts/check-wasm.mjs`
-from the repository root (tested on Node.js 24). It reruns all eight archived
+from the repository root (tested on Node.js 24). It reruns all 24 archived
 comparisons, checks per-seed coverage and 3D errors across both builds, and
 checks coverage counts and horizontal P95 against the archived results.
 
@@ -329,7 +354,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.42**.
+Current version: **0.1.43**.
 
 After committing the version bump and changelog entry, create and push the tag
 with the release guard:
