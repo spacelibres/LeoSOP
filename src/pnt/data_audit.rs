@@ -16,6 +16,8 @@ pub struct CaptureAudit {
     pub timing_metadata: bool,
     pub receiver_truth: bool,
     pub raw_iq: bool,
+    pub precise_orbit_clock: bool,
+    pub calibrated_ranges: bool,
     pub notes: String,
 }
 
@@ -27,6 +29,8 @@ impl CaptureAudit {
             && self.timing_metadata
             && self.receiver_truth
             && self.raw_iq
+            && self.precise_orbit_clock
+            && self.calibrated_ranges
     }
 }
 
@@ -42,6 +46,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             same_timebase: true,
             receiver_truth: false,
             raw_iq: true,
+            precise_orbit_clock: false,
+            calibrated_ranges: false,
             notes: "Satellite 2472 tracked; 24 ms capture; no receiver position and no simultaneous second satellite.".into(),
         },
         CaptureAudit {
@@ -53,6 +59,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             same_timebase: true,
             receiver_truth: false,
             raw_iq: true,
+            precise_orbit_clock: false,
+            calibrated_ranges: false,
             notes: "Candidate frames are sparse (about 3.2 M 480 MS/s samples apart); decoded satellite 31848; no receiver truth.".into(),
         },
         CaptureAudit {
@@ -64,6 +72,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             same_timebase: false,
             receiver_truth: false,
             raw_iq: false,
+            precise_orbit_clock: false,
+            calibrated_ranges: false,
             notes: "Two independent captures: 5890 at 11.5 GHz and 32108 at 11.9 GHz; no receiver position; raw .bin not in the repository.".into(),
         },
         CaptureAudit {
@@ -75,6 +85,8 @@ pub fn audit_captures() -> Vec<CaptureAudit> {
             same_timebase: true,
             receiver_truth: false,
             raw_iq: false,
+            precise_orbit_clock: false,
+            calibrated_ranges: false,
             notes: "Three synchronized 2 MHz receiver windows; designed to localize the transmitter, not the receiver; selected IQ snapshots only.".into(),
         },
     ]

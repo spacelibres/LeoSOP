@@ -31,3 +31,8 @@ jobs:
 
       - name: Cross-check transmit-time corrections and session integrity
         run: python3 scripts/check-session.py --paired-trials 5
+
+      - name: Check Doppler-rate fit and unique satellite accounting
+        run: |
+          python3 -m pip install numpy scipy sgp4
+          python3 scripts/test-starangle.py

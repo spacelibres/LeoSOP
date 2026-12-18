@@ -3,7 +3,7 @@
 
 use std::path::PathBuf;
 
-use anyhow::{bail, Result};
+use anyhow::{bail, Context, Result};
 use clap::{Parser, Subcommand};
 use nalgebra::Vector3;
 use rand::rngs::StdRng;
@@ -932,7 +932,7 @@ fn cmd_data_audit() -> Result<()> {
     );
     for capture in captures {
         println!(
-            "{} | frames={} sats={} simultaneous={} timing_verified={} same_timebase={} receiver_truth={} raw_iq={} ready={}",
+            "{} | frames={} sats={} simultaneous={} timing_verified={} same_timebase={} receiver_truth={} raw_iq={} precise_orbit_clock={} calibrated_ranges={} ready={}",
             capture.name,
             capture.frames,
             capture.satellites,
@@ -941,11 +941,24 @@ fn cmd_data_audit() -> Result<()> {
             capture.same_timebase,
             capture.receiver_truth,
             capture.raw_iq,
+            capture.precise_orbit_clock,
+            capture.calibrated_ranges,
             capture.absolute_pnt_ready()
         );
         println!("  {}", capture.notes);
     }
-    println!("{}", readiness_summary());
+    println!("Original inventory: {}", readiness_summary());
+    let qin: serde_json::Value = serde_json::from_str(include_str!("../docs/qin-replay.json"))?;
+    let angle: serde_json::Value = serde_json::from_str(include_str!("../docs/starangle.json"))?;
+    let field: serde_json::Value = serde_json::from_str(include_str!("../docs/field-audit.json"))?;
+    let stats = &angle["summary"];
+    println!("Archived field results (not a live RF scan):");
+    println!("Qin: {} accepted, {} distinct broadcast states. UT course IQ: {} accepted, {} shared states.",
+        qin["accepted"], qin["distinct_states"], field["course"]["accepted"], field["course"]["identical_qin_states"]);
+    println!("StarLoc: {} sessions. Grigg: {} images with at least four IDs. Neither supplies calibrated ranges.",
+        field["starloc"]["records"].as_array().context("missing StarLoc results")?.len(), field["grigg"]["images_with_four_or_more"]);
+    println!("StarAngle: {} multi-satellite windows (4+ IDs, 1 s bins), {}/{} within 1 cm. Site-assisted labels, TLE and fixed height, no blind 3D validation.",
+        stats["multi_windows"], stats["all"]["within_1cm"], stats["all"]["attempts"]);
     Ok(())
 }
 

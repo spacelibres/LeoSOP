@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.47" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.48" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -14,6 +14,17 @@
   <a href="https://leosop.com">leosop.com</a> ·
   <a href="https://github.com/spacelibres/LeoSOP">GitHub</a>
 </p>
+
+## Field measurements
+
+See the [public data audit and reproduction commands](docs/field.md),
+[source manifest](docs/field-sources.json) and [StarAngle results](docs/starangle.json).
+In 52 measured sessions the fixed-height Doppler-rate fit reached 10 mm
+in 0 cases. Four sessions contained at least one second with four or more
+assigned satellite IDs. Their median surface chord error was 8.22 km.
+The publisher used station coordinates to assign satellite identities.
+Neither precise signal clocks nor independently surveyed 3D truth were
+available for a blind centimeter-level test.
 
 ## Evidence and scope
 
@@ -203,7 +214,9 @@ end-to-end validation requirements. It does not scan for recordings or verify ex
 | 2025-02-23 workbook | 31 | 2 | no | no | no |
 | StarLoc obs_0 (3 receivers) | 17 | 1 | yes | no | no |
 
-Result: **0 of 4 captures are absolute-PNT-ready**.
+The original inventory has **0 of 4 captures ready for absolute PNT**.
+The command then reports the [additional field experiments](docs/field.md).
+The readiness check also requires calibrated ranges and matched orbit and clock products.
 
 For this validation protocol, require four or more simultaneous tracks at a
 single receiver, common timing with verified metadata, raw IQ and an
@@ -436,7 +449,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.47**.
+Current version: **0.1.48**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

@@ -17,6 +17,7 @@ Thumbs.db
 
 # Data / recordings
 /data/field/
+__pycache__/
 *.iq
 *.bin
 !web/data/starlink-sgp4.bin

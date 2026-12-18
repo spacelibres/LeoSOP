@@ -1,0 +1,1076 @@
+[
+  {
+    "group": "qin",
+    "path": "qin/decodedExemplarFrames_20251019T2214.mat",
+    "url": "https://rnl-data.ae.utexas.edu/datastore/supplementaryMaterial/qin-starlink-pilots/exemplar-frames-data/decodedExemplarFrames_20251019T2214.mat",
+    "bytes": 5415856507,
+    "checksum": "sha256:86ca4b20970e79d4ab5b6612262b1dc0a1335f4e6e54bf8b381aedcc6054c77b"
+  },
+  {
+    "group": "qin",
+    "path": "qin/exemplar250-257.zip",
+    "url": "https://rnl-data.ae.utexas.edu/datastore/supplementaryMaterial/qin-starlink-pilots/raw-iq-data/exemplar250-257.zip",
+    "bytes": 40653199,
+    "checksum": "sha256:e3d32aa07944bed69762db4a968c4ea1e045abc9c0a9e8dd65659ef2c8bcaf2f"
+  },
+  {
+    "group": "course",
+    "path": "ut/starlink_ku.bin",
+    "url": "https://rnl-data.ae.utexas.edu/datastore/spaceSystemsSigProcCourse/starlink_ku.bin",
+    "bytes": 100000000,
+    "checksum": "sha256:93b648eaca8fdb00e9618ff198d7c82d3a7cb1cc4fb040a4fdc1af77d9395333"
+  },
+  {
+    "group": "course",
+    "path": "ut/starlink_ku.json",
+    "url": "https://rnl-data.ae.utexas.edu/datastore/spaceSystemsSigProcCourse/starlink_ku.json",
+    "bytes": 435,
+    "checksum": "sha256:e7cbec93e0192905a9c7375c1c1168cc6146392e946a8ddf68434874584c3dc1"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_17/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_17/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:db00ea1da1f638a6068a72902abc49d9c3080ad4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_17/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_17/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:49c33b78f6928e3131a21539b6150c2e436b71d4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_17/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_17/tracked_tones.mat",
+    "bytes": 4439512,
+    "checksum": "git:1fb062fbce0ecdaea79ce41faf7fab4146f63617"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_35/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_35/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:db00ea1da1f638a6068a72902abc49d9c3080ad4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_35/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_35/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:dba8e4f5e034ce21e3fcfbd9033c6aeeaac0cd8f"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/12Mar2024_23_35/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/12Mar2024_23_35/tracked_tones.mat",
+    "bytes": 4898992,
+    "checksum": "git:fbd9138da32311bc077ae3ce8814d4188e4595f2"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_35/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_35/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:db00ea1da1f638a6068a72902abc49d9c3080ad4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_35/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_35/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:1e671295bb35519f1bf5866c9f5f9d7ccfedca0a"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_35/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_35/tracked_tones.mat",
+    "bytes": 6191552,
+    "checksum": "git:9c019dba69f1a68a597fc258fab782e403c85649"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_54/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_54/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:db00ea1da1f638a6068a72902abc49d9c3080ad4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_54/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_54/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:4ce4a63236b3f45098a888ef5f45d4764f676569"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_00_54/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_00_54/tracked_tones.mat",
+    "bytes": 4494712,
+    "checksum": "git:7f5db58bf5476944b053fb6eeafc7ece583b69c5"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_02_20/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_02_20/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:db00ea1da1f638a6068a72902abc49d9c3080ad4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_02_20/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_02_20/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:9a551e72351ba212102ec0a599e724fdeb5389c0"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_02_20/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_02_20/tracked_tones.mat",
+    "bytes": 6077712,
+    "checksum": "git:d42da9376225bd04a71e8e3f543e98b03d958b1b"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_17/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_17/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:99a8b401b7315a04876cc013bdc2cf7921baa81e"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_17/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_17/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:ba011f25cda46d55c933edb22527141b51a15c98"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_17/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_17/tracked_tones.mat",
+    "bytes": 9844072,
+    "checksum": "git:00e66d2a5efa9154ade2fe65c74f16920ef1d75c"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_59/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_59/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:99a8b401b7315a04876cc013bdc2cf7921baa81e"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_59/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_59/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:06acf20bd1a9ef984de83aa0b9bfae87878377ab"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_03_59/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_03_59/tracked_tones.mat",
+    "bytes": 3337192,
+    "checksum": "git:2f4733bf2ba17a9419dbbac7e3992c1dd1db5e97"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_05_37/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_05_37/Starlink.tle",
+    "bytes": 937774,
+    "checksum": "git:99a8b401b7315a04876cc013bdc2cf7921baa81e"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_05_37/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_05_37/calibration.mat",
+    "bytes": 6864,
+    "checksum": "git:6d9054b49b8bb8c01c9b4a3d7569cedf08a1c9fb"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/13Mar2024_05_37/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/13Mar2024_05_37/tracked_tones.mat",
+    "bytes": 5436592,
+    "checksum": "git:a9301092ee18466d6de6b65926528ad29b4bc424"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/20Feb2024_23_19/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/20Feb2024_23_19/Starlink.tle",
+    "bytes": 915264,
+    "checksum": "git:1b76d5cb4cb23e324cd5d2509e76a968d48c4406"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/20Feb2024_23_19/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/20Feb2024_23_19/calibration.mat",
+    "bytes": 3664,
+    "checksum": "git:2481bff14a2c0755a3641fcd73a4faeb6d047a08"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/20Feb2024_23_19/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/20Feb2024_23_19/tracked_tones.mat",
+    "bytes": 5770272,
+    "checksum": "git:43d4e212f710ad7dc19b2ea4b73cb44a0e33de33"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_03_51/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_03_51/Starlink.tle",
+    "bytes": 930552,
+    "checksum": "git:579c614bf1111c3df73ce51a08054c313f56af5c"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_03_51/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_03_51/calibration.mat",
+    "bytes": 3664,
+    "checksum": "git:18ea5e539688fd23f44b71f086f8722d47dd3228"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_03_51/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_03_51/tracked_tones.mat",
+    "bytes": 4882072,
+    "checksum": "git:819f2082ee34150aa7898c90ded1c6b6ef3b73b8"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_04_19/Starlink.tle",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_04_19/Starlink.tle",
+    "bytes": 930552,
+    "checksum": "git:579c614bf1111c3df73ce51a08054c313f56af5c"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_04_19/calibration.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_04_19/calibration.mat",
+    "bytes": 3664,
+    "checksum": "git:fea550f2992205b8bd5ee91d69260febda8db4bb"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/6Mar2024_04_19/tracked_tones.mat",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/6Mar2024_04_19/tracked_tones.mat",
+    "bytes": 2829512,
+    "checksum": "git:629f92f7a804934dfc64299157c0b0d30aff6d32"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/README.md",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/README.md",
+    "bytes": 1322,
+    "checksum": "git:a62741f3486924be1987414b2d39d6200c975b75"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_02_20_23_19_38.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_02_20_23_19_38.txt",
+    "bytes": 17388780,
+    "checksum": "git:08c3ad9b882961ec64277bfcaa09e67fb6967c8d"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_06_03_50_54.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_06_03_50_54.txt",
+    "bytes": 17069593,
+    "checksum": "git:8607dd998faebf0587478ebc1dcb3e8122853ea4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_06_04_19_12.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_06_04_19_12.txt",
+    "bytes": 16900768,
+    "checksum": "git:837d9a56b792c418c6c2b905f7437c534a84154f"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_12_23_16_53.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_12_23_16_53.txt",
+    "bytes": 17901451,
+    "checksum": "git:fa3236a0c5a9d5d35eb5b277d8f5a166638d1de8"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_12_23_35_25.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_12_23_35_25.txt",
+    "bytes": 17889981,
+    "checksum": "git:a4bdd32ab29cdc09976088fcd8575f3833e9745d"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_00_35_37.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_00_35_37.txt",
+    "bytes": 17574559,
+    "checksum": "git:7c855e5c90c06a32c61f8db6d65eccd772bb5727"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_00_54_03.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_00_54_03.txt",
+    "bytes": 18223865,
+    "checksum": "git:eeaedd15242064aae0906e5991a27b53d51e2cd1"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_02_20_00.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_02_20_00.txt",
+    "bytes": 18047873,
+    "checksum": "git:635ac0f33920a781d45912216604ab969f4b685f"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_03_16_43.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_03_16_43.txt",
+    "bytes": 17734632,
+    "checksum": "git:56ce399a1d24deab5f1bb6836d47856667cf80a4"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_03_58_41.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_03_58_41.txt",
+    "bytes": 17484741,
+    "checksum": "git:fc383f1bc4a638dda75a3565528576975aee1bda"
+  },
+  {
+    "group": "starloc",
+    "path": "starloc/data/imus/imu_utctime_2024_03_13_05_37_03.txt",
+    "url": "https://raw.githubusercontent.com/GiddaZhang/Starloc/fc010f950dfac5ac6d7a345db24513217fbb81d5/data/imus/imu_utctime_2024_03_13_05_37_03.txt",
+    "bytes": 18962443,
+    "checksum": "git:0cbcda9fa3475703dbc7c5fffa7187a813b7b5f2"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/detections.db",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/detections.db",
+    "bytes": 90222592,
+    "checksum": "git:1c726c66bf330118ec8551a8ecb99745fde25e09"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/envelopes/env_z3.3_2026-03-13T16-35-59-567315.npy",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/envelopes/env_z3.3_2026-03-13T16-35-59-567315.npy",
+    "bytes": 2440608,
+    "checksum": "git:ec7be43dab05a5bd50e9c574da75ba95eb721996"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/envelopes/env_z3.4_2026-03-13T18-49-10-348202.npy",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/envelopes/env_z3.4_2026-03-13T18-49-10-348202.npy",
+    "bytes": 2440608,
+    "checksum": "git:bd03ffb0bec1a720e318f49b5bd11c8ec3d5a175"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/envelopes/env_z3.5_2026-03-13T17-45-22-803885.npy",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/envelopes/env_z3.5_2026-03-13T17-45-22-803885.npy",
+    "bytes": 2440608,
+    "checksum": "git:01adb5f8cc88f18360e05736472f9dddc88fc10b"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/envelopes/env_z4.3_2026-03-13T17-26-27-068591.npy",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/envelopes/env_z4.3_2026-03-13T17-26-27-068591.npy",
+    "bytes": 2440608,
+    "checksum": "git:a4870d4a4fdcca426941ceebbbe24e682cef0415"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/envelopes/env_z4.4_2026-02-28T11-02-39-737567.npy",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/envelopes/env_z4.4_2026-02-28T11-02-39-737567.npy",
+    "bytes": 2440608,
+    "checksum": "git:aa542d80100bba25f62e2db3b1334f3a0d22afde"
+  },
+  {
+    "group": "ucsd",
+    "path": "starlink-passive-detection/data/snippets/snip_z5.2_2026-02-23T06-15-07-991608.cfile",
+    "url": "https://raw.githubusercontent.com/ece257b/starlink-passive-detection/0708de99f7343cc5e1956d2cbd237e1c35076177/data/snippets/snip_z5.2_2026-02-23T06-15-07-991608.cfile",
+    "bytes": 40000000,
+    "checksum": "git:844998a8492f2b1766df980e091c32e38887c9f3"
+  },
+  {
+    "group": "starangle",
+    "path": "starangle/own_starlink_trace_int.zip",
+    "url": "https://zenodo.org/records/13881520/files/own_starlink_trace_int.zip",
+    "bytes": 32056709129,
+    "checksum": "md5:2cffe46e4a5ed19a194d9135677a0b38"
+  },
+  {
+    "group": "21cma",
+    "path": "21cma/20250415-2200-0.dat",
+    "url": "https://zenodo.org/records/23309576/files/20250415-2200-0.dat",
+    "bytes": 8192000000,
+    "checksum": "md5:a7afaed1c69ca36216af9408820b8f40"
+  },
+  {
+    "group": "21cma",
+    "path": "21cma/20250415-2200-12.dat",
+    "url": "https://zenodo.org/records/23309576/files/20250415-2200-12.dat",
+    "bytes": 8192000000,
+    "checksum": "md5:2e636cb426217923ef5690c0b4408f47"
+  },
+  {
+    "group": "grigg",
+    "path": "grigg/identifications_test_v5_starlink_3_min_final_export.csv",
+    "url": "https://zenodo.org/records/15089853/files/identifications_test_v5_starlink_3_min_final_export.csv",
+    "bytes": 681206576,
+    "checksum": "md5:9f609cc39ef2b8aee6e3f624bad40481"
+  },
+  {
+    "group": "starloc-raw",
+    "path": "starloc/starloc_dataset_obs_0.zip",
+    "url": "https://zenodo.org/records/19043854/files/starloc_dataset_obs_0.zip",
+    "bytes": 42362931803,
+    "checksum": "md5:a6ef6e293e6d9cb04649feb409e623ac"
+  },
+  {
+    "group": "starloc-raw",
+    "path": "starloc/starloc_full_dataset_README.md",
+    "url": "https://zenodo.org/records/19043854/files/starloc_full_dataset_README.md",
+    "bytes": 3094,
+    "checksum": "md5:62533efeb60b18ecf0d9cf7cbad5194c"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230301.zip",
+    "url": "https://zenodo.org/records/8400658/files/230301.zip",
+    "bytes": 1083206522,
+    "checksum": "md5:090d727bca2c0ad1eee5edae9da32459"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230302.zip",
+    "url": "https://zenodo.org/records/8400658/files/230302.zip",
+    "bytes": 1084188034,
+    "checksum": "md5:f68771e4e8f117289c483ab59987bf06"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230303.zip",
+    "url": "https://zenodo.org/records/8400658/files/230303.zip",
+    "bytes": 1084334551,
+    "checksum": "md5:ba8cba420a56c0c354444226188a99cf"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230304.zip",
+    "url": "https://zenodo.org/records/8400658/files/230304.zip",
+    "bytes": 1083834498,
+    "checksum": "md5:ed1b3c098d754d9c8524fa8f22ee8558"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230305.zip",
+    "url": "https://zenodo.org/records/8400658/files/230305.zip",
+    "bytes": 964437706,
+    "checksum": "md5:c0d71b7fd24edb3c2292981b9005d230"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230306.zip",
+    "url": "https://zenodo.org/records/8400658/files/230306.zip",
+    "bytes": 1038591662,
+    "checksum": "md5:9e2d43833b26dedf556554fe678a5f7f"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230307.zip",
+    "url": "https://zenodo.org/records/8400658/files/230307.zip",
+    "bytes": 1080061778,
+    "checksum": "md5:80d7f00feb6bb1f82994fbc3a808d9ad"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230308.zip",
+    "url": "https://zenodo.org/records/8400658/files/230308.zip",
+    "bytes": 921432643,
+    "checksum": "md5:c0cfc5409ef9b657f807fa270c2cbe66"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230309.zip",
+    "url": "https://zenodo.org/records/8400658/files/230309.zip",
+    "bytes": 1080102574,
+    "checksum": "md5:97dfc245386057fed93c9394a1b96c31"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230310.zip",
+    "url": "https://zenodo.org/records/8400658/files/230310.zip",
+    "bytes": 616171465,
+    "checksum": "md5:d64245f1408d27287a792fb2f4b68c07"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230311.zip",
+    "url": "https://zenodo.org/records/8400658/files/230311.zip",
+    "bytes": 1050841193,
+    "checksum": "md5:a2c22bf67f8cdb1e94c75bfd8f629e6e"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230312.zip",
+    "url": "https://zenodo.org/records/8400658/files/230312.zip",
+    "bytes": 1084096230,
+    "checksum": "md5:a6ef5e708e127a4025cb3b716323342d"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230313.zip",
+    "url": "https://zenodo.org/records/8400658/files/230313.zip",
+    "bytes": 922147150,
+    "checksum": "md5:30f17763f6ceac56eed71e315a21e78f"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230314.zip",
+    "url": "https://zenodo.org/records/8400658/files/230314.zip",
+    "bytes": 1083432904,
+    "checksum": "md5:1901ce3b50cc94a909de54fb006b06a7"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230315.zip",
+    "url": "https://zenodo.org/records/8400658/files/230315.zip",
+    "bytes": 1083882078,
+    "checksum": "md5:a07cbb14ed3ddfa3ca0114e0025d43b2"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230316.zip",
+    "url": "https://zenodo.org/records/8400658/files/230316.zip",
+    "bytes": 1084002742,
+    "checksum": "md5:20673bef3b033c02aa20f8f330674094"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230318.zip",
+    "url": "https://zenodo.org/records/8400658/files/230318.zip",
+    "bytes": 1083802423,
+    "checksum": "md5:f0bb08ac4df30ff53dfb9ad75584dd66"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230319.zip",
+    "url": "https://zenodo.org/records/8400658/files/230319.zip",
+    "bytes": 1084067127,
+    "checksum": "md5:1b23258f36db0d25dde977c8f3b4c210"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230320.zip",
+    "url": "https://zenodo.org/records/8400658/files/230320.zip",
+    "bytes": 1083763742,
+    "checksum": "md5:a40a2c9ea2f44b8232ff0facf361550a"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230321.zip",
+    "url": "https://zenodo.org/records/8400658/files/230321.zip",
+    "bytes": 1083406082,
+    "checksum": "md5:6a5870e40cc13cf1a07b00b2f9c8c116"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230322.zip",
+    "url": "https://zenodo.org/records/8400658/files/230322.zip",
+    "bytes": 1084044586,
+    "checksum": "md5:9cde88889b851ec41625ae82fc44f56f"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230323.zip",
+    "url": "https://zenodo.org/records/8400658/files/230323.zip",
+    "bytes": 1082981890,
+    "checksum": "md5:63f6899ff965bd14f8bcb26b65638c0b"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230324.zip",
+    "url": "https://zenodo.org/records/8400658/files/230324.zip",
+    "bytes": 1083301075,
+    "checksum": "md5:880cb0eb9ea6ec988aa5a532183d65a7"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230325.zip",
+    "url": "https://zenodo.org/records/8400658/files/230325.zip",
+    "bytes": 1082983476,
+    "checksum": "md5:b6939cb2a5fc4346d8a52f524a242bcd"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230326.zip",
+    "url": "https://zenodo.org/records/8400658/files/230326.zip",
+    "bytes": 1083212366,
+    "checksum": "md5:52a4b7f3e1e8c7300c8bd087dfbb5fa4"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230327.zip",
+    "url": "https://zenodo.org/records/8400658/files/230327.zip",
+    "bytes": 1083269842,
+    "checksum": "md5:ae99adca8875169f4ed182cc934b6473"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230328.zip",
+    "url": "https://zenodo.org/records/8400658/files/230328.zip",
+    "bytes": 1083278265,
+    "checksum": "md5:be91ecb4afa9add93f42031da509e6e3"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230329.zip",
+    "url": "https://zenodo.org/records/8400658/files/230329.zip",
+    "bytes": 1081963638,
+    "checksum": "md5:cebc58f859c58ed28221a1f94ebe5912"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230330.zip",
+    "url": "https://zenodo.org/records/8400658/files/230330.zip",
+    "bytes": 1082471347,
+    "checksum": "md5:2d5c191ae179e0a12e733e07b4e79f2b"
+  },
+  {
+    "group": "uk",
+    "path": "uk/230331.zip",
+    "url": "https://zenodo.org/records/8400658/files/230331.zip",
+    "bytes": 1083239284,
+    "checksum": "md5:9e63203430e2f17434abd74f66122736"
+  },
+  {
+    "group": "uk",
+    "path": "uk/readme.txt",
+    "url": "https://zenodo.org/records/8400658/files/readme.txt",
+    "bytes": 1315,
+    "checksum": "md5:72379cac33c4aed4d7975759ef87c3e8"
+  },
+  {
+    "group": "box-duplicate",
+    "path": "starloc/obs_0/utctime_12Mar2024_23_17_14_freq_11_325G_bw_2.0M_ts_1710285434.4520473_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469888610775",
+    "bytes": 14114696960,
+    "checksum": null,
+    "session": "12Mar2024_23_17",
+    "first_sample": 1745068001,
+    "labels": [
+      "STARLINK-2369",
+      "STARLINK-4623"
+    ]
+  },
+  {
+    "group": "box-duplicate",
+    "path": "starloc/obs_0/utctime_12Mar2024_23_17_14_freq_11_325G_bw_2.0M_ts_1710285434.4520473_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469902838134",
+    "bytes": 14114696960,
+    "checksum": null,
+    "session": "12Mar2024_23_17",
+    "first_sample": 1745068001,
+    "labels": [
+      "STARLINK-2369",
+      "STARLINK-4623"
+    ]
+  },
+  {
+    "group": "box-duplicate",
+    "path": "starloc/obs_0/utctime_12Mar2024_23_17_14_freq_11_325G_bw_2.0M_ts_1710285434.4520473_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469912721133",
+    "bytes": 14114696960,
+    "checksum": null,
+    "session": "12Mar2024_23_17",
+    "first_sample": 1745068001,
+    "labels": [
+      "STARLINK-2369",
+      "STARLINK-4623"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_1/utctime_12Mar2024_23_35_44_freq_11_325G_bw_2.0M_ts_1710286544.4498281_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469922366049",
+    "bytes": 14146597920,
+    "checksum": null,
+    "session": "12Mar2024_23_35",
+    "first_sample": 742962001,
+    "labels": [
+      "STARLINK-5617",
+      "STARLINK-5689"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_1/utctime_12Mar2024_23_35_44_freq_11_325G_bw_2.0M_ts_1710286544.4498281_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469928148631",
+    "bytes": 14146597920,
+    "checksum": null,
+    "session": "12Mar2024_23_35",
+    "first_sample": 742962001,
+    "labels": [
+      "STARLINK-5617",
+      "STARLINK-5689"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_1/utctime_12Mar2024_23_35_44_freq_11_325G_bw_2.0M_ts_1710286544.4498281_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469943354332",
+    "bytes": 14146597920,
+    "checksum": null,
+    "session": "12Mar2024_23_35",
+    "first_sample": 742962001,
+    "labels": [
+      "STARLINK-5617",
+      "STARLINK-5689"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_2/utctime_13Mar2024_00_35_58_freq_11_325G_bw_2.0M_ts_1710290158.7682009_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469964520788",
+    "bytes": 14108581760,
+    "checksum": null,
+    "session": "13Mar2024_00_35",
+    "first_sample": 1472292001,
+    "labels": [
+      "STARLINK-2071",
+      "STARLINK-4049",
+      "STARLINK-5769"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_2/utctime_13Mar2024_00_35_58_freq_11_325G_bw_2.0M_ts_1710290158.7682009_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469961812978",
+    "bytes": 14108581760,
+    "checksum": null,
+    "session": "13Mar2024_00_35",
+    "first_sample": 1472292001,
+    "labels": [
+      "STARLINK-2071",
+      "STARLINK-4049",
+      "STARLINK-5769"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_2/utctime_13Mar2024_00_35_58_freq_11_325G_bw_2.0M_ts_1710290158.7682009_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1469964898854",
+    "bytes": 14108581760,
+    "checksum": null,
+    "session": "13Mar2024_00_35",
+    "first_sample": 1472292001,
+    "labels": [
+      "STARLINK-2071",
+      "STARLINK-4049",
+      "STARLINK-5769"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_3/utctime_13Mar2024_00_54_22_freq_11_325G_bw_2.0M_ts_1710291262.7842135_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470168040470",
+    "bytes": 14148991584,
+    "checksum": null,
+    "session": "13Mar2024_00_54",
+    "first_sample": 742864001,
+    "labels": [
+      "STARLINK-1455",
+      "STARLINK-5781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_3/utctime_13Mar2024_00_54_22_freq_11_325G_bw_2.0M_ts_1710291262.7842135_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470164315944",
+    "bytes": 14148991584,
+    "checksum": null,
+    "session": "13Mar2024_00_54",
+    "first_sample": 742864001,
+    "labels": [
+      "STARLINK-1455",
+      "STARLINK-5781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_3/utctime_13Mar2024_00_54_22_freq_11_325G_bw_2.0M_ts_1710291262.7842135_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470156131719",
+    "bytes": 14148991584,
+    "checksum": null,
+    "session": "13Mar2024_00_54",
+    "first_sample": 742864001,
+    "labels": [
+      "STARLINK-1455",
+      "STARLINK-5781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_4/utctime_13Mar2024_02_20_20_freq_11_325G_bw_2.0M_ts_1710296420.6706645_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470010539934",
+    "bytes": 14128156224,
+    "checksum": null,
+    "session": "13Mar2024_02_20",
+    "first_sample": 1069372001,
+    "labels": [
+      "STARLINK-6349"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_4/utctime_13Mar2024_02_20_20_freq_11_325G_bw_2.0M_ts_1710296420.6706645_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470009757470",
+    "bytes": 14128156224,
+    "checksum": null,
+    "session": "13Mar2024_02_20",
+    "first_sample": 1069372001,
+    "labels": [
+      "STARLINK-6349"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_4/utctime_13Mar2024_02_20_20_freq_11_325G_bw_2.0M_ts_1710296420.6706645_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470007225993",
+    "bytes": 14128156224,
+    "checksum": null,
+    "session": "13Mar2024_02_20",
+    "first_sample": 1069372001,
+    "labels": [
+      "STARLINK-6349"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_5/utctime_13Mar2024_03_17_04_freq_11_325G_bw_2.0M_ts_1710299824.358615_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470010542017",
+    "bytes": 14115413312,
+    "checksum": null,
+    "session": "13Mar2024_03_17",
+    "first_sample": 451832001,
+    "labels": [
+      "STARLINK-2009",
+      "STARLINK-5033"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_5/utctime_13Mar2024_03_17_04_freq_11_325G_bw_2.0M_ts_1710299824.358615_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470035227061",
+    "bytes": 14115413312,
+    "checksum": null,
+    "session": "13Mar2024_03_17",
+    "first_sample": 451832001,
+    "labels": [
+      "STARLINK-2009",
+      "STARLINK-5033"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_5/utctime_13Mar2024_03_17_04_freq_11_325G_bw_2.0M_ts_1710299824.358615_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470041906090",
+    "bytes": 14115413312,
+    "checksum": null,
+    "session": "13Mar2024_03_17",
+    "first_sample": 451832001,
+    "labels": [
+      "STARLINK-2009",
+      "STARLINK-5033"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_6/utctime_13Mar2024_03_59_01_freq_11_325G_bw_2.0M_ts_1710302341.7380192_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470037273370",
+    "bytes": 14133662816,
+    "checksum": null,
+    "session": "13Mar2024_03_59",
+    "first_sample": 984532001,
+    "labels": [
+      "STARLINK-4281"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_6/utctime_13Mar2024_03_59_01_freq_11_325G_bw_2.0M_ts_1710302341.7380192_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470042150890",
+    "bytes": 14133662816,
+    "checksum": null,
+    "session": "13Mar2024_03_59",
+    "first_sample": 984532001,
+    "labels": [
+      "STARLINK-4281"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_6/utctime_13Mar2024_03_59_01_freq_11_325G_bw_2.0M_ts_1710302341.7380192_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470086294150",
+    "bytes": 14133662816,
+    "checksum": null,
+    "session": "13Mar2024_03_59",
+    "first_sample": 984532001,
+    "labels": [
+      "STARLINK-4281"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_7/utctime_13Mar2024_05_37_23_freq_11_325G_bw_2.0M_ts_1710308243.820163_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470115503806",
+    "bytes": 14116211200,
+    "checksum": null,
+    "session": "13Mar2024_05_37",
+    "first_sample": 715886001,
+    "labels": [
+      "STARLINK-1375",
+      "STARLINK-3781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_7/utctime_13Mar2024_05_37_23_freq_11_325G_bw_2.0M_ts_1710308243.820163_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470115285364",
+    "bytes": 14116211200,
+    "checksum": null,
+    "session": "13Mar2024_05_37",
+    "first_sample": 715886001,
+    "labels": [
+      "STARLINK-1375",
+      "STARLINK-3781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_7/utctime_13Mar2024_05_37_23_freq_11_325G_bw_2.0M_ts_1710308243.820163_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1470111913245",
+    "bytes": 14116211200,
+    "checksum": null,
+    "session": "13Mar2024_05_37",
+    "first_sample": 715886001,
+    "labels": [
+      "STARLINK-1375",
+      "STARLINK-3781"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_8/utctime_6Mar2024_03_51_14_freq_11_325G_bw_2.0M_ts_1709697074.3228533_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463445645204",
+    "bytes": 14132821248,
+    "checksum": null,
+    "session": "6Mar2024_03_51",
+    "first_sample": 254502001,
+    "labels": [
+      "STARLINK-1967",
+      "STARLINK-2083"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_8/utctime_6Mar2024_03_51_14_freq_11_325G_bw_2.0M_ts_1709697074.3228533_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463488509186",
+    "bytes": 14132821248,
+    "checksum": null,
+    "session": "6Mar2024_03_51",
+    "first_sample": 254502001,
+    "labels": [
+      "STARLINK-1967",
+      "STARLINK-2083"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_8/utctime_6Mar2024_03_51_14_freq_11_325G_bw_2.0M_ts_1709697074.3228533_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463485921750",
+    "bytes": 14132821248,
+    "checksum": null,
+    "session": "6Mar2024_03_51",
+    "first_sample": 254502001,
+    "labels": [
+      "STARLINK-1967",
+      "STARLINK-2083"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_9/utctime_6Mar2024_04_19_33_freq_11_325G_bw_2.0M_ts_1709698773.3134246_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463493921053",
+    "bytes": 14124923904,
+    "checksum": null,
+    "session": "6Mar2024_04_19",
+    "first_sample": 1532996001,
+    "labels": [
+      "STARLINK-3501"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_9/utctime_6Mar2024_04_19_33_freq_11_325G_bw_2.0M_ts_1709698773.3134246_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463485688837",
+    "bytes": 14124923904,
+    "checksum": null,
+    "session": "6Mar2024_04_19",
+    "first_sample": 1532996001,
+    "labels": [
+      "STARLINK-3501"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_9/utctime_6Mar2024_04_19_33_freq_11_325G_bw_2.0M_ts_1709698773.3134246_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1463524450946",
+    "bytes": 14124923904,
+    "checksum": null,
+    "session": "6Mar2024_04_19",
+    "first_sample": 1532996001,
+    "labels": [
+      "STARLINK-3501"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_10/utctime_20Feb2024_23_19_57_freq_11_325G_bw_2.0M_ts_1708471197.0514207_inrx0.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1450784324671",
+    "bytes": 14153161568,
+    "checksum": null,
+    "session": "20Feb2024_23_19",
+    "first_sample": 600302001,
+    "labels": [
+      "STARLINK-1737",
+      "STARLINK-6359"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_10/utctime_20Feb2024_23_19_57_freq_11_325G_bw_2.0M_ts_1708471197.0514207_inrx1.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1450777826326",
+    "bytes": 14153161568,
+    "checksum": null,
+    "session": "20Feb2024_23_19",
+    "first_sample": 600302001,
+    "labels": [
+      "STARLINK-1737",
+      "STARLINK-6359"
+    ]
+  },
+  {
+    "group": "box",
+    "path": "starloc/obs_10/utctime_20Feb2024_23_19_57_freq_11_325G_bw_2.0M_ts_1708471197.0514207_inrx2.dat",
+    "url": "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=viph8qs4xdleb3nvngjl6yyw77rlakd8&file_id=f_1450827390758",
+    "bytes": 14153161568,
+    "checksum": null,
+    "session": "20Feb2024_23_19",
+    "first_sample": 600302001,
+    "labels": [
+      "STARLINK-1737",
+      "STARLINK-6359"
+    ]
+  }
+]

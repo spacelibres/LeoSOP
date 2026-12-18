@@ -1,0 +1,1288 @@
+{
+  "summary": {
+    "source": "doi:10.5281/zenodo.13881520",
+    "md5": "2cffe46e4a5ed19a194d9135677a0b38",
+    "model": "site-assisted association, TLE, fixed height, Doppler rate",
+    "blind": false,
+    "precise_orbit_clock": false,
+    "complete_3d_validation": false,
+    "all": {
+      "attempts": 52,
+      "converged": 52,
+      "within_1cm": 0,
+      "time_at_bound": 10,
+      "median_m": 7774.175553820687,
+      "p95_m": 35889.9803932362
+    },
+    "with_four_or_more": {
+      "attempts": 4,
+      "converged": 4,
+      "within_1cm": 0,
+      "time_at_bound": 2,
+      "median_m": 8221.311605660456,
+      "p95_m": 28690.141502521605
+    },
+    "multi_windows": 26,
+    "iq": {
+      "checked": 223,
+      "matched": 223
+    }
+  },
+  "records": [
+    {
+      "capture": "06-16-gaines/angle140/sig1",
+      "tracks": 4,
+      "usable": 67,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 13,
+        "2": 27
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 4999.51966299474,
+        "shift_s": 0.9164872072404787,
+        "shift_at_bound": false,
+        "common_hz_s": 7.596032210938533,
+        "rms_hz_s": 12.79868648733101
+      }
+    },
+    {
+      "capture": "06-16-gaines/angle140/sig3",
+      "tracks": 2,
+      "usable": 44,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 12,
+        "2": 16
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 6921.805460270095,
+        "shift_s": -0.5844070905947081,
+        "shift_at_bound": false,
+        "common_hz_s": 4.668021804835529,
+        "rms_hz_s": 7.603905728422542
+      }
+    },
+    {
+      "capture": "06-16-gaines/angle140/sig5",
+      "tracks": 2,
+      "usable": 37,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 25,
+        "2": 6
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 13002.31149622978,
+        "shift_s": 1.999998740623452,
+        "shift_at_bound": false,
+        "common_hz_s": -0.528379278707902,
+        "rms_hz_s": 7.113700148119299
+      }
+    },
+    {
+      "capture": "06-16-gaines/angle210/sig1",
+      "tracks": 4,
+      "usable": 92,
+      "ambiguous": 0,
+      "distinct_ids": 4,
+      "windows_by_satellites": {
+        "1": 12,
+        "2": 8,
+        "3": 16,
+        "4": 4
+      },
+      "multi_seconds": [
+        6,
+        7,
+        8,
+        10
+      ],
+      "iq": {
+        "checked": 16,
+        "matched": 16
+      },
+      "fit": {
+        "surface_chord_error_m": 3449.0178027810007,
+        "shift_s": 0.40826678232935676,
+        "shift_at_bound": false,
+        "common_hz_s": -5.254750013051156,
+        "rms_hz_s": 11.757697923359432
+      }
+    },
+    {
+      "capture": "06-16-gaines/angle210/sig2",
+      "tracks": 3,
+      "usable": 73,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 14,
+        "2": 19,
+        "3": 7
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 7649.3414204674,
+        "shift_s": -0.06250111335738567,
+        "shift_at_bound": false,
+        "common_hz_s": -5.433227433729175,
+        "rms_hz_s": 7.125859044404008
+      }
+    },
+    {
+      "capture": "06-16-gaines/angle210/sig6",
+      "tracks": 3,
+      "usable": 70,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 17,
+        "2": 10,
+        "3": 11
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 1109.9522119413386,
+        "shift_s": -0.471008942400355,
+        "shift_at_bound": false,
+        "common_hz_s": -10.744047134696252,
+        "rms_hz_s": 8.086183278261283
+      }
+    },
+    {
+      "capture": "06-19-lov/angle210/sig3",
+      "tracks": 2,
+      "usable": 56,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 24,
+        "2": 16
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 1210.6743384684485,
+        "shift_s": 0.2402763795314011,
+        "shift_at_bound": false,
+        "common_hz_s": 3.0686872232207083,
+        "rms_hz_s": 8.217598195894029
+      }
+    },
+    {
+      "capture": "06-19-lov/angle210/sig4",
+      "tracks": 3,
+      "usable": 57,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 17,
+        "2": 17,
+        "3": 2
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 5689.770677247432,
+        "shift_s": -0.21409880832500738,
+        "shift_at_bound": false,
+        "common_hz_s": -1.999057159726735,
+        "rms_hz_s": 9.334146772697174
+      }
+    },
+    {
+      "capture": "06-19-lov/angle60/sig2",
+      "tracks": 3,
+      "usable": 90,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 4,
+        "2": 22,
+        "3": 14
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 1505.2786745531728,
+        "shift_s": 0.0036058289534593446,
+        "shift_at_bound": false,
+        "common_hz_s": 0.05313887193932882,
+        "rms_hz_s": 6.612516719600355
+      }
+    },
+    {
+      "capture": "06-19-lov/angle60/sig3",
+      "tracks": 2,
+      "usable": 49,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 23,
+        "2": 13
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 6022.175616560075,
+        "shift_s": -0.5403765705411914,
+        "shift_at_bound": false,
+        "common_hz_s": -5.907344508614851,
+        "rms_hz_s": 9.289758166811676
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle111/sig10",
+      "tracks": 3,
+      "usable": 81,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 15,
+        "2": 9,
+        "3": 16
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 7401.800373603002,
+        "shift_s": -0.22611550641739023,
+        "shift_at_bound": false,
+        "common_hz_s": -3.1388568403603405,
+        "rms_hz_s": 15.25237464136129
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle111/sig7",
+      "tracks": 4,
+      "usable": 72,
+      "ambiguous": 0,
+      "distinct_ids": 4,
+      "windows_by_satellites": {
+        "1": 18,
+        "2": 13,
+        "3": 4,
+        "4": 4
+      },
+      "multi_seconds": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "iq": {
+        "checked": 16,
+        "matched": 16
+      },
+      "fit": {
+        "surface_chord_error_m": 4076.5929628033064,
+        "shift_s": 2.9999999999998876,
+        "shift_at_bound": true,
+        "common_hz_s": -1.511410276577838,
+        "rms_hz_s": 16.628424236299498
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle111/sig9",
+      "tracks": 2,
+      "usable": 50,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 24,
+        "2": 13
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 173548.98364893225,
+        "shift_s": 2.9999999999999996,
+        "shift_at_bound": true,
+        "common_hz_s": -197.60118342693858,
+        "rms_hz_s": 23.75328991242428
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle216/sig4",
+      "tracks": 3,
+      "usable": 81,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 8,
+        "2": 20,
+        "3": 11
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 8140.811973513899,
+        "shift_s": -0.008253196811311182,
+        "shift_at_bound": false,
+        "common_hz_s": -4.008911012197209,
+        "rms_hz_s": 7.475181320500915
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle216/sig8",
+      "tracks": 4,
+      "usable": 63,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 11,
+        "2": 23,
+        "3": 2
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 1762.978152021598,
+        "shift_s": 1.2985499766966022,
+        "shift_at_bound": false,
+        "common_hz_s": -6.37965012604534,
+        "rms_hz_s": 6.945796666415087
+      }
+    },
+    {
+      "capture": "06-25-spirit/angle216/sig9",
+      "tracks": 3,
+      "usable": 76,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 10,
+        "2": 21,
+        "3": 8
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 4543.820557600166,
+        "shift_s": 0.6879738169661892,
+        "shift_at_bound": false,
+        "common_hz_s": -2.3716761718945176,
+        "rms_hz_s": 13.707102555660613
+      }
+    },
+    {
+      "capture": "06-26-richards/angle170/sig1",
+      "tracks": 2,
+      "usable": 46,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 16,
+        "2": 15
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 18039.31758801952,
+        "shift_s": 1.8227146956116342,
+        "shift_at_bound": false,
+        "common_hz_s": -13.596696690553651,
+        "rms_hz_s": 18.47549748542855
+      }
+    },
+    {
+      "capture": "06-26-richards/angle170/sig4",
+      "tracks": 2,
+      "usable": 38,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 18,
+        "2": 10
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 5477.549583396561,
+        "shift_s": 0.9906752424728711,
+        "shift_at_bound": false,
+        "common_hz_s": -3.0528427539593044,
+        "rms_hz_s": 15.377071307976788
+      }
+    },
+    {
+      "capture": "06-26-richards/angle170/sig5",
+      "tracks": 2,
+      "usable": 43,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 9,
+        "2": 17
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 1620.4822438638928,
+        "shift_s": 0.42915230775865687,
+        "shift_at_bound": false,
+        "common_hz_s": -3.605264880150332,
+        "rms_hz_s": 12.632693583108926
+      }
+    },
+    {
+      "capture": "06-26-richards/angle65/sig4",
+      "tracks": 2,
+      "usable": 47,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 17,
+        "2": 15
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 22467.301949983004,
+        "shift_s": -2.5476747337454673,
+        "shift_at_bound": false,
+        "common_hz_s": -6.287341143261262,
+        "rms_hz_s": 23.435123481818323
+      }
+    },
+    {
+      "capture": "06-26-richards/angle65/sig6",
+      "tracks": 2,
+      "usable": 46,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 22,
+        "2": 12
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 30809.856908973103,
+        "shift_s": -2.9999999999954485,
+        "shift_at_bound": true,
+        "common_hz_s": 51.76923596468612,
+        "rms_hz_s": 16.89447187305409
+      }
+    },
+    {
+      "capture": "06-26-richards/angle65/sig7",
+      "tracks": 3,
+      "usable": 58,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 9,
+        "2": 23,
+        "3": 1
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 2827.274505626863,
+        "shift_s": 0.2221437213801337,
+        "shift_at_bound": false,
+        "common_hz_s": -10.8443036059704,
+        "rms_hz_s": 12.609273366581627
+      }
+    },
+    {
+      "capture": "06-27-amol/angle181/sig12",
+      "tracks": 3,
+      "usable": 44,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 6,
+        "2": 7,
+        "3": 8
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 5962.417578667221,
+        "shift_s": 1.527603352355413,
+        "shift_at_bound": false,
+        "common_hz_s": -0.3234257000380698,
+        "rms_hz_s": 26.178291318641723
+      }
+    },
+    {
+      "capture": "06-27-amol/angle181/sig4",
+      "tracks": 2,
+      "usable": 51,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 19,
+        "2": 16
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 9076.433251656861,
+        "shift_s": -1.1293087028056774,
+        "shift_at_bound": false,
+        "common_hz_s": -20.177525430295315,
+        "rms_hz_s": 19.714304979359987
+      }
+    },
+    {
+      "capture": "06-27-amol/angle181/sig5",
+      "tracks": 2,
+      "usable": 49,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 15,
+        "2": 17
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 360.95233288145437,
+        "shift_s": 0.947361300209811,
+        "shift_at_bound": false,
+        "common_hz_s": -3.571427415586781,
+        "rms_hz_s": 8.377735941126572
+      }
+    },
+    {
+      "capture": "06-27-amol/angle330/sig2",
+      "tracks": 3,
+      "usable": 90,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 8,
+        "2": 14,
+        "3": 18
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 9075.063350638182,
+        "shift_s": 1.011426130859034,
+        "shift_at_bound": false,
+        "common_hz_s": 2.9014122710043644,
+        "rms_hz_s": 6.840173917039243
+      }
+    },
+    {
+      "capture": "06-27-amol/angle330/sig3",
+      "tracks": 3,
+      "usable": 43,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 27,
+        "2": 8
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 27337.57261118567,
+        "shift_s": 2.1873230990458596,
+        "shift_at_bound": false,
+        "common_hz_s": -0.5929239708486809,
+        "rms_hz_s": 16.333020758114117
+      }
+    },
+    {
+      "capture": "06-27-amol/angle330/sig6",
+      "tracks": 5,
+      "usable": 117,
+      "ambiguous": 0,
+      "distinct_ids": 4,
+      "windows_by_satellites": {
+        "1": 1,
+        "2": 9,
+        "3": 22,
+        "4": 8
+      },
+      "multi_seconds": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        37,
+        38,
+        39
+      ],
+      "iq": {
+        "checked": 32,
+        "matched": 32
+      },
+      "fit": {
+        "surface_chord_error_m": 28690.141502521605,
+        "shift_s": -2.9999999999998073,
+        "shift_at_bound": true,
+        "common_hz_s": -10.94262327314998,
+        "rms_hz_s": 18.49365084245874
+      }
+    },
+    {
+      "capture": "06-27-persi/angle300/sig3",
+      "tracks": 2,
+      "usable": 46,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 26,
+        "2": 10
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 33323.481128942265,
+        "shift_s": 2.3906835306183023,
+        "shift_at_bound": false,
+        "common_hz_s": 106.68373982908915,
+        "rms_hz_s": 11.134516938105556
+      }
+    },
+    {
+      "capture": "06-27-persi/angle300/sig5",
+      "tracks": 2,
+      "usable": 52,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 24,
+        "2": 14
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 34319.13991666481,
+        "shift_s": -2.426101535304805,
+        "shift_at_bound": false,
+        "common_hz_s": 35.84571927495345,
+        "rms_hz_s": 12.474248557347691
+      }
+    },
+    {
+      "capture": "06-27-persi/angle300/sig7",
+      "tracks": 2,
+      "usable": 46,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 12,
+        "2": 17
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 35889.9803932362,
+        "shift_s": -2.9999999999999303,
+        "shift_at_bound": true,
+        "common_hz_s": -7.38377177058875,
+        "rms_hz_s": 11.045864548132482
+      }
+    },
+    {
+      "capture": "06-27-persi/angle92/sig3",
+      "tracks": 3,
+      "usable": 61,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 10,
+        "2": 12,
+        "3": 9
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 5941.9194769333535,
+        "shift_s": 1.480807873934506,
+        "shift_at_bound": false,
+        "common_hz_s": -6.58821315854151,
+        "rms_hz_s": 7.0233079688586235
+      }
+    },
+    {
+      "capture": "06-27-persi/angle92/sig5",
+      "tracks": 4,
+      "usable": 90,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 4,
+        "2": 19,
+        "3": 16
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 19758.21664204867,
+        "shift_s": 2.9999999999999996,
+        "shift_at_bound": true,
+        "common_hz_s": -14.0563635786356,
+        "rms_hz_s": 42.20447063329237
+      }
+    },
+    {
+      "capture": "06-27-persi/angle92/sig7",
+      "tracks": 2,
+      "usable": 29,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 13,
+        "2": 8
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 6231.024603070082,
+        "shift_s": 1.5415838900288692,
+        "shift_at_bound": false,
+        "common_hz_s": -8.261973162656526,
+        "rms_hz_s": 4.293466171388287
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle191/sig1",
+      "tracks": 3,
+      "usable": 63,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 26,
+        "2": 5,
+        "3": 9
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 1725.8373223135097,
+        "shift_s": 0.5849056060038184,
+        "shift_at_bound": false,
+        "common_hz_s": -4.139618481988883,
+        "rms_hz_s": 14.645873070974684
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle191/sig2",
+      "tracks": 3,
+      "usable": 65,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 11,
+        "2": 24,
+        "3": 2
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 17033.13655302552,
+        "shift_s": 2.9999999999999996,
+        "shift_at_bound": true,
+        "common_hz_s": -1.4699427062601007,
+        "rms_hz_s": 28.4291455550907
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle191/sig6",
+      "tracks": 2,
+      "usable": 42,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 32,
+        "2": 5
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 7899.009687173973,
+        "shift_s": 1.7997969410996215,
+        "shift_at_bound": false,
+        "common_hz_s": -12.477148751891818,
+        "rms_hz_s": 6.518422172666677
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle83/sig3",
+      "tracks": 4,
+      "usable": 82,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 11,
+        "2": 13,
+        "3": 15
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 17208.31548369211,
+        "shift_s": 2.9999999999788325,
+        "shift_at_bound": true,
+        "common_hz_s": 12.887840058243635,
+        "rms_hz_s": 8.406357978033903
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle83/sig4",
+      "tracks": 2,
+      "usable": 56,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 22,
+        "2": 17
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 20992.851641401343,
+        "shift_s": -2.3326764716278956,
+        "shift_at_bound": false,
+        "common_hz_s": 5.386407797643047,
+        "rms_hz_s": 6.948101059455591
+      }
+    },
+    {
+      "capture": "06-29-gaines1/angle83/sig7",
+      "tracks": 2,
+      "usable": 47,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 27,
+        "2": 10
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 8517.238366706253,
+        "shift_s": -0.6094893485921048,
+        "shift_at_bound": false,
+        "common_hz_s": 1.8319219053870788,
+        "rms_hz_s": 5.784688671141842
+      }
+    },
+    {
+      "capture": "06-29-gaines2/angle35/sig2",
+      "tracks": 4,
+      "usable": 72,
+      "ambiguous": 0,
+      "distinct_ids": 4,
+      "windows_by_satellites": {
+        "1": 7,
+        "2": 25,
+        "3": 5
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 18420.414737317304,
+        "shift_s": 2.313646387736154,
+        "shift_at_bound": false,
+        "common_hz_s": -23.72216743171499,
+        "rms_hz_s": 10.422866166998794
+      }
+    },
+    {
+      "capture": "06-29-gaines2/angle35/sig6",
+      "tracks": 5,
+      "usable": 115,
+      "ambiguous": 0,
+      "distinct_ids": 5,
+      "windows_by_satellites": {
+        "2": 16,
+        "3": 14,
+        "4": 9,
+        "5": 1
+      },
+      "multi_seconds": [
+        9,
+        13,
+        17,
+        19,
+        20,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "iq": {
+        "checked": 41,
+        "matched": 41
+      },
+      "fit": {
+        "surface_chord_error_m": 12366.030248517603,
+        "shift_s": 2.850328778941927,
+        "shift_at_bound": false,
+        "common_hz_s": -0.0106792020786399,
+        "rms_hz_s": 8.288653787288238
+      }
+    },
+    {
+      "capture": "06-29-gaines2/angle35/sig7",
+      "tracks": 2,
+      "usable": 47,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 25,
+        "2": 11
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 22586.85915706326,
+        "shift_s": -0.4689369514271815,
+        "shift_at_bound": false,
+        "common_hz_s": -4.524709548054976,
+        "rms_hz_s": 6.5001385216732865
+      }
+    },
+    {
+      "capture": "07-01-gaines-tree/angle41/sig2",
+      "tracks": 3,
+      "usable": 66,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 15,
+        "2": 24,
+        "3": 1
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 1452.0120304678135,
+        "shift_s": 2.16866939130003,
+        "shift_at_bound": false,
+        "common_hz_s": 5.991111586091057,
+        "rms_hz_s": 19.82500109866789
+      }
+    },
+    {
+      "capture": "07-01-gaines-tree/angle41/sig5",
+      "tracks": 5,
+      "usable": 80,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 3,
+        "2": 34,
+        "3": 3
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 3974.3625256837245,
+        "shift_s": 1.4848096096291312,
+        "shift_at_bound": false,
+        "common_hz_s": 0.42098542009481527,
+        "rms_hz_s": 34.08441183096675
+      }
+    },
+    {
+      "capture": "07-01-gaines-tree/angle41/sig7",
+      "tracks": 2,
+      "usable": 46,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 10,
+        "2": 18
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 36221.877501039824,
+        "shift_s": -2.999999999995791,
+        "shift_at_bound": true,
+        "common_hz_s": -12.006581542078388,
+        "rms_hz_s": 22.319848208812925
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle130/sig5",
+      "tracks": 2,
+      "usable": 45,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 15,
+        "2": 15
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 11230.37909075577,
+        "shift_s": -2.9999999999999996,
+        "shift_at_bound": true,
+        "common_hz_s": -8.365249311483206,
+        "rms_hz_s": 18.169303140832813
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle130/sig7",
+      "tracks": 3,
+      "usable": 41,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 17,
+        "2": 12
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 7465.545585094171,
+        "shift_s": 0.5515394840628238,
+        "shift_at_bound": false,
+        "common_hz_s": 13.05194097288568,
+        "rms_hz_s": 41.836611401588705
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle130/sig8",
+      "tracks": 3,
+      "usable": 64,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 23,
+        "2": 7,
+        "3": 9
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 8779.258736191787,
+        "shift_s": 1.8761192879698414,
+        "shift_at_bound": false,
+        "common_hz_s": 5.714007097381507,
+        "rms_hz_s": 16.993260611618076
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle345/sig4",
+      "tracks": 4,
+      "usable": 93,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "2": 27,
+        "3": 13
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 5048.154908859255,
+        "shift_s": 0.4189113248524604,
+        "shift_at_bound": false,
+        "common_hz_s": 4.09946329150411,
+        "rms_hz_s": 15.730037867886617
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle345/sig6",
+      "tracks": 3,
+      "usable": 68,
+      "ambiguous": 0,
+      "distinct_ids": 3,
+      "windows_by_satellites": {
+        "1": 5,
+        "2": 6,
+        "3": 17
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 3,
+        "matched": 3
+      },
+      "fit": {
+        "surface_chord_error_m": 5571.50824535294,
+        "shift_s": 0.4308764362154519,
+        "shift_at_bound": false,
+        "common_hz_s": 7.6330581329934075,
+        "rms_hz_s": 17.34815235991369
+      }
+    },
+    {
+      "capture": "07-01-gaines3/angle345/sig7",
+      "tracks": 2,
+      "usable": 73,
+      "ambiguous": 0,
+      "distinct_ids": 2,
+      "windows_by_satellites": {
+        "1": 3,
+        "2": 35
+      },
+      "multi_seconds": [],
+      "iq": {
+        "checked": 2,
+        "matched": 2
+      },
+      "fit": {
+        "surface_chord_error_m": 25059.554374776868,
+        "shift_s": 2.6778685885239253,
+        "shift_at_bound": false,
+        "common_hz_s": -20.30219469556797,
+        "rms_hz_s": 16.64166570123458
+      }
+    }
+  ]
+}

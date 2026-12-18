@@ -7,6 +7,14 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.48] — 2026-12-19
+
+### Added
+
+- Fit field Doppler rates from 52 StarAngle sessions and verify 223 peaks from raw IQ. Report the publisher's use of a known station for satellite association and the fixed-height scoring limitation.
+- Check synchronized StarLoc tracks and raw windows, UT course overlap with Qin, UCSD IQ, 21CMA voltages and Grigg detection data. Archive source checksums, download and replay scripts, and derived results.
+- Require calibrated ranges and orbit/clock products for the original readiness gate. Show archived field results separately in `data-audit`.
+
 ## [0.1.47] — 2026-12-18
 
 ### Added

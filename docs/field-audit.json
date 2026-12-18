@@ -1,0 +1,259 @@
+{
+  "starloc": {
+    "unique_labels": 79,
+    "records": [
+      {
+        "folder": "12Mar2024_23_17",
+        "labelled_tracks": 8,
+        "tones_dict": {
+          "rows": 25687,
+          "epochs": 15636,
+          "by_distinct_ids": {
+            "1": 14267,
+            "2": 1369
+          }
+        },
+        "main_tone_dict": {
+          "rows": 29783,
+          "epochs": 15597,
+          "by_distinct_ids": {
+            "1": 14228,
+            "2": 1369
+          }
+        }
+      },
+      {
+        "folder": "12Mar2024_23_35",
+        "labelled_tracks": 7,
+        "tones_dict": {
+          "rows": 29876,
+          "epochs": 17115,
+          "by_distinct_ids": {
+            "1": 16856,
+            "2": 259
+          }
+        },
+        "main_tone_dict": {
+          "rows": 31340,
+          "epochs": 14951,
+          "by_distinct_ids": {
+            "1": 14765,
+            "2": 186
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_00_35",
+        "labelled_tracks": 7,
+        "tones_dict": {
+          "rows": 36651,
+          "epochs": 14195,
+          "by_distinct_ids": {
+            "1": 11556,
+            "2": 2638,
+            "3": 1
+          }
+        },
+        "main_tone_dict": {
+          "rows": 40722,
+          "epochs": 14045,
+          "by_distinct_ids": {
+            "1": 11415,
+            "2": 2629,
+            "3": 1
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_00_54",
+        "labelled_tracks": 6,
+        "tones_dict": {
+          "rows": 26800,
+          "epochs": 10236,
+          "by_distinct_ids": {
+            "1": 7467,
+            "2": 2769
+          }
+        },
+        "main_tone_dict": {
+          "rows": 29365,
+          "epochs": 10031,
+          "by_distinct_ids": {
+            "1": 7635,
+            "2": 2396
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_02_20",
+        "labelled_tracks": 7,
+        "tones_dict": {
+          "rows": 35832,
+          "epochs": 16135,
+          "by_distinct_ids": {
+            "1": 16135
+          }
+        },
+        "main_tone_dict": {
+          "rows": 40118,
+          "epochs": 15951,
+          "by_distinct_ids": {
+            "1": 15951
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_03_17",
+        "labelled_tracks": 12,
+        "tones_dict": {
+          "rows": 59568,
+          "epochs": 25269,
+          "by_distinct_ids": {
+            "1": 21456,
+            "2": 3813
+          }
+        },
+        "main_tone_dict": {
+          "rows": 63449,
+          "epochs": 24317,
+          "by_distinct_ids": {
+            "1": 20898,
+            "2": 3419
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_03_59",
+        "labelled_tracks": 4,
+        "tones_dict": {
+          "rows": 19780,
+          "epochs": 9938,
+          "by_distinct_ids": {
+            "1": 9938
+          }
+        },
+        "main_tone_dict": {
+          "rows": 21921,
+          "epochs": 9936,
+          "by_distinct_ids": {
+            "1": 9936
+          }
+        }
+      },
+      {
+        "folder": "13Mar2024_05_37",
+        "labelled_tracks": 7,
+        "tones_dict": {
+          "rows": 32637,
+          "epochs": 14845,
+          "by_distinct_ids": {
+            "1": 12407,
+            "2": 2438
+          }
+        },
+        "main_tone_dict": {
+          "rows": 35299,
+          "epochs": 13943,
+          "by_distinct_ids": {
+            "1": 11906,
+            "2": 2037
+          }
+        }
+      },
+      {
+        "folder": "20Feb2024_23_19",
+        "labelled_tracks": 7,
+        "tones_dict": {
+          "rows": 45960,
+          "epochs": 21090,
+          "by_distinct_ids": {
+            "1": 20846,
+            "2": 244
+          }
+        },
+        "main_tone_dict": {
+          "rows": 26147,
+          "epochs": 10322,
+          "by_distinct_ids": {
+            "1": 10206,
+            "2": 116
+          }
+        }
+      },
+      {
+        "folder": "6Mar2024_03_51",
+        "labelled_tracks": 8,
+        "tones_dict": {
+          "rows": 27033,
+          "epochs": 18514,
+          "by_distinct_ids": {
+            "1": 18473,
+            "2": 41
+          }
+        },
+        "main_tone_dict": {
+          "rows": 33969,
+          "epochs": 18473,
+          "by_distinct_ids": {
+            "1": 18432,
+            "2": 41
+          }
+        }
+      },
+      {
+        "folder": "6Mar2024_04_19",
+        "labelled_tracks": 8,
+        "tones_dict": {
+          "rows": 16017,
+          "epochs": 9100,
+          "by_distinct_ids": {
+            "1": 9100
+          }
+        },
+        "main_tone_dict": {
+          "rows": 19328,
+          "epochs": 9097,
+          "by_distinct_ids": {
+            "1": 9097
+          }
+        }
+      }
+    ]
+  },
+  "course": {
+    "candidates": 72,
+    "accepted": 30,
+    "ids": [
+      31848
+    ],
+    "unique": 30,
+    "identical_qin_states": 15
+  },
+  "ucsd": {
+    "samples": 5000000,
+    "duration_s": 0.1,
+    "peak_ms_over_median_db": 0.04848883317528755
+  },
+  "vhf": [
+    {
+      "file": "20250415-2200-0.dat",
+      "windows": 427,
+      "peak_window_s": 6.1000000000000005,
+      "peak_over_median_db": 12.836480159809966
+    },
+    {
+      "file": "20250415-2200-12.dat",
+      "windows": 427,
+      "peak_window_s": 3.38,
+      "peak_over_median_db": 2.382545894161674
+    }
+  ],
+  "grigg": {
+    "rows": 3601088,
+    "images": 70334,
+    "unique_ids": 1806,
+    "images_with_four_or_more": 702,
+    "max_ids": 7
+  },
+  "receiver_fix": null
+}

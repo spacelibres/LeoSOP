@@ -23,7 +23,26 @@ fn metadata_without_iq_cannot_qualify_as_end_to_end_evidence() {
     c.timing_metadata = true;
     assert!(!c.absolute_pnt_ready());
     c.raw_iq = true;
+    assert!(!c.absolute_pnt_ready());
+    c.precise_orbit_clock = true;
+    assert!(!c.absolute_pnt_ready());
+    c.calibrated_ranges = true;
     assert!(c.absolute_pnt_ready());
     c.simultaneous_satellites = 1;
     assert!(!c.absolute_pnt_ready());
+}
+
+#[cfg(feature = "native")]
+#[test]
+fn distinguishes_archived_measurements_from_eligible_fixes() {
+    let p = std::process::Command::new(env!("CARGO_BIN_EXE_leosop"))
+        .arg("data-audit")
+        .output()
+        .unwrap();
+    assert!(p.status.success());
+    let report = String::from_utf8(p.stdout).unwrap();
+    assert!(report.contains("1009 accepted"));
+    assert!(report.contains("26 multi-satellite windows"));
+    assert!(report.contains("0/52 within 1 cm"));
+    assert!(report.contains("no blind 3D validation"));
 }
