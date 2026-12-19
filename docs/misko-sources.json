@@ -1,0 +1,3240 @@
+{
+  "legacy_repository": "misko/leo-tracker",
+  "legacy_commit": "98b8f87691040d9cdf35fae089f2ad76e137fc1b",
+  "repository": "misko/leo-tracker-reduxredux",
+  "commit": "9f8a082aa20fc2c5c88aea57646197c4ed8cca16",
+  "files": [
+    {
+      "group": "misko-core",
+      "path": "misko/legacy/reports/doppler_signal_strength_20260817/captures.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker/98b8f87691040d9cdf35fae089f2ad76e137fc1b/reports/doppler_signal_strength_20260817/captures.csv",
+      "bytes": 946963,
+      "checksum": "git:e5baa15337f2e4c34c1e159a69163e70ca096d74",
+      "role": "captures"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/legacy/reports/doppler_signal_strength_20260817/events.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker/98b8f87691040d9cdf35fae089f2ad76e137fc1b/reports/doppler_signal_strength_20260817/events.csv",
+      "bytes": 5084565,
+      "checksum": "git:bad92025e5a871437f9c5cd9503bb204943c3021",
+      "role": "events"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/releases/frozen_inputs_DS24-0087.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-new-family-uncertainty-r01-20261025/frozen_inputs_DS24-0087.tar.gz",
+      "bytes": 29584587,
+      "checksum": "sha256:051c795f0f7c057c091ce504987e20061935b5c18bc6a1a9c374896fbd27cff5",
+      "role": "DS24-0087"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/releases/frozen_inputs_DS24-0095.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-new-family-uncertainty-r01-20261025/frozen_inputs_DS24-0095.tar.gz",
+      "bytes": 27877811,
+      "checksum": "sha256:c4a7262af9c772f0164670ff95c25dad0ec150cc76012dc54ec4dd54c90da628",
+      "role": "DS24-0095"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/releases/receiver_contrasts_raw.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-fast-identifiability-r01-20261025/receiver_contrasts_raw.tar.gz",
+      "bytes": 1448546,
+      "checksum": "sha256:656b143c18fbe39fb6c1efcf19dfd23f87a50484d488b3521a035f975bca5901",
+      "role": "contrasts"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/datasets/FS03/results/comparison-by-recording.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/comparison-by-recording.csv",
+      "bytes": 49821,
+      "checksum": "git:84406b812b4dc09b32c27b182f09e65bc2a0cf6b",
+      "role": "fs03"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/evaluation_reference.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/evaluation_reference.json",
+      "bytes": 337,
+      "checksum": "git:a0544c4103a8e7c983a9133378ae91a5215812bd",
+      "role": "reference"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/evaluation-units.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/evaluation-units.json",
+      "bytes": 7218,
+      "checksum": "git:6f9d89e1e8fa8fb18579129e0d7425717d398da1",
+      "role": "membership"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/position-errors.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/position-errors.csv",
+      "bytes": 316149,
+      "checksum": "git:113dd64a4fd7049e9829e336325de3f7bcbe226d",
+      "role": "published"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/later-reference.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/later-reference.csv",
+      "bytes": 3274,
+      "checksum": "git:a4c72a828f67a5544fbe7957e8de4cbe60a241d2",
+      "role": "later"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/retrospective.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/retrospective.csv",
+      "bytes": 13078,
+      "checksum": "git:ab0f3def5231c64eff341ed537376ee593ef615c",
+      "role": "retro"
+    },
+    {
+      "group": "misko-core",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-full-successor/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-full-successor/recordings.csv",
+      "bytes": 962340,
+      "checksum": "git:88694624054d8dc5ffdb14817fb421d71f8f1c0f",
+      "role": "ds30"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/actual_runtime_source_capsule.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/actual_runtime_source_capsule.tar.gz",
+      "bytes": 980144,
+      "checksum": "sha256:391fe89ebf7a37a313cf8dcf184d2989295dd378b2dcc36cceea1a289fabc1b9"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/algo08v3-gauss.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/algo08v3/algo08v3-gauss.tar.gz",
+      "bytes": 7329190,
+      "checksum": "sha256:96f3c6e74264f1bbfea58e78337b4ec8d9160ddad6b360af2ab36dd300ba3eba"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/full-window-parity.json",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/fullsamp05/full-window-parity.json",
+      "bytes": 3023,
+      "checksum": "sha256:bfbccfd4cce636cdba8e1e82bf50aa535ae32e3916b2337d89e4ce25371deadd"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0010_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0010_part01.tar",
+      "bytes": 44062720,
+      "checksum": "sha256:a9a340f5bdd83c67c63f4b506f36d43273e650b1f25eff3f2160720e0636da46"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0010_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0010_part02.tar",
+      "bytes": 20807680,
+      "checksum": "sha256:b58a31cf02804f36f93a0766f6f7b552f5f9ed1c5d0f9097ecf6fc4d10770d4b"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0011_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0011_part01.tar",
+      "bytes": 44421120,
+      "checksum": "sha256:15b3b30740a01644fa6141a0d9f28f27aebf380c95d9d153bfe81352f37a832d"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0011_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0011_part02.tar",
+      "bytes": 1607680,
+      "checksum": "sha256:3a12888f72d398de68eb752a78a5aadcf8e131017aa675933f3e86ecad89f034"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0012_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0012_part01.tar",
+      "bytes": 44840960,
+      "checksum": "sha256:a517a1ea1ecb8214cfa4fbdb80841a90dcbc324f0139b4f77d951ab1c8600dd9"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0012_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0012_part02.tar",
+      "bytes": 21688320,
+      "checksum": "sha256:90405940eb14f3238678728a474f56810846cf001c89742fd4259f37afd452bb"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0013_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0013_part01.tar",
+      "bytes": 43560960,
+      "checksum": "sha256:f92180965cc4886fc7944981504525c8001b4a137cb93d18713a16ca68ab19da"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0013_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0013_part02.tar",
+      "bytes": 43868160,
+      "checksum": "sha256:4f9008ba1e3a9931a3009bc1235c990ab84949503cd1001ed1dc3b83ef038910"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0014_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0014_part01.tar",
+      "bytes": 44185600,
+      "checksum": "sha256:abd55033edf2f6cbc9ceebac7eb0e5f1126da5081d18421170592960880b3a8b"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0014_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0014_part02.tar",
+      "bytes": 44605440,
+      "checksum": "sha256:d3bce65d7d235c05900d4d216e7cdbb3eeda6caac0015e03bf1fcafae36dfb98"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0014_part03.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0014_part03.tar",
+      "bytes": 9175040,
+      "checksum": "sha256:749ea89d0d5338e45e22c5d4778eb66a425fa7d3429fc9537d7aed599ab28a36"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0015_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0015_part01.tar",
+      "bytes": 43489280,
+      "checksum": "sha256:03243b62027654a92873b5fd15254fbe843610eec58815a9101ce6e943185570"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0015_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0015_part02.tar",
+      "bytes": 35430400,
+      "checksum": "sha256:5807f8505c703ac459d1dd15b4fa6329158a8ca8ebd273ed81d833e42081232c"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0016_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0016_part01.tar",
+      "bytes": 43796480,
+      "checksum": "sha256:75c924f345e69657e98a1c1ba3dfa223c7e40e0c93bfab8f8d456e2c9bbc2210"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0016_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0016_part02.tar",
+      "bytes": 43724800,
+      "checksum": "sha256:2aba1dbdb67d810104166678018de395b3f70940b1573ea1722e987110c05820"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0016_part03.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0016_part03.tar",
+      "bytes": 21954560,
+      "checksum": "sha256:2c46473125e81d41537d093a9fe22f0ac6f77805a7b3aa4067a250d7bab4758c"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0017_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0017_part01.tar",
+      "bytes": 44359680,
+      "checksum": "sha256:8d1a913a15c3f5118b3af03cd01c8d1bffff3d428a9b88927a98e81e409b90d0"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0017_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0017_part02.tar",
+      "bytes": 44912640,
+      "checksum": "sha256:03753a830288fdd22c1e05fd9b40d0e8ab0c816d0094e413e05b27bf3bdada2e"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0017_part03.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0017_part03.tar",
+      "bytes": 276480,
+      "checksum": "sha256:162979a621986d1d7701d43ee57c069600130a547164ba9518baa9f43a1a3f29"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0018_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0018_part01.tar",
+      "bytes": 43683840,
+      "checksum": "sha256:53e52823734938e5c76780616356bb8b446aed2641f58d8f03a9a2a3d6782d6a"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0018_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0018_part02.tar",
+      "bytes": 44738560,
+      "checksum": "sha256:829061370e2014ab324f6b1586f75d92e09ff540da17da064e95bb849d886973"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0018_part03.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0018_part03.tar",
+      "bytes": 10373120,
+      "checksum": "sha256:3aaa89692bab7b3a3505e37f8f9f5824a5d50cc1bae169a65736ebd716979d20"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0019_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0019_part01.tar",
+      "bytes": 44748800,
+      "checksum": "sha256:171ede696c298554d668eb9c0249298fabb55b32cafb4c73d2cf6354d1722683"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0019_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0019_part02.tar",
+      "bytes": 14940160,
+      "checksum": "sha256:ed5e73afb58af0b06edab43ad925661c39e30d8ef5ef403ec04e349dd825c46f"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0075_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0075_part01.tar",
+      "bytes": 41553920,
+      "checksum": "sha256:00318e5601fa163ef18624b513655351dd75ed519ab6e8484e3c54abf9ded037"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0077_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0077_part01.tar",
+      "bytes": 44922880,
+      "checksum": "sha256:a3171c676e676e1a3d8234262e6dfe669f092ec47843c056397b392045585aa8"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0077_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0077_part02.tar",
+      "bytes": 16916480,
+      "checksum": "sha256:439a67f34d532df6db919148b2fc48493fdb05c318852c5e42f078cc67b39b08"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0079_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0079_part01.tar",
+      "bytes": 44195840,
+      "checksum": "sha256:fb554978bb3e803daec3357e242fee89abd4d7bfdb1bbe5453d49a5ce1a4fc38"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0079_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0079_part02.tar",
+      "bytes": 14428160,
+      "checksum": "sha256:3dc2e046526abe024eac0b37d5d2c06d388b37da98884ed735c302868b1367d2"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0081_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0081_part01.tar",
+      "bytes": 44646400,
+      "checksum": "sha256:c4f251cfabe1101211d142390774942ff0919cfb6da3f5ea73f241383a98e556"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0081_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0081_part02.tar",
+      "bytes": 7976960,
+      "checksum": "sha256:42c84d46f16d78b6a689505bb9ed5cb550be88286a127befc484e1f2acd5c8a3"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0083_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0083_part01.tar",
+      "bytes": 44871680,
+      "checksum": "sha256:93bff792c794d972ada6d66000c8464fd6f6ca019616ce73482fc74c86ecbd2b"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0083_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0083_part02.tar",
+      "bytes": 34068480,
+      "checksum": "sha256:97f0e71faa19ee50951798f246ec145937062229e5c2df4fd8c875b8d7bd8ed0"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0085_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0085_part01.tar",
+      "bytes": 43653120,
+      "checksum": "sha256:91c1b5ec71181b6c6c76749873ab4b41537d8dfd367b521fd3e3d4a06fff9f8a"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0085_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0085_part02.tar",
+      "bytes": 19292160,
+      "checksum": "sha256:7ad5b8290fd93e6ee0b9e68b4725a2c1f26088b3ea1d7c4575a3dd8322c54084"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0087_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0087_part01.tar",
+      "bytes": 43325440,
+      "checksum": "sha256:f33bcaf082eb7d369622c3523b3d17169ed1205ddc3bcb2cd835c3f028a072d0"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0087_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0087_part02.tar",
+      "bytes": 36392960,
+      "checksum": "sha256:0eb2903acc9a952a051ab5042406a4cae972a48ce0894c3c71964b840bd05240"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0089_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0089_part01.tar",
+      "bytes": 44861440,
+      "checksum": "sha256:8b47f8aba0c68cac1d56fca243b651f973cd8b1f61bb0c1896ae3ca3a69384cf"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0089_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0089_part02.tar",
+      "bytes": 22814720,
+      "checksum": "sha256:b019b9b147f79acae2ec6b11d07e74c9c4eaca4fe24874d69c82c706b451db2f"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0091_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0091_part01.tar",
+      "bytes": 44421120,
+      "checksum": "sha256:39377ddb5af297373b4abcc884487d28c782b84ec4971013264889926f42f809"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0091_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0091_part02.tar",
+      "bytes": 22743040,
+      "checksum": "sha256:b342b67abf68b431596ef6cd4a12eb7f16a7f9c384d29b5b461f1c6d2e054366"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0093_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0093_part01.tar",
+      "bytes": 43079680,
+      "checksum": "sha256:2e0e8a7a8c3ff92537e544d0baf7a3ae2e98e17106568d1f4577c1faf225a418"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0093_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0093_part02.tar",
+      "bytes": 44154880,
+      "checksum": "sha256:c08270f6d8c47b1aceab28ae690bd198e903d088d4cc84677d16bfe5be13512d"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0093_part03.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0093_part03.tar",
+      "bytes": 8632320,
+      "checksum": "sha256:f6ec66a9e4577921492ebe2a55abf44d248e315cffdd5ddf5f49d2c8024c5b4d"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0095_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0095_part01.tar",
+      "bytes": 43407360,
+      "checksum": "sha256:87ae42c57fc229943321bfac4b233c444f41ce47528f06001cf471b93a98d757"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0097_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0097_part01.tar",
+      "bytes": 44103680,
+      "checksum": "sha256:2447d667703e128ee801e0a2031f7be6a3f5a79eaf4ac5de1d8ae64583ccc6c0"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0097_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0097_part02.tar",
+      "bytes": 32491520,
+      "checksum": "sha256:bdc20439a3f9cb92f3d05b1855a5a4061c0132bde25a120451fdd570bc49cd26"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0099_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0099_part01.tar",
+      "bytes": 44482560,
+      "checksum": "sha256:e479bece56b1dc77bceef9b0080f72260bc574397ed1505da2fcfa0a2bfd69b3"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0099_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0099_part02.tar",
+      "bytes": 39208960,
+      "checksum": "sha256:0f723f3fea817741c87f508d63bb5b1d9239c0bc7e85d56b1e16ff03ab251ad6"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0101_part01.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0101_part01.tar",
+      "bytes": 44902400,
+      "checksum": "sha256:a7a1cdae7a920daaa96a7ada36836c3271e75af646359dcf81bc915173a0559e"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/movement_DS24-0101_part02.tar",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/movement_DS24-0101_part02.tar",
+      "bytes": 27893760,
+      "checksum": "sha256:6b529e55981a16a54ea9b0e9f6ce81df4d67c05cac26df93e41d21eb13fb3b76"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/new_family_uncertainty_raw_evidence.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-new-family-uncertainty-r01-20261025/new_family_uncertainty_raw_evidence.tar.gz",
+      "bytes": 13380712,
+      "checksum": "sha256:0e00e22428123c94a389c7f5c81358ab671aad90aa9f4c03f288ad7d66b05190"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/recovery_DS24-0087_original.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/recovery_DS24-0087_original.tar.gz",
+      "bytes": 32392419,
+      "checksum": "sha256:e4fffe1a59f654263e7e6accab3005929818fbecf1fdc6a50d690d48ed42f3b9"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/recovery_DS24-0087_support_versions.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/recovery_DS24-0087_support_versions.tar.gz",
+      "bytes": 12176929,
+      "checksum": "sha256:aac0f5a943db4ef460b6e193cd216eb755b7b97872f4745795d2351f2c7baca5"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/recovery_DS24-0095_original.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/recovery_DS24-0095_original.tar.gz",
+      "bytes": 23980229,
+      "checksum": "sha256:8cbca2ba8018fde4c1aae74f3c8707cf000326be0064ca9d76fba6fa8c557117"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/recovery_DS24-0095_support_versions.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/recovery_DS24-0095_support_versions.tar.gz",
+      "bytes": 8793698,
+      "checksum": "sha256:9b3d0e8c532ff9c8925891f7c82a7824c5512956ba740d9b6176dfb6c706cf13"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/shared_scientific_metadata.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-movement-policy-r01-20261025/shared_scientific_metadata.tar.gz",
+      "bytes": 32343411,
+      "checksum": "sha256:02c33a59f7c108909984263db48ce565204f247a6f43431067edac8553c327c7"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/synthetic_raw.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-fast-identifiability-r01-20261025/synthetic_raw.tar.gz",
+      "bytes": 18301085,
+      "checksum": "sha256:40dcca1c6bd669cbac651e459f0d8ae87c235e14859b82ecd8b67380a7fad2b0"
+    },
+    {
+      "group": "misko-releases",
+      "path": "misko/releases/transfer_raw.tar.gz",
+      "url": "https://github.com/misko/leo-tracker-reduxredux/releases/download/research-ds24-fast-identifiability-r01-20261025/transfer_raw.tar.gz",
+      "bytes": 12825133,
+      "checksum": "sha256:153db0d65fad090f9880c3e006cfeae1d019998cce64e35d8051de1cf9010e1d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/legacy/reports/doppler_signal_strength_20260817/REPORT.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker/98b8f87691040d9cdf35fae089f2ad76e137fc1b/reports/doppler_signal_strength_20260817/REPORT.md",
+      "bytes": 9669,
+      "checksum": "git:febce35ab35cc5f88f8e674dc8ff2ee5b5bbd6d1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/legacy/reports/doppler_signal_strength_20260817/strongest_50.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker/98b8f87691040d9cdf35fae089f2ad76e137fc1b/reports/doppler_signal_strength_20260817/strongest_50.csv",
+      "bytes": 27739,
+      "checksum": "git:c8df535cfff47ea52aaf1a8b0c8167c0e5e4cfba"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/legacy/reports/doppler_signal_strength_20260817/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker/98b8f87691040d9cdf35fae089f2ad76e137fc1b/reports/doppler_signal_strength_20260817/summary.json",
+      "bytes": 24742,
+      "checksum": "git:6dc958c719477290104c1eb5256ad0b935aa9c7a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/cfo-dealias-association-performance-v1.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/cfo-dealias-association-performance-v1.json",
+      "bytes": 2402,
+      "checksum": "git:120fe8c764a167c8fc8206624e88d8ee78e5ae66"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/recent-cfo-alias-history-fixture-v1.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/recent-cfo-alias-history-fixture-v1.json",
+      "bytes": 18962,
+      "checksum": "git:fab72569858d6d2c10ef025333874bf5106b5d05"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-0-10s-alias-hypothesis-v1.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-0-10s-alias-hypothesis-v1.json",
+      "bytes": 1828,
+      "checksum": "git:be957be70e310edee6de1ab25b2e5194191b9fa9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-full-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-full-review-receipt.json",
+      "bytes": 3532,
+      "checksum": "git:f264c300af9c1dbecc65e92f820cc553e252af95"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-one-second-frozen.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-one-second-frozen.json",
+      "bytes": 370257,
+      "checksum": "git:210c4239ac34ce588fc4d2b2eaf8d10623750572"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-one-second-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-one-second-review-receipt.json",
+      "bytes": 2664,
+      "checksum": "git:1c2834695bd227ebb01722527f9cc44ec2e3a2e3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-partial-outcome-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-partial-outcome-review-receipt.json",
+      "bytes": 2810,
+      "checksum": "git:743ccccc206987594c197f3cf9eb294705878bb6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-source-binding-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-source-binding-review-receipt.json",
+      "bytes": 2162,
+      "checksum": "git:58ec68ea758ef3447e30faa98f17717ba88cf3ed"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v2-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v2-summary.json",
+      "bytes": 21039,
+      "checksum": "git:5855400cbc2be5893bfdbebc423cde034eebc41d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v3-method-cutline-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v3-method-cutline-review-receipt.json",
+      "bytes": 2297,
+      "checksum": "git:bd4afacfbc53b64b96406a9acc8a0e844d556b97"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v3-one-second-frozen.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v3-one-second-frozen.json",
+      "bytes": 202243,
+      "checksum": "git:98b7131942bc1cb5c0e3775929979899606dd476"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v4-dealias-one-second-frozen.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v4-dealias-one-second-frozen.json",
+      "bytes": 348810,
+      "checksum": "git:2b87123c3e5d42f03f002b8a3bff99d5d236288a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/goldens/trial-132-standard-v4-dealias-one-second-review-receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/goldens/trial-132-standard-v4-dealias-one-second-review-receipt.json",
+      "bytes": 3067,
+      "checksum": "git:ce40c2d7d5193fe263e3c2fb927727ca9f8dac81"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/manifest.example.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/manifest.example.json",
+      "bytes": 10241,
+      "checksum": "git:88adf2d3a678a05a33efaa3d81112e15947f43c8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/manifest.json",
+      "bytes": 13798,
+      "checksum": "git:267d02df86cbc4131daa78f8361a3ec1fade15fb"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/corpus/recording-ingest-v1.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/corpus/recording-ingest-v1.json",
+      "bytes": 1290,
+      "checksum": "git:64414411605729ab8a722006df7a4fb4dd9ebcfe"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/RESULTS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/RESULTS.md",
+      "bytes": 12382,
+      "checksum": "git:3161e6bd4b38642da13a3ee2d7fd835bd769beda"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/comparison-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/comparison-summary.json",
+      "bytes": 8606,
+      "checksum": "git:5508ec38f165218c5f3f71ce84a10ce9cee5e446"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/confidence/positive-extra-by-recording.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/confidence/positive-extra-by-recording.csv",
+      "bytes": 28118,
+      "checksum": "git:b9b59976d905a6772f0bddbe95e1d4780ccb6013"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/confidence/public-pass-bins.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/confidence/public-pass-bins.csv",
+      "bytes": 13782,
+      "checksum": "git:05c017d69d532f9312e17662392ac24ca40a12d3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/confidence/public-pass-bits.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/confidence/public-pass-bits.csv",
+      "bytes": 108424,
+      "checksum": "git:fcac94359be5d07add0841733a40cd48b7afc3a2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/confidence/public-pass.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/confidence/public-pass.json",
+      "bytes": 9094,
+      "checksum": "git:29bb5c9ad6e24bac60e8ec780e42ab807ced0e58"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/phase/bit-phase.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/phase/bit-phase.csv",
+      "bytes": 14810,
+      "checksum": "git:0b978b79a4d57fcea06171ae1409117aac8f9a50"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/phase/public.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/phase/public.json",
+      "bytes": 15924,
+      "checksum": "git:3b31d7eedccd1a37a477add917fc4e7de1360572"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/phase/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/phase/summary.json",
+      "bytes": 1357,
+      "checksum": "git:8362fde210776dc12a888795a103bdce7d3be0a3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/phase/z-paired-clocks.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/phase/z-paired-clocks.csv",
+      "bytes": 509961,
+      "checksum": "git:de4cf1e15f09ff2d874fcb0972652765a63b5c91"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/phase/z-paired-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/phase/z-paired-summary.json",
+      "bytes": 29778,
+      "checksum": "git:7ff2230ad15bc6ad0287e2022ceceb847c8a9976"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/results-seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/results-seal.json",
+      "bytes": 2804,
+      "checksum": "git:f8a827f4023a5ef8ac47de794c2966059c0768b0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/speed-distributions.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/speed-distributions.csv",
+      "bytes": 9174,
+      "checksum": "git:00b853af6759abee916a14c2d2bf7011b058a458"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/speed-refit-distributions.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/speed-refit-distributions.csv",
+      "bytes": 6875,
+      "checksum": "git:a1ac5885595ce20bf0d60cf1af6f920989e6ad06"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/speed-refit-paired.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/speed-refit-paired.csv",
+      "bytes": 599,
+      "checksum": "git:d268a2a31e7e4f25f61a5c5897bc306ae35f1214"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/timing/refit-bits.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/timing/refit-bits.csv",
+      "bytes": 9828,
+      "checksum": "git:4c25d51903370a30d2d796553775cacff70e633a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/datasets/FS03/results/timing/timing-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/datasets/FS03/results/timing/timing-summary.json",
+      "bytes": 8305,
+      "checksum": "git:9008f4fea6098d117fad4d049ad5c0e5a576c299"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS1.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS1.manifest.json",
+      "bytes": 35069,
+      "checksum": "git:96570d6ce3e0f112f311403cf89b350e3210d514"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS10.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS10.manifest.json",
+      "bytes": 238272,
+      "checksum": "git:55c8955e728541948ae0353626fc4c7a0570edb3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS11.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS11.manifest.json",
+      "bytes": 114753,
+      "checksum": "git:26b3fe46ab83fe1e5e05de96a64e6dd94558d84c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS12.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS12.manifest.json",
+      "bytes": 207088,
+      "checksum": "git:cddf7e2efdd485fe0e8ff95fc76b0fe6bc389ff6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS13.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS13.manifest.json",
+      "bytes": 44987,
+      "checksum": "git:f83e67514a579ec588558599a7152ce6c45912f4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS16.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS16.manifest.json",
+      "bytes": 522152,
+      "checksum": "git:8ab9a95419e331e304237f7345252c533b76df88"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS17.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS17.manifest.json",
+      "bytes": 212690,
+      "checksum": "git:b5664f843fb584dbc63462b96cb58ddeca4d748c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS18.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS18.manifest.json",
+      "bytes": 139517,
+      "checksum": "git:f85800e21e59c29729f7b238da7dc89c09d13d4d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS2-22.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS2-22.manifest.json",
+      "bytes": 28669,
+      "checksum": "git:e850d3eb510ed1420b34042b3035f508e057d718"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS2.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS2.manifest.json",
+      "bytes": 28381,
+      "checksum": "git:bf45bdc9bdfc6381821b76aca593149d4987adff"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS20.manifest.json.zst",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS20.manifest.json.zst",
+      "bytes": 1890134,
+      "checksum": "git:0d3b5820c3f9f2ecfadf88371d5763541e1f36d5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS21.manifest.json.zst",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS21.manifest.json.zst",
+      "bytes": 30015817,
+      "checksum": "git:c90031ec0fa73d09f9fbdef38496ea599ffa5582"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS22.manifest.json.zst",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS22.manifest.json.zst",
+      "bytes": 37822300,
+      "checksum": "git:63089bd6e4b387cfce2eed48549deceb177ee303"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS23.manifest.json.zst.part000",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS23.manifest.json.zst.part000",
+      "bytes": 41943040,
+      "checksum": "git:25f3cd02ca21189a20107db4cada3c56d5fd5fbb"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS23.manifest.json.zst.part001",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS23.manifest.json.zst.part001",
+      "bytes": 7861368,
+      "checksum": "git:3a102635ebec6ef1549e7689aef5e6fd4daf26fa"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS3-inference.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS3-inference.manifest.json",
+      "bytes": 56035,
+      "checksum": "git:0f599a4bf8227d435820d1db8b24baeefa15dea1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS3.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS3.manifest.json",
+      "bytes": 59673,
+      "checksum": "git:f830fb1b131b740c7c7c469ed3deacf9a638788d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS4.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS4.manifest.json",
+      "bytes": 107917,
+      "checksum": "git:80fc490ee2fffdc28a7d19d54f0a698df77cd8a9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS5.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS5.manifest.json",
+      "bytes": 56844,
+      "checksum": "git:29f283d8534565db358374a7ddde94670ea5a9c2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS6.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS6.manifest.json",
+      "bytes": 47226,
+      "checksum": "git:ff97f9f80eb70543c7c6c850147654f8225a7b54"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS7.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS7.manifest.json",
+      "bytes": 439380,
+      "checksum": "git:a9a256d52d7dd2b5e0c7734b4bebfe52387724cf"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS8.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS8.manifest.json",
+      "bytes": 109427,
+      "checksum": "git:8470d13f44315c7cd29b848848dc254d0ab74f7e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DS9.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DS9.manifest.json",
+      "bytes": 154974,
+      "checksum": "git:caa80ad48a9a8084bd99c1ec0b2236e864c1dc4c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/DSX01.manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/DSX01.manifest.json",
+      "bytes": 6017,
+      "checksum": "git:83c9ec1212937a1b6276f0acafdf1d01113ee6ed"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/README.md",
+      "bytes": 2267,
+      "checksum": "git:5f3fffcb2f24873feee2c08b866a619eb4ae1ab2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_18_dataset_manifest_archive/catalogue.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_18_dataset_manifest_archive/catalogue.json",
+      "bytes": 12172,
+      "checksum": "git:40d3a9df47abbc6470c4572f4a4bbb90a959374c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/README.md",
+      "bytes": 13873,
+      "checksum": "git:ed153d8fe7747c48723349063ec36dfff0b02a7c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/RESULTS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/RESULTS.md",
+      "bytes": 1743,
+      "checksum": "git:4654a35d61317de7afcb4c4f3959a1198dbfef4d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/acquisition_start_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/acquisition_start_audit.json",
+      "bytes": 4886,
+      "checksum": "git:c805f40f268415e7892d779f6bd9125e78593330"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/baseline_execution.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/baseline_execution.json",
+      "bytes": 9811,
+      "checksum": "git:9ea4d5472ffab061d2fa8f002abb23e8c95306db"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0001/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0001/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:fc46a43e32e335042e7f354762b2f43dc8e78b0d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0001/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0001/preparation_receipt.json",
+      "bytes": 647,
+      "checksum": "git:2a5288d1ee91115b7a0b8eebb53bfbcf3017bac6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0002/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0002/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:2b77c79d5ccfc266d1f81da62d00c7417a681072"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0002/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0002/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:461b618bd01567fa879767119decf8622826fbb3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0003/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0003/input_receipt.json",
+      "bytes": 543,
+      "checksum": "git:935a709dfb9b34d40093e308141052edb85995c9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0003/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0003/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:8b51518ffd662c6588a646747400a7aad4fdb00a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0004/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0004/input_receipt.json",
+      "bytes": 543,
+      "checksum": "git:d15854bd2b5d6048fb48589e6c06167f77fa8887"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0004/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0004/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:7e64a69d90188e6dfe4955bd62e96ecbc9038bee"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0005/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0005/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:50a4d104aa62b6e0370412b3ea9968bf80283c28"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0005/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0005/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:6d99d1207d8d461e45427d8d5381f1a28321e826"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0006/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0006/input_receipt.json",
+      "bytes": 543,
+      "checksum": "git:e40a1e026b7be60c7a5c42cf327d0f8e62dbf9be"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0006/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0006/preparation_receipt.json",
+      "bytes": 647,
+      "checksum": "git:fe7a97570abe9b35b5299fe488cec02b946b1c2e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0007/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0007/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:66faac20ef09939fbbff52d4a52bd093a5a9b7cd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0007/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0007/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:be1118b82307077b45674e516e3c5aa1e4cc257f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0008/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0008/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:0df99fe68e498ceea8f6c49985a9c759c1773972"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0008/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0008/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:dd90bd41ebecbcf5ad1df6837d74133b623b06af"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0009/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0009/input_receipt.json",
+      "bytes": 543,
+      "checksum": "git:43ea8b55e63b6e91ffa36defa771269ffec8f7d0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0009/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0009/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:1519bb240504c0f8ee375d9a1130ca0db29f2cba"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0010/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0010/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:e747c8f0856e29d9bf28bf05363f933d334794e0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0010/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0010/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:b900f6ba4295cf1639a1343027684b72bc3f90cd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0011/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0011/input_receipt.json",
+      "bytes": 544,
+      "checksum": "git:f46fd46f4a7374f36160bc9b1e92a3e991c41007"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0011/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0011/preparation_receipt.json",
+      "bytes": 646,
+      "checksum": "git:dcafcfe7e2fd87a59cdaafde6da04ef2a082c9b1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0012/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0012/input_receipt.json",
+      "bytes": 788,
+      "checksum": "git:d95ba49d5fed01db92fbee44933db9acdbbafad5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0012/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0012/preparation_receipt.json",
+      "bytes": 2271,
+      "checksum": "git:42a428e1931798f0efc9905dbebaab56ee3726f1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0013/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0013/input_receipt.json",
+      "bytes": 787,
+      "checksum": "git:91818a3c69565bb26286ea0ff7877425d5012e5a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0013/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0013/preparation_receipt.json",
+      "bytes": 2272,
+      "checksum": "git:246361cbaa7bfddf604b601cfa8ef58e9a3fa268"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0014/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0014/input_receipt.json",
+      "bytes": 788,
+      "checksum": "git:0d340b4c71d97902c62ae6ab8b6ac290f01a1474"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0014/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0014/preparation_receipt.json",
+      "bytes": 2271,
+      "checksum": "git:2684f6b39027ba60b0975b3599366b15758ade63"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0015/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0015/input_receipt.json",
+      "bytes": 788,
+      "checksum": "git:fc0a2938204fc526d877e20f071c2b96ff6526f8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0015/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0015/preparation_receipt.json",
+      "bytes": 2271,
+      "checksum": "git:06ab0b1da05f496b1da8c926fbb4a57321bd6b0d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0016/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0016/input_receipt.json",
+      "bytes": 787,
+      "checksum": "git:ed20baa9842e701b96153762623fc35beef8dfb3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0016/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0016/preparation_receipt.json",
+      "bytes": 2271,
+      "checksum": "git:0e9194fe7d2501a6f4fe98d1cef80b00b393f4d8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0017/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0017/input_receipt.json",
+      "bytes": 787,
+      "checksum": "git:6050ec26a782f995fffe57d54b509b3aa463e673"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0017/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0017/preparation_receipt.json",
+      "bytes": 2272,
+      "checksum": "git:4cb8d6ec79e77f9b92f5f2ec62f91b01257912ac"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0018/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0018/input_receipt.json",
+      "bytes": 787,
+      "checksum": "git:4c7ad863882127ed6b15eac1695fe7bdfed9594d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0018/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0018/preparation_receipt.json",
+      "bytes": 2269,
+      "checksum": "git:aa5e24f7f09d2ac859f4b1713154f5d756341f04"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0019/input_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0019/input_receipt.json",
+      "bytes": 788,
+      "checksum": "git:2e7d0b0ea0449f2424c15a60a01f552707696dfc"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0019/preparation_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/case_receipts/DS24-0019/preparation_receipt.json",
+      "bytes": 2272,
+      "checksum": "git:d31155338de621e44e1b29d160bf6aa8889430d0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_attempts/DS24-0019_adapter_failure.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_attempts/DS24-0019_adapter_failure.json",
+      "bytes": 3736,
+      "checksum": "git:9816e1359ce5e9cfb40ac3b0088975fe77be572b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0001.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0001.json",
+      "bytes": 641,
+      "checksum": "git:f3a4c550ff661ab10e37d0a32bc04cbb03e08fc2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0002.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0002.json",
+      "bytes": 641,
+      "checksum": "git:e13e0609ddb261d6c76a8e4e66d1a3aec66c9d0d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0003.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0003.json",
+      "bytes": 640,
+      "checksum": "git:c604dfae48cbb363bdfde62da0fe1ba849e17e2b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0004.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0004.json",
+      "bytes": 640,
+      "checksum": "git:721bb905edd8128b5612cfa6527f8482bc976871"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0005.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0005.json",
+      "bytes": 641,
+      "checksum": "git:a236ba2c6d2f085575076aca7ba2bf1745f06259"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0006.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0006.json",
+      "bytes": 640,
+      "checksum": "git:bfbc1961c0e9673067305db2bd3b287fd1da414f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0007.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0007.json",
+      "bytes": 641,
+      "checksum": "git:8177ff93bec070e6d67c22de075f7d0e74dda882"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0008.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0008.json",
+      "bytes": 641,
+      "checksum": "git:38dc558b7bf41b449edc587b1722c60575631dcc"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0009.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0009.json",
+      "bytes": 640,
+      "checksum": "git:86da3fdf7e9afdccdcc576e11646c4d35b239707"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0010.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0010.json",
+      "bytes": 641,
+      "checksum": "git:cb8c00f927a4ad4763cb528924a19af1338bdf08"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0011.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0011.json",
+      "bytes": 641,
+      "checksum": "git:85f56a1ac1b533f4ee13f147e3af4452bf5e75f8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0012.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0012.json",
+      "bytes": 28753,
+      "checksum": "git:6a9785ac2f39817544292883a13fe660c09c0a92"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0013.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0013.json",
+      "bytes": 28757,
+      "checksum": "git:6a81c6e202b50e72eff3ae75360d91b806f5825e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0014.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0014.json",
+      "bytes": 29440,
+      "checksum": "git:4fe04201fa3e726bef94f02d05e0f2b7be152365"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0015.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0015.json",
+      "bytes": 29797,
+      "checksum": "git:befab961fd22bebd8125c73a4b7918008e94fd5d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0016.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0016.json",
+      "bytes": 28693,
+      "checksum": "git:bdb126cf0acef006da9e67f3d5aa5e497fc2fa82"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0017.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0017.json",
+      "bytes": 28742,
+      "checksum": "git:9c9c31acb6f3021b9865421f2c316d7dca2afed8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0018.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0018.json",
+      "bytes": 28810,
+      "checksum": "git:36f1c525262a2eb36236a95028b718c3579e0a17"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0019.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/compact_results/DS24-0019.json",
+      "bytes": 28494,
+      "checksum": "git:2c92d6167de3a199fc0fb8dbb3a3c0c09ccff4a6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/discovery_preliminary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/discovery_preliminary.json",
+      "bytes": 2748952,
+      "checksum": "git:a60ba3e4dcd5a0f997ccb2b98dbb5654b993d998"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/engine_completion.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/engine_completion.json",
+      "bytes": 975,
+      "checksum": "git:d278e95e13013a922b2568dc94806a39f7a1fdec"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/first_inference_read_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/first_inference_read_audit.json",
+      "bytes": 214,
+      "checksum": "git:bb5c6668e6e72e4ed0ef3d55a76aa0ac09cffbc4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/first_native_covariance_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/first_native_covariance_audit.json",
+      "bytes": 705,
+      "checksum": "git:8645319ac7b625a5833020b361b30cee785052c7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/legacy_supervisor_guard.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/legacy_supervisor_guard.json",
+      "bytes": 108,
+      "checksum": "git:73f2a9fce29aab0b083993e7ca6f57b3d4e5aa26"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/manifest.json",
+      "bytes": 2985858,
+      "checksum": "git:6de52a47d06fa59267c831b04c0e54883b772666"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/output_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/output_audit.json",
+      "bytes": 2818,
+      "checksum": "git:ae3ab568f976852449bce14557328ebaa09f36ed"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/physical_id_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/physical_id_audit.json",
+      "bytes": 7956,
+      "checksum": "git:62e39045a9521265756395befc7d7d192e883aa4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/prepared_input_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/prepared_input_audit.json",
+      "bytes": 3604,
+      "checksum": "git:de5d63da04cc53b061a9b89aacd3914f9d72e42c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/publication_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/publication_receipt.json",
+      "bytes": 26648,
+      "checksum": "git:2a0239367319c58ea62b9a430f960b9dbe5e824b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/readiness_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/readiness_audit.json",
+      "bytes": 15750,
+      "checksum": "git:81d39d5ff42c280a5c20afbb1d73c18b170dc92e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/sample.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/sample.json",
+      "bytes": 2984580,
+      "checksum": "git:d0ef7621a1bc7c3696f29bb66e8f1546c979052c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/seal.json",
+      "bytes": 414,
+      "checksum": "git:5352403c719bce38d7d36106d34e398f4592b08d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/study_amendment_01.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/study_amendment_01.json",
+      "bytes": 1759,
+      "checksum": "git:859d6f4e6d4c7cb71986db3a0059f763225cd6d1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/study_amendment_02.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/study_amendment_02.json",
+      "bytes": 1426,
+      "checksum": "git:d722e2287d48b3c376eb779e07289774513d9dc6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/study_amendment_03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/study_amendment_03.json",
+      "bytes": 2070,
+      "checksum": "git:3c313abf237ff445648d0d3624e8ca7297b4f8d3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/study_protocol.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/study_protocol.json",
+      "bytes": 37984,
+      "checksum": "git:574274ee104ff24802187b8781893eeb1e393385"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/summary.json",
+      "bytes": 11483,
+      "checksum": "git:ccdbf51543b958a5b0218fe4118528697ed5394c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/tables/positions.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/tables/positions.csv",
+      "bytes": 17860,
+      "checksum": "git:10b0a4481120f486562b4a9f04fdf791abba24dc"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_23_ds24_fast10m/variants_execution.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_23_ds24_fast10m/variants_execution.json",
+      "bytes": 3346,
+      "checksum": "git:8598a1a8fcbd1aa48d69525e6fc2b3407af37b82"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/README.md",
+      "bytes": 5180,
+      "checksum": "git:28a115650c917286b81d6c33f787c78b73ed0324"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/discovery.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/discovery.json",
+      "bytes": 2713061,
+      "checksum": "git:630e2e34f3b3abaccf80ec31ccb3d1ed53268fc2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/manifest.json.gz",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/manifest.json.gz",
+      "bytes": 17515410,
+      "checksum": "git:05e49e5e3c0046677208aa59c4b7f704f7e9e2fd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/membership-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/membership-summary.json",
+      "bytes": 68343,
+      "checksum": "git:7d6ddc0638707b0c0691d563e9c8cd442fe5ffc1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/parent-manifest.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/parent-manifest.json",
+      "bytes": 2985858,
+      "checksum": "git:6de52a47d06fa59267c831b04c0e54883b772666"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/publication.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/publication.json",
+      "bytes": 343,
+      "checksum": "git:ee867ef3de4b3d8b81b06fe47bb0da1d9dbbc7ef"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/seal.json",
+      "bytes": 1125,
+      "checksum": "git:203a20508f9976b0407b52892ff45c1ba91ae5f6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_24_ds24_extension/verification.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_24_ds24_extension/verification.json",
+      "bytes": 399,
+      "checksum": "git:010b744fa36e33c8d09b3b7591ba9cae40ab6689"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/COORDINATOR_PLAN.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/COORDINATOR_PLAN.md",
+      "bytes": 3893,
+      "checksum": "git:0d166f4c100c6a13e2307852e0c1385a38da5c6f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/README.md",
+      "bytes": 15887,
+      "checksum": "git:e8116a4a34764350ca3f01c5112a4290a4c68aa2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/RESTORE.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/RESTORE.md",
+      "bytes": 3804,
+      "checksum": "git:eac35f8e83f97994963439aabb5e82ffe3946512"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/input_bindings.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/input_bindings.json",
+      "bytes": 185281,
+      "checksum": "git:8f3760f39e0a12b2e6ac5a201604e0273279180f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/publication_index.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/publication_index.json",
+      "bytes": 103549,
+      "checksum": "git:9a3baafee1c5886f315e606366caff20413e1157"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/FINDINGS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/FINDINGS.md",
+      "bytes": 11259,
+      "checksum": "git:5dfc251aa954f27c4c74ba5da4b0d92e9270dd5d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/artifact_check.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/artifact_check.json",
+      "bytes": 700,
+      "checksum": "git:aa18197cbb1231d37a64b89475b2158bef61def9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/case_scores.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/case_scores.csv",
+      "bytes": 31159,
+      "checksum": "git:31db069b48046542fb2a85bbd09f5ff6f511cd06"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/family_scores.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/family_scores.csv",
+      "bytes": 320885,
+      "checksum": "git:d81c39e43087308225acdf2d0f387643e2ab31ad"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/pooled_method_summary.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/pooled_method_summary.csv",
+      "bytes": 1103,
+      "checksum": "git:fbfc32bb488166cc305f351d9266ad48b8810dff"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/protocol.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/protocol.json",
+      "bytes": 27565,
+      "checksum": "git:e8bd0270d43533fa80cfa56dd674af5e383f62db"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/report_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/report_seal.json",
+      "bytes": 1435,
+      "checksum": "git:8c82e0558d8055198f84d46c46b5ad83cf78c180"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/report_summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/report_summary.json",
+      "bytes": 3784,
+      "checksum": "git:32f37e5ff9075bb0a23e5d2a87d8fb03390db162"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/scientific_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/scientific_seal.json",
+      "bytes": 5846,
+      "checksum": "git:e9f18846f96a8cec772aba6ba188ca705afb458f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/summary.json",
+      "bytes": 502,
+      "checksum": "git:e8338bb1de74178eb988796c236697635c6464c4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/support.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/support.csv",
+      "bytes": 16106,
+      "checksum": "git:8d9a6358d54d03c6e2144cd1a3ec309003fc2a46"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/test_receipt.json",
+      "bytes": 600,
+      "checksum": "git:d58ca5b49848adbe50a94886cc9a4255cab8abfd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/time_coverage_strata.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/receiver_contrasts/time_coverage_strata.csv",
+      "bytes": 1327,
+      "checksum": "git:0731a4724a55ce73433f23165485634d2dc5071d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/FINDINGS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/FINDINGS.md",
+      "bytes": 9320,
+      "checksum": "git:5bbd1d12a4b330d7d1d63a199280f520dbffac13"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/capsule_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/capsule_seal.json",
+      "bytes": 2173,
+      "checksum": "git:d66c183d3000a77b206a1efef3977ff13f140e12"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/execution_start.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/execution_start.json",
+      "bytes": 2119,
+      "checksum": "git:e4510c3f2b2886f0cb1c8acc95b07097f77c0e54"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/fits/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/fits/README.md",
+      "bytes": 414,
+      "checksum": "git:8ec92df38beeae5998aeaa7cd05426384a66c437"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/gate_replay.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/gate_replay.json",
+      "bytes": 2919015,
+      "checksum": "git:e7baae83fad37587c0e110c72cff04b43f067885"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/per_fit.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/per_fit.csv",
+      "bytes": 7695,
+      "checksum": "git:5eb728d892ac1c96ba171dd4b8700a492fc81f6a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/protocol.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/protocol.json",
+      "bytes": 148251,
+      "checksum": "git:84860f0718d17e728c1ffa432576c97e2f9decc6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/protocol_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/protocol_seal.json",
+      "bytes": 92,
+      "checksum": "git:e9cbdeb03008cb7d234b4d68ae9487b26805a6e7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/report_data_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/report_data_seal.json",
+      "bytes": 1089,
+      "checksum": "git:9bc3e196fa8c6e4d2974a33f8a7899f5b2e617d9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/scientific_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/scientific_seal.json",
+      "bytes": 38190,
+      "checksum": "git:166d1ed2b3b9e53d27132699f179b1e46f98f408"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/summary.json",
+      "bytes": 1806,
+      "checksum": "git:f065417e4237756652520bb64879060c32d88fe5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/synthetic/test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/synthetic/test_receipt.json",
+      "bytes": 502,
+      "checksum": "git:b1d44bfe35ad47eedbea94453e929937789fa21d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/FINDINGS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/FINDINGS.md",
+      "bytes": 6221,
+      "checksum": "git:e6859a3ef4ef44899c25557c645b4ace63a0de48"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/RF_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/RF_seal.json",
+      "bytes": 31938,
+      "checksum": "git:cb3a1442b85bea6681277b9c3d2a19297bcfd15c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/evaluation.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/evaluation.csv",
+      "bytes": 2347,
+      "checksum": "git:d033cd9ea7155c538a7b6951d7606067144e5664"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/evaluation_summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/evaluation_summary.json",
+      "bytes": 10232,
+      "checksum": "git:e78b4b8a5dbe6209c530d7c4b5239271b0ffac77"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/execution_result.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/execution_result.json",
+      "bytes": 157462,
+      "checksum": "git:17bda354efc16c96349af632f29f669e4a1b3638"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/execution_start.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/execution_start.json",
+      "bytes": 175,
+      "checksum": "git:ccabd8058975559d673b77bd4d8f38ccba0bd46c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/ownership/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/ownership/README.md",
+      "bytes": 416,
+      "checksum": "git:c1b83478dfb2e748041f1fe0e75103afa69e4efb"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/panel.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/panel.json",
+      "bytes": 25031,
+      "checksum": "git:fa24f74c5b663816c597a6e5504bb2ebc6243958"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/preflight_results.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/preflight_results.json",
+      "bytes": 14942,
+      "checksum": "git:a962548e592930e09e240ce992da0a8b3fb942a7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/protocol.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/protocol.json",
+      "bytes": 11005,
+      "checksum": "git:0b39491ec98abb3040de8adfd03c7168fa5b249b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/protocol_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/protocol_seal.json",
+      "bytes": 92,
+      "checksum": "git:77694de89b2ea67c7eb4d85072fbcd1a13685e88"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/report_caption02_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/report_caption02_seal.json",
+      "bytes": 743,
+      "checksum": "git:e98b9d9494899dc89e8e83901a1899ad5f1d74a1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/report_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/report_seal.json",
+      "bytes": 1916,
+      "checksum": "git:a54f331a18bf97c91a73fe4b334f5735001aa8fd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/synthetic_readonly_check.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/synthetic_readonly_check.json",
+      "bytes": 825,
+      "checksum": "git:90f046fdcedab9f8221ddacb2d24f253557d913c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_fast_identifiability/transfer/test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_fast_identifiability/transfer/test_receipt.json",
+      "bytes": 244,
+      "checksum": "git:d15b68a4749cd6d72da2a26339720f8345cc711c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/COORDINATOR_PLAN.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/COORDINATOR_PLAN.md",
+      "bytes": 7869,
+      "checksum": "git:92045f2f7c31e5094e57a4a10d551ead17f22e0c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/PHASE_INTEGRATION_AMENDMENT.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/PHASE_INTEGRATION_AMENDMENT.md",
+      "bytes": 6582,
+      "checksum": "git:43dcf682a0418c9f61851503c15a4735bfdb64ec"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/README.md",
+      "bytes": 13899,
+      "checksum": "git:76d366b77a945669f8d6a980ceed2b52dc098b64"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/RESTORE.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/RESTORE.md",
+      "bytes": 5377,
+      "checksum": "git:c8c84d8eb0d942514734910d8caba487fedd623b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/REVIEW.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/REVIEW.md",
+      "bytes": 17981,
+      "checksum": "git:1f34b84176f34ac9eef4d7c288e9b034b56d4f46"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/DS24-0087_target_binding.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/DS24-0087_target_binding.json",
+      "bytes": 6534,
+      "checksum": "git:6f25758ec234eb340507baa337b275b6d698acb5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/DS24-0095_target_binding.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/DS24-0095_target_binding.json",
+      "bytes": 7517,
+      "checksum": "git:eb063df17191dedcddd9a16a8e640e7da82a2f16"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/FINDINGS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/FINDINGS.md",
+      "bytes": 11389,
+      "checksum": "git:3fb38eac9823dfe00c6dc5864f920f9b8ba7c278"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/PUBLICATION_OUTLINE.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/PUBLICATION_OUTLINE.md",
+      "bytes": 3890,
+      "checksum": "git:33414de721a00a2c0fa92ff1e191f3bce7a4e6fe"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/input_closure.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/input_closure.json",
+      "bytes": 11205,
+      "checksum": "git:21ad4e9e2b7b8dc1c38fc85b68d3a05148d5934d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/nonlinear_scalar_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/nonlinear_scalar_audit.json",
+      "bytes": 46781,
+      "checksum": "git:9479e322cd7eb3672268e75c77610169070f9d0e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/parent_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/parent_audit.json",
+      "bytes": 63024,
+      "checksum": "git:9b2db87a6810e73e5569db641ecdfa1c6b9a5a2a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/preflight02.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/preflight02.json",
+      "bytes": 2356,
+      "checksum": "git:3ec6d3815999cb5dddf588c4309325d691595a1a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/preparation01_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/preparation01_audit.json",
+      "bytes": 1460,
+      "checksum": "git:61e41cae05f897be67c1877d357cdb2bc5f1abc8"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/publication_dependencies.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/publication_dependencies.json",
+      "bytes": 24721,
+      "checksum": "git:def84888f55f884bd63dff251e0fb47b3315bc7b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/quadrature_preparation_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/quadrature_preparation_audit.json",
+      "bytes": 38612,
+      "checksum": "git:f7f35fd5944657c0c8f7eb4defe722b801edb79a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/runtime_closure.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/runtime_closure.json",
+      "bytes": 218696,
+      "checksum": "git:2190393743c6276458eb9ce5497ee1284525cb9d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/saved_control_reference.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/saved_control_reference.csv",
+      "bytes": 3440,
+      "checksum": "git:023f57747160cd2a163a89cff14780d2d9b84949"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/saved_control_reference_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/saved_control_reference_receipt.json",
+      "bytes": 1183,
+      "checksum": "git:2160bd95217bddde99edddd5ae8f68557a731783"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/audit/terminal_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/audit/terminal_audit.json",
+      "bytes": 9380,
+      "checksum": "git:866c97fb239f64acd12fa9bcd08e4b6cae2bb1a3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/coordinator_go.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/coordinator_go.json",
+      "bytes": 1205,
+      "checksum": "git:80bd99343d965dad8bc35f35e7254479214cb882"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/endpoint_comparison.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/endpoint_comparison.csv",
+      "bytes": 1258,
+      "checksum": "git:5b16d815820909134755352fa5504f5d0af3f5ed"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/experimental_endpoints.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/experimental_endpoints.csv",
+      "bytes": 3396,
+      "checksum": "git:39f76f23dbe68f7bb19f3c4b8b47d6586620fab7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/figure_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/figure_receipt.json",
+      "bytes": 2186,
+      "checksum": "git:6a14192463139006ff3a541c658ffec139483635"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/profile_component_changes.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/profile_component_changes.csv",
+      "bytes": 1321,
+      "checksum": "git:dcdaa3212d285da55718da2742c18085d9064be1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/reporting_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/reporting_audit.json",
+      "bytes": 1009,
+      "checksum": "git:8e443a5d4bf39aacf501b6c84079c826a04c6a01"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/reporting_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/reporting_seal.json",
+      "bytes": 2746,
+      "checksum": "git:2315766281e05a19b87e06b3ca3b94a63908b2fd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/saved_controls.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/saved_controls.csv",
+      "bytes": 3440,
+      "checksum": "git:023f57747160cd2a163a89cff14780d2d9b84949"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/seal.json",
+      "bytes": 545,
+      "checksum": "git:435ac93434e3d23326adb9e561982a2902f701b0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/evaluation/summary.json",
+      "bytes": 4132,
+      "checksum": "git:13b3d9340e4e25039999a4ad2af93a74d19c0600"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/NEXT_POLICY.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/NEXT_POLICY.md",
+      "bytes": 6759,
+      "checksum": "git:93fe84c7b632cac7d20db99c97fe52f2fbde3723"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/actual_gaussian_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/actual_gaussian_audit.json",
+      "bytes": 3858,
+      "checksum": "git:9db56e0acf60c73008f18569c150bc8cb66dee9f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/phase_domain.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/phase_domain.json",
+      "bytes": 1807,
+      "checksum": "git:370d19c09e9e41f607cd03157f66934712ae3ce9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/phase_linearization.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/phase_linearization.json",
+      "bytes": 32440,
+      "checksum": "git:c53ef730887836b4e768d6ef6637b0c65de39e50"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/preflight02.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/preflight02.json",
+      "bytes": 39121,
+      "checksum": "git:abf13fb012affdc8d4dba0e2822eda97514ef4d1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/quadrature02_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/quadrature02_audit.json",
+      "bytes": 1611,
+      "checksum": "git:cd0a5b320922a24215179d1c70f2833f8ade51a5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/quadrature02b_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/quadrature02b_audit.json",
+      "bytes": 105784,
+      "checksum": "git:ad15ce4fa1cff060b6776d32d52f99e513848613"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_audit.json",
+      "bytes": 3856,
+      "checksum": "git:23c1eddd3e78b545f0f1be9308cdba5410fd1b32"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_c0_predictive_shape_prior.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_c0_predictive_shape_prior.json",
+      "bytes": 6599,
+      "checksum": "git:09ffc38637e0523acd1902ca7279f3883232d1a6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_c0_predictive_shape_zero.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_c0_predictive_shape_zero.json",
+      "bytes": 6602,
+      "checksum": "git:33231d3ceb1eb4d1315de117e06eab8f20e2a054"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_fitted_c_predictive_shape_prior.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_fitted_c_predictive_shape_prior.json",
+      "bytes": 6619,
+      "checksum": "git:7bb8eb60599c32b93d634b623ed28673f96df8fa"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_fitted_c_predictive_shape_zero.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0087_fitted_c_predictive_shape_zero.json",
+      "bytes": 6636,
+      "checksum": "git:ff69613d525f6a63ac67889c8a6fdd0e9e40c0fa"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_c0_predictive_shape_prior.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_c0_predictive_shape_prior.json",
+      "bytes": 6448,
+      "checksum": "git:e8ccdcadd173726e967c27e5584d2a67f25d568f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_c0_predictive_shape_zero.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_c0_predictive_shape_zero.json",
+      "bytes": 6447,
+      "checksum": "git:6f2189b0538fb1e1a6551a2de6be6600211f5260"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_fitted_c_predictive_shape_prior.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_fitted_c_predictive_shape_prior.json",
+      "bytes": 6463,
+      "checksum": "git:f663896b298c0b0910ea1ef35c18056308bfdf86"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_fitted_c_predictive_shape_zero.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/math_audit/terminal03_points/DS24-0095_fitted_c_predictive_shape_zero.json",
+      "bytes": 6452,
+      "checksum": "git:837ae457aa1b22d4212e35b60c8fc98d4e287c44"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/INVENTORY.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/INVENTORY.md",
+      "bytes": 2023,
+      "checksum": "git:b817c7f850fa23e8df8b65aa3488aa5b63f59808"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/inventory.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/inventory.json",
+      "bytes": 514728,
+      "checksum": "git:079c380263958477443cc3a5d233412d59fe14b4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/next_inventory/seal.json",
+      "bytes": 315,
+      "checksum": "git:eedb3546a1bd0edb1ff416a6ef318fead78b0e50"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/publication_index.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/publication_index.json",
+      "bytes": 155495,
+      "checksum": "git:775089179d831ce5fdf0993082204e962207b08b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/FINDINGS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/FINDINGS.md",
+      "bytes": 10563,
+      "checksum": "git:b6937fa00ff978595a4dcd444be832169afd44da"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_seal03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_seal03.json",
+      "bytes": 34884,
+      "checksum": "git:228102450dbddd29a7ae798c88ad95ae7adf42f1"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_summary03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_summary03.json",
+      "bytes": 20491,
+      "checksum": "git:b8b95f5f8081c71acb41a411a98880df95f5cb8c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_summary03_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/RF_summary03_seal.json",
+      "bytes": 288,
+      "checksum": "git:f94f97bcfc25ec08671462a70bacd2fc946431b7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution03_test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution03_test_receipt.json",
+      "bytes": 520,
+      "checksum": "git:2f1015803fdc5faa625d4c84699e57671e2013aa"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution_result03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution_result03.json",
+      "bytes": 171997,
+      "checksum": "git:edb083a2dbdbcc197e6ad5f373870ce417453f90"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution_start03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/execution_start03.json",
+      "bytes": 686,
+      "checksum": "git:286b8832d4cef642e6fc808dd976d9263e79db2a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/deleted_prior_projections.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/deleted_prior_projections.json",
+      "bytes": 7929,
+      "checksum": "git:525b75052ab8a5e391a5bc2c78618a37242d8747"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/input_bindings.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/input_bindings.json",
+      "bytes": 891223,
+      "checksum": "git:ef5ac0a9dcdb9867165c7fc78c68127b591f17e3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/preparation_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/preparation_seal.json",
+      "bytes": 3044,
+      "checksum": "git:38fe410ac9f4477691146fa52209a2c0768f3193"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation01/test_receipt.json",
+      "bytes": 593,
+      "checksum": "git:541bd684c7f355845ad572c3e759ae4fd1d7fde2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/execution_start.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/execution_start.json",
+      "bytes": 133,
+      "checksum": "git:651a1dcacaf2224b817a37eb4bcfc8f8ebe247e3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/protocol.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/protocol.json",
+      "bytes": 3765,
+      "checksum": "git:ad686b778d5bee6e2e8a5793947c7cfab124623e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/protocol_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/protocol_seal.json",
+      "bytes": 92,
+      "checksum": "git:73dd4d43105b0ace1f92a816b5a0137a6dc300d0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/result.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/result.json",
+      "bytes": 94558,
+      "checksum": "git:97e3786d99fd646f5490bcef9b38de5c9ac1cbae"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/test_receipt.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/preparation02/test_receipt.json",
+      "bytes": 577,
+      "checksum": "git:e91a959263d24d1c3f75ab3621f188e79b39c27d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/profiles_execution03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/profiles_execution03.json",
+      "bytes": 36585,
+      "checksum": "git:4b5c5ce1c9769f938e57cc8845db1d9df8ad64d9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol02.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol02.json",
+      "bytes": 6325,
+      "checksum": "git:5edcd7705996ae7e297616a49d1509dde03ab64a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol02_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol02_seal.json",
+      "bytes": 92,
+      "checksum": "git:81786f9964865a61fb639e8a9a0ad74c03464b5e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol03.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol03.json",
+      "bytes": 6871,
+      "checksum": "git:0af7f336280e6d70b7c80227e248fbdd61f973fe"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol03_seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/protocol03_seal.json",
+      "bytes": 92,
+      "checksum": "git:863535aa2fe33457a1c87f326b215d772a9a224f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_10_25_ds24_new_family_uncertainty/scientific/superseded_execution02.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_10_25_ds24_new_family_uncertainty/scientific/superseded_execution02.json",
+      "bytes": 516,
+      "checksum": "git:99f51aa3e5ed1879b57eee9cda8eaff2d9c717b3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/README.md",
+      "bytes": 11933,
+      "checksum": "git:e62dba83d70d12d7bc486a5ba6ad18d19be4a871"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/analysis-output.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/analysis-output.json",
+      "bytes": 7736,
+      "checksum": "git:3db4e3b64f8fc5c952f622b40617cd1ca0576da0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/capture-audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/capture-audit.json",
+      "bytes": 30763,
+      "checksum": "git:d48012582ec9e21567c97a0310ddca9cc5eefb27"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/diagnostics.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/diagnostics.json",
+      "bytes": 5891,
+      "checksum": "git:b989ad1bcec6ab6bf199734602fde4c0b67100af"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/paired-variant-effects.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/paired-variant-effects.csv",
+      "bytes": 1726,
+      "checksum": "git:d0a042f0e47f1ae6ed573b570d44ae9f78f801d9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/scan-features.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/scan-features.csv",
+      "bytes": 79244,
+      "checksum": "git:511680eab815f96734786606a24a42c58ee591d5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_01_ds24_plus_error_comparison/summary.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_01_ds24_plus_error_comparison/summary.csv",
+      "bytes": 5026,
+      "checksum": "git:8b79d485aad52429f650e8ff94b052edb06ebf55"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/PROTOCOL.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/PROTOCOL.md",
+      "bytes": 2384,
+      "checksum": "git:3fee8c83ee6ecca2551fece627fa754d606d12f7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/README.md",
+      "bytes": 10544,
+      "checksum": "git:5287898119f9c2f0922acb8cd71847916743317a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/build.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/build.json",
+      "bytes": 1039,
+      "checksum": "git:f1811e7ec94b9004f8e9c93606c36bcbbf50d2c4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/cohort-overlap.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/cohort-overlap.json",
+      "bytes": 797,
+      "checksum": "git:d8725eb380dee3292acff292474e44bfb27c9199"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/discovery.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/discovery.json",
+      "bytes": 121219,
+      "checksum": "git:a45714ff41401f18b43b6047e152140c5d3a9896"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/evaluation-units.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/evaluation-units.json",
+      "bytes": 37024,
+      "checksum": "git:3bb27c5dacf8497f5046c1ac82b9d0601834c407"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/ledger.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/ledger.json",
+      "bytes": 396,
+      "checksum": "git:08c97efe90b00bf6f7aa36d6ff50ebf3b3376774"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/manifest.json.gz",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/manifest.json.gz",
+      "bytes": 8256741,
+      "checksum": "git:8c36cf82c0a1ccc702deecb636efe297751b7087"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/manifest.sha256",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/manifest.sha256",
+      "bytes": 87,
+      "checksum": "git:67eb4b59477cb44c83594c656a4e7b893e080ccd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/membership-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/membership-summary.json",
+      "bytes": 316287,
+      "checksum": "git:6e2a400cf573c2a15980d5944624ed4a3a9c1106"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/sample.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/sample.json",
+      "bytes": 2907930,
+      "checksum": "git:3e19ef3b714be9d2553ac93907acc62bbba2fe21"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/seal.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/seal.json",
+      "bytes": 712,
+      "checksum": "git:288980f00f2d85749ba3768ac02bf40b12088fbe"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/dataset/verification.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/dataset/verification.json",
+      "bytes": 378,
+      "checksum": "git:84f685300c7eb3ff66b81b3383237dd23fc93852"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/factor-agreement.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/factor-agreement.csv",
+      "bytes": 1482,
+      "checksum": "git:27c49fdd44cfebf27dae832eec31cd0f99d4e95a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/freeze_ds30.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/freeze_ds30.py",
+      "bytes": 15777,
+      "checksum": "git:1e865c992b832fb039acc77130bd6c1cf46c82d5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/host.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/host.json",
+      "bytes": 273,
+      "checksum": "git:f84453b897ac5e83c7701249530a15d17f829838"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/original-replay-parity.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/original-replay-parity.csv",
+      "bytes": 716,
+      "checksum": "git:33b2a698147c65fb3ccd47e968a7d807d401f6ef"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/paired.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/paired.csv",
+      "bytes": 2144,
+      "checksum": "git:cb16f9c8489f82d4ab91b2155d40660a0d41848e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/preceding-panel-accuracy.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/preceding-panel-accuracy.csv",
+      "bytes": 2675,
+      "checksum": "git:00e1bbf55fbf4247c45b6a606234a0ed1e4e1a03"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/predecessor-build.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/predecessor-build.json",
+      "bytes": 2342,
+      "checksum": "git:de3393d8432d6001bfd4ea7e49119e3aa5775470"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/prediction-lock.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/prediction-lock.json",
+      "bytes": 13719,
+      "checksum": "git:dc096195bf1dc066364f6b155d546a389caa3bba"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/recordings.csv",
+      "bytes": 22870,
+      "checksum": "git:0b68681e8e06d6e51e1e205b7f228d4c2f8dcd31"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/reference-audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/reference-audit.json",
+      "bytes": 5645,
+      "checksum": "git:c22c681be2b7902557b269a51e3b42b760f2f9ad"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/result-verification.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/result-verification.json",
+      "bytes": 1331,
+      "checksum": "git:c11af5a3a9c6e2cdfd2e340b6338e18cbc31861c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/roster.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/roster.json",
+      "bytes": 32084,
+      "checksum": "git:f95c2336c5eb54b734c97234f8f353c096e77cb5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/selection.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/selection.json",
+      "bytes": 855,
+      "checksum": "git:0b04e6291433693b065afa804685ca01dea58593"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/source-digests.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/source-digests.json",
+      "bytes": 2409,
+      "checksum": "git:425e6863cff3b203c03fd958e89766b685343eb6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_20_ds30_fast/summary.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_20_ds30_fast/summary.csv",
+      "bytes": 1343,
+      "checksum": "git:3d955aa5b2f1bbef954d657024b1a0c1d88c9a4a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/PROTOCOL.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/PROTOCOL.md",
+      "bytes": 2599,
+      "checksum": "git:48bd66e7dbc71e6c75196431c53f5c5f3dc2f015"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/README.md",
+      "bytes": 8349,
+      "checksum": "git:f0b7946a1e74b87c1bb350b9cadf9ea283e7b329"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/RESULTS.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/RESULTS.md",
+      "bytes": 5976,
+      "checksum": "git:77b2a5d1f8a0175972491c13a2756ddd55c5517f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/build.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/build.json",
+      "bytes": 1111,
+      "checksum": "git:389cab4271fca58ef61c0956aebf2c19b9076a7f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/cohort.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/cohort.json",
+      "bytes": 103615,
+      "checksum": "git:7af633c99107e597f0f498d4c6aaa961740fed4f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/failures.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/failures.csv",
+      "bytes": 1363,
+      "checksum": "git:f9d49aa0bdf3506dc606dd31979940cd0c7ff4b0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/input-audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/input-audit.json",
+      "bytes": 54546,
+      "checksum": "git:4529fc675a069735c226197f6ab2dde1f774ac37"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/paired-summary.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/paired-summary.csv",
+      "bytes": 3609,
+      "checksum": "git:94a5ad05a9780b1b6cc7e739b785cc9566bdd2a7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/paired.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/paired.csv",
+      "bytes": 117342,
+      "checksum": "git:5b47dcf28cc4a2e0589d896dcfd3e0633ab54656"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/plot_paired.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/plot_paired.py",
+      "bytes": 3096,
+      "checksum": "git:5f3d4269e37bb8f66193f9ed9cc2233bf7245370"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/prediction-lock.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/prediction-lock.json",
+      "bytes": 360460,
+      "checksum": "git:ff748eaddb504859651f4c19088fd53fa46bcf7c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/recordings.csv",
+      "bytes": 640763,
+      "checksum": "git:4d94dd4f708531ac89d33b473c0c03833d2f32ad"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/reference-audit.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/reference-audit.json",
+      "bytes": 307278,
+      "checksum": "git:b3afb14d13d6d5a02db93f4f3b9f4e03d3844d0e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/repeated-panel.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/repeated-panel.csv",
+      "bytes": 557,
+      "checksum": "git:0fa0f8418c47eca9ed89762ee2bd498c00ddf1c6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/summary.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/summary.csv",
+      "bytes": 13574,
+      "checksum": "git:84e6c0ba6af1ff2701c0a2fa766bfff3ea2722d5"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_11_21_ds30_full/verification.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_11_21_ds30_full/verification.json",
+      "bytes": 1313,
+      "checksum": "git:a1609456c684da9e9dcf09767f3134ea7baf102e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/README.md",
+      "bytes": 7608,
+      "checksum": "git:db21788c485e444a69990961188ca83ad5c7a308"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/age-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/age-summary.json",
+      "bytes": 3104,
+      "checksum": "git:1bd70ef846b62822dd6a9b21a4c8a7492b2bee49"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/clock-summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/clock-summary.json",
+      "bytes": 2955,
+      "checksum": "git:614611d60712d128f469070189d88606fefe70ca"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/current-by-satellite.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/current-by-satellite.csv",
+      "bytes": 5288,
+      "checksum": "git:7cbe3c781cb9ae9510ce71e2c9a8b2e7c22c6a60"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/example-visit.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/example-visit.csv",
+      "bytes": 451,
+      "checksum": "git:7f5b9a28a240de0954f386c9b361fd23fe1b43dc"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/historical-by-satellite.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/historical-by-satellite.csv",
+      "bytes": 37598,
+      "checksum": "git:bfb30305ec8a8fc8949c8a8adae8bc2c5e41b182"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/historical-paired.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/historical-paired.csv",
+      "bytes": 4360,
+      "checksum": "git:8d143134c70326aaa5a6f7cb63e37f6a40dd06e2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/2026_12_08_rooftop_xyz_tle/nearby-clock-pairs.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/2026_12_08_rooftop_xyz_tle/nearby-clock-pairs.csv",
+      "bytes": 1483,
+      "checksum": "git:eb75e779a05c870b34813ac0ae3ccfb30cc51585"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/2026-11-21-deployment-check/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/2026-11-21-deployment-check/README.md",
+      "bytes": 2876,
+      "checksum": "git:583649e8e74526d4554567e67b35269a9a74993f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/2026-11-21-deployment-check/verification.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/2026-11-21-deployment-check/verification.json",
+      "bytes": 8752,
+      "checksum": "git:9ab990a2c0310a310f7d52fe80504f63783eead6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/DS30-0003/web-figures.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/DS30-0003/web-figures.json",
+      "bytes": 7237,
+      "checksum": "git:ceba559fda7cf67a184671142ca114c897834179"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/README.md",
+      "bytes": 7998,
+      "checksum": "git:0d454b76d4cc7e22b44bd416b5793138b74253dd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/PROTOCOL.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/PROTOCOL.md",
+      "bytes": 6552,
+      "checksum": "git:6bf7551dcfbdec6370372712eb2c7b185428d35d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/README.md",
+      "bytes": 4559,
+      "checksum": "git:b9c621a0e815f84a7739adf76c7cf9b9bbd8a68c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/panel.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/panel.json",
+      "bytes": 313,
+      "checksum": "git:e9bbfa58d6d10765ae3500ec31dd585e353d45d9"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/panels.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/panels.py",
+      "bytes": 475,
+      "checksum": "git:1b2c8811789853258d94b09e8aade9e90677db4c"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/positions.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/positions.csv",
+      "bytes": 6875,
+      "checksum": "git:0275ec40ba5dfb992316c5b1f898d602c51de38b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/prediction-lock.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/prediction-lock.json",
+      "bytes": 3123,
+      "checksum": "git:14f6a42dbb90606521b1fd6cc879811867458dec"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/predictions.zip",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/predictions.zip",
+      "bytes": 25744,
+      "checksum": "git:a8551b27535a479d4843843dada68405993649df"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/receiver-source.zip",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/receiver-source.zip",
+      "bytes": 33313,
+      "checksum": "git:e26b61cf56c469bba596fb3dd3e39e3be5f095ad"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/run.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/run.py",
+      "bytes": 8591,
+      "checksum": "git:28bdbad85bfce7e8205d7c94e8f83b686d35f7a2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/runtime.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/runtime.csv",
+      "bytes": 6665,
+      "checksum": "git:171dc1462342a419c07a4f177a47f72adb43c21e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/score.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/score.py",
+      "bytes": 15991,
+      "checksum": "git:9cb3f26e2684efcfcd44786ab359b535c8e9d9da"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/test_score.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/test_score.py",
+      "bytes": 3739,
+      "checksum": "git:1e71a2288acb30d360bfeeae2ef3bba30670f0bf"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/ds30-optimized/verify.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/ds30-optimized/verify.py",
+      "bytes": 3944,
+      "checksum": "git:4e14a1d6b6a9f260515a8755005e1bd4c00be138"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/location-audit/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/location-audit/README.md",
+      "bytes": 11427,
+      "checksum": "git:20bac0ceac742139502182044b7e14c33b0737f2"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/location-audit/replay.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/location-audit/replay.py",
+      "bytes": 3551,
+      "checksum": "git:46b05a101bc8821aff7959516e1eead00ebb2c9b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/location-audit/results.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/location-audit/results.json",
+      "bytes": 8964,
+      "checksum": "git:a60179e35499f8b7182d27e6b633dcc1d99e17c0"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/README.md",
+      "bytes": 11730,
+      "checksum": "git:ee2249fd4876f61380369fc29f927b299a86e8cb"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/automatic-web.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/automatic-web.json",
+      "bytes": 4161,
+      "checksum": "git:a30ab2a5e7b72a47a041c6265fb4c0430efe9930"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/blind-scores.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/blind-scores.csv",
+      "bytes": 1361,
+      "checksum": "git:29a0ea1a861145e908f6a379a1b1dc460a0cf802"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/blind_panel.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/blind_panel.py",
+      "bytes": 4682,
+      "checksum": "git:ef22508a05ab7c13af03f5ab1bac130978921352"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/ds30-replay.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/ds30-replay.csv",
+      "bytes": 94449,
+      "checksum": "git:d688fc0465f11247966905c4804a63bb84a6fa60"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/ds30.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/ds30.py",
+      "bytes": 3719,
+      "checksum": "git:687d8e90b64d7aaff7c74a09b8c57ea0a24341c7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/gauss-http.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/gauss-http.json",
+      "bytes": 2279,
+      "checksum": "git:a50903807264eb6a46a8350585fb1fd0c6538069"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/gauss-raw.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/gauss-raw.json",
+      "bytes": 4041,
+      "checksum": "git:d85e3f14e185a8a9350f9a4b45efed588e635f20"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/predictions.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/predictions.json",
+      "bytes": 4465,
+      "checksum": "git:88d70f5ed340c86d167f258e3f5676185787cd01"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/run_panel.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/run_panel.py",
+      "bytes": 2701,
+      "checksum": "git:e6d0651a6fe086cbd6e97461a267a329edd5c125"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/score_panel.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/score_panel.py",
+      "bytes": 2673,
+      "checksum": "git:f233dcc0332849f8ae372aa85ff216940fcd8720"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/scoring-key.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/scoring-key.json",
+      "bytes": 1280,
+      "checksum": "git:470b562e46ea031a520229bfc2439c1c2b58fe14"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/summarize_ds30.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/summarize_ds30.py",
+      "bytes": 2514,
+      "checksum": "git:5c0219d1232a688d7fec74cb1c821396b0b84641"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/timing.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/timing.csv",
+      "bytes": 1024,
+      "checksum": "git:d5a3b6b76449f84b5c212c2cad7170e81b4b827f"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/regional-release/timing.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/regional-release/timing.py",
+      "bytes": 1617,
+      "checksum": "git:78a9033be546784667501e229c430dce9b7fdc7b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/single-core-directions.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/single-core-directions.md",
+      "bytes": 7969,
+      "checksum": "git:0587aa0ce31b28eadaf9763778d9fca242de72c4"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/README.md",
+      "bytes": 83121,
+      "checksum": "git:8f66eb36a4527224ab364417b588dda36af7315a"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/bounds-trial.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/bounds-trial.md",
+      "bytes": 5659,
+      "checksum": "git:b43ed09e19fcd7f4f2078b8153dd8627072ca6ca"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/compatible-archive-transfer.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/compatible-archive-transfer.md",
+      "bytes": 58903,
+      "checksum": "git:d87ae60f2a2325e26be358ee5e393ab77ce326cd"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-100/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-100/README.md",
+      "bytes": 2845,
+      "checksum": "git:4e2ac6964daaa034e1ab9262bbc06b0f42c743aa"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-100/decision.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-100/decision.json",
+      "bytes": 62532,
+      "checksum": "git:488de7be7b46f19c4303dfdbf0a600a0110b78ea"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-100/progress.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-100/progress.json",
+      "bytes": 6075,
+      "checksum": "git:e1c7e2a4b32b95da413d5e5e42816ef0c021dd56"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-100/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-100/recordings.csv",
+      "bytes": 23839,
+      "checksum": "git:e3f9aedb4d223f42b7f5c395d961eb81a0e1bbe3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-full-successor/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-full-successor/README.md",
+      "bytes": 38084,
+      "checksum": "git:c891a5773e60cf5fa7e2b279a30a08847d40ffeb"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-full-successor/summary.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-full-successor/summary.json",
+      "bytes": 230043,
+      "checksum": "git:967b9945295a2f792e2b539872b44e68bb4120d7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-successor-distributions/README.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-successor-distributions/README.md",
+      "bytes": 2464,
+      "checksum": "git:a4c875844bf22f090461001d4666431d50d50bd3"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-successor-distributions/extract.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-successor-distributions/extract.py",
+      "bytes": 4373,
+      "checksum": "git:0aa5fb1956d709dea9727fb3ca94dc495c0de678"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-successor-distributions/plot.py",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-successor-distributions/plot.py",
+      "bytes": 6441,
+      "checksum": "git:9b46e0e44e77ee12d95d144c5d8cb1a66d19491e"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/ds30-successor-distributions/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/ds30-successor-distributions/recordings.csv",
+      "bytes": 13703,
+      "checksum": "git:fa78b1285cd9d249b294b4cb04713d846707b6f6"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/first-55/recordings.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/first-55/recordings.csv",
+      "bytes": 13047,
+      "checksum": "git:af3855af94e3263697d3d5c9561104afe513d637"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/first-55/stage-clocks.csv",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/first-55/stage-clocks.csv",
+      "bytes": 5368,
+      "checksum": "git:54baec329a8d076464817c0be0b9f79820eec956"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/first-experiments.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/first-experiments.md",
+      "bytes": 7559,
+      "checksum": "git:12507c318ab99799f832794080a970b1a0fd4a1d"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/gauss-smoke.json",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/gauss-smoke.json",
+      "bytes": 1947,
+      "checksum": "git:0ee08a5d7a122e3ec664cd733887f48686d32fe7"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/history-risk-physical-cohort.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/history-risk-physical-cohort.md",
+      "bytes": 16648,
+      "checksum": "git:d2601c89f21680b9bfee0038aa8f1bd8de8a1f5b"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/legacy-frame-coverage.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/legacy-frame-coverage.md",
+      "bytes": 17948,
+      "checksum": "git:397d3cf82d8bd0d853880391bcc4144fb0f5fc04"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/release-stage-budget.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/release-stage-budget.md",
+      "bytes": 54930,
+      "checksum": "git:2be99518ff4884bfd7ec52a037d777a617a7f880"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/run",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/run",
+      "bytes": 3430,
+      "checksum": "git:5a4dd032dfa07ebed33ed81df5e19e4472a8a991"
+    },
+    {
+      "group": "misko-reports",
+      "path": "misko/upstream/reports/ALGO08/v3/single-core-target.md",
+      "url": "https://raw.githubusercontent.com/misko/leo-tracker-reduxredux/9f8a082aa20fc2c5c88aea57646197c4ed8cca16/reports/ALGO08/v3/single-core-target.md",
+      "bytes": 4228,
+      "checksum": "git:1c190e8149a9e182979960dda4f92a2cb85b8419"
+    }
+  ]
+}

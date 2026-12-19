@@ -1,0 +1,202 @@
+{
+  "upstream_commit": "9f8a082aa20fc2c5c88aea57646197c4ed8cca16",
+  "legacy_commit": "98b8f87691040d9cdf35fae089f2ad76e137fc1b",
+  "legacy": {
+    "reports": 4751,
+    "capture_ids": 4749,
+    "event_rows": 10152,
+    "event_ids": 10143,
+    "slope_rows": 6136,
+    "strong_slope_rows": 5787,
+    "strong_slope_ids": 5779,
+    "strong_capture_ids": 2834,
+    "strong_row_median_snr_proxy_db": -13.278
+  },
+  "unique_cfo": 8451,
+  "ds24": {
+    "DS24-0087": {
+      "observations": 4401,
+      "by_receiver": {
+        "1": 2667,
+        "2": 1734
+      },
+      "catalogue": 1459,
+      "selected": 2957,
+      "tracks": 73,
+      "labels": 22,
+      "coverage": {
+        "exact_epochs": 2155,
+        "max_exact": 2,
+        "exact_four_plus": 0,
+        "max_per_second": 6,
+        "seconds_empty": 1,
+        "seconds_four_plus": 157
+      },
+      "models": {
+        "fixed_tle": {
+          "rms_hz": 350.0599,
+          "max_abs_shift_s": 0.0,
+          "deletion_median_m": 282.382,
+          "deletion_max_m": 1490.361,
+          "horizontal_error_m": 9842.572
+        },
+        "linearized_orbit": {
+          "rms_hz": 69.3669,
+          "max_abs_shift_s": 3.79138,
+          "deletion_median_m": 31.296,
+          "deletion_max_m": 1424.15,
+          "horizontal_error_m": 2696.641
+        },
+        "nonlinear_orbit": {
+          "rms_hz": 68.7309,
+          "max_abs_shift_s": 4.07579,
+          "deletion_median_m": 91.429,
+          "deletion_max_m": 1889.783,
+          "horizontal_error_m": 1397.55
+        }
+      },
+      "published_c0_m": 1500.147
+    },
+    "DS24-0095": {
+      "observations": 4050,
+      "by_receiver": {
+        "1": 2327,
+        "2": 1723
+      },
+      "catalogue": 1393,
+      "selected": 2262,
+      "tracks": 58,
+      "labels": 15,
+      "coverage": {
+        "exact_epochs": 1669,
+        "max_exact": 2,
+        "exact_four_plus": 0,
+        "max_per_second": 5,
+        "seconds_empty": 0,
+        "seconds_four_plus": 54
+      },
+      "models": {
+        "fixed_tle": {
+          "rms_hz": 668.7503,
+          "max_abs_shift_s": 0.0,
+          "deletion_median_m": 376.957,
+          "deletion_max_m": 9556.486,
+          "horizontal_error_m": 4191.267
+        },
+        "linearized_orbit": {
+          "rms_hz": 56.8843,
+          "max_abs_shift_s": 4.68516,
+          "deletion_median_m": 80.472,
+          "deletion_max_m": 1447.892,
+          "horizontal_error_m": 487.896
+        },
+        "nonlinear_orbit": {
+          "rms_hz": 68.9443,
+          "max_abs_shift_s": 5.07874,
+          "deletion_median_m": 101.108,
+          "deletion_max_m": 2737.225,
+          "horizontal_error_m": 5646.182
+        }
+      },
+      "published_c0_m": 324.055
+    }
+  },
+  "ds24_controls": {
+    "recordings": 24,
+    "families": 154,
+    "anchors": 5724,
+    "rx2_endpoints": 5372,
+    "projected_rms_hz": {
+      "zero": 88.995726,
+      "native": 88.411208,
+      "reversed_polarity": 90.076115,
+      "shift75": 88.819836,
+      "prior_only": 88.995726
+    },
+    "native_lower_rms_scans": 19
+  },
+  "ds30_fitted_c": {
+    "all": {
+      "attempts": 455,
+      "installed": {
+        "fixes": 425,
+        "within_km": 266,
+        "within_cm": 0,
+        "median_m": 813.99
+      },
+      "successor": {
+        "fixes": 439,
+        "within_km": 229,
+        "within_cm": 0,
+        "median_m": 966.719
+      },
+      "both_km": 175,
+      "installed_only_km": 91,
+      "successor_only_km": 54,
+      "summed_speedup": 1.61088,
+      "median_speedup": 1.66562
+    },
+    "release_100": {
+      "attempts": 100,
+      "installed": {
+        "fixes": 92,
+        "within_km": 51,
+        "within_cm": 0,
+        "median_m": 947.868
+      },
+      "successor": {
+        "fixes": 97,
+        "within_km": 44,
+        "within_cm": 0,
+        "median_m": 1081.211
+      },
+      "both_km": 31,
+      "installed_only_km": 20,
+      "successor_only_km": 13,
+      "summed_speedup": 1.58241,
+      "median_speedup": 1.66566
+    },
+    "other": {
+      "attempts": 355,
+      "installed": {
+        "fixes": 333,
+        "within_km": 215,
+        "within_cm": 0,
+        "median_m": 777.742
+      },
+      "successor": {
+        "fixes": 342,
+        "within_km": 185,
+        "within_cm": 0,
+        "median_m": 947.613
+      },
+      "both_km": 144,
+      "installed_only_km": 71,
+      "successor_only_km": 41,
+      "summed_speedup": 1.61917,
+      "median_speedup": 1.66562
+    }
+  },
+  "fs03": {
+    "recordings": 477,
+    "triplets": 159,
+    "status": {
+      "measured": 203,
+      "insufficient_data": 33,
+      "no_clock": 241
+    },
+    "additional_starts": 11158,
+    "recordings_with_new_reads": 98,
+    "timing_new_xy": 84616,
+    "combined_new_xy": 83544
+  },
+  "rooftop": {
+    "labels": 46,
+    "later_available": 34,
+    "prescan_median_km": 6.59748,
+    "xyz_median_km": 1.16719,
+    "closer_to_later": 30
+  },
+  "precise_orbit_clock_pairs": 0,
+  "absolute_cm_validated": false
+}

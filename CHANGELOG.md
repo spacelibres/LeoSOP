@@ -7,6 +7,19 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.49] — 2026-12-19
+
+### Added
+
+- Added a pinned public [Misko data replay](docs/misko.md) with 8,451 distinct
+  frequency measurements, causal TLE checks, independent two-dimensional
+  fits and whole-satellite deletion tests. No precision clock is available.
+- Recomputed 24 receiver control panels, 455 DS30 paired comparisons, FS03
+  frame counts and retrospective rooftop orbit comparisons. Audited duplicate
+  candidate track IDs in the original narrowband archive.
+- Added offline regression tests and published the conditional replay summary
+  in `data-audit`. Raw files remain outside Git.
+
 ## [0.1.48] — 2026-12-19
 
 ### Added

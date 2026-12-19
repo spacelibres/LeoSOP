@@ -959,6 +959,13 @@ fn cmd_data_audit() -> Result<()> {
         field["starloc"]["records"].as_array().context("missing StarLoc results")?.len(), field["grigg"]["images_with_four_or_more"]);
     println!("StarAngle: {} multi-satellite windows (4+ IDs, 1 s bins), {}/{} within 1 cm. Site-assisted labels, TLE and fixed height, no blind 3D validation.",
         stats["multi_windows"], stats["all"]["within_1cm"], stats["all"]["attempts"]);
+    let m: serde_json::Value = serde_json::from_str(include_str!("../docs/misko-results.json"))?;
+    let ds = &m["ds30_fitted_c"]["all"];
+    println!("DS24: {} unique CFO measurements. Conditional nonlinear horizontal errors {} and {} m. No matched precise satellite clocks.",
+        m["unique_cfo"], m["ds24"]["DS24-0087"]["models"]["nonlinear_orbit"]["horizontal_error_m"],
+        m["ds24"]["DS24-0095"]["models"]["nonlinear_orbit"]["horizontal_error_m"]);
+    println!("DS30: {} paired recordings. ALGO08v3 and successor within 1 km on {} and {}. Published scores only.",
+        ds["attempts"], ds["installed"]["within_km"], ds["successor"]["within_km"]);
     Ok(())
 }
 

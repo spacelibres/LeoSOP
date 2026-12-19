@@ -45,4 +45,7 @@ fn distinguishes_archived_measurements_from_eligible_fixes() {
     assert!(report.contains("26 multi-satellite windows"));
     assert!(report.contains("0/52 within 1 cm"));
     assert!(report.contains("no blind 3D validation"));
+    assert!(report.contains("8451 unique CFO measurements"));
+    assert!(report.contains("No matched precise satellite clocks"));
+    assert!(report.contains("455 paired recordings"));
 }

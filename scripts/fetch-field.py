@@ -9,6 +9,7 @@ from pathlib import Path
 import requests
 
 MANIFEST = Path(__file__).resolve().parents[1] / "docs/field-sources.json"
+MISKO = MANIFEST.with_name("misko-sources.json")
 STEP = 4 * 1024 * 1024
 
 
@@ -94,6 +95,7 @@ def download(row, root, workers, offline):
 
 def main():
     rows = json.loads(MANIFEST.read_bytes())
+    rows.extend(json.loads(MISKO.read_bytes())["files"])
     parser = argparse.ArgumentParser()
     parser.add_argument("groups", choices=sorted({r["group"] for r in rows}), nargs="+")
     parser.add_argument("--root", type=Path, default=Path("data/field"))
