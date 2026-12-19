@@ -51,14 +51,27 @@ v0.1.58 · [数值结果](qin-orbit-forward.json) · [检查程序](../scripts/q
 
 同样 17 个新增点，前后相邻点插值的 RMS 约 0.692 mm，仅首状态预报为 52.20 mm。两项均测量同源广播一致性。不能用前者证明未来轨道预报可靠，也不能把后者解释为真实轨道误差或地面接收机定位误差。真实轨道精度检验仍需要时间和参考框架匹配的独立轨道产品。此段没有第二颗星或第二个同步站，未运行多站定位。
 
+## v0.1.63 同源广播的配对重力模型检验
+
+[两模型分时段结果](qin-gravity.json) · [同一算法的独立轨道产品对照](sentinel-orbit.md)
+
+重放 1009 帧和两份 IQ 记录。两种模型都只使用编号 31848 最早的一条广播状态，使用同一批 GPS 时间戳、相同的旋转框架和传播器。没有用后续广播调整起点或重置轨道。
+
+| 后续状态集合 | J2 位置差 RMS | EGM2008 70 阶次位置差 RMS |
+|---|---:|---:|
+| 992 个示例时刻 | 109.482 mm | 110.712 mm |
+| 17 个额外 IQ 时刻 | 52.196 mm | 52.404 mm |
+
+这条 7.605 秒短弧上，高阶模型没有改善与广播位置的一致性。两组数据共享卫星和弧段，时间标签、速度与位置闭合差均可能影响对比。不能据此给两种模型的真实轨道精度排序，也不能把 Sentinel-1A 的改善比例套用到这批 Starlink 数据。结果不含接收机定位解。
+
 ## 复现
 
 ```sh
-python -m pip install requests h5py numpy scipy
+python -m pip install requests h5py numpy scipy satkit==0.25.0
 python scripts/fetch-field.py qin course
 cargo build --release --locked
-python scripts/replay-qin.py --course data/field/ut/starlink_ku.bin --check-orbit-forward
+python scripts/replay-qin.py --course data/field/ut/starlink_ku.bin --check-orbit-forward --compare-gravity
 python scripts/test-qin-timing.py
 ```
 
-时序和预报结果分别写入 `target/qin-replay/timing.json` 和 `target/qin-replay/orbit-forward.json`。三个输入各自核对 SHA-256，完整跟踪记录留在本地。同时省略 `--course` 与 `--check-orbit-forward` 时保留原有回放行为。数据署名与出处见 [README](../README.md) 和[下载清单](field-sources.json)。
+时序和预报结果分别写入 `target/qin-replay/timing.json` 和 `target/qin-replay/orbit-forward.json`。三个输入各自核对 SHA-256，完整跟踪记录留在本地。新增的 `--compare-gravity` 选项需要 `--course` 和 satkit，输出 `target/qin-replay/gravity-comparison.json`。只做 J2 检查时可省略该选项和 satkit。数据署名与出处见 [README](../README.md) 和[下载清单](field-sources.json)。

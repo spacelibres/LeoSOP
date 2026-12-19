@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.63] — 2026-12-19
+
+### Added
+
+- Added a paired gravity-model check to the Qin broadcast and IQ replay. Both models use the same first state and holdouts. Higher degree gravity did not reduce disagreement with subsequent messages on this short arc.
+
 ## [0.1.62] — 2026-12-19
 
 ### Added

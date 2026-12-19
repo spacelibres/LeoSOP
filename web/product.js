@@ -3,7 +3,7 @@
 if (typeof document === "undefined") {
   self.onmessage = async ({ data }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.62");
+      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.63");
       await wasm.default();
       self.postMessage({ report: wasm.experiment(data) });
     } catch (error) {
@@ -225,7 +225,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.62");
+        const resp = await fetch("./data/"+file+".json?v=0.1.63");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -265,7 +265,7 @@ function init() {
   const dialog = $("globe");
   $("globe-open").onclick = async () => {
     dialog.showModal();
-    try { await import("./orbit3d.js?v=0.1.62"); }
+    try { await import("./orbit3d.js?v=0.1.63"); }
     catch { dialog.querySelector("p").textContent = "轨道模块加载失败。"; }
     if (dialog.querySelector(".orbit-no-webgl")) dialog.querySelector("p").textContent = "当前浏览器不支持 WebGL。";
   };

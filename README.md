@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.62" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.63" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -66,6 +66,9 @@ establish centimeter accuracy for Starlink.
 The [StarLoc phase replay](docs/starloc-phase.md) measures short-term channel-pair changes
 on real IQ. The constant-offset control explains why phase stability alone cannot
 certify carrier integer fixing.
+
+[Qin gravity-model replay](docs/qin-timing.md) reports both the short-arc broadcast
+comparison and its limitations. Neither model has independent Starlink orbit truth here.
 
 ## Evidence and scope
 
@@ -504,7 +507,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.62**.
+Current version: **0.1.63**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

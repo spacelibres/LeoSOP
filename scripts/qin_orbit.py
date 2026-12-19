@@ -1,7 +1,7 @@
 """Compare short-arc dynamics with later messages, never with receiver truth."""
 import numpy as np
 
-from arc_orbit import ecef_state, propagate
+from arc_orbit import MODELS, ecef_state, propagate
 from qin_timing import unique
 
 
@@ -11,7 +11,7 @@ def statistics(norms):
                 maximum=round(float(np.max(norms)), 9), last=round(float(norms[-1]), 9))
 
 
-def forward(reference, sources):
+def forward(reference, sources, *, model="j2"):
     rows = [*reference, *(r for trace in sources.values() for r in trace)]
     for row in rows:
         state = row.get("state")
@@ -31,7 +31,7 @@ def forward(reference, sources):
     if span > 300:
         raise ValueError("Exceeds short-arc interval")
     # No fitting, interpolation between broadcasts or state resets.
-    trajectory = propagate(np.array(originals[first]), span)
+    trajectory = propagate(np.array(originals[first]), span, model)
 
     def check(keys):
         dt = np.array([(key[1]-first[1])*1e-9 for key in keys])
@@ -47,7 +47,7 @@ def forward(reference, sources):
         return dict(position_m=statistics(distance), velocity_mps=statistics(velocity),
                     position_m_by_elapsed_seconds=bins)
 
-    # A data-only consistency diagnostic independent of the J2 force model.
+    # A data-only consistency diagnostic independent of the chosen force model.
     times = np.array([k[1]-first[1] for k in (first, *held)], dtype=np.int64)
     state = np.array([originals[k] for k in (first, *held)])
     integral = np.diff(times)[:, None]*1e-9*(state[1:, 3:]+state[:-1, 3:])*.5
@@ -59,3 +59,16 @@ def forward(reference, sources):
                 additional_iq=check(additional) if additional else None,
                 step_closure_m=statistics(np.linalg.norm(closure, axis=1)),
                 total_closure_m=round(float(np.linalg.norm(closure.sum(axis=0))), 9))
+
+
+def compare(reference, sources):
+    """Keep the seed, arc limits, all time tags and both holdouts paired."""
+    diagnostics = {model: forward(reference, sources, model=model) for model in MODELS}
+    shared = ("source", "satellite", "same_source_only", "independent_orbit_truth",
+              "receiver_fix", "initial_gps_ns", "span_s", "distinct_reference_states",
+              "step_closure_m", "total_closure_m")
+    report = {k: diagnostics["j2"][k] for k in shared}
+    report["input_frames"] = len(reference)
+    report["models"] = {model: {k: d[k] for k in ("withheld", "additional_iq")}
+                        for model, d in diagnostics.items()}
+    return report

@@ -13,6 +13,7 @@ from arc_study import fixture
 from field_controls import verify
 from network_arc import score, solve
 from sentinel_orbit import reference, vectors
+import qin_orbit
 
 
 class ForceTests(unittest.TestCase):
@@ -51,6 +52,31 @@ class ForceTests(unittest.TestCase):
             self.assertLess(check[field], .0001)
         with self.assertRaisesRegex(ValueError, "gravity"):
             solve(dict(data, gravity_model="unknown"))
+
+    def test_qin_model_comparison_keeps_identical_holdouts(self):
+        state = np.array([6880000., 400000., -580000., 0., 6300., 3100.])
+        path = orbit.propagate(state, 7., "egm2008_70")
+        def sample(t):
+            value = orbit.ecef_state(path, t)[0]
+            return {"state": dict(satellite_id=7, gps_second=1400000000+t, gps_nano=0,
+                                  ecef_m=value[:3].tolist(), velocity_mps=value[3:].tolist())}
+        start, middle, last, iq = [sample(t) for t in (0, 3, 7, 5)]
+        rows, sources = [last, start, middle, start], {"a": [iq, last], "b": [iq]}
+        paired = qin_orbit.compare(rows, sources)
+        self.assertEqual(paired["input_frames"], 4)
+        self.assertFalse(paired["independent_orbit_truth"])
+        self.assertIsNone(paired["receiver_fix"])
+        self.assertEqual(paired["models"]["j2"]["withheld"],
+                         qin_orbit.forward(rows, sources)["withheld"])
+        self.assertLess(paired["models"]["egm2008_70"]["withheld"]["position_m"]["maximum"], 1e-6)
+        self.assertGreater(paired["models"]["j2"]["withheld"]["position_m"]["maximum"], 1e-5)
+        middle["state"]["ecef_m"][0] += 10
+        modified = qin_orbit.compare(rows, sources)
+        for model, result in paired["models"].items():
+            self.assertEqual(result["withheld"]["position_m"]["count"], 2)
+            self.assertEqual(result["additional_iq"]["position_m"]["count"], 1)
+            self.assertEqual(result["additional_iq"], modified["models"][model]["additional_iq"])
+            self.assertNotEqual(result["withheld"], modified["models"][model]["withheld"])
 
     def test_hermite_and_extrapolation(self):
         t = np.arange(0., 100., 10.)
