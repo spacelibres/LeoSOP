@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.50] — 2026-12-19
+
+### Added
+
+- Applied the FS03 timing comparison to the Qin replay, with chronological
+  one-second prediction windows and separate all-frame and retained errors.
+- Tested 17 additional single-satellite states decoded from the two UT IQ
+  files against the 993 original broadcast epochs. See the
+  [reproduction notes](docs/qin-timing.md) for the limits of this check.
+
 ## [0.1.49] — 2026-12-19
 
 ### Added

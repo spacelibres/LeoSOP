@@ -11,6 +11,7 @@ import zipfile
 
 import h5py
 import numpy as np
+import qin_timing
 
 MAT = "decodedExemplarFrames_20251019T2214.mat"
 MAT_SHA = "86ca4b20970e79d4ab5b6612262b1dc0a1335f4e6e54bf8b381aedcc6054c77b"
@@ -81,9 +82,25 @@ def compare_iq(archive, run, work, out, rows, toa):
                     and abs(row["receiver_elapsed_s"] - relative) < 1 / 250e6):
                 matches.append(ordinal)
                 break
-    return dict(sha256=IQ_SHA, accepted=scan["accepted"], candidates=len(scan["attempts"]),
-                author_whole_frames=subset["nWhole"], matched_1_based=matches,
-                tolerance_s=1 / 250e6)
+    stats = dict(sha256=IQ_SHA, accepted=scan["accepted"], candidates=len(scan["attempts"]),
+                 author_whole_frames=subset["nWhole"], matched_1_based=matches,
+                 tolerance_s=1 / 250e6)
+    return stats, scan, meta["tSeek_s"]
+
+
+def timing_test(course, run, out, rows, toa, scan, seek):
+    manifest = Path(__file__).resolve().parents[1] / "docs/field-sources.json"
+    entry, = [r for r in json.loads(manifest.read_bytes()) if r["path"] == "ut/starlink_ku.bin"]
+    if "sha256:"+sha256(course) != entry["checksum"]:
+        raise ValueError("Unexpected course IQ checksum")
+    extra = run("capture-iq", course, "--profile", "ut", "--scan", "--search-radius", "4")
+    save(out / "course-trace.json", extra)
+    sources = {"slice": scan["attempts"], "course": extra["attempts"]}
+    times = [seek+r["receiver_elapsed_s"] for r in sources["slice"] if r.get("state")]
+    result = dict(course_checksum=entry["checksum"], timing=qin_timing.forward(toa, times),
+                  broadcast=qin_timing.holdout(rows, sources), receiver_fix=None)
+    save(out / "timing.json", result)
+    print(json.dumps(result, indent=2))
 
 
 def save(path, data):
@@ -95,6 +112,7 @@ def main():
     parser.add_argument("--mat", type=Path, default=Path("data/field/qin") / MAT)
     parser.add_argument("--iq-zip", type=Path, default=Path("data/field/qin/exemplar250-257.zip"))
     parser.add_argument("--out", type=Path, default=Path("target/qin-replay"))
+    parser.add_argument("--course", type=Path, help="Also score timing and IQ-only broadcast states")
     parser.add_argument("--binary", type=Path, default=Path("target/release/leosop" + (".exe" if os.name == "nt" else "")))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -115,7 +133,7 @@ def main():
         save(trace_path, trace)
         valid = states(trace)
         rejected = Counter(r["rejected"] for r in rows if r.get("rejected") is not None)
-        iq = compare_iq(args.iq_zip, run, Path(tmp), args.out, rows, toa)
+        iq, scan, seek = compare_iq(args.iq_zip, run, Path(tmp), args.out, rows, toa)
         summary = dict(source="Qin et al., doi:10.1038/s44459-026-00075-6",
                        mat_sha256=MAT_SHA, frames=len(rows), rejected=dict(rejected),
                        accepted=len(rows)-sum(rejected.values()), distinct_states=len(valid),
@@ -129,6 +147,8 @@ def main():
         if rejected or summary["satellite_ids"] != [31848] or len(valid) != 993 or (
                 iq["matched_1_based"] != list(range(250, 257))):
             raise SystemExit("Exemplar regression. Inspect trace.json and iq-trace.json.")
+        if args.course:
+            timing_test(args.course, run, args.out, rows, toa, scan, seek)
 
 
 if __name__ == "__main__":

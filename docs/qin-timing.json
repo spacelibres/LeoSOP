@@ -1,0 +1,101 @@
+{
+  "course_checksum": "sha256:93b648eaca8fdb00e9618ff198d7c82d3a7cb1cc4fb040a4fdc1af77d9395333",
+  "timing": {
+    "frames": 1009,
+    "warmup": 119,
+    "tested": 890,
+    "retained": 873,
+    "folds": [
+      {
+        "train_second": 0,
+        "tested": 149,
+        "retained": 149
+      },
+      {
+        "train_second": 1,
+        "tested": 149,
+        "retained": 149
+      },
+      {
+        "train_second": 2,
+        "tested": 110,
+        "retained": 107
+      },
+      {
+        "train_second": 3,
+        "tested": 137,
+        "retained": 133
+      },
+      {
+        "train_second": 4,
+        "tested": 125,
+        "retained": 121
+      },
+      {
+        "train_second": 5,
+        "tested": 135,
+        "retained": 130
+      },
+      {
+        "train_second": 6,
+        "tested": 85,
+        "retained": 84
+      }
+    ],
+    "constant": {
+      "all_rms_ns": 82434.6389,
+      "retained_rms_ns": 612.7271,
+      "retained_p95_abs_ns": 1214.0446
+    },
+    "linear": {
+      "all_rms_ns": 82421.4429,
+      "retained_rms_ns": 158.1915,
+      "retained_p95_abs_ns": 281.9342
+    },
+    "quadratic": {
+      "all_rms_ns": 82433.5378,
+      "retained_rms_ns": 51.9588,
+      "retained_p95_abs_ns": 116.5167
+    },
+    "iq_slice": {
+      "accepted": 9,
+      "retained": 9,
+      "constant": {
+        "all_rms_ns": 1383.271,
+        "retained_rms_ns": 1383.271,
+        "retained_p95_abs_ns": 1400.9179
+      },
+      "linear": {
+        "all_rms_ns": 280.6326,
+        "retained_rms_ns": 280.6326,
+        "retained_p95_abs_ns": 305.7151
+      },
+      "quadratic": {
+        "all_rms_ns": 54.7714,
+        "retained_rms_ns": 54.7714,
+        "retained_p95_abs_ns": 72.3022
+      }
+    }
+  },
+  "broadcast": {
+    "reference_epochs": 993,
+    "sources": {
+      "slice": {
+        "unique": 9,
+        "shared_with_reference": 7,
+        "absent_from_reference": 2
+      },
+      "course": {
+        "unique": 30,
+        "shared_with_reference": 15,
+        "absent_from_reference": 15
+      }
+    },
+    "new_epochs": 17,
+    "total_epochs": 1010,
+    "largest_reference_gap_ms": 11.999818,
+    "rms_3d_mm": 0.691984,
+    "max_3d_mm": 2.853123
+  },
+  "receiver_fix": null
+}

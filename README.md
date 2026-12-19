@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.49" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.50" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -134,6 +134,12 @@ complete exemplar frames by ID, time, position, velocity and arrival to
 within one sample. Frame 257 is incomplete. The two paths overlap and
 provide one satellite. Interpolation residuals do not measure absolute
 position accuracy. The full trace stays in `target/qin-replay/`.
+
+To rerun the [forward timing and held-out state tests](docs/qin-timing.md),
+use `python scripts/fetch-field.py qin course` and then
+`python scripts/replay-qin.py --course data/field/ut/starlink_ku.bin`.
+The two IQ sources yielded 17 further broadcast epochs from the same satellite.
+
 Data credit (CC BY 4.0): Wenkai Qin, Mark L. Psiaki, John R. Bowman and
 Todd E. Humphreys, UT Austin. The summary is derived by LeoSOP.
 
@@ -452,7 +458,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.49**.
+Current version: **0.1.50**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

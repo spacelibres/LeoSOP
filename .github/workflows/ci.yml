@@ -37,3 +37,4 @@ jobs:
           python3 -m pip install numpy scipy sgp4 requests
           python3 scripts/test-starangle.py
           python3 scripts/test-misko.py
+          python3 scripts/test-qin-timing.py
