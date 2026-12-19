@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.53] — 2026-12-19
+
+### Added
+
+- Added common-epoch network adjustment for satellite position corrections,
+  receiver clocks and per-beam clocks. The held receiver uses the full joint
+  covariance. Truth is scored after the entire batch is frozen.
+- Added rank, timing, isolation and error propagation controls and a
+  [400-trial synthetic study](docs/network-pnt.md). The StarLoc screen yields
+  no eligible multi-site epochs.
+
 ## [0.1.52] — 2026-12-19
 
 ### Added

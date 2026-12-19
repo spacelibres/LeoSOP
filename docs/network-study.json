@@ -1,0 +1,59 @@
+{
+  "synthetic_only": true,
+  "absolute_cm_validated": false,
+  "reference_sites": 14,
+  "test_sites": 1,
+  "satellites": 7,
+  "beams_per_satellite": 2,
+  "first_seed": 0,
+  "panels": {
+    "mm": {
+      "attempts": 100,
+      "solved": 100,
+      "sigma_m": 0.001,
+      "test_only_bias_m": 0.0,
+      "within_cm": 75,
+      "rms_m": 0.0095725,
+      "predicted_rms_m": 0.0103252,
+      "orbit_3d_rms_m": 0.0575563,
+      "beam_clock_rms_m": 0.0516082,
+      "p95_m": 0.0207801
+    },
+    "cm": {
+      "attempts": 100,
+      "solved": 100,
+      "sigma_m": 0.01,
+      "test_only_bias_m": 0.0,
+      "within_cm": 0,
+      "rms_m": 0.0957252,
+      "predicted_rms_m": 0.1032523,
+      "orbit_3d_rms_m": 0.5755626,
+      "beam_clock_rms_m": 0.5160814,
+      "p95_m": 0.2078015
+    },
+    "metre": {
+      "attempts": 100,
+      "solved": 100,
+      "sigma_m": 1.0,
+      "test_only_bias_m": 0.0,
+      "within_cm": 0,
+      "rms_m": 9.5724982,
+      "predicted_rms_m": 10.3252984,
+      "orbit_3d_rms_m": 57.5541147,
+      "beam_clock_rms_m": 51.6064814,
+      "p95_m": 20.7815641
+    },
+    "bias": {
+      "attempts": 100,
+      "solved": 100,
+      "sigma_m": 0.001,
+      "test_only_bias_m": 0.1,
+      "within_cm": 0,
+      "rms_m": 0.2983876,
+      "predicted_rms_m": 0.0103252,
+      "orbit_3d_rms_m": 0.0575563,
+      "beam_clock_rms_m": 0.0516082,
+      "p95_m": 0.6289064
+    }
+  }
+}
