@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.62] — 2026-12-19
+
+### Added
+
+- Replayed 867 real StarLoc IQ windows in synchronized triplets. Tested constant and time-local phase rotations with a shifted-frequency control, preserving the original midpoint identities.
+
 ## [0.1.61] — 2026-12-19
 
 ### Added

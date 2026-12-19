@@ -46,3 +46,4 @@ jobs:
           python3 -m pip install --no-deps satkit==0.25.0
           python3 scripts/test-orbit-control.py
           python3 scripts/test-cors-control.py
+          python3 scripts/test-starloc-phase.py
