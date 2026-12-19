@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.60] — 2026-12-19
+
+### Added
+
+- Integrated selectable rotating EGM2008 degree/order 70 gravity and variational equations in the network estimator.
+- Added hash-pinned Sentinel-1A forward validation with withheld precise orbit vectors, 60 disjoint arcs and a J2 comparison.
+
 ## [0.1.59] — 2026-12-19
 
 ### Added

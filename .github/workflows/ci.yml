@@ -43,3 +43,5 @@ jobs:
           python3 scripts/test-network-arc.py
           python3 scripts/test-network-carrier.py
           python3 scripts/test-station-capture.py
+          python3 -m pip install --no-deps satkit==0.25.0
+          python3 scripts/test-orbit-control.py

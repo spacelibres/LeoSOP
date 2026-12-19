@@ -13,14 +13,20 @@ W = 7.292115e-5
 MU = 3.986004418e14
 
 
-def trajectory(x, v, end):
+def trajectory(x, v, end, model="j2"):
     """ECEF integration including centrifugal and Coriolis terms."""
     def fun(t, state):
         p = state[:3]
         r = np.linalg.norm(p)
         s = 1.5*1.08262668e-3*(6378137./r)**2
         factor = 1+s*(np.array([1, 1, 3])-5*(p[2]/r)**2)
-        force = -MU/r**3*p*factor
+        if model == "j2":
+            force = -MU/r**3*p*factor
+        elif model == "egm2008_70":
+            import satkit as sk
+            force = sk.gravity_and_partials(p, degree=70, order=70, model=sk.gravmodel.egm2008)[0]
+        else:
+            raise ValueError("Unknown gravity model")
         force[:2] += W**2*p[:2]+2*W*np.array([state[4], -state[3]])
         return np.r_[state[3:], force]
 
@@ -43,7 +49,8 @@ def code(path, t, rx, bias, drift):
     return rho-bias-drift*(t-tau)
 
 
-def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, phase_sigma=None):
+def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, phase_sigma=None,
+            model="j2"):
     rng = np.random.default_rng(seed)
     start = 1400000000000000000
     names = [f"R{i}" for i in range(14)] + ["test"]
@@ -56,14 +63,14 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
     tangent = np.cross(pos, heading)
     vel = np.sqrt(MU/6971000.)*tangent/np.linalg.norm(tangent, axis=1)[:, None]
     vel -= np.cross([0, 0, W], pos)
-    trajectories = [trajectory(x, v, epochs[-1]+1) for x, v in zip(pos, vel)]
+    trajectories = [trajectory(x, v, epochs[-1]+1, model) for x, v in zip(pos, vel)]
     orbit = {str(i): dict(ecef_m=(x+rng.normal(0, 60., 3)).tolist(),
                           velocity_mps=(v+rng.normal(0, .3, 3)).tolist())
              for i, (x, v) in enumerate(zip(pos, vel))}
     bias = rng.normal(0., 30., (7, 2))
     drift = rng.normal(0., .5, (7, 2))
     refs = {name: site.tolist() for name, site in zip(names[:-1], sites[:-1])}
-    data = dict(orbit_gps_ns=start, orbit0=orbit, epochs=[])
+    data = dict(orbit_gps_ns=start, orbit0=orbit, epochs=[], gravity_model=model)
     truth = dict(station="test", gps_ns=start+round(epochs[0]*1e9), ecef_m=sites[-1].tolist(),
                  anchor="R0", products=[])
     if phase_sigma is not None:

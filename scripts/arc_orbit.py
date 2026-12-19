@@ -1,8 +1,10 @@
-"""Short-arc J2 dynamics, signal flight time and analytic range/rate partials.
+"""Short-arc J2 or rotating EGM2008 dynamics, signal flight time and analytic range/rate partials.
 
 Inertial axes coincide with ECEF at the input orbit epoch. All units are SI.
 The state transition matrix differentiates only the six orbital initial values.
 """
+from functools import lru_cache
+
 import numpy as np
 from scipy.integrate import solve_ivp
 
@@ -39,9 +41,36 @@ def gravity(p):
     return scale*a*p, scale*gradient
 
 
-def propagate(initial, end):
-    def rhs(_, y):
-        a, gradient = gravity(y[:3])
+MODELS = ("j2", "egm2008_70")
+
+
+@lru_cache(maxsize=1)
+def _backend():
+    try:
+        import satkit
+    except ImportError as exc:
+        raise ValueError("egm2008_70 requires satkit==0.25.0") from exc
+    return satkit
+
+
+def force(p, t, model):
+    """Return acceleration and its spatial Jacobian in the integration frame."""
+    if model == "j2":
+        return gravity(p)
+    if model != "egm2008_70":
+        raise ValueError("Unknown gravity model")
+    if not np.isfinite(p).all() or p @ p < RE**2:
+        raise ValueError("Invalid orbital radius")
+    sk = _backend()
+    axes = rotation(t)
+    g, gradient = sk.gravity_and_partials(axes.T @ p, degree=70, order=70,
+                                          model=sk.gravmodel.egm2008)
+    return axes @ g, axes @ gradient @ axes.T
+
+
+def propagate(initial, end, model="j2"):
+    def rhs(t, y):
+        a, gradient = force(y[:3], t, model)
         phi = y[6:].reshape(6, 6)
         return np.r_[y[3:6], a, phi[3:].ravel(), (gradient @ phi[:3]).ravel()]
 
@@ -50,6 +79,7 @@ def propagate(initial, end):
                     rtol=2e-13, atol=1e-11, max_step=20.)
     if not sol.success:
         raise ValueError("Orbit integration failed")
+    sol.sol.gravity_model = model
     return sol.sol
 
 
@@ -90,7 +120,8 @@ def geometry(path, seconds, receiver):
 
     u = baseline/rho[:, None]
     v = state[:, 3:6]
-    acceleration = np.array([gravity(p)[0] for p in state[:, :3]])
+    acceleration = np.array([force(p, t, path.gravity_model)[0]
+                             for p, t in zip(state[:, :3], seconds-tau)])
     k = 1 + dot(u, v)/C
     rate = dot(u, v-vr)/k
     phi = state[:, 6:].reshape(-1, 6, 6)

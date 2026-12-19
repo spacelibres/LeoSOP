@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.59" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.60" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -54,6 +54,10 @@ the next 992 broadcast positions with 109.48 mm 3D RMS disagreement over
 For receiver acquisition and phase safety see [station capture and calibration](docs/station-capture.md).
 Integer fixing requires independent channel checks throughout the observation arc.
 A monitor that bypasses the faulty hardware can still admit wrong integers.
+
+The [Sentinel-1A propagation control](docs/sentinel-orbit.md) compares two gravity models
+against precise orbits withheld from the estimator. This test measures spacecraft orbit error.
+It cannot validate a Starlink receiver position.
 
 ## Evidence and scope
 
@@ -492,7 +496,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.59**.
+Current version: **0.1.60**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

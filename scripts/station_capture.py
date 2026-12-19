@@ -93,7 +93,7 @@ def assemble(plan, captures):
             raise ValueError("Station times differ from scheduled common epochs")
     if len({s[schedule[0]]["chain"] for s in series.values()}) != len(series):
         raise ValueError("Duplicate receiver chain")
-    arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier") if k in plan}
+    arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
     evidence = arc.get("carrier", {}).get("evidence", [])
     channels = {(c["station"], c["satellite"], c["beam"]): c for c in evidence}

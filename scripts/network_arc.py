@@ -8,7 +8,7 @@ from scipy.linalg import block_diag
 
 from arc_carrier import Carrier, attempt_fix, consistent
 
-from arc_orbit import C, ecef_state, geometry, propagate
+from arc_orbit import C, MODELS, ecef_state, geometry, propagate
 from network_pnt import check_epoch, fit, validate, vector
 
 
@@ -29,6 +29,9 @@ class Network:
     """Only reference code observations enter the orbit and clock estimates."""
 
     def __init__(self, document):
+        self.gravity_model = document.get("gravity_model", "j2")
+        if self.gravity_model not in MODELS:
+            raise ValueError("Unknown gravity model")
         epochs = document["epochs"]
         if len(epochs) < 3:
             raise ValueError("Need at least three epochs")
@@ -80,7 +83,7 @@ class Network:
         self.size = offset+len(self.clocks)
 
     def paths(self, x):
-        return {k: propagate(self.initial[k]+x[v], self.end) for k, v in self.orbits.items()}
+        return {k: propagate(self.initial[k]+x[v], self.end, self.gravity_model) for k, v in self.orbits.items()}
 
     def predict(self, rows, sites, state, paths):
         """Range and receding rate minus equivalent transmit clock and drift.
@@ -256,6 +259,7 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
             estimate = attempt_fix(user, estimate, report)
     x, cov, info = estimate
     return dict(station=net.test, anchor=net.anchor, ouca=ouca, carrier=report,
+                gravity_model=net.gravity_model,
                 test_ecef_m=x[:3].tolist(), covariance_m2=cov[:3, :3].tolist(),
                 formal_3d_rms_m=float(np.sqrt(np.trace(cov[:3, :3]))),
                 clock_m=[float(x[user.clock[t]]) for t in net.times],
