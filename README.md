@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.57" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.58" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -46,6 +46,10 @@ The [carrier extension](docs/network-carrier.md) adds same-beam double
 differences, float ambiguities and optional validated integer fixing. In a
 deliberately miscalibrated simulation, all 95 accepted integer sets were wrong.
 A separate phase calibration is essential.
+
+In the [Qin replay](docs/qin-timing.md), the first broadcast state predicted
+the next 992 broadcast positions with 109.48 mm 3D RMS disagreement over
+7.61 seconds. This is a same-source check without independent orbit truth.
 
 ## Evidence and scope
 
@@ -484,7 +488,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.57**.
+Current version: **0.1.58**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

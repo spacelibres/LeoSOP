@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.58] — 2026-12-19
+
+### Added
+
+- Added a [first-state prediction check](docs/qin-timing.md) on the real
+  Qin broadcast replay with separate IQ-only comparisons. Recorded orbit
+  consistency by prediction horizon and a velocity integration diagnostic.
+  The broadcasts share a source and cannot certify absolute position.
+
 ## [0.1.57] — 2026-12-19
 
 ### Added

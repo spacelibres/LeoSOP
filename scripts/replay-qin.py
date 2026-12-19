@@ -88,7 +88,7 @@ def compare_iq(archive, run, work, out, rows, toa):
     return stats, scan, meta["tSeek_s"]
 
 
-def timing_test(course, run, out, rows, toa, scan, seek):
+def timing_test(course, run, out, rows, toa, scan, seek, orbit_check):
     manifest = Path(__file__).resolve().parents[1] / "docs/field-sources.json"
     entry, = [r for r in json.loads(manifest.read_bytes()) if r["path"] == "ut/starlink_ku.bin"]
     if "sha256:"+sha256(course) != entry["checksum"]:
@@ -101,6 +101,12 @@ def timing_test(course, run, out, rows, toa, scan, seek):
                   broadcast=qin_timing.holdout(rows, sources), receiver_fix=None)
     save(out / "timing.json", result)
     print(json.dumps(result, indent=2))
+    if orbit_check:
+        import qin_orbit
+        diagnostic = qin_orbit.forward(rows, sources)
+        diagnostic.update(mat_sha256=MAT_SHA, slice_sha256=IQ_SHA, course_checksum=entry["checksum"])
+        save(out / "orbit-forward.json", diagnostic)
+        print(json.dumps(diagnostic, indent=2))
 
 
 def save(path, data):
@@ -113,8 +119,12 @@ def main():
     parser.add_argument("--iq-zip", type=Path, default=Path("data/field/qin/exemplar250-257.zip"))
     parser.add_argument("--out", type=Path, default=Path("target/qin-replay"))
     parser.add_argument("--course", type=Path, help="Also score timing and IQ-only broadcast states")
+    parser.add_argument("--check-orbit-forward", action="store_true",
+                        help="Compare first-state J2 prediction to later broadcasts (requires SciPy)")
     parser.add_argument("--binary", type=Path, default=Path("target/release/leosop" + (".exe" if os.name == "nt" else "")))
     args = parser.parse_args()
+    if args.check_orbit_forward and not args.course:
+        parser.error("--check-orbit-forward requires --course for the IQ holdout")
     args.out.mkdir(parents=True, exist_ok=True)
 
     def run(*cmd):
@@ -148,7 +158,7 @@ def main():
                 iq["matched_1_based"] != list(range(250, 257))):
             raise SystemExit("Exemplar regression. Inspect trace.json and iq-trace.json.")
         if args.course:
-            timing_test(args.course, run, args.out, rows, toa, scan, seek)
+            timing_test(args.course, run, args.out, rows, toa, scan, seek, args.check_orbit_forward)
 
 
 if __name__ == "__main__":

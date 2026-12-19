@@ -32,14 +32,33 @@
 
 新增时刻的预测仅使用其左右相邻的原有状态，按 ECEF 位置和速度做三次 Hermite 插值。最长参考间隔 12.00 ms。17 点三维 RMS 为 0.692 mm，最大值 2.853 mm。该试验验证短时间内同源广播状态的一致性，检测不到共同轨道偏差，也没有提供独立授时或接收机坐标真值。
 
+## 从第一条广播状态向前预报
+
+v0.1.58 · [数值结果](qin-orbit-forward.json) · [检查程序](../scripts/qin_orbit.py) · [短弧动力学](network-arc.md)
+
+使用 1,009 帧的 993 个不同编号 31848 状态，按整数 GPS 时刻排序。只将第一个状态送入地球中心引力与 J2 传播器，后续不重新拟合、不重置。对比后来广播的位置速度，另以两份原始 IQ 新增的 17 个时刻作第二组对照。原始文件散列随结果保存。
+
+| 同源广播对照 | 数量 | 三维位置差 RMS | 三维位置差 P95 |
+|---|---:|---:|---:|
+| 0 至 1 s | 119 | 17.05 mm | 28.05 mm |
+| 1 至 2 s | 149 | 40.86 mm | 52.77 mm |
+| 2 至 4 s | 255 | 82.59 mm | 101.68 mm |
+| 4 s 至录波结束 | 469 | 145.05 mm | 171.23 mm |
+| 全部后续示例状态 | 992 | 109.48 mm | 168.45 mm |
+| 仅 IQ 新增时刻 | 17 | 52.20 mm | 52.76 mm |
+
+各分段左开右闭。最后一个示例状态距起点 7.605224307 s，位置差 174.80 mm。992 个时刻三维速度差 RMS 约 0.521 mm/s。作为不依赖 J2 的检查，按相邻时刻梯形积分广播 ECEF 速度，与广播 ECEF 位移做差。各步差向量累加后的模为 176.95 mm。这个差异可能涉及状态更新时间、时间标签、广播字段或动力学等多项因素，现有数据不能唯一归因。
+
+同样 17 个新增点，前后相邻点插值的 RMS 约 0.692 mm，仅首状态预报为 52.20 mm。两项均测量同源广播一致性。不能用前者证明未来轨道预报可靠，也不能把后者解释为真实轨道误差或地面接收机定位误差。真实轨道精度检验仍需要时间和参考框架匹配的独立轨道产品。此段没有第二颗星或第二个同步站，未运行多站定位。
+
 ## 复现
 
 ```sh
-python -m pip install requests h5py numpy
+python -m pip install requests h5py numpy scipy
 python scripts/fetch-field.py qin course
 cargo build --release --locked
-python scripts/replay-qin.py --course data/field/ut/starlink_ku.bin
+python scripts/replay-qin.py --course data/field/ut/starlink_ku.bin --check-orbit-forward
 python scripts/test-qin-timing.py
 ```
 
-重算结果写入 `target/qin-replay/timing.json`。三个输入各自核对 SHA-256，完整跟踪记录留在本地。省略 `--course` 时保留原有回放行为。数据署名与出处见 [README](../README.md) 和[下载清单](field-sources.json)。
+时序和预报结果分别写入 `target/qin-replay/timing.json` 和 `target/qin-replay/orbit-forward.json`。三个输入各自核对 SHA-256，完整跟踪记录留在本地。同时省略 `--course` 与 `--check-orbit-forward` 时保留原有回放行为。数据署名与出处见 [README](../README.md) 和[下载清单](field-sources.json)。
