@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.53" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.54" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -38,6 +38,12 @@ Neither precise signal clocks nor independently surveyed 3D truth were
 available for a blind centimeter-level test.
 
 ## Evidence and scope
+
+The [LEO PNT research review](docs/leo-pnt-review.md) compares field results,
+simulations and precision requirements for Starlink, other signals of opportunity
+and dedicated navigation systems. The [searchable literature index](docs/leo-pnt-catalog.tsv)
+contains 903 candidates from 55 queries. Its tags record mentions in titles
+and abstracts. See [the search script](scripts/leo_literature.py) to rebuild it.
 
 LeoSOP is a **simulation and receiver research instrument**. The main path
 generates synthetic states and observations for a static receiver. A separate
@@ -466,7 +472,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.53**.
+Current version: **0.1.54**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

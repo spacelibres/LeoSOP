@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.54] — 2026-12-19
+
+### Added
+
+- Compared public LEO PNT algorithms, observation requirements and field
+  results in a [research review](docs/leo-pnt-review.md). Proposed independent
+  tests of beam matching, orbit uncertainty and clock corrections.
+- Indexed 903 candidate records from OpenAlex, Crossref and arXiv with an
+  offline rebuild, optional retrieval and tests for filtering and grouping.
+  This release leaves the positioning algorithms and measured results unchanged.
+
 ## [0.1.53] — 2026-12-19
 
 ### Added

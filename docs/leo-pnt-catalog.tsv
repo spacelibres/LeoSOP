@@ -1,0 +1,904 @@
+first_date	title	topics	has_abstract	links	queries	mentions
+2026-12-17	Tractable Analysis of Timing-Aware Cooperative Transmission in LEO Direct-to-Handset Systems	time	1	https://arxiv.org/abs/2612.28345	ax1	simulation
+2026-12-16	Technical advancements and performance analysis of LEO-PNT through the SynchroCube demonstrator	time	1	https://doi.org/10.1117/12.3134399	cr00,cr16,cr17,oa00,oa16	-
+2026-12-16	System-level trade-offs in small satellite LEO-PNT constellations for global navigation	general	1	https://doi.org/10.1117/12.3134360	cr00,cr07,oa00	simulation
+2026-12-16	Contributions from Thales Alenia Space towards a European CELESTE (LEO-PNT) program	general	1	https://doi.org/10.1117/12.3134368	cr00,cr16,cr17,oa00	-
+2026-12-16	CELESTE first in-orbit-demonstration satellite: platform and positioning, navigation and timing payload design, development, manufacturing, and ground validation	time	1	https://doi.org/10.1117/12.3134388	oa01	-
+2026-12-16	CELESTE IOD: adapting COTS CubeSat platforms for high-performance LEO-PNT missions	general	1	https://doi.org/10.1117/12.3134383	cr00	-
+2026-12-11	Spoofing Detection for Starlink Beacon Positioning Using Two Antennas with Unsynchronized Downconverters: A Real-Data Evaluation	time	1	https://doi.org/10.31224/9000	cr02,oa02,oa23	field,simulation
+2026-12-07	Efficient Multi-Objective Satellite Selection Framework for Dynamic LEO Opportunistic Navigation	general	1	https://doi.org/10.3390/s26237738	cr07,oa05,oa07,oa12,oa15,oa18,oa23,oa29	DOP,simulation
+2026-12-05	Multi-step versus one-step precise orbit and clock determination of CENTISPACETM LEO satellites for LeGNSS PPP using a regional ground network	GNSS,time	0	https://doi.org/10.1007/s10291-026-02189-4	cr14	-
+2026-12-03	Tropospheric Mapping Functions for LEO-PNT	general	1	https://doi.org/10.31223/x51z4w	cr00,cr16,cr17,cr20,cr23,oa00	-
+2026-12-03	Optimized FBMC-MBOC Signal Design for Enhanced Tracking and Interference Robustness in LEO GNSS	GNSS	1	https://doi.org/10.3390/eng7120699	oa13	simulation
+2026-12-03	Fast GDOP-Aware GNSS/LEO Measurement Selection via Cached Tetrahedral-Volume Geometry	GNSS	1	https://doi.org/10.48550/arxiv.2612.06152	oa03,oa17	DOP
+2026-12-02	Doppler-Based Positioning Using Satellite Megaconstellation Signals of Opportunity	Doppler	1	https://doi.org/10.1109/lcomm.2026.3759906	oa02	-
+2026-12-01	Real-time sliding-window GNSS satellite clock estimation using a joint LEO-ground network	GNSS,time	0	https://doi.org/10.1016/j.asr.2026.12.047	oa13	-
+2026-12	Carrier synchronization method for CPM spread-spectrum signals in low-earth-orbit constellations	time	0	https://doi.org/10.1016/j.dsp.2026.106540	cr04	-
+2026-11-28	Decoding Broadcast Control Information in the Starlink Ku-Band Downlink	signal	1	https://arxiv.org/abs/2611.38860	ax0	-
+2026-11-22	Control Records in the Starlink Ku-Band Downlink: Frame Layout, Timing and Orbital State	time	1	https://doi.org/10.5281/zenodo.24422801	oa02	-
+2026-11-16	Robust Adaptive Beamforming for LEO Satellite Constellations Under Joint Doppler, Position, and CSI Uncertainty	Doppler	1	https://arxiv.org/abs/2612.19096 https://doi.org/10.1002/sat.70100	ax1,oa06,oa22	simulation
+2026-11-16	Optimal multi-objective configuration of a hybrid walker-star/delta navigation satellite constellation in LEO via MOPSO and reinforcement learning	general	1	https://doi.org/10.1038/s41598-026-79531-w	oa17,oa20	DOP
+2026-11-13	Synchronization independent three-dimensional localization of LEO satellites using passive distributed ground antennas and staged dimensionality reduction	time	1	https://doi.org/10.1038/s41598-026-79782-7	oa09	simulation
+2026-11-12	Real-Time Continuous Neural Correction of Reduced- Dynamic LEO Orbit Predictions for LEO-PNT	orbit	1	https://doi.org/10.21203/rs.3.rs-10119188/v1	cr00,cr16,cr17,cr23,oa00,oa17,oa20,oa22,oa23	learning
+2026-11-11	Robust Design for Multi-Antenna LEO Satellite Communications With Fractional Delay and Doppler Shifts: An RSMA-OTFS Approach	Doppler,range	1	https://doi.org/10.1109/tcomm.2026.3752721	oa22	simulation
+2026-11-10	Toward Pseudorange-Based PNT with Starlink: A Mock Fused LEO GNSS Implementation	GNSS,range	1	https://arxiv.org/abs/2611.13655 https://doi.org/10.48550/arxiv.2611.13655	ax0,ax1,oa02,oa03,oa16,oa20,oa23	-
+2026-11-09	Real-Time Code-Independent Static Positioning Using Iridium-NEXT and ORBCOMM Signals of Opportunity	general	1	https://doi.org/10.20944/preprints202611.0895.v1 https://doi.org/10.3390/s26247833	cr10,oa10	KF,LS
+2026-11-02	Clock-Shift-Aided Blind Doppler Matching in Passive SDR Monitoring Data for LEO Doppler Positioning	Doppler,time	1	https://arxiv.org/abs/2611.02377 https://doi.org/10.48550/arxiv.2611.02377	ax1,oa02,oa05,oa11,oa22,oa23,oa29	-
+2026-11-02	Beyond GNSS: Leveraging LEO Satellite Signals of Opportunity for Doppler Positioning	Doppler,GNSS	1	https://arxiv.org/abs/2611.03440 https://doi.org/10.48550/arxiv.2611.03440	ax1,oa03,oa04,oa05,oa06,oa07,oa10,oa20,oa23,oa29	simulation
+2026-11-01	A Factor-Graph Framework for LEO Doppler Navigation under Serial Observation Topology with Explicit Handover Modelling	Doppler	1	https://doi.org/10.1088/1742-6596/3350/1/012041	cr05,oa05,oa21	KF,graph,simulation
+2026-11	Resilient GNSS Positioning via Successive Convex Approximation With Signals of Opportunity From LEO Communication Satellites	GNSS	0	https://doi.org/10.1109/tvt.2026.3721545	cr10	-
+2026-11	LEO constellation-enhanced BDS/GNSS precise point positioning based on hybrid real and simulated observations	GNSS	0	https://doi.org/10.1016/j.asr.2026.11.047	cr13,oa13	simulation
+2026-10-28	Orbit Uncertainty Covariance Adaptation for LEO Phase and Doppler Differential Positioning	Doppler,network	1	https://doi.org/10.33012/navi.793	cr22,cr23,oa02,oa09,oa17,oa20,oa22,oa23	cm
+2026-10-28	Influencing factors on the performance of LEO-enhanced BDS precise point positioning	general	1	https://doi.org/10.1088/1402-4896/aeb57d	cr13	-
+2026-10-28	Adaptive Orbit-Aided Vector Tracking for Orbit Determination of LEO Satellites	orbit	1	https://doi.org/10.48550/arxiv.2610.38380	oa07,oa15,oa17	-
+2026-10-25	Space-Time Stacked Intelligent Metasurfaces for Doppler-Resilient LEO Broadcasting	Doppler	1	https://arxiv.org/abs/2610.34479	ax1	simulation
+2026-10-19	Pseudorange Error Modeling for LEO-PNT Systems	range	0	https://doi.org/10.83095/ceurws_04298_002 https://doi.org/10.83095/ceurws_04298_paper2	oa00	-
+2026-10-17	Assisted Snapshot GNSS Position, Navigation, and Timing for LEO Satellites	GNSS,time	1	https://doi.org/10.3390/s26206594	oa01,oa13,oa15,oa22,oa29	-
+2026-10-16	Hardware-in-the-loop verification of GNSS-based orbit determination, time synchronization, and oscillator disciplining for LEO-PNT	GNSS,orbit,time	1	https://doi.org/10.1007/s10291-026-02168-9	cr16,oa15,oa16,oa23	cm,simulation
+2026-10-10	Enhancing 5G NTN VSAT RACH in GNSS-Denied Environments: A Multi-Step Single-Satellite AoA/FoA/ToA Positioning Using Levenberg–Marquardt Kalman Filtering	GNSS,angle,range	1	https://doi.org/10.3390/s26206414	oa18	KF
+2026-10-09	On the Alignment Between Spectral Efficiency and Positioning Accuracy in Multi-LEO Clusters	general	1	https://arxiv.org/abs/2610.13526 https://doi.org/10.48550/arxiv.2610.13526	ax1,oa23	simulation
+2026-10-07	Tracking of Starlink Doppler Shift and Code/Carrier Divergence using Edge Pilots	Doppler,signal	0	https://doi.org/10.33012/2026.20760	cr02	-
+2026-10-07	Towards Operational GNSS Integrity for Autonomous LEO Navigation: Cross-Mission Experimental Results from the ISCO Project	GNSS,integrity	1	https://doi.org/10.33012/2026.20807	oa17	KF,LS,simulation
+2026-10-07	Study into Resilient Signal Designs for LEO-PNT: Trade-offs and Priorities in a Layered Resilience Architecture	general	1	https://doi.org/10.33012/2026.20842	oa00	-
+2026-10-07	Signal Design Impacts on GNSS and LEO-PNT L1 Band Acquisition Complexity: A Case Study with Xona Pulsar	GNSS	1	https://arxiv.org/abs/2610.26353 https://doi.org/10.33012/2026.20902	ax1,oa16,oa22	-
+2026-10-07	Pulsar Constellation Evolution and PPP Convergence using LEO GNSS	GNSS	1	https://doi.org/10.33012/2026.20817	oa13,oa20	DOP
+2026-10-07	Path Integrals for Modeling the Ionosphere in LEO PNT	general	1	https://doi.org/10.33012/2026.20681	cr00,cr16,cr17,cr23,oa00	cm,simulation
+2026-10-07	Network Aided Opportunistic LEO-PNT– Experimental Validation using Dual-Station Sequential Tracking	network	1	https://doi.org/10.33012/2026.20900	cr00,cr16,cr17,oa16	simulation
+2026-10-07	Mind the Beam: Starlink PNT Challenges and Mitigation Strategies	general	1	https://doi.org/10.33012/2026.20898	cr23,oa02,oa16,oa23	-
+2026-10-07	LEO-PNT Payload Validation for ESA's First Celeste In-Orbit Demonstration Satellite	general	1	https://doi.org/10.33012/2026.20854	cr00,cr16,cr17,oa00,oa16	-
+2026-10-07	Joint 5G NR-NTN and GNSS Overlay in MEO: Experimental Assessment of Navigation Data Robustness under DSSS–OFDM Coexistence	GNSS	1	https://doi.org/10.33012/2026.20684	oa18	simulation
+2026-10-07	Insights on Doppler-Based Positioning with a Single LEO Satellite and Experimental Validation	Doppler	1	https://doi.org/10.33012/2026.20724	cr22,oa06,oa29	DOP,simulation
+2026-10-07	Improving Low Altitude Navigation with LEO PNT and Multi-Drone Cooperation	general	1	https://doi.org/10.33012/2026.20865	cr00,cr16,cr17,oa00	DOP,KF,simulation
+2026-10-07	Impact of Correction Latency and Oscillator Quality on Differential LEO-PNT Systems	network	1	https://doi.org/10.33012/2026.20698	cr00,cr16,cr17,cr23,oa00	DOP
+2026-10-07	Exploring the Potential Capabilities of NB-IoT for future LEO-PNT Missions	general	1	https://doi.org/10.33012/2026.20805	cr00,oa00	simulation
+2026-10-07	Evolution of GNSS to Multi-Layer MEO/LEO Receivers and Processing Challenges	GNSS	1	https://doi.org/10.33012/2026.20800	oa22	-
+2026-10-07	Evaluation of Ground-Based Navigation Performance Due To LEO Satellite State Errors	general	0	https://doi.org/10.33012/2026.20733	cr07	-
+2026-10-07	Evaluating Jamming Resistance of GNSS and LEO Signals Using a Software-Defined Receiver	GNSS	1	https://doi.org/10.33012/2026.20892	oa28	DOP,simulation
+2026-10-07	ESA's Celeste In-Orbit Demonstration: Initial Ranging Results	range	1	https://doi.org/10.33012/2026.20860	oa17	field,simulation
+2026-10-07	Doppler-RTT Fusion Positioning Technique Using a Single LEO Satellite for Fast Position Convergence in Emergency Scenarios	Doppler	1	https://doi.org/10.33012/2026.20903	cr22,oa02,oa06,oa29	DOP,KF,LS,bounds,simulation
+2026-10-07	Complexity-Scalable Direct Geolocation and Cancellation of Terrestrial GNSS Jammers: Single-Satellite and Multi-Antenna Experiments in Low Earth Orbit	GNSS	1	https://doi.org/10.33012/2026.20829	oa09	field
+2026-10-07	Comparative analysis of different Doppler Positioning algorithms with LEO and MEO constellations	Doppler	1	https://doi.org/10.33012/2026.20845	cr22,oa05	DOP
+2026-10-07	Celeste: First In Orbit LEO-PNT Demonstration	general	1	https://doi.org/10.33012/2026.20813	cr00,cr16,cr17,cr20,cr23,oa00	-
+2026-10-07	Bootstrapped Tracking of LEO Satellite Signals for Opportunistic PNT and Space Weather Study	general	0	https://doi.org/10.33012/2026.20662	cr00	-
+2026-10-07	Beamforming Supported Iridium Doppler Observations for Opportunistic LEO Positioning: Experimental Evaluation and Performance Analysis	Doppler	1	https://doi.org/10.33012/2026.20786	cr22,oa10	DOP,LS
+2026-10-07	Availability Enhancement by Orbital Altitude Adjustment for GNSS-Independent LEO PNT	GNSS	1	https://doi.org/10.33012/2026.20868	cr00,cr16,cr17,oa00,oa13,oa16	simulation
+2026-10-07	Acquisition, Tracking, and Differential Positioning with Starlink Direct-to-Cell Signals: First Study	network	1	https://doi.org/10.33012/2026.20899	cr02,cr23,oa02	LS,simulation
+2026-10-07	Acquisition Performance for Upcoming LEO-PNT Constellations in Different Frequency Bands	general	1	https://doi.org/10.33012/2026.20784	cr00,cr16,cr17,oa00,oa16	-
+2026-10-07	A Unified Hybrid Terminal Integrating GNSS and LEO-PNT with 5G and LEO Signals of Opportunity: Consolidated System Design and Measured Performance	GNSS	1	https://doi.org/10.33012/2026.20787	oa03,oa09,oa16,oa17,oa18,oa22	-
+2026-10-07	A Scalable GNSS / LEO PNT Baseband Platform: Designed to Be Outgrown	GNSS	1	https://doi.org/10.33012/2026.20711	cr00,cr16,cr17,oa00	-
+2026-10-07	A Framework for Integrity-Ensured URA Generation in Dedicated LEO PNT Systems	integrity	1	https://doi.org/10.33012/2026.20749	cr00,cr16,cr17,oa00,oa17	simulation
+2026-10-06	LEO Signals-of-Opportunity for Navigation in Urban Environments: A GLRT-Assisted Off-Grid SBL Approach	general	1	https://arxiv.org/abs/2610.07871 https://doi.org/10.48550/arxiv.2610.07871	ax1,oa03,oa04,oa05,oa20,oa21,oa23	KF,simulation
+2026-10-05	Elevation-cutoff-dependent convergence and steady-state performance of LEO-augmented multi-GNSS PPP time transfer	GNSS,time	1	https://doi.org/10.3389/fspas.2026.1969705	oa13,oa14	DOP,simulation
+2026-10-02	Broadband LEO Satellite Constellations for Next-Generation Navigation: Potentials, Enabling Technologies, and Challenges	general	1	https://arxiv.org/abs/2610.02640 https://doi.org/10.48550/arxiv.2610.02640	ax1,oa03,oa11,oa16,oa17,oa18,oa19,oa20,oa22	-
+2026-10-01	Successive interference cancellation-based direct position determination for multi-interference localization via single LEO satellite	general	1	https://doi.org/10.1038/s44459-026-00078-3	oa09	-
+2026-10-01	Secure GNSS and Inter-Satellite Link Synchronization for LEO Satellites Supporting Space-Based Aircraft Multilateration	GNSS,time	1	https://doi.org/10.5281/zenodo.24682311	oa13,oa19	KF,simulation
+2026-10-01	LEO Doppler Matching from Power Spectrum Data with Continuity-Based Segmentation and Multi-Position Clock Offset Estimation	Doppler,time	1	https://arxiv.org/abs/2610.01021 https://doi.org/10.48550/arxiv.2610.01021	ax1,oa02,oa23	-
+2026-10-01	Joint Doppler Estimation and Detection of Multiple Weak LEO Satellite Signals	Doppler	1	https://doi.org/10.1109/ictc71249.2026.11796598	oa05,oa06	simulation
+2026-10-01	Distributed autonomous orbit determination for LEO constellations using HAS and inter-satellite links	orbit	1	https://doi.org/10.1016/j.geog.2026.09.001	oa19	simulation
+2026-10-01	Analysis of Autonomous Orbit Determination for LEO-Earth-Moon DRO Constellation Using Time-Delayed Inter-satellite Ranging Observation	orbit,range	0	https://doi.org/10.1016/j.chinastron.2026.11.005	oa19	-
+2026-10	Time synchronization for LEO communication mega-constellations using onboard GPS observations	GNSS,time	1	https://doi.org/10.1016/j.asr.2026.10.083	cr16,oa16	KF,LS,simulation
+2026-10	Poster: OrbitCC: Ephemeris-Aware Congestion Control for LEO Satellite Networks	orbit	0	https://doi.org/10.1109/icnp70509.2026.11783007	cr15	-
+2026-10	Opportunistic Positioning at the Edge of the Earth: First Starlink and Oneweb LEO Results in Svalbard	general	1	https://doi.org/10.1109/milcom67113.2026.11820042	cr02,cr23,oa02	simulation
+2026-10	Adaptive UAV Navigation Using LEO Signals	general	0	https://doi.org/10.1109/milcom67113.2026.11820328	cr05	-
+2026-09-30	A new ISL-aided method for improving real-time kinematic orbit and clock estimation robustness of LEO satellites with degraded onboard observations	time	1	https://doi.org/10.1088/1361-6501/ae9cd2	oa19	cm
+2026-09-29	Integrated GNSS/LEO precise point positioning using factor graph optimization with heterogeneous graph-based stochastic modeling	GNSS,fusion	1	https://doi.org/10.1186/s43020-026-00218-8	cr13,oa13,oa14,oa17,oa22	graph,learning,simulation
+2026-09-23	Adaptive clock modeling for real-time GPS/Galileo PPP timing of LEO satellites	GNSS,time	1	https://doi.org/10.3389/fspas.2026.1967277	oa19	KF
+2026-09-19	Adaptive Weighting-Based Multi-Station Doppler Orbit Determination for Noncooperative LEO Satellites	Doppler,network,orbit	1	https://doi.org/10.3390/s26185932	oa22,oa23	LS,field
+2026-09-15	LEO PNT – 3부, 한국형 LEO PNT 위성군의 우주 부 구성요소별 기하학적 성능 분석 및 기초 설계	general	1	https://doi.org/10.11003/jpnt.2026.15.3.531	oa00	DOP
+2026-09-15	LEO PNT - 1 부, LEO PNT 시스템의 운용 방식 및 탑재체 구성 기술동향	general	1	https://doi.org/10.11003/jpnt.2026.15.3.507	oa00	integer
+2026-09-15	Coexistence Analysis of Pulsar LEO PNT and GPS L1 C/A Signals in a Receiver Environment	GNSS	1	https://doi.org/10.11003/jpnt.2026.15.3.279	oa16	field
+2026-09-10	Geometric Analysis of Doppler-Based Navigation with Low Earth Orbit Satellites	Doppler	1	https://arxiv.org/abs/2609.11296 https://doi.org/10.48550/arxiv.2609.11296	ax1,oa01,oa03,oa08,oa11	DOP
+2026-09-09	A New Era for Navigation with LEOPNT in Europe: The Celeste IOD Mission and Recent Advances in Safran’s Skydel Simulator	general	1	https://doi.org/10.25578/yy1v-mr22	oa03,oa28	simulation
+2026-09-03	Tightly Coupled LEO SOP/INS Integrated Navigation Using an Adaptive Unscented Kalman Filter Framework	fusion	1	https://doi.org/10.3390/s26175593	cr07,oa07	KF,simulation
+2026-09-03	DRL-Based LEO Constellation Design for Regional Navigation Enhancement	general	1	https://doi.org/10.3390/s26175607	oa23	DOP
+2026-09-01	Tightly-Coupled INS Integration with Differential LEO Doppler Signals of Opportunity Under Ephemeris Uncertainty	Doppler,fusion,network,orbit	1	https://doi.org/10.1109/vtc2026-fall68024.2026.11758557	oa07	KF,simulation
+2026-09-01	Integrated Sensing, Communication, and Navigation in LEO Space Networks	general	1	https://doi.org/10.23919/softcom70073.2026.11761809	oa03,oa17	simulation
+2026-08-28	LEO-SPINE: An open-source software for LEO constellation simulation and positioning	general	1	https://doi.org/10.1016/j.softx.2026.102972	oa03,oa17,oa22	simulation
+2026-08-28	Beam scheduling policy for communications and PNT services from LEO satellites	general	1	https://arxiv.org/abs/2608.28217 https://doi.org/10.48550/arxiv.2608.28217	ax1,oa16,oa18	-
+2026-08-28	A correlation-consistent distributed orbit determination and broadcast ephemeris generation scheme for LEO constellations	orbit	0	https://doi.org/10.1007/s10291-026-02136-3	cr15	-
+2026-08-26	Experimental LEO CubeSat Mission With PNT and Communication Payloads	general	1	https://openalex.org/W7204378576	oa16,oa17	-
+2026-08-11	Optimized Design of Multi-Layer LEO Satellite Constellations for Integrated Communication and Signal-of-Opportunity Doppler Positioning	Doppler	1	https://doi.org/10.3390/electronics15163565	cr22,oa06	simulation
+2026-08-10	Integrated enhancement of BDS-3 precise orbit determination and PPP using multiple CENTISPACETM LEO satellites	GNSS,orbit	1	https://doi.org/10.1186/s43020-026-00212-0	cr14,oa13	cm,field
+2026-08-10	Achievable Accuracy and Cramer Rao Bounds for SSB Based LEO Positioning in NR NTN	general	1	https://arxiv.org/abs/2608.10270 https://doi.org/10.48550/arxiv.2608.10270	ax1,ax2,oa03,oa18,oa20	LS,bounds,simulation
+2026-08-01	Ten days of Orbcomm Doppler measurements: an open dataset for signals-of-opportunity PNT research	Doppler	1	https://doi.org/10.1016/j.dib.2026.113387	oa12,oa23	-
+2026-08	Receiver-Oriented Characterization of Doppler Dynamics in Coherent LEO Inter-Satellite Optical Links	Doppler	0	https://doi.org/10.1109/cleo-pr70283.2026.11764775	cr22	-
+2026-08	Dynamic Measurement-Pilot Allocation for Low-Earth-Orbit Satellite Integrated Communication and Navigation	general	0	https://doi.org/10.1109/iccc70295.2026.11680420	cr04	-
+2026-07-29	Time Synchronization for LEO Satellite Constellations: Algorithm and HIL Verification	time	0	https://doi.org/10.1007/978-981-92-2879-9_8	cr16	-
+2026-07-29	Network Verified NTN Positioning for 6G A Standards Oriented Survey of Hybrid TN NTN Localization	general	1	https://arxiv.org/abs/2607.26846 https://doi.org/10.1109/cscn71666.2026.11771751	ax2,oa18	-
+2026-07-29	Efficient Uplink Doppler and Clock Drift Pre-Compensation for High-Dynamics LEO–Hypersonic Vehicle Communication Links	Doppler,time	0	https://doi.org/10.1007/978-981-92-2879-9_16	cr22	-
+2026-07-23	Continuous Aperture Array-Assisted Integrated Communication and Navigation in Low Earth Orbit Satellite Constellations	general	1	https://doi.org/10.1631/eng.itee.2026.0090	cr04,oa01	bounds
+2026-07-15	Hybrid Time-Frequency Domain Frequency Offset Compensation Under GHz Doppler Shift for LEO Satellite-to-Ground Coherent Free-Space Optical Communication	Doppler	1	https://arxiv.org/abs/2607.13904	ax1	simulation
+2026-07-13	Real-time Kinematic Precise Orbit Determination for LEO Satellites via an Uncombined Formulation: Opportunities and Challenges	orbit	1	https://openalex.org/W7221227375	oa16	-
+2026-07-13	Characterization of Pseudorange Errors in Hybrid LEO/MEO PNT System	range	1	https://doi.org/10.3390/s26144434	cr00,cr16,cr17,cr23,oa03,oa16,oa17	LS,simulation
+2026-07-11	Dual-Satellite Doppler Accuracy Prediction and Geometry Selection for Sparse LEO Signals of Opportunity	Doppler	1	https://doi.org/10.48550/arxiv.2607.10241	oa06,oa10,oa17	DOP,simulation
+2026-07-10	Continuous Aperture Array-Assisted Integrated Communication and Navigation in LEO Satellite Constellations	general	1	https://arxiv.org/abs/2607.09030	ax1	bounds
+2026-07-02	Advancing Localization Architectures: Role of LEOs, Novel Algorithms, and Analytical Insights	general	1	https://openalex.org/W7167446318	oa09,oa16,oa18,oa20,oa22,oa23	DOP,LS,bounds,cm,simulation
+2026-07-01	Opportunistic Positioning with LEO Satellites based on SSB from NR NTN	general	1	https://arxiv.org/abs/2607.00967 https://doi.org/10.48550/arxiv.2607.00967	ax1,ax2,oa03,oa18,oa20	simulation
+2026-07-01	Enhancing real-time LEO kinematic precise orbit determination during ionospheric disturbances by optimizing stochastic model and cycle-slip detection	orbit	0	https://doi.org/10.1007/s00190-026-02090-5	oa13	-
+2026-07	Timing Advance Study for RACH-Less Vertical Handover from 5G Terrestrial Systems to LEO NTN	time	0	https://doi.org/10.1109/meditcom67211.2026.11641106	cr18	-
+2026-07	Joint Acquisition and Satellite Identification with Search Space Reduction in Opportunistic LEO-PNT	general	0	https://doi.org/10.1109/icufn69619.2026.11628709	cr00	-
+2026-06-25	Assessment of the potential of LEO-PNT systems for improving positioning accuracy in urban environments	general	1	https://doi.org/10.24425/agg.2026.157432	cr17,cr23,oa00	simulation
+2026-06-24	Analysis of Doppler positioning with LEO and MEO satellites	Doppler	1	https://doi.org/10.1038/s41598-026-56661-9	cr02,cr05,cr22,oa02,oa03,oa05,oa06,oa08,oa11,oa23,oa29	DOP,LS,simulation
+2026-06-24	A multi-beam polling multiple access method for LEO navigation signals	general	1	https://doi.org/10.1007/s10291-026-02099-5	oa05	simulation
+2026-06-23	Sub-Meter Kinematic Orbit Determination of the LEO Satellite Sentinel-6A Using Onboard GNSS Carrier-Smoothed Pseudorange Measurements	GNSS,orbit,range	1	https://doi.org/10.3390/rs18132067	oa20	cm
+2026-06-22	LEO satellite clock prediction using deep learning: a wavelet–LSTM method with autoformer and LSTM comparisons	time	1	https://doi.org/10.1007/s10291-026-02110-z	oa20	field,learning
+2026-06-19	Differential LEO Navigation under Asynchronous Satellite Clocks: Architecture and Performance Bounds	network,time	1	https://arxiv.org/abs/2606.21621 https://doi.org/10.48550/arxiv.2606.21621	ax1,oa07,oa11,oa15,oa16,oa18,oa23,oa29	KF,bounds,simulation
+2026-06-17	LEO constellation design using an adaptive GA-PSO algorithm and performance assessment of LEO-augmented PPP	GNSS	1	https://doi.org/10.1088/1361-6501/ae761e	oa13	simulation
+2026-06-16	SOPEG: Short-Term Orbit Prediction and Ephemeris Generation for LEO Satellites	orbit	1	https://doi.org/10.48550/arxiv.2612.11720	oa15,oa17,oa23	-
+2026-06-16	Doppler-Based Position Estimation in LEO Satellite Links	Doppler	1	https://doi.org/10.1109/balkancom71095.2026.11605038	cr05,oa06	LS,simulation
+2026-06-15	Exploring the Benefits of Integrating Medium and Low Earth Orbit Satellites for Land Vehicle Wireless Positioning	general	1	https://doi.org/10.1109/iccspa69228.2026.11600895	oa07	KF,field
+2026-06-15	An Acquisition-Based Approach to Real-Time GNSS Interference Detection for LEO Satellites	GNSS	1	https://openalex.org/W7236943588	oa22	-
+2026-06-11	AoA-Based GNSS RFI Localization for a LEO Satellite Mission Using a Synchronized SDR Antenna Array Test System	GNSS,angle,time	1	https://openalex.org/W7236903070	oa09	-
+2026-06-08	Icarus: High-Altitude Platform Station Navigation With LEO Satellites	general	1	https://doi.org/10.1109/maes.2026.3700556	oa05,oa11	KF
+2026-06-06	Calibration method of receiver-transmitter time delay of LEO navigation satellite for precise positioning augmentation	range	0	https://doi.org/10.1016/j.measurement.2026.122173	cr18,oa16	-
+2026-06-03	Design of Extended Weil Code Families via Goldbach-Based Prime Concatenation for LEO-PNT Systems	general	1	https://doi.org/10.3390/app16115611	oa16,oa17,oa20,oa28	-
+2026-06-02	Unified Evaluation of Positioning Measurements in LEO-HAPS-BS Networks Under Doppler Effects	Doppler	0	https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577207	cr22	-
+2026-06-01	LEO PNT: why now?	general	0	https://openalex.org/W7250298220	oa00	-
+2026-06	URTSFRLS: An LEO Positioning Method for Large Measurement Errors and High GDOP	general	0	https://doi.org/10.1109/eitce70137.2026.11634372	cr22	DOP
+2026-06	Beyond GNSS: Cellular/NTN Positioning, LEO-PNT, and AI for Resilient Wireless Localization [Mobile Radio]	GNSS	0	https://doi.org/10.1109/mvt.2026.3680471	cr17,cr18,cr23	-
+2026-05-31	Design of Truncated Hybrid Gold-Kasami Code Families for LEO-PNT Systems	general	0	https://doi.org/10.7840/kics.2026.51.5.1009	cr00,cr16	-
+2026-05-26	Low-Complexity Doppler-Only LEO Navigation with Efficient Satellite Selection	Doppler	1	https://doi.org/10.83197/9404	oa05,oa06	-
+2026-05-25	Augmenting GNSS with LEO-PNT and 5G for Enhanced Positioning in Urban Environments	GNSS	1	https://doi.org/10.33012/navi.770	cr17,cr23,oa00	KF,simulation
+2026-05-24	When 5G NTN Meets GNSS: Tracking GNSS Signals under Overlaid 5G Waveforms	GNSS	1	https://doi.org/10.1109/icc59461.2026.11587695	oa18,oa22	simulation
+2026-05-22	Galileo HAS Receiver for Precise Orbit Determination for LEO and Low MEO	orbit	1	https://doi.org/10.3390/engproc2026126055	oa16	cm
+2026-05-19	Starlink Beacons for Passive LEO-Aided 9D Navigation	general	1	https://arxiv.org/abs/2605.20394 https://doi.org/10.1109/vtc2026-fall68024.2026.11758498	ax0,ax1,cr03,cr05,cr23,oa02,oa03,oa05,oa07	KF,simulation
+2026-05-14	Information geometry aided UAV cluster cooperative positioning method with LEO satellite system	general	1	https://doi.org/10.1038/s41598-026-52190-7	oa07	graph
+2026-05-09	Multi-Layer LEO Constellation Optimization for GLONASS Augmentation: Geometric Complementarity and Rapid PPP Convergence	GNSS	1	https://doi.org/10.3390/app16104718	cr14,oa17,oa20	DOP
+2026-05-04	On the Business Case Issue for LEO-PNT	general	1	https://doi.org/10.33012/2026.20585	cr00,cr16,cr17,cr20,cr23,oa00	-
+2026-05-04	Enhancing PPP Convergence Performance with LEO Augmentation: Scenario-Based Analysis with Real GNSS Data	GNSS	1	https://doi.org/10.33012/2026.20574	cr14,oa13	KF,cm,simulation
+2026-05-04	Decoded Orbcomm and Iridium-NEXT Signals for Standalone LEO Doppler Positioning Using EKF and UKF	Doppler	1	https://doi.org/10.33012/2026.20575	cr10,cr22,oa12	KF
+2026-05-04	Availability Analysis of Differential Positioning in LEO PNT	network	1	https://doi.org/10.33012/2026.20572	cr00,cr16,cr17,cr20,cr23,oa00	simulation
+2026-05-01	Enhancing High-Altitude Spaceborne Navigation with Low-MEO Layer in LEO-PNT Constellations	general	1	https://doi.org/10.1109/navitec202669090.2026.11692524	oa00	simulation
+2026-05-01	All You Can STARE: Real-Time Software Receiver for Estimating PNT Measurements from NR-NTN, IoT-NTN, Starlink, and Arbitrary Satcom Signals	general	1	https://doi.org/10.1109/navitec202669090.2026.11692532	oa02,oa18,oa23	field
+2026-05	Performance Assessment of Onboard Time-Synchronization for LEO Satellites	time	1	https://doi.org/10.1109/navitec202669090.2026.11692516	cr16,oa16,oa29	-
+2026-05	Performance Assessment of Indoor LEO-PNT Using Next-Generation VHF/UHF Services	general	0	https://doi.org/10.1109/navitec202669090.2026.11692555	cr00	-
+2026-05	LEO-PNT as a Spoofing Monitor: Doppler-Based Cross-Layer Detection for GNSS Resilience	Doppler,GNSS	1	https://doi.org/10.1109/navitec202669090.2026.11692518	cr00,oa00	-
+2026-05	Carrier and Code Delay Mathematical Models for LEO-PNT Signals and Impact on Tracking Loop	range	1	https://doi.org/10.1109/navitec202669090.2026.11692543	cr20,oa16	-
+2026-05	Acquisition and Processing of Globalstar CSS Bursts for Opportunistic Doppler-based Positioning	Doppler	0	https://doi.org/10.1109/navitec202669090.2026.11692520	cr22	-
+2026-04-15	Edge-Side Residual Timing and Frequency Control for Software-Defined Ground Stations in 5G NTN Uplinks	time	1	https://arxiv.org/abs/2604.13984	ax2	-
+2026-04-10	Characterization and prediction of low earth orbit satellite clock offsets based on Fourier analysis network	time	1	https://doi.org/10.1088/1361-6501/ae5abf	oa19	learning
+2026-04	Performance Assessment of DOA and Doppler Positioning Under Erroneous Starlink and Oneweb LEO Satellites Ephemerides	Doppler,angle,orbit	1	https://doi.org/10.23919/eucap68105.2026.11612532	cr02,cr22,cr23,oa02,oa06	KF,simulation
+2026-04	Measuring Starlink Low-Earth Orbit and Terrestrial Coexistence for Improved PNT	general	0	https://doi.org/10.1109/orss71174.2026.11684082	cr23	-
+2026-03-31	Density clustering based fast and stable satellite selection for LEO navigation	general	1	https://doi.org/10.1038/s41598-026-46447-4	cr07,oa03,oa11,oa12,oa19	-
+2026-03-19	Geometric Performance Analysis of Doppler-Based Positioning with a Single LEO Satellite	Doppler	1	https://arxiv.org/abs/2603.19499 https://doi.org/10.48550/arxiv.2603.19499	ax1,oa03,oa05,oa06,oa23,oa29	DOP,simulation
+2026-03-18	LEO-based Carrier-Phase Positioning for 6G: Design Insights and Comparison with GNSS	GNSS,phase	1	https://arxiv.org/abs/2603.18360 https://doi.org/10.48550/arxiv.2603.18360	ax1,oa18,oa20,oa22,oa23	cm,simulation
+2026-03-16	Experimental Demonstration of Snapshot Differential Positioning with LEO Satellites	network	1	https://arxiv.org/abs/2603.15908 https://doi.org/10.1109/radarconf2663773.2026.11675635	ax1,cr23,oa06,oa15,oa29	-
+2026-03-16	Accuracy Improvement of Cumulative TDOA/FDOA-Based Geolocation for Unknown Radio Sources Using Dual LEO Satellites	Doppler,range	1	https://doi.org/10.23919/comex.2026xbl0034	oa09	simulation
+2026-03-14	Residual Ionospheric Errors of the NeQuick-G Model for LEO PNT	general	1	https://doi.org/10.5194/egusphere-egu26-18088	cr00,cr16,cr17,cr23,oa00	-
+2026-03-14	High-Precision Time Synchronization and Autonomous Maintenance for LEO Satellite Constellations Based on High-Stability Crystal Oscillators	time	1	https://doi.org/10.3390/s26061839	oa16,oa19	KF
+2026-03-13	A Robust Position Approach Based on Masked KalmanNet for GNSS/LEO/INS Integrated Navigation System	GNSS,fusion	1	https://doi.org/10.1109/jiot.2026.3673906	cr07,oa07	KF,learning
+2026-03-12	Joint Direct Positioning Determination via Spatial and Spectral Fusion of Signals of Opportunity From LEO Satellites by Using Sensor Array	general	1	https://doi.org/10.1109/jsen.2026.3670347	cr10,oa09,oa16,oa23,oa29	simulation
+2026-03-11	Performance Bounds and Robust Filtering for LEO Inter-Satellite Synchronization under Cross-Epoch Doppler Coupling	Doppler,time	1	https://doi.org/10.48550/arxiv.2603.11280	oa16,oa19	KF,bounds,simulation
+2026-03-10	An innovative outer-loop positioning framework for LEO Doppler observations considering propagation time	Doppler	1	https://doi.org/10.1186/s43020-026-00189-w	cr22,oa21,oa23,oa29	-
+2026-03-04	Timing-Aware Satellite Association for Multi-LEO Direct-to-Handset Communications	time	1	https://arxiv.org/abs/2603.03729	ax1	simulation
+2026-03-01	Research on key technologies of low earth orbit navigation augmentation for beidou rapid precise positioning	GNSS	1	https://doi.org/10.1088/1742-6596/3178/1/012084	oa01,oa13	-
+2026-03	Ultra-High Precision LEO Doppler Localization Facilitated by Rydberg Atomic Receivers	Doppler	0	https://doi.org/10.1109/tvt.2025.3610953	cr22	-
+2026-02-26	Leo-enhanced multi-GNSS UDUC-PPP with ambiguity resolution for fast and high-precision positioning	GNSS,phase	0	https://doi.org/10.1016/j.measurement.2026.120972	oa13	integer
+2026-02-25	Kalman-based positioning algorithm with Starlink Doppler frequency tracking	Doppler	1	https://doi.org/10.1117/12.3106668	cr02,cr23,oa02,oa29	KF,simulation
+2026-02-24	UAV Navigation with Starlink	general	1	https://doi.org/10.33012/2026.20565	cr02,cr03,oa02	KF
+2026-02-24	Orbit Determination and Time Synchronization Using Navigation Ground Nodes for GNSS-Independent LEO PNT	GNSS,orbit,time	1	https://doi.org/10.33012/2026.20531	cr16,oa00,oa16	KF,cm,simulation
+2026-02-24	Multi-layer PNT Enabled by QZSS and LEO PNT: Analysis in the Asia Pacific Region	general	1	https://doi.org/10.33012/2026.20518	cr00,cr16,cr17,cr20,cr23,oa00	DOP,simulation
+2026-02-14	Experimental Testbed and Measurement Campaign for Multi-Constellation LEO Positioning	general	1	https://doi.org/10.3390/engproc2026126012	oa02,oa10,oa12	-
+2026-02-12	Alternative MEMS Navigation During GNSS/Starlink Outages	GNSS	1	https://doi.org/10.20944/preprints202602.0937.v1	oa02	KF
+2026-02-11	Impact on the bias propagation in the integrity monitoring of filter-based real-time LEO satellite clock determination	integrity,time	1	https://doi.org/10.1016/j.asr.2026.02.024	oa17,oa19,oa20	-
+2026-02-10	Iridium NEXT/Orbcomm combined doppler positioning using semi-parametric regression method with additional system parameters	Doppler	0	https://doi.org/10.1007/s10291-026-02033-9	oa12	-
+2026-02-06	Lightweight Pilot Estimation on LEO Satellite Signals for Enhanced SOP Navigation	general	1	https://arxiv.org/abs/2602.06682 https://doi.org/10.1109/navitec202669090.2026.11692553	ax1,cr07,oa03,oa04,oa05,oa11,oa12,oa20,oa22,oa23,oa29	LS
+2026-01-30	Ionospheric reconstruction from LEO-GNSS, LEO-PNT, and ground-GNSS using an information-filter	GNSS	1	https://doi.org/10.1016/j.asr.2026.01.078	cr00,cr16,cr17,cr23,oa00,oa13	KF,cm
+2026-01-23	Evaluation of Broadcast Ephemeris Models for Autonomous Information Generation of LEO Navigation Systems	orbit	0	https://doi.org/10.1109/iscait69154.2026.11477372	cr15	-
+2026-01-21	Neural network-compensated satellite clock bias prediction for Low Earth Orbit (LEO) satellites	time	0	https://doi.org/10.1007/s10291-025-02019-z	cr15	learning
+2026-01-05	Pseudorange and Doppler-Based Positioning: Enabling Convergence of Least-Squares Estimation from MEO to LEO	Doppler,range	1	https://doi.org/10.33012/navi.734	cr22,oa03	LS
+2026-01-01	UE Velocity-Based Gradual Timing Adjustment Scheme for Mitigating the Timing Double Correction Issue in 5G NR-Based LEO NTN	time	1	https://openalex.org/W7237382135	oa18	simulation
+2026-01-01	Three decades of GNSS-derived geocenter motion from GNSS, SLR, LEO and Geophysical Fluid Models	GNSS	1	https://doi.org/10.13164/seminargnss.2026.33	oa13	-
+2026-01-01	State of the Market Report Low Earth Orbit Positioning Navigation and Timing - 2025 Edition	time	0	https://doi.org/10.13140/rg.2.2.13061.51685	oa01	-
+2026-01-01	Robust Doppler Estimation for LEO Signals of Opportunity: An Open-Loop Receiver Architecture	Doppler	1	https://doi.org/10.1109/tim.2026.3674244	oa22	bounds,simulation
+2026-01-01	Positioning accuracy in opportunistic PNT with signals from LEO communication satellites	general	1	https://openalex.org/W7250152327	oa03,oa07,oa09,oa16,oa17,oa18,oa19,oa20,oa21,oa22,oa23,oa29	STAN,bounds
+2026-01-01	Position Estimation via a Single LEO Satellite Based on Pseudorange and Doppler Measurements	Doppler,range	1	https://doi.org/10.1109/taes.2026.3726007	oa06	ML-est,bounds,simulation
+2026-01-01	Passive Localisation Method for Multiple 5G Sources via Interferometric Synthetic Aperture on LEO Satellites	general	1	https://doi.org/10.1049/rsn2.70263	oa09	simulation
+2026-01-01	OCDM‐BCS: A Wideband Integrated Navigation and Communication Signal for Next‐Generation LEO Systems Supporting Low‐Altitude UAV Collaborative PNT	general	1	https://doi.org/10.1049/rsn2.70244	oa20	simulation
+2026-01-01	Navigating the future : Design of a flexible signal generator for LEO PNT using commercially off the shelf components	general	1	https://openalex.org/W7214271263	oa16,oa17	-
+2026-01-01	Multi-GNSS Real-Time Satellite Clock Estimation Using Regional Ground Stations and LEO Onboard Observations	GNSS,time	1	https://doi.org/10.1109/taes.2026.3662316	oa13	cm,simulation
+2026-01-01	Mitigating Ephemeris Uncertainty in LEO Geolocation: An Uncertainty-Aware Weighted Least Squares Method via Dual-Satellite Cumulative TDOA/FDOA Fusion	Doppler,orbit,range	1	https://doi.org/10.1109/ojcoms.2026.3698839	oa09	LS,bounds,simulation
+2026-01-01	LEO Multi-Satellite Collaborative Localization Algorithm Based on Doppler Frequency Measurement	Doppler	0	https://doi.org/10.2139/ssrn.6019254	oa02,oa06	-
+2026-01-01	Hybrid STA With FNN and CNN Models for Robust Channel Estimation in Turbulent FSO and Doppler‐Affected OFDM transmission for LEO Satellite Communication	Doppler	1	https://doi.org/10.1049/cmu2.70148	oa22	LS,learning,simulation
+2026-01-01	Ground-Based Differential Correction Framework for LEO-PNT	network	1	https://openalex.org/W7250321400	oa00	-
+2026-01-01	GRU-Based Pseudorange Error Modeling for LEO Satellites	range	1	https://doi.org/10.1016/j.trpro.2026.04.012	oa03,oa07,oa16,oa17,oa22	LS,simulation
+2026-01-01	Exploring LEO-PNT Integration in a Software-Defined GNSS Receiver	GNSS	1	https://openalex.org/W7240135676	oa00	simulation
+2026-01-01	Downlink User-Centric Distributed MIMO for LEO Non-Terrestrial Networks: Robust Resource Optimization and Doppler-Resilient Design	Doppler	1	https://openalex.org/W7164792972	oa22	simulation
+2026-01-01	Differential Dual-Antenna Carrier-Phase-Based Iridium/MEMS-INS Integrated Navigation	fusion,network,phase	1	https://doi.org/10.1109/taes.2026.3710459	oa07,oa10	-
+2026-01-01	Comparative Analysis of EKF-Based Carrier Synchronization Architectures for LEO Satellite Networks	time	1	https://openalex.org/W7242355353	oa22	KF
+2026-01-01	A Reduced-Order Model for Simultaneous Tracking and Navigation with LEO Satellites	general	1	https://doi.org/10.1109/maes.2026.3750825	oa11,oa12,oa15,oa21	KF,STAN,simulation
+2026-01-01	A Multi-LEO-SOP/INS Integrated Positioning Method and Performance Analysis	fusion	1	https://doi.org/10.1109/tim.2026.3742129	oa07,oa12	KF
+2026-01	Short-term high-precision prediction of LEO navigation satellite clock offset based on a hybrid FFT–LSTM model	time	0	https://doi.org/10.1016/j.asr.2025.09.056	cr15	learning
+2026	Towards Efficient LEO-Constellation Design for Regional PNT Services	general	1	https://doi.org/10.24138/jcomss-2025-0291	cr00,cr16,cr17,cr23,oa28	-
+2026	The IRIDIUM Satellite Signals of Opportunity Positioning	general	0	https://doi.org/10.1007/978-981-99-1650-4_64-1	cr10,oa04,oa10	-
+2026	Synchronization in LEO 5G-NTN: Challenges and Solutions	time	1	https://doi.org/10.46620/ursigass26/elal2826	cr18,oa22	-
+2026	Spot Beam Power Clustering for Enhanced Positioning with Starlink LEO Signals	general	1	https://doi.org/10.1109/tvt.2026.3757756	cr02,cr23,oa02	KF,LS,bounds
+2026	Self-Differential Doppler Positioning With Iridium NEXT LEO Satellites	Doppler,network	1	https://doi.org/10.1109/tim.2026.3671909	cr02,cr10,cr22,cr23,oa05,oa06,oa29	field
+2026	RTT NTN-Based Positioning With a Single Satellite in 6G: A Geometric Framework	general	1	https://doi.org/10.1109/ojvt.2026.3725474	cr18,oa18	ML-est,simulation
+2026	Orbital Plane Geometry and Information Conditioning for Doppler-Only LEO Positioning	Doppler	1	https://arxiv.org/abs/2606.09496 https://doi.org/10.1109/lwc.2026.3728776	ax1,cr22,oa21,oa22	bounds,simulation
+2026	Optimization of LEO Doppler-Smoothed Code Positioning and Velocity Estimation	Doppler	1	https://doi.org/10.1109/tim.2026.3660451	cr22,oa05	-
+2026	On Improved Modeling for LEO Doppler Spread	Doppler	0	https://doi.org/10.1109/lwc.2026.3696576	cr05,cr22	-
+2026	Modeling and Compensation of LEO Ephemeris Errors in Differential Ranging Measurements for Enhanced PNT Accuracy	network,orbit,range	1	https://doi.org/10.1109/taes.2026.3698082	cr23,oa23	KF,LS,simulation
+2026	Massive MIMO for Multi-LEO Satellite Positioning	general	0	https://doi.org/10.1109/lwc.2025.3640615	cr18	-
+2026	LEO-PNT Receiver Positioning Performance for Dynamic Users: A Hardware-in-the-Loop Evaluation	general	1	https://doi.org/10.1007/1345_2026_353	cr17,cr23,oa00,oa13,oa16,oa22	-
+2026	LEO Satellite Identification via Spatiotemporal Information Enhancement and Clustering for Opportunistic Navigation	general	1	https://doi.org/10.1109/taes.2026.3715440	cr07,oa11	field,simulation
+2026	Independent Pseudorange Positioning Using Opportunistic Signals From LEO Iridium NEXT Satellites	range	1	https://doi.org/10.1109/tim.2026.3754172	cr10,oa10	ML-est
+2026	EMMA: Ephemeris-Assisted LEO Inter-Satellite Link Spoof Detection Dataset and ML Framework	orbit	0	https://doi.org/10.1109/lwc.2026.3674807	cr15	-
+2026	Data-Aided Channel and Doppler Estimation for mMIMO LEO SatComs With Uncompensated Doppler	Doppler	0	https://doi.org/10.1109/lwc.2026.3704614	cr05	-
+2026	Covariance-Corrected Direction-of-Arrival and Doppler Measurement Fusion for Single-Epoch Vehicle Positioning with Low-Earth-Orbit Signals of Opportunity	Doppler,angle	1	https://doi.org/10.2139/ssrn.7319892	cr04,oa02,oa04	-
+2026	Celestial Navigation Using Low Earth Orbit Satellites Without Prior Ephemeris Information	orbit	0	https://doi.org/10.1109/taes.2026.3700973	cr04,cr15	-
+2026	Beamforming Design and Satellite Selection for Realizing the Integrated Communication and Navigation in LEO Satellite Networks	general	0	https://doi.org/10.1109/twc.2025.3646811	cr07	-
+2026	An Adaptive Doppler/INS Integrated Navigation Method for LEO Satellites Under Weakly Observable Scenarios	Doppler,fusion	0	https://doi.org/10.1016/j.ast.2026.112854 https://doi.org/10.2139/ssrn.6025077	cr05,cr07,oa05,oa07	-
+2026	Actualization Analysis of LEO Opportunistic Doppler Aided GNSS Precise Point Positioning Using Adjusted Factor Graph Optimization	Doppler,GNSS,fusion	1	https://doi.org/10.1109/tvt.2026.3730760	cr13,cr22,oa13	KF,bounds,field,graph
+2025-12-29	Synergistic augmentation of BDS PPP-B2b: integrating LEO constellations and wide-lane ambiguity resolution for instantaneous convergence	GNSS,phase	1	https://doi.org/10.1038/s41598-025-34174-1	cr14,oa14,oa20	integer,simulation
+2025-12-24	LEO Constellations as a Decentralized GNSS Network: Optimizing PNT Corrections in Space	GNSS	1	https://arxiv.org/abs/2512.21018 https://doi.org/10.1109/jsac.2026.3745707	ax1,cr00,oa13,oa16,oa20	simulation
+2025-12-24	Autonomous orbit determination for lunar navigation constellation using low Earth orbit satellites	orbit	0	https://doi.org/10.1016/j.asr.2025.12.073	cr04,oa01	-
+2025-12-18	GNSS interference monitoring based on LEO: suitability study of single-satellite and triple-satellite formation systems	GNSS	0	https://doi.org/10.1007/s10291-025-01982-x	oa29	-
+2025-12-15	The impact of LEO satellite hardware delays on LEO-augmented precise point positioning	range	1	https://doi.org/10.1007/s10291-025-01995-6	cr13,cr18,oa13,oa14,oa16,oa17,oa20,oa23	simulation
+2025-12-08	Theoretical Limits of Differential Doppler Positioning Using LEO Satellite Signals	Doppler,network	1	https://doi.org/10.1109/globecom59602.2025.11431750	cr22,cr23,oa06,oa29	bounds
+2025-12-02	T-RAIM for Precise Orbit Determination in LEO-PNT	orbit	1	https://doi.org/10.3390/s25237322	cr00,cr16,cr17,cr23,oa00,oa16,oa17	-
+2025-12-01	A Comparative study on ranging accuracy and interference robustness of LEO-PNT systems in urban and rural scenarios	range	1	https://doi.org/10.1186/s43020-025-00186-5	oa03,oa14,oa16,oa17,oa20,oa28	simulation
+2025-11-27	Evaluating Spread Spectrum Techniques for Indoor LEO-PNT under Channel Impairments	general	1	https://doi.org/10.23919/wmnc67099.2025.11299255	cr00,cr16,cr17,oa16,oa17	simulation
+2025-11-27	A Dual-Path EKF-SR Fusion Algorithm for LEO Satellite Doppler-Based Positioning	Doppler	1	https://doi.org/10.1109/iccbn67217.2025.11447702	cr22,oa06	KF,simulation
+2025-11-24	GNSS-based real-time orbit determination and prediction for LEO-PNT ephemeris generation	GNSS,orbit	1	https://doi.org/10.1016/j.asr.2025.11.082	cr00,cr15,cr16,oa00,oa03,oa13,oa15,oa16,oa17,oa23	cm
+2025-11-18	Integrated Positioning and Communication for Cooperative Multi-LEO Uplink Communications: A Dual-Timescale Kalman Filter-Aided Approach	general	1	https://arxiv.org/abs/2511.14421	ax1	KF
+2025-11-18	Enhancing LEO-GNSS Positioning in Urban Canyons: A Factor Graph Optimization Approach with StarLink Simulations	GNSS,fusion	1	https://doi.org/10.1109/itsc60802.2025.11423756	cr02,cr23,oa02	graph,simulation
+2025-11-12	DRL-Based Beam Positioning for LEO Satellite Constellations with Weighted Least Squares	general	1	https://arxiv.org/abs/2511.08852	ax1	LS
+2025-11-08	Orbital Errors in LEO Satellite Positioning: Modeling, Analysis, and Bayesian Calibration	general	1	https://arxiv.org/abs/2511.06060 https://doi.org/10.48550/arxiv.2511.06060	ax1,oa07,oa11,oa12,oa15,oa18,oa23	bounds,field,simulation
+2025-11-07	TRICK: Time and Range Integrity ChecK using Low Earth Orbiting Satellite for Securing GNSS	GNSS,integrity	1	https://arxiv.org/abs/2511.05100 https://doi.org/10.48550/arxiv.2511.05100 https://doi.org/10.60882/cispa.30563936	ax1,oa01	-
+2025-11-05	A Decoupled Doppler Positioning Algorithm for Dynamic Receivers Using LEO Constellation Signals	Doppler	1	https://doi.org/10.3390/s25216760	cr22,oa05,oa20,oa22	LS,simulation
+2025-11-04	Network-based precise orbit determination of broadband LEO satellites using Doppler-shift measurements	Doppler,orbit	1	https://doi.org/10.1007/s10291-025-01963-0	oa03,oa23	simulation
+2025-11-04	Integration of Navigation and Remote Sensing in LEO Satellite Constellations	general	1	https://arxiv.org/abs/2511.12430 https://doi.org/10.1109/tcomm.2025.3628754	ax1,cr07,oa03,oa11,oa15,oa19,oa20,oa29	bounds,simulation
+2025-11-01	A Methodological Framework for Effective GNSS RFI Localization Using LEO SDR Platforms	GNSS	1	https://doi.org/10.1109/techdefense67306.2025.11721032	oa09	-
+2025-10-28	Doppler navigation using LEO satellites	Doppler	1	https://doi.org/10.5687/sss.2025.127	cr05,cr22,oa05,oa06,oa07,oa12,oa29	-
+2025-10-23	Joint TDOA-FDOA-based Passive Sensing for LEO Satellites	Doppler,range	1	https://doi.org/10.1109/wcsp68525.2025.1010163	oa09	LS,bounds,simulation
+2025-10-21	Initial Synchronization Procedure and Doppler Pre-Compensation for LEO-SATCOM Terminals	Doppler,time	1	https://doi.org/10.3390/telecom6040081	oa05	-
+2025-10-14	Time Synchronization for LEO Satellites Positioning in GNSS Resilient Systems	GNSS,time	0	https://doi.org/10.1109/ictc66702.2025.11387827	cr16	-
+2025-10-14	Resilient Doppler-Driven Positioning with LEO Satellites in GNSS-Denied Environments	Doppler,GNSS	1	https://doi.org/10.1109/ictc66702.2025.11388077	cr22,oa02,oa05,oa06	simulation
+2025-10-11	BDS for Train Localization Optimization Based on LEO Augmentation	general	1	https://doi.org/10.1109/icirt66379.2025.11304279	oa15	LS,cm,simulation
+2025-10-10	ZC-OFDM-Aided Waveform Design for LEO Satellite Integrated Communication and Navigation	general	1	https://doi.org/10.1109/lwc.2025.3620133	cr07,oa05,oa18,oa29	simulation
+2025-10-06	Navigating the Arctic Circle with Starlink and OneWeb LEO Satellites	general	1	https://doi.org/10.1109/milcom64451.2025.11310048	cr23,oa02,oa11	KF
+2025-10-01	Use Cases, System-Level Approaches, and Achievable Performance of Fused PNT with NTN in FR2 and FR3	general	1	https://doi.org/10.33012/2025.20463	oa18	-
+2025-10-01	TrustPoint LEO PNT: Evaluating Geometric Strength, Urban Availability, and Multi-Constellation Integration	general	1	https://doi.org/10.33012/2025.20325	cr00,cr16,oa00	DOP
+2025-10-01	Tight Integration of GNSS/LEO/INS in Dense Urban Environments	GNSS,fusion	1	https://doi.org/10.33012/2025.20326	oa07	simulation
+2025-10-01	Robust Positioning Algorithm for Challenging Environments by Hybridizing GNSS and 5G TN/NTN	GNSS	1	https://doi.org/10.33012/2025.20455	cr18,oa18	KF,graph
+2025-10-01	Opportunistic LEO PNT via Ground Segment Ephemeris Product Provision	orbit	1	https://doi.org/10.33012/2025.20472	cr00,cr16,cr17,cr23,oa00	simulation
+2025-10-01	Operational Scheduling and Analysis of Ground Segment for Regional LEO-PNT Architecture	general	1	https://doi.org/10.33012/2025.20468	cr00,cr16,cr17,oa00,oa16	-
+2025-10-01	On the Compatibility of GNSS User Segment with Emerging LEO-PNT Systems and Signals	GNSS	1	https://doi.org/10.33012/2025.20406	oa00	-
+2025-10-01	Machine Learning-Driven Long-Term Ephemeris Error Correction for Improved LEO PNT	orbit	0	https://doi.org/10.33012/2025.20470	cr00,cr16	learning
+2025-10-01	Kalman Filter-Based Navigation for 5G MultiLayer PNT Integrating Terrestrial and LEO/HAPS Non-Terrestrial Networks	general	1	https://doi.org/10.33012/2025.20457	oa18	KF,LS
+2025-10-01	Joint Tracking and Beacon Refinement of Wideband Starlink LEO Signals for PNT	general	0	https://doi.org/10.33012/2025.20460	cr00,cr16,cr23	-
+2025-10-01	Joint Doppler and Direction-of-Arrival Based Positioning Using Starlink and OneWeb Satellites	Doppler,angle	1	https://doi.org/10.33012/2025.20327	cr02,oa02	KF,simulation
+2025-10-01	Hardware Simulation of Low-Earth-Orbit GNSS for Carrier Phase Ambiguity Resolution	GNSS,phase	0	https://doi.org/10.33012/2025.20331	cr20	integer,simulation
+2025-10-01	Frequency-Varying LEO-Assisted GNSS Positioning in Urban Environments	GNSS	1	https://doi.org/10.33012/2025.20330	oa20	cm,integer,simulation
+2025-10-01	Experimental Framework for Hybrid Navigation Terminals Exploiting LEO PNT Constellations	general	1	https://doi.org/10.33012/2025.20328	cr00,cr16,cr17,cr23,oa00,oa18	simulation
+2025-10-01	Enhancing GNSS with a Low Earth Orbit layer: Celeste In-Orbit Demonstration Mission	GNSS	1	https://doi.org/10.33012/2025.20324	oa01,oa17	-
+2025-10-01	Enhanced LEO-based Doppler Positioning: A Digital Terrain Model Registration Approach for Accurate 3D Navigation	Doppler	1	https://doi.org/10.33012/2025.20432	cr05,cr22,oa05,oa29	KF
+2025-10-01	Direct-to-Device Integrated NTN Positioning and Messaging in LEO-PNT	general	1	https://doi.org/10.33012/2025.20462	cr00,cr16,cr17,cr18,cr23,oa00,oa18	-
+2025-10-01	Development of a Real-Time Software-Defined Receiver for Broadband LEO PNT	general	0	https://doi.org/10.33012/2025.20458	cr00,cr16,cr17	-
+2025-10-01	Demonstration of a Xona Space Systems Pulsar X1 Positioning and Timing Receiver	time	1	https://doi.org/10.33012/2025.20373	oa22	simulation
+2025-10-01	Carrier Phase Differential Positioning Using Iridium Signals: Feasibility Analysis and Preliminary Findings	network,phase	0	https://doi.org/10.33012/2025.20329	cr10	-
+2025-10-01	An Efficient Integrated Communication–Navigation Signal Scheme Based on OFDM for LEO Satellite Networks	general	1	https://doi.org/10.1109/jiot.2025.3616387	oa05	cm
+2025-09-29	LEO-enhanced BDS-3/INS tightly-coupled integration in urban environments	GNSS,fusion	1	https://doi.org/10.1117/12.3082449	oa07	KF
+2025-09-26	LEO-Assisted GNSS Precise Point Positioning Based on Enhanced Factor Graphs	GNSS,fusion	1	https://doi.org/10.1109/icmtae66890.2025.11427929	cr13,oa13	cm,graph,simulation
+2025-09-26	Doppler Compensation for Broadband OFDM Signals in LEO Satellite Communications	Doppler	1	https://doi.org/10.1109/eiecs67708.2025.11283278	oa06	simulation
+2025-09-23	Integrated Cellular and LEO-based Positioning and Synchronization under User Mobility	time	1	https://arxiv.org/abs/2509.18727	ax1	simulation
+2025-09-23	Insights into Xona Pulsar LEO PNT: Constellation, Signals, and Receiver Design	general	1	https://arxiv.org/abs/2509.19551 https://doi.org/10.33012/2025.20293	ax1,cr00,cr16,cr17,oa00,oa16,oa17,oa22	-
+2025-09-22	GNSS-based synchronization and monitoring of LEO-PNT onboard time	GNSS,time	1	https://doi.org/10.1016/j.asr.2025.09.047	cr00,cr16,cr17,cr23,oa00,oa13,oa16,oa20	cm
+2025-09-21	Initialization-Free LEO Doppler Positioning via Semidefinite Relaxation: A Cold-Start Approach	Doppler	1	https://arxiv.org/abs/2509.17198 https://doi.org/10.21203/rs.3.rs-11417357/v1	ax1,cr22,oa02,oa06	field,simulation
+2025-09-20	Integrated Communication and Navigation Measurement Signal Design for LEO Satellites with Side-Tone Modulation	general	1	https://doi.org/10.3390/s25185890	oa07	cm,simulation
+2025-09-18	LEO Augmentation Effect on BDS Precise Positioning in High-Latitude Maritime Regions	general	1	https://doi.org/10.3390/rs17183220	cr22,oa14,oa17,oa20,oa23	DOP,cm,simulation
+2025-09-18	Constellation Optimization for Low-Earth-Orbit-Based Positioning Services in African Region	general	1	https://doi.org/10.23919/softcom66362.2025.11197360	oa01	DOP
+2025-09-17	LEO ISL-Assisted BDS-3 and LEO Rapid Joint Precise Orbit Determination	GNSS,orbit	1	https://doi.org/10.3390/rs17183204	oa14	LS,cm,simulation
+2025-09-16	Cognitive Beacon Estimation of Unknown LEO Satellites Signals of Opportunity for PNT	general	1	https://doi.org/10.1109/jsac.2025.3610415	cr00,cr16,cr17,oa10,oa16	KF
+2025-09-15	Closed-form Equations for Doppler Offset and Doppler Rate for LEO Satellite Links	Doppler	0	https://doi.org/10.1109/intcec65580.2025.11255740	cr05	-
+2025-09-15	Algebraic analysis of Doppler-based positioning with application to LEO satellites	Doppler	1	https://doi.org/10.1109/ipin66788.2025.11213444	cr22,oa06	-
+2025-09-10	Estimation of Downlink Signal Transmitting Antenna PCO and Equipment Delays for LEO Navigation Constellations with Limited Regional Stations	range	1	https://doi.org/10.3390/rs17183138	oa14	LS,cm,simulation
+2025-09-09	Joint Antenna Positioning and Beamforming for Movable Antenna Array Aided Ground Station in Low-Earth Orbit Satellite Communication	general	1	https://arxiv.org/abs/2509.07511	ax1	simulation
+2025-09-01	Data Association for Autonomous LEO Satellite Identification for Opportunistic Navigation	general	0	https://doi.org/10.2172/3943128	cr07,oa11,oa15	-
+2025-09	Integrated Communication and Navigation Enabled Low Earth Orbit Satellite Systems	general	0	https://doi.org/10.1109/mnet.2025.3534198	cr04	-
+2025-09	A Novel Low-PAPR Integrated Navigation-Communication Waveform Design for LEO Satellite Systems	general	0	https://doi.org/10.1109/tbc.2025.3582114	cr07	-
+2025-08-29	Real-time Galileo/GPS PPP timing for LEO satellite via Galileo HAS	GNSS,time	1	https://doi.org/10.1088/1361-6501/adfb9a	oa16,oa20	-
+2025-08-28	Robust Helmert Variance Component Estimation for Positioning with Dual-Constellation LEO Satellites’ Signals of Opportunity	general	1	https://doi.org/10.3390/electronics14173437	cr10,oa10	-
+2025-08-26	Dynamic Data-Driven Approach for LEO PNT Selection of Satellites with Poorly Known Ephemerides	orbit	0	https://doi.org/10.1007/978-3-031-94895-4_28	oa03,oa11,oa12	-
+2025-08-25	Study of Accumulated Doppler Effect on LoRa Symbols for LEO Satellite Communications	Doppler	1	https://doi.org/10.1109/inscit66472.2025.11180996	oa06	-
+2025-08-21	The optimization of low Earth orbit satellite constellation visibility with genetic algorithm for improved navigation potential	general	1	https://doi.org/10.1038/s41598-025-16815-7	oa04	DOP
+2025-08-21	Integrated Communication and Navigation Based on LEO Satellite Networks: A Survey	general	1	https://doi.org/10.1109/jiot.2025.3601137	cr07,oa03,oa07,oa08,oa11,oa12,oa15,oa17,oa18,oa19,oa20,oa21,oa22,oa23,oa29	-
+2025-08-20	Study on the Design of Broadcast Ephemeris Parameters for Low Earth Orbit Satellites	orbit	1	https://doi.org/10.3390/rs17162894	oa01,oa15	cm
+2025-08-14	Robust and Resilient GNSS Synchronization of LEO Satellites for Space-Based Aircraft Multilateration	GNSS,time	1	https://doi.org/10.5281/zenodo.17136377	oa13	KF
+2025-08-14	Distributed Integrated Sensing, Localization, and Communications Over LEO Satellite Constellations	general	1	https://arxiv.org/abs/2508.11029 https://doi.org/10.1109/mwc.2026.3653839	ax1,oa20	-
+2025-08-13	Nonuniform Doppler extraction-enhanced multichannel extensive cancellation algorithm for passive radar using Iridium satellite signals	Doppler	1	https://doi.org/10.1038/s41598-025-14149-y	oa10	-
+2025-08-11	Navigation Signal Generator for LEO-PNT on CubeSat Platforms	general	1	https://openalex.org/W7112027806	oa00	-
+2025-08-10	PCP-M based OTFS Time Synchronization for LEO Systems	time	0	https://doi.org/10.1109/iccc65529.2025.11148890	cr16	-
+2025-08-07	Advanced Receiver Autonomous Integrity Monitoring for Multi-Constellation GNSS and LEO-Augmented GNSS	GNSS,integrity	1	https://openalex.org/W7112610334	oa17	simulation
+2025-08-04	Integrated precise orbit determination for LEO constellation and BDS-3 MEO satellites using inter-satellite links and onboard BDS-3 observations	GNSS,orbit	1	https://doi.org/10.1186/s43020-025-00175-8	oa19	cm
+2025-08-03	The First Step of AI in LEO SOPs: DRL-Driven Epoch Credibility Evaluation to Enhance Opportunistic Positioning Accuracy	general	1	https://doi.org/10.3390/rs17152692	oa22,oa23	LS
+2025-08-01	Refinement methods to improve integrated precise orbit determination of GNSS/LEO satellites based on regional ground stations	GNSS,orbit	1	https://doi.org/10.1007/s00190-025-01981-3	oa13,oa21	cm
+2025-08-01	A precision-control method based on step-constraint for low earth orbit (LEO) satellite clock	time	1	https://doi.org/10.1088/1742-6596/3085/1/012020	cr15	cm
+2025-07-29	Dilution of precision for LEO satellite precise orbit and clock determination	time	1	https://doi.org/10.1016/j.asr.2025.07.061	cr15,oa15	DOP,LS
+2025-07-23	The Effect of Observation Discontinuities on LEO Real-Time Orbital Prediction Accuracy and Integrity	integrity	1	https://doi.org/10.33012/navi.708	oa17	cm
+2025-07-21	Low Earth Orbit (LEO) as an Alternate Source for Position Navigation and Timing (PNT) in Airborne Aerospace Applications	time	1	https://doi.org/10.1109/space65882.2025.11171381	oa01,oa04	-
+2025-07-18	Doppler positioning error analysis of Iridium NEXT non-cooperative signals	Doppler	0	https://doi.org/10.1109/icspcc66825.2025.11194444	cr02,cr10	-
+2025-07-18	A trust domain-based approach to Iridium opportunity signal localisation	general	1	https://doi.org/10.1109/icspcc66825.2025.11194389	cr10,oa10	-
+2025-07-16	Improvements in PPP by Integrating GNSS with LEO Satellites: A Geometric Simulation	GNSS	1	https://doi.org/10.3390/s25144427	oa13,oa17,oa20,oa23	DOP,cm,simulation
+2025-07-12	Self-Interference Impact Analysis in Low Earth Orbit Navigation Augmentation Systems	general	0	https://doi.org/10.1109/icsip65915.2025.11171510	cr04	-
+2025-07-08	Experimental System for Passive Self-Positioning Exploiting Starlink Signals of Opportunity	general	1	https://doi.org/10.23919/spsympo63739.2025.11124066	cr02,cr10,oa04	field,simulation
+2025-07-05	A Fast Satellite Selection Algorithm Based on NSWOA for Multi-Constellation LEO Satellite Dynamic Opportunistic Navigation	general	1	https://doi.org/10.3390/app15137564	cr07,oa03,oa11,oa12,oa21,oa29	DOP
+2025-07-04	Correction: Survey on positioning technology based on signal of opportunity from low earth orbit	general	1	https://doi.org/10.3389/fphy.2025.1653131	cr04,oa01,oa04	-
+2025-07-01	GPS Galileo BDS3 LEO uncalibrated phase delays estimation and tight combination precise point positioning with ambiguity resolution	GNSS,phase,range	0	https://doi.org/10.1038/s41598-025-06136-0	cr20	integer
+2025-06-30	Navigation using Positioning Reference Signal in 6G Non -Terresterials-Newtorks (NTN)	general	1	https://doi.org/10.64820/aepjeer.21.16.20.62025	cr18	-
+2025-06-25	LEO-Enhanced BDS-3 PPP Performance Based on B2b Signal	GNSS	1	https://doi.org/10.3390/rs17132183	oa20,oa23	simulation
+2025-06-23	A Doppler Frequency-Offset Estimation Method Based on the Beam Pointing of LEO Satellites	Doppler	1	https://doi.org/10.3390/electronics14132539	oa18,oa29	simulation
+2025-06-21	Positioning-Based Uplink Synchronization Method for NB-IoT in LEO Satellite Networks	time	1	https://doi.org/10.3390/sym17070984	oa09,oa16,oa18,oa22	-
+2025-06-20	Doppler-aided positioning based on Kalman filtering method for fused LEO navigation systems	Doppler	1	https://doi.org/10.1109/isaeece66033.2025.11159877	cr05,cr22,oa05	KF,simulation
+2025-06-20	Breaking the Cyclic Prefix Barrier: Zero-Padding Correlation Enables Centimeter-Accurate LEO Navigation via 5G NR Signals	general	1	https://doi.org/10.3390/rs17132116	oa03,oa18,oa20,oa23	KF,cm,simulation
+2025-06-17	Doppler Dilution of Precision Analysis for GNSS and Starlink LEO Satellite Positioning	Doppler,GNSS	1	https://doi.org/10.1109/vtc2025-spring65109.2025.11174904	cr02,cr22,cr23,oa02,oa06	DOP
+2025-06-15	Doppler-Based Positioning with LEO Satellites: A Survey of Techniques, Challenges, and Opportunities	Doppler	1	https://doi.org/10.36227/techrxiv.175001088.84355523/v1	cr22,oa02,oa03,oa05,oa06,oa07,oa11,oa19,oa21,oa22,oa23,oa29	-
+2025-06-10	Timing advance and Doppler shift estimation in LEO satellite networks: A recursive Bayesian study	Doppler,time	1	https://arxiv.org/abs/2506.08739	ax1	KF
+2025-06-10	Definition of Optimal Ephemeris Parameters for LEO-PNT	orbit	1	https://doi.org/10.3390/engproc2025088064	cr00,cr16,cr17,cr20,cr23,oa00	-
+2025-06-10	A Comparative Study on Indoor Ranging Accuracy of LEO-PNT Systems	range	1	https://doi.org/10.1109/icl-gnss65520.2025.11046046	cr00,cr16,cr17,oa00	simulation
+2025-06-09	Influencing factors on real-time determination of LEO satellite clocks	time	1	https://doi.org/10.1088/1361-6501/adddd0	oa16	KF,LS
+2025-06-04	Exploring GNSS Interference Source Localization from Low Earth Orbit	GNSS	1	https://openalex.org/W7236943980	oa09	simulation
+2025-06-03	Enhanced Real-Time Onboard Orbit Determination of LEO Satellites Using GPS Navigation Solutions with Signal Transit Time Correction	GNSS,orbit	1	https://doi.org/10.3390/aerospace12060508	oa08	KF,simulation
+2025-06	GNSS-Independent Uplink LEO Satellite Synchronization	GNSS,time	0	https://doi.org/10.1109/lcomm.2025.3558531	cr16	-
+2025-05-29	Integrity Monitoring of GNSS Constellations with Only LEO-PNT Satellites	GNSS,integrity	1	https://doi.org/10.3390/engproc2025088062	cr00,cr16,cr17,cr23,oa00,oa16,oa17	-
+2025-05-20	Survey on positioning technology based on signal of opportunity from low earth orbit	general	1	https://doi.org/10.3389/fphy.2025.1592447	cr04,oa01,oa04,oa10,oa11,oa12	-
+2025-05-19	Geometric Analysis of LEO-Based Monitoring of GNSS Constellations	GNSS	1	https://doi.org/10.3390/engproc2025088057	oa13,oa17	DOP,simulation
+2025-05-14	Obstructed GNSS Positioning Assisted by Opportunistic LEO Doppler Leveraging Real-Time PPP With State-Space Representation	Doppler,GNSS	1	https://doi.org/10.1109/jsen.2025.3568129	cr22,oa29	bounds,field
+2025-05-08	Joint pseudo-range and Doppler positioning method with LEO Satellites‘ signals of opportunity	Doppler,range	1	https://doi.org/10.1186/s43020-025-00163-y	cr10,cr22,oa02,oa04,oa05,oa06,oa10,oa29	DOP
+2025-05-05	PRN Sequence Deployment and Performance Evaluation of OTFS Modulation for LEO PNT	general	1	https://doi.org/10.1109/jsen.2025.3565208	cr00,cr16,oa00	-
+2025-04-28	Warm Start Navigation with Non-Cooperative LEO Satellites via Online Ephemeris Error Estimation	orbit	1	https://doi.org/10.1109/plans61210.2025.11028338	cr15,oa07,oa11,oa15	KF,LS,particle,simulation
+2025-04-28	Towards Navigation with Non-Cooperative LEO Satellites: Resolving Ephemeris and Timing Errors	orbit,time	1	https://doi.org/10.1109/plans61210.2025.11028189	cr15,oa05,oa11,oa12,oa21,oa23,oa29	STAN
+2025-04-28	Space Based Augmentation Service for Opportunistic LEO-PNT	general	1	https://doi.org/10.1109/plans61210.2025.11028398	cr00,cr16,cr17,cr20,cr23,oa00	simulation
+2025-04-28	Simulation of the Impact of Low-Earth-Orbit GNSS on Carrier Phase Ambiguity Resolution	GNSS,phase	0	https://doi.org/10.1109/plans61210.2025.11028327	cr20	integer,simulation
+2025-04-28	Residual GNSS Ionospheric Error Analysis in Future Low Earth Orbit Applications	GNSS	1	https://doi.org/10.1109/plans61210.2025.11028459	oa01	-
+2025-04-28	Performance Analysis of LEO PNT Constellations	general	1	https://doi.org/10.1109/plans61210.2025.11028449	cr00,cr16,cr17,cr20,cr23,oa00	DOP,simulation
+2025-04-28	Network-Aided Pseudorange-Based LEO PNT from OneWeb	network,range	1	https://doi.org/10.1109/plans61210.2025.11028247	cr00,cr16,cr17,cr20,cr23,oa00,oa11,oa16	field
+2025-04-28	Multi-constellation Opportunistic Positioning Technology from LEO Signals: Simulation and Performance Analysis	general	1	https://doi.org/10.1109/plans61210.2025.11028326	oa10,oa12	simulation
+2025-04-28	Maximum Likelihood Time of Arrival and Doppler Estimation for Precise Starlink-Based PNT	Doppler	0	https://doi.org/10.1109/plans61210.2025.11028224	cr02,cr23	ML-est
+2025-04-28	Light will Guide You: Passive Joint DOA/FOA Sensing, Tracking, and Navigation with Unknown LEO Satellites	angle	1	https://doi.org/10.1109/plans61210.2025.11028529	oa11	-
+2025-04-28	LEO Ephemeris Error Modeling Enabling Long Baseline Correction for Improved PNT	orbit	1	https://doi.org/10.1109/plans61210.2025.11028190	cr00,cr16,cr17,cr23,oa03	simulation
+2025-04-28	Integrity Monitoring of Cascading Faults in LEO-PNT using a dedicated ODTS Testbed	integrity,orbit	1	https://doi.org/10.1109/plans61210.2025.11028557	cr17,oa00,oa17	simulation
+2025-04-28	Exploiting Starlink and OneWeb LEO Satellite Signals for High-Altitude Platform Station Opportunistic Navigation	general	1	https://doi.org/10.1109/plans61210.2025.11028466	cr03,cr11,oa02,oa11	KF
+2025-04-28	Error Source Analysis for Doppler Shift Based Opportunistic LEO-PNT With Starlink Signals	Doppler	1	https://doi.org/10.1109/plans61210.2025.11028230	cr00,cr02,cr23,oa00,oa02	-
+2025-04-28	Error Correction Analysis and Enhanced Algorithm for Standalone Doppler-Based Positioning Using Iridium-Next and Orbcomm Constellations	Doppler	1	https://doi.org/10.1109/plans61210.2025.11028555	oa12	-
+2025-04-28	Doppler offset analysis for satellite clock error characterization from the Starlink observations	Doppler,time	1	https://doi.org/10.1109/plans61210.2025.11028277	cr02,oa02	-
+2025-04-28	Analysis of Time-Diverse Doppler-Only LEO PNT	Doppler	1	https://doi.org/10.1109/plans61210.2025.11028336	cr00,cr05,cr16,cr17,cr20,cr23,oa00	KF
+2025-04-28	A Study on an Anti-Multiple Periodic Frequency Modulation (PFM) Interference Algorithm in Single-Antenna Low-Earth-Orbit Signal-of-Opportunity Positioning Systems	general	1	https://doi.org/10.3390/rs17091571	oa04	simulation
+2025-04-28	A Mock Implementation of Fused LEO GNSS	GNSS	1	https://doi.org/10.1109/plans61210.2025.11028531	oa03	-
+2025-04-18	Semantic-Aware Doppler Shift Estimation for Low Earth Orbit Satellite Communications	Doppler	1	https://doi.org/10.36227/techrxiv.174495689.97257048/v2	oa09	learning,simulation
+2025-04-18	A Method for Overcoming Initial Value Sensitivity in Doppler positioning with LEO satellites	Doppler	1	https://doi.org/10.1109/eeice65049.2025.11033796	cr22,oa06	LS,simulation
+2025-04-08	Initial Positioning Results with Decoded Iridium NEXT Signals Using a TDOA Approach	range	1	https://doi.org/10.1109/icns65417.2025.10976954	cr10,oa10	KF
+2025-04-02	Delay–Doppler Block Division Multiplexing: An Integrated Navigation and Communication Waveform for LEO PNT	Doppler,range	1	https://doi.org/10.3390/rs17071270	cr05,oa05,oa16,oa17	simulation
+2025-03-31	Spatial Sensitivity of Navigation Using Signal-of-Opportunity (SoOP) from Starlink, Iridium-Next, GlobalStar, OneWeb, and Orbcomm Constellations	general	1	https://doi.org/10.3390/engproc2025088029	oa02,oa10,oa11,oa12	KF,simulation
+2025-03-28	Precise real-time navigation of the LEO satellite enhanced by BDS-3 PPP-B2b service	GNSS	1	https://doi.org/10.1016/j.asr.2025.03.049	oa15	-
+2025-03-28	Combined Navigation and Tracking with Applications to Low Earth Orbit Satellites	general	1	https://doi.org/10.3390/engproc2025088022	cr04,oa07,oa15	-
+2025-03-25	Signal Design and Compatibility Assessment for LEO Navigation Augmentation System	general	1	https://doi.org/10.3390/engproc2025088017	oa19,oa20	-
+2025-03-24	LEO PNT Frameworks for Non-Cooperative Satellites With Poorly Known Ephemerides: Open-Loop SGP4, Tracking, and Differential	network,orbit	1	https://doi.org/10.1109/maes.2025.3553471	cr23,oa03,oa11,oa12,oa21,oa23	STAN,simulation
+2025-03-24	Alternative Wireless Positioning Based on LEO-PNT for Low-Cost High-Accessibility Solutions in Africa	general	1	https://doi.org/10.1109/wcnc61545.2025.10978119	cr17,cr23,oa00	-
+2025-03-19	RTK from space: a novel and low-cost GNSS augmentation technique for LEO communication satellites	GNSS	1	https://doi.org/10.1007/s10291-025-01837-5	cr14,oa14,oa20	cm,field,integer,simulation
+2025-03-18	Real-time LEO satellite precise orbit and clock determination for augmenting GNSS: Strategies and Challenges	GNSS,time	1	https://doi.org/10.5194/egusphere-egu25-2002	cr15,oa15	cm
+2025-03-18	Range estimation method of LEO communication opportunity signals for alternative PNT	general	1	https://doi.org/10.5194/egusphere-egu25-9788	cr00,oa16	simulation
+2025-03-18	Characteristics of Probability Distribution and Fitting Accuracy for LEO Satellite Ephemeris	orbit	1	https://doi.org/10.1007/s10291-026-02032-w https://doi.org/10.5194/egusphere-egu25-3491	cr15,oa17,oa20	cm
+2025-03-15	Indoor Positioning for Public Safety: Role of UAVs, LEOs, and Propagation-Aware Techniques	general	1	https://arxiv.org/abs/2503.12264	ax1	-
+2025-03-15	Impact of on-board satellite orbits and clocks estimation for LEO-PNT ground positioning	time	1	https://doi.org/10.5194/egusphere-egu25-19075	cr17,cr23,oa00	KF,LS,cm,field,simulation
+2025-02-28	Timing, Position, Navigation, and Communications for Distributed Small Spacecraft Beyond Low Earth Orbit (LEO)	time	1	https://doi.org/10.36227/techrxiv.174077187.78111957/v1	cr04,oa01,oa04	-
+2025-02-24	Attitude Control and Navigation of Low Earth Orbit Satellite	general	1	https://doi.org/10.71097/ijsat.v16.i1.2033	cr04,oa01,oa04,oa07	KF
+2025-02-19	Influences of Discontinuous Attitudes on GNSS/LEO Integrated Precise Orbit Determination Based on Sparse or Regional Networks	GNSS,orbit	1	https://doi.org/10.3390/rs17040712	oa13	-
+2025-02-17	An Integrated LEO Communication and PNT System for Beyond 5G NTN	general	1	https://doi.org/10.1002/sat.1556	cr00,cr16,cr17,cr18,oa18	-
+2025-02-13	Robust Precise on Board Orbit Determination Exploiting T-RAIM for LEO-PNT	orbit	1	https://doi.org/10.33012/2025.19963	cr00,cr16,cr17,oa00,oa16	-
+2025-02-13	Overview of the Development of Low Earth Orbit Satellite Navigation Enhancement Technology	general	1	https://doi.org/10.5954/icarob.2025.gs5-6	cr04,oa01,oa03,oa04,oa15	-
+2025-02-13	Leveraging 5G-NR and DVB-S2X for Positioning in LEO-NTN	general	1	https://doi.org/10.33012/2025.20003	cr18,oa18	bounds
+2025-02-13	Integrating LEO Satellite Signal Doppler Measurements and DME/VOR for enhanced GNSS-Free Positioning and Fault Detection	Doppler,GNSS	1	https://doi.org/10.33012/2025.20015	cr22,oa06	KF,simulation
+2025-02-11	Analysis of Instantaneous Doppler Positioning Performance Based on LEO Satellite Ephemeris Errors	Doppler,orbit	1	https://doi.org/10.3390/rs17040620	cr15,cr22,oa06,oa15	DOP,simulation
+2025-02-10	Stepwise autonomous orbit determination of large LEO constellations by GNSS observations with partial inter-satellite ranging	GNSS,orbit,range	1	https://doi.org/10.1186/s43020-025-00160-1	oa19	cm,simulation
+2025-02-10	Differential Carrier Phase Positioning With System Error Corrections Based on Orbcomm Signals of Opportunity	network,phase	1	https://doi.org/10.1109/jsen.2025.3538567	cr10,oa12	LS
+2025-02-09	Positioning-Aided Channel Estimation for Multi-LEO Satellite Cooperative Beamforming	general	1	https://arxiv.org/abs/2502.05808 https://doi.org/10.1109/tcomm.2026.3658404	ax1,oa18	bounds
+2025-02	Ambiguity-resolved short-baseline positioning performance of LEO frequency-varying carrier phase signals: a feasibility study	phase	1	https://doi.org/10.1007/s00190-025-01942-w	cr20,oa03,oa14,oa20,oa23	cm,integer,simulation
+2025-01-27	Single-epoch power positioning method for multi-beam LEO communication satellites	general	1	https://doi.org/10.3389/fphy.2025.1533951	oa03,oa06	LS,simulation
+2025-01-23	Integrated 6G TN and NTN Localization: Challenges, Opportunities, and Advancements	general	1	https://arxiv.org/abs/2501.13488	ax2	-
+2025-01-21	Reduced-Dimension MUSIC based Target Localization with Uniform Circular Array by using Signals of Opportunity from LEO Satellites	general	1	https://doi.org/10.36227/techrxiv.173750254.47079022/v1	oa16	simulation
+2025-01-20	Precise point positioning with LEO augmentation: results from two experimental satellites	general	1	https://doi.org/10.5194/egusphere-egu24-3726	cr13	cm,simulation
+2025-01-14	Acquisition, Doppler Tracking, and Differential LEO-Aided IMU Navigation With Uncooperative Satellites	Doppler,fusion,network	1	https://doi.org/10.1109/maes.2025.3529404	cr05,cr22,oa05,oa06,oa11,oa12	KF
+2025-01-09	Timing Properties of the Starlink Ku-Band Downlink	time	1	https://arxiv.org/abs/2501.05302 https://doi.org/10.1109/taes.2025.3627180	ax0,cr03,oa02,oa03,oa23	-
+2025-01-09	LEO-SOP Differential Doppler/INS Tight Integration Method Under Weak Observability	Doppler,fusion,network	1	https://doi.org/10.3390/electronics14020250	oa05,oa07,oa23,oa29	KF
+2025-01-09	Ephemeris and Timing Error Disambiguation Enabling Precise LEO PNT	orbit,time	1	https://doi.org/10.1109/taes.2025.3526111	cr00,cr16,cr17,cr23,oa00,oa03	KF,simulation
+2025-01-06	Satellite Selection Strategy and Method for Signals of Opportunity Navigation and Positioning with LEO Communication Satellites	general	1	https://doi.org/10.3390/s25010267	cr10,cr18,oa04,oa10,oa11,oa12,oa23,oa29	DOP,simulation
+2025-01-02	Can the low earth orbit enhanced GNSS (LeGNSS) achieve the expected Precise Point Positioning (PPP) solutions in urban canyons?	GNSS	1	https://doi.org/10.1080/14498596.2025.2454566	oa13	cm
+2025-01-01	User Equivalent Range Error and Positioning Accuracy Analysis for ToA-Based Techniques Using PRS and SSB in 5G/6G NTN	range	1	https://doi.org/10.1109/ojcoms.2025.3623669	oa18	DOP,simulation
+2025-01-01	Strategies for Ambiguity Resolution in LEO-PNT Systems with Various Frequency Bands	phase	1	https://doi.org/10.1109/plans61210.2025.11028483 https://openalex.org/W7250290223	cr00,cr16,cr17,cr20,oa00,oa14,oa16,oa20,oa23	integer,simulation
+2025-01-01	State of the Market Report Low Earth Orbit Positioning Navigation and Timing - 2024 Edition	time	0	https://doi.org/10.13140/rg.2.2.10335.21920	oa01	-
+2025-01-01	Simulation, Optimization, and Comparisons Among LEO-PNT Constellations	general	1	https://openalex.org/W7133070064	oa00	simulation
+2025-01-01	Reduced Complexity Initial Synchronization for 5G NR Multibeam LEO-Based Non-Terrestrial Networks	time	1	https://doi.org/10.1109/ojcoms.2025.3543625	oa18	simulation
+2025-01-01	Real-Time Estimation of LEO Satellite Clocks Using a Combination of Low- and High-Frequency Clock Solutions	time	1	https://doi.org/10.33012/navi.739	oa15,oa20	KF,LS
+2025-01-01	Positioning, Synchronization, and Communication in 6G: Insights from Massive MIMO, RIS, and NTN	time	1	https://openalex.org/W7205594002	oa18	-
+2025-01-01	Multiple Access Interference Challenges in GNSS: The Role of Emerging LEO-PNT Constellations	GNSS	0	https://openalex.org/W7110627045	oa00	-
+2025-01-01	Massive MIMO Beam ID-Based Positioning Method With Low Earth Orbit Satellite Mega Constellations	general	1	https://doi.org/10.1109/jrfid.2025.3598214	oa01	simulation
+2025-01-01	LEO-Based Positioning Under Orbital Errors	general	1	https://doi.org/10.1109/icc59461.2026.11587810 https://doi.org/10.25781/kaust-y7f19	cr22,oa29	LS,simulation
+2025-01-01	Integration of GNSS and LEO-PNT for Precise Positioning: a Simulation in Urban Enviroment	GNSS	1	https://openalex.org/W7139710265	oa00,oa13,oa17	KF,simulation
+2025-01-01	Differentiated Pseudo-Ambiguity Stochastic Model Derived From GNSS Atomic Clock Stability Distinctions and Its Benefits for LEO Real-Time Navigation	GNSS,phase,time	1	https://doi.org/10.1109/tim.2025.3626993	oa15	-
+2025-01-01	Coherent Periodic Signal Acquisition for LEO Navigation: A Zak Transform Approach	signal	1	https://doi.org/10.1109/lsp.2025.3617347	oa05	simulation
+2025-01-01	Alles auf Anfang? Satellitennavigation aus dem niedrigen Erd-Orbit (LEO-PNT)	general	0	https://doi.org/10.12902/zfv-0501-2024	oa14	-
+2025-01-01	A Pseudorange–Doppler Based Iridium/INS Integrated Positioning Method and Performance Analysis	Doppler,fusion,range	1	https://doi.org/10.1109/tim.2025.3627346	oa10	-
+2025-01	LEO satellite clock modeling and its benefits for real-time LEO PPP timing	GNSS,time	0	https://doi.org/10.1016/j.measurement.2024.116035	cr15	-
+2025	Unveiling Starlink for PNT	general	1	https://doi.org/10.33012/navi.685	cr02,cr03,cr23,oa02,oa03	-
+2025	Spectral Radiance Characterization of Starlink and Other Satellites for Terrestrial Optical Navigation	general	1	https://doi.org/10.1007/s40295-026-00611-0 https://doi.org/10.21203/rs.3.rs-8809601/v1 https://doi.org/10.64861/bqka9314	cr03,oa11,oa12	-
+2025	Positioning With LEO Satellites as Signals of Opportunity (SoOP): A Survey	general	1	https://doi.org/10.1109/tim.2025.3645906	cr10,oa04	-
+2025	LEO-PNT Navigation Signal Design for Secure and Interoperable Satellite Navigation	general	0	https://doi.org/10.52202/083082-0005	cr00,cr05,cr07,cr15,cr16,cr17,cr18	-
+2025	LEO-PNT Feasibility Aspects: Satellite Navigation Payload Size, Weight, and Power Analysis	general	1	https://doi.org/10.1109/access.2025.3583080	cr00,cr07,cr16,cr17,oa00,oa03,oa07,oa11,oa12,oa14,oa16,oa29	simulation
+2025	Joint Communication and Navigation From LEO Multi-Beam Satellite	general	1	https://doi.org/10.1109/ojcoms.2025.3568093 https://doi.org/10.36227/techrxiv.173933568.88306620/v1	cr07,cr15,cr18,oa11,oa12,oa17,oa18,oa23,oa29	bounds,simulation
+2025	High Accuracy Relative Navigation on HAPS/LEO Platforms	general	0	https://doi.org/10.52202/080560-0028	cr05	-
+2025	Geometry-Based Analysis of Ambiguity Resolution in GNSS and Emerging LEO Constellations	GNSS,phase	0	https://doi.org/10.2139/ssrn.5674388	cr20	integer
+2025	Doppler Positioning Using Multi-Constellation LEO Satellite Broadband Signals as Signals of Opportunity	Doppler	1	https://doi.org/10.33012/navi.691	cr10,cr22,oa06	simulation
+2025	DOA and Doppler shift fusion-based positioning with LEO satellite signals of opportunity	Doppler,angle	1	https://doi.org/10.1016/j.ifacol.2025.11.336	cr10,cr22,oa06	simulation
+2025	Convergence of Iterative Descent Algorithms for LEO-PNT	general	1	https://doi.org/10.1109/access.2025.3602499	cr00,cr16,cr17,cr20,cr23,oa00,oa03,oa16,oa17,oa22	simulation
+2025	Comparative Performance Analysis of Time Transfer Architectures for LEO-PNT Systems	time	0	https://doi.org/10.46620/ursiaprasc25/fbki5029	cr00,cr16,cr17,cr23,oa16	-
+2025	Autonomous LEO-PNT System and Impact of Isoflux Navigation Antenna on Constellation	general	1	https://doi.org/10.1016/j.ifacol.2026.01.062	cr00,cr16,cr17,oa00	-
+2025	Ambiguity-Resolved Kinematic Performance in Low Earth Orbit (LEO) Systems for Positioning, Navigation, and Timing (PNT)	phase,time	0	https://doi.org/10.1007/978-3-031-99274-2_10	cr17,cr20,cr23,oa01	-
+2025	Adaptable Meta-Signal Tracking for Next-Generation Satellite Navigation Systems and LEO PNT	general	1	https://doi.org/10.1109/access.2025.3526334	cr00,cr07,oa16,oa20,oa23	-
+2025	A Simultaneous Positioning and Orbit Correction Method Using Doppler Measurements of LEO Satellites	Doppler	1	https://doi.org/10.1109/tim.2025.3638934	cr22,oa06	LS
+2025	A Low-Earth Orbit Narrowband Communications and Navigation Constellation Study	general	1	https://doi.org/10.52202/083091-0086	cr04,oa01	-
+2024-12-31	Design of CubeSat-Based Multi-Regional Positioning Navigation and Timing System in Low Earth Orbit	time	1	https://doi.org/10.3390/aerospace12010019	oa01,oa04	-
+2024-12-30	A Dynamic Relative Positioning Method Based on LEOs-SOP/JTIDS/INS Combination	fusion	1	https://doi.org/10.1109/jsen.2024.3521235	oa07	simulation
+2024-12-28	POD performance of LEO satellites with Galileo high accuracy service (HAS) of initial service phase	orbit	0	https://doi.org/10.1016/j.asr.2024.12.062	oa15	-
+2024-12-27	Power Allocation Strategy for Communication and Navigation Based on Multi-Beam LEO Satellite	general	0	https://doi.org/10.1109/icctit64404.2024.10928550	cr07	-
+2024-12-26	Comparison of Tropospheric Horizontal Gradients Modeling Methods in LEO Constellation Augmented GNSS Precise Point Positioning	GNSS	1	https://doi.org/10.1109/jstars.2024.3523023	cr13,oa13	simulation
+2024-12-19	Performance analysis of LEO augmented GNSS precise point positioning from in-orbit CENTISPACETM satellites	GNSS	1	https://doi.org/10.1088/1361-6501/ad98af	cr13	cm,field,simulation
+2024-12-16	Resilient Navigation in GNSS-Denied Conditions Using Novel LEO-Based Fusion Positioning	GNSS	1	https://doi.org/10.1109/wisee61249.2024.10850284	oa16	DOP,simulation
+2024-12-16	Opportunistic Positioning with Starlink and OneWeb LEO Ku-band Signals	general	1	https://doi.org/10.1109/wisee61249.2024.10850237	cr02,cr11,cr23,oa02	LS,simulation
+2024-12-16	LEO-PNT payload architecture and satellite design analysis	general	1	https://doi.org/10.1109/wisee61249.2024.10850194	cr00,cr16,cr17,cr20,cr23,oa00	-
+2024-12-16	Evaluation of Starlink LEO Satellite Signals for High-Altitude Platform Station Opportunistic Navigation	general	1	https://doi.org/10.1109/wisee61249.2024.10850109	cr03,cr07,oa02	-
+2024-12-16	Correlation-Based Doppler Shift Estimation for Opportunistic LEO-PNT With Starlink Signals	Doppler	1	https://doi.org/10.1109/wisee61249.2024.10850255	cr00,cr02,cr16,cr17,cr23,oa00,oa02	bounds,simulation
+2024-12-15	한국 위성항법 강화를 위한 LEO PNT 적용 다중계층 항법 연구	general	1	https://doi.org/10.11003/jpnt.2024.13.4.365	oa00	simulation
+2024-12-11	Security Protection Levels for GNSS PVT Assurance with a 5G NTN LEO Satellite	GNSS	1	https://doi.org/10.1109/navitec63575.2024.10843420	cr18,oa18	-
+2024-12-11	Adaptation of a GNSS open-source receiver for analysis of LEO-PNT scenarios	GNSS	1	https://doi.org/10.1109/navitec63575.2024.10843434	cr00,oa00	-
+2024-12-11	A Novel Doppler Estimation Approach Using ORBCOMM Signals for High-Precision Positioning	Doppler	1	https://doi.org/10.3390/electronics13244882	oa12,oa22	-
+2024-12-06	Performance Analysis of Time of Arrival Estimation on OTFS for LEO PNT	general	0	https://doi.org/10.1109/iaecst64597.2024.11117758	cr00,cr16,cr17	-
+2024-12-02	LOBEFIT: LEO satellite broadcast ephemeris fitting open-source software based on automatic differentiation technique	orbit	1	https://doi.org/10.1016/j.softx.2024.101980	oa15,oa17	cm
+2024-12	Efficient Doppler Compensation for LEO Satellite Downlink OFDMA Systems	Doppler	0	https://doi.org/10.1109/tvt.2024.3437430	cr05	-
+2024-11-27	Pulsed Orthogonal Time Frequency Space: A Fast Acquisition and High-Precision Measurement Signal for Low Earth Orbit Position, Navigation, and Timing	time	1	https://doi.org/10.3390/rs16234432	oa01,oa22	field
+2024-11-26	Augmentation message design for LEO-enhanced precise positioning: In-orbit performance assessment	general	0	https://doi.org/10.1016/j.measurement.2024.116314	oa13	-
+2024-11-25	LEOS-SOP/INS Integrated Differential Positioning Based on Nonparallel Line-of-Sight Vectors and Orbit Errors Correction	fusion,network	1	https://doi.org/10.1109/jsen.2024.3501370	oa07	-
+2024-11-22	A Study on a Linear-Frequency-Modulation Interference Detection Algorithm for Single-Antenna Low-Earth-Orbit Signal-of-Opportunity Positioning Receivers	general	1	https://doi.org/10.1109/icdsca63855.2024.10860103	oa04	LS,simulation
+2024-11-21	Integrated Positioning and Communication via LEO Satellites: A Contemporary Overview	general	1	https://arxiv.org/abs/2411.14360 https://doi.org/10.1038/s44459-026-00087-2	ax1,oa11,oa12,oa17,oa18,oa22,oa23,oa28	-
+2024-11-19	Impact of Latency and Continuity of GNSS Products on Filter-Based Real-Time LEO Satellite Clock Determination	GNSS,time	1	https://doi.org/10.3390/rs16224315	oa14,oa19,oa20	KF,field
+2024-11-12	Localization Performance Analysis in Agriculture 4.0 Utilizing Low Earth Orbit (LEO) Satellites	general	1	https://doi.org/10.1109/icspis63676.2024.10812639	oa12,oa29	simulation
+2024-10-30	Orthogonal Time Frequency Space Modulation (OTFS) for Positioning Using LEO Satellites	general	1	https://doi.org/10.23919/fruct64283.2024.10749862	oa07,oa20,oa29	-
+2024-10-30	On the Impact of the Number of the Constellation Shells on Standalone LEO-PNT Positioning Metrics	general	1	https://doi.org/10.23919/fruct64283.2024.10749954	cr17,cr23,oa00	DOP
+2024-10-30	Analytical Solution for Positioning Based on Iridium NEXT SOPs TOA/FDOA	Doppler,range	1	https://doi.org/10.1109/jsen.2024.3486099	oa10	LS,bounds,simulation
+2024-10-29	Vision: Leveraging Low Earth Orbit Satellites for Future Ubiquitous Positioning	general	1	https://doi.org/10.1145/3678717.3691251	oa04,oa11	-
+2024-10-25	Joint Beamforming Design and Satellite Selection for Integrated Communication and Navigation in LEO Satellite Networks	general	1	https://arxiv.org/abs/2410.19358 https://doi.org/10.1109/globecom52923.2024.10901305	ax1,cr07,oa11	simulation
+2024-10-23	LEO-Based Positioning: Foundations, Signal Design, and Receiver Enhancements for 6G NTN	general	1	https://arxiv.org/abs/2410.18301 https://doi.org/10.1109/mcom.001.2400613	ax1,ax2,cr18,oa09,oa13,oa16,oa18,oa23,oa29	simulation
+2024-10-18	Analysis of LEO Enhanced GNSS Positioning Performance	GNSS	0	https://doi.org/10.1109/icocta64736.2024.00030	cr13,cr22	-
+2024-10-17	Starlink for PNT: A Trick or a Treat?	general	1	https://doi.org/10.33012/2024.19943	cr23,oa02	-
+2024-10-16	EKF-Based Doppler Positioning in Single LEO Satellite System	Doppler	1	https://doi.org/10.1109/ictc62082.2024.10827581	cr02,cr18,cr22,oa06	KF,simulation
+2024-10-14	6G RIS-aided Single-LEO Localization with Slow and Fast Doppler Effects	Doppler	1	https://arxiv.org/abs/2410.11010 https://doi.org/10.1109/gcwkshp64532.2024.11100939	ax1,oa09	-
+2024-10-09	Time-Diverse Doppler-only LEO PNT: Initial Solution	Doppler	0	https://doi.org/10.33012/2024.19699	cr00,cr05,cr16,cr17,cr20,cr23	-
+2024-10-09	Performance Evaluation of Kinematic Doppler Positioning with LEO Satellites in Urban Environments	Doppler	1	https://doi.org/10.33012/2024.19791	cr22,oa02,oa06,oa11	simulation
+2024-10-09	New Generation of PNT User Terminals Exploiting Hybridization with LEO Constellations	general	0	https://doi.org/10.33012/2024.19780	cr00,cr16,cr17	-
+2024-10-09	Mixing Real and Simulated Observables to Assess the Performance of Hybrid GNSS/LEO-PNT Precise Positioning	GNSS	1	https://doi.org/10.33012/2024.19823	cr17,cr23,oa00	simulation
+2024-10-09	Machine Learning for LEO and MEO Satellite Orbit Prediction	orbit	1	https://doi.org/10.33012/2024.19765	cr15,oa15,oa21	learning
+2024-10-09	LSTM-Driven Prediction of Orbital Parameters for Accurate LEO Opportunistic Navigation	general	1	https://doi.org/10.33012/2024.19869	oa01	learning
+2024-10-09	Integrity Monitoring and Augmentation of GNSS from Low Earth Orbit Constellations	GNSS,integrity	1	https://doi.org/10.33012/2024.19705	oa17	simulation
+2024-10-09	Improved Starlink Satellite Orbit Prediction via Machine Learning with Application to Opportunistic LEO PNT	orbit	1	https://doi.org/10.33012/2024.19892	cr23,oa02	KF,learning,simulation
+2024-10-09	Improved LEO PNT Accuracy Enabled by Long Baseline Ephemeris Corrections	orbit	1	https://doi.org/10.33012/2024.19889	cr00,cr16,cr17,cr23,oa00,oa03,oa23	KF,simulation
+2024-10-09	Doppler Positioning with LEO Satellites Using Unscented Kalman Filter	Doppler	1	https://doi.org/10.33012/2024.19824	cr02,cr22,oa02,oa05,oa06	KF
+2024-10-09	Demonstration of Ground Vehicle Navigation with Non-Cooperative Multi-Constellation LEO Satellites	general	1	https://doi.org/10.33012/2024.19891	oa05	KF
+2024-10-09	Analysis of Combining Communication and Navigation Signals for Emerging LEO Constellations	general	1	https://doi.org/10.33012/2024.19676	oa11	-
+2024-10-09	Analysis and Correction of LEO Satellite Propagation Errors with Application to Navigation	general	1	https://doi.org/10.33012/2024.19890	cr07,oa12	-
+2024-10-09	A Systematic Approach to LEO-Based PNT Error Source and Performance Analysis	general	0	https://doi.org/10.33012/2024.19730	cr00,cr16	-
+2024-10-09	A Novel Navigation Message for LEO Satellites	general	1	https://doi.org/10.33012/2024.19693	cr05,oa15	-
+2024-10-07	Robust Positioning with LEO Satellites: Double-Difference Doppler Shift-Based Approach	Doppler	1	https://doi.org/10.1109/vtc2024-fall63153.2024.10758064	cr22,oa06	-
+2024-10-07	3D Positioning with Unsynchronized LEO Satellites and Minimal Infrastructure	time	1	https://doi.org/10.1109/vtc2024-fall63153.2024.10757620	oa06	-
+2024-10-04	UAV clusters information geometry fusion positioning method with LEO satellite system	general	1	https://doi.org/10.1016/j.cja.2024.09.040	oa03,oa19,oa23	KF,simulation
+2024-10-01	Research on Design and Staged Deployment of LEO Navigation Constellation for MEO Navigation Satellite Failure	general	1	https://doi.org/10.3390/rs16193667	cr07	DOP,simulation
+2024-10-01	Analysis of multipath effects on Low Earth Orbit navigation satellites	general	1	https://doi.org/10.1088/1742-6596/2879/1/012050	cr04	-
+2024-10	UPDs estimation and ambiguity resolution performance evaluation of LEO navigation system	phase	0	https://doi.org/10.1016/j.asr.2024.06.023	cr20	integer
+2024-09-23	Precise LEO orbit determination using regional PPP-B2b augmentation services	GNSS,orbit	1	https://doi.org/10.1016/j.measurement.2026.121252 https://doi.org/10.21203/rs.3.rs-4954477/v1	cr14	cm
+2024-09-20	Research on Modulation Scheme for Low Earth Orbit Satellite Navigation Augmentation Signals Based on the L-Band	general	0	https://doi.org/10.1109/eit63098.2024.10762242	cr04	-
+2024-09-11	A Low Earth Orbit Satellite-Orbit Extrapolation Method Based on Multi-Satellite Ephemeris Coordination and Multi-Stream Fractional Autoregressive Integrated Moving Average	orbit	1	https://doi.org/10.3390/aerospace11090746	oa15	simulation
+2024-09-08	A Double-Difference Doppler Shift-Based Positioning Framework With Ephemeris Error Correction of LEO Satellites	Doppler,orbit	1	https://arxiv.org/abs/2409.05026 https://doi.org/10.1109/jsyst.2024.3457794	ax1,cr22,oa06,oa07,oa11,oa12,oa15,oa16,oa21,oa23,oa29	-
+2024-09-04	LEO navigation observables extraction using CLOCFC network	general	1	https://doi.org/10.1038/s41598-024-70846-0	cr05,oa05,oa07,oa12,oa22	learning
+2024-09-02	A Technical Overview of Current “New Space” LEO-PNT Initiatives and Their Application Potential	general	1	https://doi.org/10.1109/pimrc59610.2024.10817274	oa14,oa16,oa17	DOP
+2024-09-01	Icarus: Stratospheric Starlink Navigation	general	0	https://doi.org/10.2172/2589677	cr02,cr03	-
+2024-08-29	Joint 9D Receiver Localization and Ephemeris Correction with LEO and $5$G Base Stations	orbit	1	https://arxiv.org/abs/2408.16728 https://doi.org/10.1109/milcom61039.2024.10773658	ax1,oa18,oa21,oa23	bounds,cm
+2024-08-29	Fundamentals of LEO Based Localization	general	1	https://arxiv.org/abs/2408.16710 https://doi.org/10.1109/tit.2025.3567037	ax1,oa16,oa21,oa23	-
+2024-08-29	Evaluating Near-Real Time Thermospheric Density Retrieval Methods from Precise Low Earth Orbit Spacecraft Ephemerides During Geomagnetic Storms	orbit	1	https://arxiv.org/abs/2408.16805	ax1	-
+2024-08-28	LEO real-time ambiguity-fixed precise orbit determination with onboard GPS/Galileo observations	GNSS,orbit,phase	0	https://doi.org/10.1007/s10291-024-01729-0	oa13	-
+2024-08-26	Fast Clustering Satellite Selection Based on Doppler Positioning GDOP Lower Bound for LEO Constellation	Doppler	1	https://doi.org/10.1109/taes.2024.3443021	cr22,oa02,oa06	DOP
+2024-08-26	Analysis on Signals for LEO-PNT Beyond GNSS	GNSS	1	https://doi.org/10.23919/eusipco63174.2024.10714965	cr00,cr16,cr17,cr20,cr23,oa00	simulation
+2024-08-21	Self-Localization of Target Systems Based DOA Estimation on UCA and LEO Satellite Signals of Opportunity	angle	1	https://doi.org/10.1109/icicn62625.2024.10761612	oa04	simulation
+2024-08-19	The Doppler Positioning Technology of Iridium-Next and Oneweb Fusion Constellation	Doppler	1	https://doi.org/10.1109/icspcc62635.2024.10770388	oa11	-
+2024-08-19	Collaborative Positioning Technology Based on Iridium/UWB	general	1	https://doi.org/10.1109/icspcc62635.2024.10770463	cr10,oa10	simulation
+2024-08-19	An Information Fusion Emergency Positioning Algorithm for UAVs Based on LEO Constellation	general	1	https://doi.org/10.1109/icspcc62635.2024.10770537	oa07	LS
+2024-08-12	Doppler Positioning with LEO Mega-Constellation: Equation Properties and Improved Algorithm	Doppler	1	https://doi.org/10.3390/rs16162958	cr22,oa02,oa06,oa09	LS,simulation
+2024-08-06	Real-time LEO satellite clock estimation with predicted LEO satellite orbits constrained	time	1	https://doi.org/10.1007/s10291-024-01723-6	cr15,oa15	KF,LS,cm
+2024-08-06	Enhancing LEO Satellite PNT Systems: Integrating Visibility Identification and Time-Division Techniques	general	1	https://doi.org/10.1109/ccece59415.2024.10667172	cr00,cr16,oa16	-
+2024-08-02	Optimization of a LEO-PNT Constellation: Design Considerations and Open Challenges	general	1	https://doi.org/10.1002/sat.1555 https://doi.org/10.22541/au.172446847.77321818/v1 https://doi.org/10.36227/techrxiv.172263277.74357218/v1	cr00,cr16,cr17,oa00,oa17	-
+2024-08-02	LEO Satellite Orbit Prediction via Closed-Loop Machine Learning With Application to Opportunistic Navigation	orbit	1	https://doi.org/10.1109/maes.2024.3432105	cr15,oa04,oa05,oa07,oa12,oa29	KF,learning
+2024-07-26	OFDM-Based Positioning With Unknown Data Payloads: Bounds and Applications to LEO PNT	general	1	https://arxiv.org/abs/2407.19106 https://doi.org/10.1109/twc.2025.3631792	ax1,cr00,cr17,cr23,oa16	ML-est,bounds,simulation
+2024-07-24	High-Precision Time Transfer and Relative Orbital Determination Among LEO Satellites in Real Time	time	1	https://doi.org/10.33012/navi.659	oa14,oa15,oa20	cm,field
+2024-07-23	Doppler Compensated Pseudorange Based Signal-of-Opportunity Positioning Using Iridium Satellite	Doppler,range	1	https://doi.org/10.1109/taes.2024.3432645	cr10,oa10	simulation
+2024-07-22	Evaluation of Navigation Solution using Carrier Doppler Shifts from LEO constellations and its Combination with NavIC	Doppler	1	https://doi.org/10.1109/space63117.2024.10668325	cr05,oa05	-
+2024-07-09	A Geometric Framework for IoRT Localization with Single LEO Satellite using RTT Measurements	general	1	https://doi.org/10.36227/techrxiv.172055448.89385071/v1	oa09,oa18	-
+2024-07-08	Multi-layer GNSS and LEO-PNT Positioning: Integrity under Constellations’ Correlation	GNSS,integrity	1	https://doi.org/10.23919/fusion59988.2024.10706420	cr00,cr16,cr17,cr23,oa00,oa17	simulation
+2024-07	Actualization Analysis of LEO Opportunistic Doppler Aided GNSS Precise Point Positioning Using Moving Horizon Estimation	Doppler,GNSS	0	https://doi.org/10.1109/tvt.2024.3369027	cr13,cr22	-
+2024-06-07	LEO enhanced GNSS (LeGNSS) precise point positioning with emphasis on model comparison	GNSS	0	https://doi.org/10.1016/j.asr.2024.06.006	cr13,oa13	-
+2024-05-31	Formation Configuration Design for Low-Earth Orbit Regional Navigation Satellites	general	1	https://doi.org/10.1142/s2737480724500146	cr04	DOP,simulation
+2024-05-30	Survey on Opportunistic PNT With Signals From LEO Communication Satellites	general	1	https://doi.org/10.1109/comst.2024.3406990	cr00,cr16,cr17,cr23,oa04	-
+2024-05-24	Simulations of Dedicated LEO-PNT Systems for Precise Point Positioning: Methodology, Parameter Analysis, and Accuracy Evaluation	general	1	https://doi.org/10.1109/taes.2024.3404909	cr17,cr23,oa00,oa13,oa14,oa16,oa17,oa20,oa21,oa22,oa23	simulation
+2024-05-21	PCO and hardware delay calibration for LEO satellite antenna downlinking navigation signals	range	1	https://doi.org/10.1088/1361-6501/ad48a2	cr07,oa11,oa14,oa15	cm
+2024-05-20	Improving Time Transfer Performance for Low Earth Orbit Satellites	time	1	https://doi.org/10.1109/i2mtc60896.2024.10560586	oa01	KF,simulation
+2024-05-17	LEO-Enhanced GNSS/INS Tightly Coupled Integration Based on Factor Graph Optimization in the Urban Environment	GNSS,fusion	1	https://doi.org/10.3390/rs16101782	oa07,oa13,oa14,oa20	KF,graph,simulation
+2024-05-13	Approaches Minimizing Geometric Dilution of Precision in Doppler-based Positioning Using LEO Satellites	Doppler	1	https://doi.org/10.1109/dyspan60163.2024.10632819	cr22,oa06,oa29	DOP
+2024-05-08	A Comparative Study of LEO-PNT Systems and Concepts	general	1	https://doi.org/10.33012/2024.19646	cr00,cr16,cr17,cr23,oa00	-
+2024-05-02	Characterization of Doppler shift in inter-satellite laser link between LEO, MEO, and GEO orbits	Doppler	1	https://doi.org/10.1016/j.optlastec.2024.111033	oa22	simulation
+2024-04-29	Demand and key technology for a LEO constellation as augmentation of satellite navigation systems	general	1	https://doi.org/10.1186/s43020-024-00133-w	oa01,oa05,oa15,oa16,oa17,oa19,oa20,oa29	-
+2024-04-20	A Study on Anti-Jamming Algorithms in Low-Earth-Orbit Satellite Signal-of-Opportunity Positioning Systems for Unmanned Aerial Vehicles	general	1	https://doi.org/10.3390/drones8040164	oa04	simulation
+2024-04-17	Integrated Communication, Navigation, and Remote Sensing in LEO Networks with Vehicular Applications	general	1	https://arxiv.org/abs/2404.10969 https://doi.org/10.1109/mwc.007.2400140	ax1,oa19	-
+2024-04-10	Real-Time LEO Satellite Clocks Based on Near-Real-Time Clock Determination with Ultra-Short-Term Prediction	time	1	https://doi.org/10.3390/rs16081326	oa03,oa19,oa23	KF,cm
+2024-04-01	Joint Beam Scheduling and Beamforming Design for Cooperative Positioning in Multi-beam LEO Satellite Networks	general	1	https://arxiv.org/abs/2404.01148	ax1	bounds,simulation
+2024-04	Doppler Characterization in LEO Satellite-Aided UAV Swarm Networks	Doppler	0	https://doi.org/10.1109/lwc.2024.3364172	cr05	-
+2024-03-19	Beam centric Doppler pre-compensation for LEO-based 5G-NTN	Doppler	0	https://doi.org/10.1049/icp.2024.0815	cr18	-
+2024-03-18	Fundamental Performance Bounds for Carrier Phase Positioning in LEO-PNT Systems	phase	1	https://doi.org/10.1109/icassp48485.2024.10448267	cr00,cr16,cr17,cr20,cr23,oa00	ML-est,bounds,simulation
+2024-03-18	Analysis of the SINR in LEO-PNT Systems with 5G PRS Multiplexing: Integration of PRS and NTN	general	1	https://doi.org/10.1109/icassp48485.2024.10447159	oa18	-
+2024-03-12	Integrated Communications and Localization for Massive MIMO LEO Satellite Systems	general	1	https://arxiv.org/abs/2403.07305 https://doi.org/10.1109/twc.2024.3378305	ax1,oa18,oa19	-
+2024-03-05	Non-Cooperative LEO Satellite Orbit Determination Using Single Station for Space-Based Opportunistic Positioning	orbit	1	https://doi.org/10.3390/rs16050912	oa21,oa22,oa23,oa29	LS
+2024-03-04	Clock Error Analysis and Compensation for LEO Signal of Opportunity Positioning	time	1	https://doi.org/10.1109/jsen.2024.3370249	oa10	KF,learning
+2024-03-02	Position and Navigation Using Starlink	general	1	https://doi.org/10.1109/aero58975.2024.10521263	cr03,oa02	-
+2024-03-02	Analysis of Satellite Ephemeris Error in Differential and Non-differential Navigation with LEO Satellites	network,orbit	1	https://doi.org/10.1109/aero58975.2024.10521347	cr15,oa05,oa12	-
+2024-02-28	Real-Time Precise Orbit Determination of Low Earth Orbit Satellites Based on GPS and BDS-3 PPP B2b Service	GNSS,orbit	1	https://doi.org/10.3390/rs16050833	oa15	-
+2024-02-14	Real-Time GNSS Satellite SISRE and its Integrity for LEO Satellite Precise Orbit Determination	GNSS,integrity,orbit	1	https://doi.org/10.33012/2024.19488	oa13,oa14,oa15,oa16,oa17	cm
+2024-02-14	Pseudorange and Doppler-Based State Estimation from MEO to LEO: A Comprehensive Analysis of Maximum Likelihood Estimators	Doppler,range	1	https://doi.org/10.33012/2024.19508	oa03	LS,ML-est,simulation
+2024-02-14	Impact of Signal-in-Space Error on LEO PNT Augmented PPP Convergence	GNSS	1	https://doi.org/10.33012/2024.19509	cr00,cr16,cr17,oa00	cm,simulation
+2024-02-14	Development of Kalman Filter-Based GPS/LEO Navigation Receiver	GNSS	1	https://doi.org/10.33012/2024.19512	oa05,oa12	KF
+2024-01-25	Low-Earth-Orbit Satellites and Robust Theory-Augmented GPS/Inertial-Navigation-System Tight Integration for Vehicle-Borne Positioning	GNSS,fusion	1	https://doi.org/10.3390/electronics13030508	oa01,oa07	KF,simulation
+2024-01-19	The influence of low earth orbit satellite constellation on BeiDou satellite navigation system user integrity improvement	GNSS,integrity	1	https://doi.org/10.1117/12.3021081	oa01	simulation
+2024-01-17	Interference analysis of Positioning Reference Signals in 5G NTN	general	1	https://arxiv.org/abs/2401.09157	ax2	-
+2024-01-13	GNSS Radio Frequency Interference Monitoring from LEO Satellites: An In-Laboratory Prototype	GNSS	1	https://doi.org/10.3390/s24020508	oa09,oa13,oa22	-
+2024-01-11	Multi-GNSS Precise Point Positioning enhanced by the real navigation signals from CENTISPACETM LEO mission	GNSS	0	https://doi.org/10.1016/j.asr.2024.01.017	cr13,oa13	-
+2024-01-10	Ad Astra: Simultaneous Tracking and Navigation With Megaconstellation LEO Satellites	general	1	https://doi.org/10.1109/maes.2023.3267440	oa04,oa05,oa06,oa07,oa12,oa21	KF,STAN,simulation
+2024-01-04	LEO Augmentation in Large-Scale Ionosphere-Float PPP-RTK Positioning	GNSS	1	https://doi.org/10.1061/jsued2.sueng-1414	cr14,oa14	integer,simulation
+2024-01-01	MAPPING TLE ORBITAL PARAMETERS TO GNSS EPHEMERIS FOR LEO PNT MEGA-CONSTELLATION ORBIT SIMULATIONS AND VISIBILITY ANALYSIS	GNSS,orbit	1	https://arxiv.org/abs/2401.17767 https://doi.org/10.13140/rg.2.2.35409.95849	ax1,oa03,oa15,oa17	DOP,simulation
+2024-01-01	LEO-PNT: applications and algorithms for future positioning and navigation services	general	1	https://openalex.org/W7250607594	oa03,oa07,oa16,oa17,oa19,oa20,oa22,oa23	-
+2024-01-01	LEO-PNT Performance Metrics: An Extensive Comparison Between Different Constellations	general	1	https://openalex.org/W7133026936	oa00,oa03,oa11,oa23	DOP
+2024-01-01	LEO Satellites/INS Integrated Positioning Framework Considering Orbit Errors Based on FKF	fusion	1	https://doi.org/10.1109/tim.2024.3369693	oa06,oa07,oa12,oa29	KF
+2024-01-01	GNSS Interference: Situational Awareness and LEO Backup	GNSS	1	https://openalex.org/W7233624718	oa03,oa09,oa22,oa23	-
+2024-01-01	Comparision of Doppler tracking techniques for Starlink satellite signals	Doppler	1	https://openalex.org/W7135926655	oa02,oa23	KF
+2024-01-01	Comparing Positioning Performance of LEO Mega-Constellations and GNSS in Urban Canyons	GNSS	1	https://doi.org/10.1109/access.2024.3364819	oa03,oa13,oa17,oa22	DOP,simulation
+2024-01-01	A Performance Study on the Combination of Available GNSS and Potential LEO-PNT Constellations	GNSS	1	https://doi.org/10.1109/access.2024.3490892	oa00,oa13,oa14,oa16,oa17,oa20	simulation
+2024-01-01	A Novel Method for Improving LEO Kinematic Real-Time Precise Orbit Determination With Neural Networks	orbit	1	https://doi.org/10.1109/tim.2024.3427853	oa13	cm,learning
+2024-01-01	A Dynamic Initialization Method for LEO/INS Integrated Positioning	fusion	1	https://doi.org/10.1109/tim.2024.3396851	oa07,oa10	-
+2024	Optimization Strategies for Beyond-LEO CubeSat Navigation	general	0	https://doi.org/10.52202/078365-0109	cr05	-
+2024	Navigation and Positioning with Multi-Constellation LEO Satellite Collaboration Signals	general	0	https://doi.org/10.1007/978-981-97-7774-7_20	cr07,cr11,cr18	-
+2024	Navigation Payload and Satellite Design for LEO PNT Constellation	general	0	https://doi.org/10.52202/078363-0016	cr00,cr07,cr15,cr16,cr17,cr18,cr23,oa00	-
+2024	Leveraging Multi-LEO Satellite Signals for Opportunistic Positioning	general	1	https://doi.org/10.1109/access.2024.3456382	cr18,oa06,oa12	-
+2024	LEO-Based Coarse Positioning Through Angle-of-Arrival Estimation of Signals of Opportunity	angle	1	https://doi.org/10.1109/access.2024.3359440	cr10,oa09,oa10	-
+2024	Interference Analysis and Modeling of Positioning Reference Signals in 5G NTN	general	1	https://doi.org/10.1109/ojcoms.2024.3503692	cr18,oa18	simulation
+2024	Implementation and Accuracy of Doppler Navigation with LEO Satellites	Doppler	1	https://doi.org/10.33012/navi.649	cr05,oa03,oa04,oa05,oa06,oa07,oa08,oa11,oa12,oa15,oa20,oa21,oa23,oa29	-
+2024	Guidance, Navigation and Control Strategy for a Mission in Very Low Earth Orbit	general	0	https://doi.org/10.52202/078365-0133	cr04	-
+2024	Availability and accuracy analysis of PNT solution using signals of opportunity from Starlink constellation	general	0	https://doi.org/10.46620/ursiatrasc24/mxhd1305	cr23,oa03	-
+2024	A Computationally Efficient Approach for Acquisition and Doppler Tracking for PNT With LEO Megaconstellations	Doppler	1	https://doi.org/10.1109/lsp.2024.3431441	cr22,oa02,oa05,oa11	KF,bounds
+2023-12-28	LEO Satellite and RIS: Two Keys to Seamless Indoor and Outdoor Localization	general	1	https://arxiv.org/abs/2312.16946 https://doi.org/10.48550/arxiv.2312.16946	ax1,oa17,oa18,oa20	-
+2023-12-22	Ionospheric Error Models for Satellite-Based Navigation—Paving the Road towards LEO-PNT Solutions	general	1	https://doi.org/10.3390/computers13010004	oa00,oa03,oa15,oa23,oa29	simulation
+2023-12-13	THE IMPACT OF ORBITAL AND CLOCK ERRORS ON POSITIONING FROM LEO CONSTELLATIONS AND PROPOSED ORBITAL SOLUTIONS	time	1	https://doi.org/10.5194/isprs-archives-xlviii-1-w2-2023-1111-2023	oa15,oa17,oa20,oa23	cm,simulation
+2023-12-12	LEO augmented precise point positioning using real observations from two CENTISPACETM experimental satellites	general	0	https://doi.org/10.1007/s10291-023-01589-0	oa13	field
+2023-12-04	LEO Clock Synchronization with Entangled Light	time	0	https://doi.org/10.1109/globecom54140.2023.10437698	cr16	-
+2023-11-27	Prediction and ephemeris fitting of LEO navigation satellites orbits computed at the antenna phase center	orbit	1	https://doi.org/10.1016/j.measurement.2023.113935	oa01,oa14,oa15,oa17,oa20	cm,simulation
+2023-11-17	Toward Wide-Area and High-Precision Positioning With LEO Constellation Augmented PPP-RTK	GNSS	1	https://doi.org/10.1109/tim.2023.3332396	cr14,oa13	cm,integer
+2023-11-15	The convergence mechanism of Low Earth Orbit enhanced GNSS (LeGNSS) Precise Point Positioning (PPP)	GNSS	1	https://doi.org/10.1080/10095020.2023.2270712	cr13,oa13	integer,simulation
+2023-11-07	A Rapid-Convergence Precise Point Positioning Approach Using Double Augmentations of Low Earth Orbit Satellite and Atmospheric Information	general	1	https://doi.org/10.3390/rs15225265	oa14	simulation
+2023-11-04	Spoofing Monitoring Method Research of GNSS Based on LEO Doppler Measurement	Doppler,GNSS	0	https://doi.org/10.1007/978-981-99-6932-6_5	oa05	-
+2023-11-04	Single Satellite Positioning Method and Error Characteristic Analysis of LEO Navigation Satellites	general	0	https://doi.org/10.1007/978-981-99-6932-6_3	cr07,cr18,oa05,oa06,oa29	-
+2023-11-04	Reliability and Backup Strategy Analysis of Low-Earth Orbit Navigation Constellation	integrity	0	https://doi.org/10.1007/978-981-99-6932-6_10	cr04	-
+2023-11-04	MCSK Signal for LEO Satellite Constellation Based Navigation Augmentation System	general	0	https://doi.org/10.1007/978-981-99-6932-6_24	cr07	-
+2023-11-04	Credibility Monitoring Research of BDS Based on LEO/INS	fusion	0	https://doi.org/10.1007/978-981-99-6932-6_6	oa07	-
+2023-11-04	Analysis of Navigation Augmentation Performance Based on LEO Satellite Communication Constellation	general	0	https://doi.org/10.1007/978-981-99-6932-6_17	cr07	-
+2023-11-02	Prototype of Real-Time Orbit Service for LEO Navigation Satellite System	general	0	https://doi.org/10.1007/978-981-99-6944-9_10	cr07,cr15,oa01	-
+2023-11-01	Signal design and performance analysis for LEO high dynamic navigation application	general	1	https://doi.org/10.1017/s0373463323000255	oa05,oa29	-
+2023-11-01	Navigation services from large constellations in low earth orbit	general	1	https://doi.org/10.21741/9781644902813-24	cr04,oa01,oa03,oa04	DOP
+2023-10-30	Time-Diverse Doppler-only LEO PNT	Doppler	1	https://doi.org/10.1109/milcom58377.2023.10356223	cr00,cr05,cr16,cr17,cr20,cr22,cr23,oa00	DOP
+2023-10-30	NLOS Effect on LEO Doppler Positioning: A case Study in Hong Kong	Doppler	0	https://doi.org/10.1109/isap57493.2023.10389160	cr22	-
+2023-10-30	Ambiguity function analysis of iridium burst transmissions for opportunistic navigation	phase	1	https://doi.org/10.1049/ell2.12989	oa10,oa20	-
+2023-10-29	Terminal Position Tracking in LEO Satellite Communication Systems Exploiting Doppler and Multiantenna Measurements	Doppler	1	https://doi.org/10.1109/ieeeconf59524.2023.10476863	oa06	KF,simulation
+2023-10-29	Performance Analysis of the Pilot and Data Component of a CSS Signal for LEO-PNT	general	1	https://doi.org/10.3390/enc2023-15425	oa00,oa16	-
+2023-10-29	Exploring the Contribution of PNT LEO Satellites to Precise Positioning Applications	general	1	https://doi.org/10.3390/enc2023-15426	cr00,cr16,cr17,cr23,oa13,oa16,oa23	simulation
+2023-10-29	Analysis of Multipath Code-Range Errors in Future LEO-PNT Systems	general	1	https://doi.org/10.3390/enc2023-15453	cr00,cr16,cr17,oa00	simulation
+2023-10-29	Analysis of Baseband Algorithms for LEO PNT	general	1	https://doi.org/10.3390/enc2023-15458	cr00,cr16,cr17,cr20,cr23,oa00,oa21,oa22	simulation
+2023-10-27	An Opportunistic LEO-based Doppler differential positioning method with baseline optimization	Doppler,network	1	https://doi.org/10.1145/3640912.3640937	cr22,cr23,oa03,oa05,oa23,oa29	-
+2023-10-19	Ephemeris Tracking and Error Propagation Analysis of LEO Satellites With Application to Opportunistic Navigation	orbit	1	https://doi.org/10.1109/taes.2023.3325797	cr15,oa05,oa12	KF,simulation
+2023-10-17	Timing Advance Estimation in Low Earth Orbit Satellite Networks	time	1	https://arxiv.org/abs/2404.08960 https://doi.org/10.1109/tvt.2023.3325328	ax1,oa01	-
+2023-10-16	Signal Occlusion-Resistant Satellite Selection for Global Navigation Applications Using Large-Scale LEO Constellations	general	1	https://doi.org/10.3390/rs15204978	oa07	simulation
+2023-10-11	A Precise Positioning Method with Integration of GNSS and Doppler Shift Based Positioning using LEO Satellite	Doppler,GNSS	1	https://doi.org/10.1109/ictc58733.2023.10392781	cr13,cr22,oa06,oa29	-
+2023-10-10	Strategically Positioning On-Board PEPs in LEO-based NTN for TCP Throughput Improvement	general	0	https://doi.org/10.1109/vtc2023-fall60731.2023.10333683	cr18	-
+2023-10-09	Cognitive Sensing and Navigation With Unknown OFDM Signals With Application to Terrestrial 5G and Starlink LEO Satellites	general	1	https://doi.org/10.1109/jsac.2023.3322811	oa02,oa05,oa22	-
+2023-10-05	Swarm Navigation Using Signals of Opportunity from Uncooperative LEO Satellites	general	1	https://doi.org/10.33012/2023.19468	oa04,oa05,oa29	KF,simulation
+2023-10-05	Performance Analysis of LEO Multi-Constellation Aided GNSS Positioning Under Weak Signals Environments	GNSS	1	https://doi.org/10.33012/2023.19329	oa12	KF
+2023-10-05	Joint Doppler and Azimuth DOA Tracking for Positioning with Iridium LEO Satellites	Doppler,angle	1	https://doi.org/10.33012/2023.19450	cr22,oa06,oa10	KF
+2023-10-05	Integrity Monitoring of GNSS with LEO Satellites to Reduce the Time to Alarm	GNSS,integrity	1	https://doi.org/10.33012/2023.19460	oa17	simulation
+2023-10-05	Integer Ambiguity Resolution in Multi-Constellation GNSS for LEO Satellite POD	GNSS,orbit,phase	0	https://doi.org/10.33012/2023.19462	cr20	integer
+2023-10-05	Evaluation of Orbit Errors and Measurement Corrections in Differential Navigation with LEO Satellites	network	1	https://doi.org/10.33012/2023.19452	oa03,oa05,oa07,oa08,oa11,oa12,oa15,oa19,oa21,oa22,oa23,oa29	KF,cm,simulation
+2023-10-05	Ephemeris Error Modeling in Opportunistic LEO Satellite Tracking with Pseudorange and Doppler Measurements	Doppler,orbit,range	1	https://doi.org/10.33012/2023.19453	cr15,oa06	KF,simulation
+2023-10-05	Blind Doppler Tracking and Positioning with NOAA LEO Satellite Signals	Doppler	1	https://doi.org/10.33012/2023.19463	cr22,oa02,oa06	KF,LS
+2023-10-05	An Agile, Portable Antenna System for LEO Megaconstellation-Based PNT	general	0	https://doi.org/10.33012/2023.19328	cr00,cr16,cr17,cr23	-
+2023-10-05	A GNSS-Synchronized Satellite Navigation Payload for LEO PNT	GNSS,time	1	https://doi.org/10.33012/2023.19322	cr00,cr07,cr15,cr16,cr17,cr18,cr20,cr23,oa00,oa16	cm
+2023-10-01	Doppler-Aided Positioning for Fused LEO Navigation Systems	Doppler	1	https://doi.org/10.3390/aerospace10100864	cr02,cr05,cr18,cr22,oa03,oa05,oa06,oa08,oa17,oa19,oa29	LS,simulation
+2023-09-15	A Survey on LEO-PNT Systems	general	1	https://doi.org/10.11003/jpnt.2023.12.3.323	oa00	-
+2023-09-13	Beamforming Design and Performance Evaluation for RIS-Aided Localization Using LEO Satellite Signals	general	1	https://arxiv.org/abs/2309.07296 https://doi.org/10.1109/icassp48485.2024.10446090	ax1,oa21	bounds
+2023-09	Improved undifferenced ambiguity resolution for LEO precise orbit determination	orbit,phase	0	https://doi.org/10.1016/j.asr.2023.04.035	cr20	integer
+2023-08-19	Design considerations of navigation satellite constellation for low Earth orbit	general	1	https://doi.org/10.23919/ursigass57860.2023.10265532	cr04,oa01,oa04	-
+2023-08-11	Demonstration of orbit determination for LEO objects using the Murchison Widefield Array	orbit	1	https://doi.org/10.1016/j.asr.2023.08.015	oa22	LS
+2023-08-10	Investigation of the aberrant record from bus GPS receiver onboard FORMOSAT-7/COSMIC-2 satellite constellation in low Earth orbit	GNSS	0	https://doi.org/10.1016/j.asr.2023.08.005	oa01	-
+2023-08-01	Precise orbit determination of LEO satellites: a systematic review	orbit	1	https://doi.org/10.1007/s10291-023-01520-7	oa13,oa15,oa19,oa20,oa29	LS
+2023-08	Cooperative Beamforming-Assisted LEO Satellite Positioning for V2X	general	0	https://doi.org/10.1109/apwcs60142.2023.10234031	cr18	-
+2023-07-27	Precise Absolute Velocity Estimation of Human Space Flight In Leo Using Navic Doppler Shift Measurements	Doppler	1	https://doi.org/10.61653/joast.v73i3.2021.75	oa05	simulation
+2023-07-01	Analysis performance of navigation constellation satellite failure and enhancement of LEO navigation	general	1	https://doi.org/10.1088/1742-6596/2551/1/012012	cr05,cr07,cr15,cr18,oa08,oa11,oa29	simulation
+2023-06-30	Doppler Positioning Based on Globalstar Signals of Opportunity	Doppler	0	https://doi.org/10.1109/eei59236.2023.10212497	cr02,cr10	-
+2023-06-30	Doppler GDOP Lower Bound for Different LEO Constellations of Opportunity Positioning	Doppler	1	https://doi.org/10.1109/eei59236.2023.10212488	cr22,oa05,oa06	DOP
+2023-06-26	Precise Orbit Determination on LEO Satellite using Pseudorange and Pseudorange-Rate Measurements	Doppler,orbit,range	1	https://doi.org/10.1109/med59994.2023.10185798	oa15	KF
+2023-06-21	Satellite navigation spoofer localization based on Kalman filter from LEO satellites	general	1	https://doi.org/10.21203/rs.3.rs-3047090/v1	cr07,oa05,oa09,oa29	KF,simulation
+2023-06-21	Lightweight synchronization to NB-IoT enabled LEO Satellites through Doppler prediction	Doppler,time	1	https://doi.org/10.1109/wimob58348.2023.10187879	oa06,oa29	simulation
+2023-06-20	GNSS-based precise orbit determination for maneuvering LEO satellites	GNSS,orbit	1	https://doi.org/10.1007/s10291-023-01494-6	oa15	cm
+2023-06-19	Performance Evaluation of CentiSpace Navigation Augmentation Experiment Satellites	general	1	https://doi.org/10.3390/s23125704	cr14	cm
+2023-06-19	Configurable GNSS based orbit determination for LEO-PNT non-operative and operative phases	GNSS,orbit	1	https://doi.org/10.1109/metroaerospace57412.2023.10189999	cr00,oa00	KF,simulation
+2023-06-16	LEO Satellite Clock Modeling and Its Benefits for LEO Kinematic POD	orbit,time	1	https://doi.org/10.3390/rs15123149	cr15,oa16,oa17	field
+2023-06-13	Analysis on BDS-3 Autonomous Navigation Performance Based on the LEO Constellation and Regional Stations	GNSS	1	https://doi.org/10.3390/rs15123081	oa19	cm,simulation
+2023-06-06	Performance Assessment of Multi-GNSS PPP Ambiguity Resolution with LEO-Augmentation	GNSS,phase	1	https://doi.org/10.3390/rs15122958	cr14,cr20,oa13	field,integer,simulation
+2023-06-02	Receiver architectures for positioning with low earth orbit satellite signals: a survey	general	1	https://doi.org/10.1186/s13634-023-01022-1	cr04,oa01,oa03,oa04,oa11,oa12,oa21	-
+2023-06	Positioning with Starlink LEO Satellites: A Blind Doppler Spectral Approach	Doppler	1	https://doi.org/10.1109/vtc2023-spring57618.2023.10199264	cr02,cr22,cr23,oa02,oa06	KF,LS
+2023-05-26	Relativistic effects of LEO satellite and its impact on clock prediction	time	1	https://doi.org/10.1088/1361-6501/acd545	oa17	field
+2023-05-25	Doppler Positioning of Dynamic Targets with Unknown LEO Satellite Signals	Doppler	1	https://doi.org/10.3390/electronics12112392	cr22,oa02,oa03,oa05,oa06,oa11,oa17,oa22,oa29	simulation
+2023-05-20	NTN-Based 6G Localization: Vision, Role of LEOs, and Open Problems	general	1	https://arxiv.org/abs/2305.12259 https://doi.org/10.1109/mwc.007.2300224	ax1,ax2,oa09,oa18	bounds,simulation
+2023-05-19	Absolute and relative POD of LEO satellites in formation flying: Undifferenced and uncombined approach	orbit	1	https://doi.org/10.1016/j.asr.2023.05.024	oa20	cm,integer
+2023-05-08	Revisiting Doppler positioning performance with LEO satellites	Doppler	1	https://doi.org/10.1007/s10291-023-01466-w	cr02,cr05,cr22,oa02,oa03,oa05,oa06,oa08,oa11,oa12,oa13,oa15,oa16,oa20,oa21,oa23,oa29	DOP,cm
+2023-05-06	Doppler frequency code division multiple access method for LEO mega-constellation navigation systems	Doppler	0	https://doi.org/10.1007/s10291-023-01462-0	cr05,oa05,oa29	-
+2023-05-03	LEO Satellite Navigation Based on Optical Measurements of a Cooperative Constellation	general	1	https://doi.org/10.3390/aerospace10050431	cr07,oa15,oa19,oa29	LS,simulation
+2023-04-24	Starlink Doppler and Doppler Rate Estimation via Coherent Combining of Multiple Tones for Opportunistic Positioning	Doppler	1	https://doi.org/10.1109/plans53410.2023.10140055	cr02,oa02	-
+2023-04-24	Simultaneous LEO Satellite Tracking and Differential LEO-Aided IMU Navigation	fusion,network	1	https://doi.org/10.1109/plans53410.2023.10140087	cr05,cr07,cr15,cr18,oa05,oa06,oa07,oa12	KF,cm,simulation
+2023-04-24	Simulations using LEO-PNT systems: A Brief Survey	general	1	https://doi.org/10.1109/plans53410.2023.10140118	cr00,cr16,cr17,cr20,cr23,oa00	simulation
+2023-04-24	Navigation with Multi-Constellation LEO Satellite Signals of Opportunity: Starlink, OneWeb, Orbcomm, and Iridium	general	1	https://doi.org/10.1109/plans53410.2023.10140066	cr03,cr10,cr11,oa04,oa07,oa10,oa11,oa12,oa21	STAN
+2023-04-24	Multi-Constellation Blind Beacon Estimation, Doppler Tracking, and Opportunistic Positioning with OneWeb, Starlink, Iridium NEXT, and Orbcomm LEO Satellites	Doppler	1	https://doi.org/10.1109/plans53410.2023.10139969	cr02,cr23,oa02,oa06	KF,LS,simulation
+2023-04-24	LEO-PNT for Augmenting Europe's Space-based PNT Capabilities	general	1	https://doi.org/10.1109/plans53410.2023.10139999	cr00,cr16,cr17,cr20,cr23,oa00	-
+2023-04-19	LEO-PNT With Starlink: Development of a Burst Detection Algorithm Based on Signal Measurements	general	1	https://arxiv.org/abs/2304.09535 https://doi.org/10.48550/arxiv.2304.09535	ax0,ax1,oa02,oa16,oa23	-
+2023-04-18	A Design of Differential-Low Earth Orbit Opportunistically Enhanced GNSS (D-LoeGNSS) Navigation Framework	GNSS,network	1	https://doi.org/10.3390/rs15082136	cr04,oa01,oa03,oa04,oa12	DOP,bounds,field
+2023-04-11	GNSS rapid precise point positioning enhanced by low Earth orbit satellites	GNSS	1	https://doi.org/10.1186/s43020-023-00100-x	cr13,oa01,oa11,oa13,oa14	integer,simulation
+2023-04-10	Unveiling Starlink LEO Satellite OFDM-Like Signal Structure Enabling Precise Positioning	general	1	https://doi.org/10.1109/taes.2023.3265951	cr02,cr23,oa02,oa06	-
+2023-03-20	Instantaneous velocity determination and positioning using Doppler shift from a LEO constellation	Doppler	1	https://doi.org/10.1186/s43020-023-00098-2	cr22,oa02,oa03,oa05,oa06,oa23,oa29	DOP,cm,simulation
+2023-03-18	Practical Use of Starlink Downlink Tones for Positioning	general	1	https://doi.org/10.3390/s23063234	cr02,cr23,oa02,oa23	-
+2023-03-04	Orbital Configurations for Large LEO Constellations Providing Navigation Services	general	1	https://doi.org/10.1109/aero55745.2023.10115563	oa04,oa05	DOP,simulation
+2023-02-18	Multiple Global Navigation Satellite Systems Doppler Positioning for Low-Earth-Orbit Satellites	Doppler	1	https://doi.org/10.2514/1.a35392	cr04,oa06,oa29	-
+2023-02-13	Assessment of Differential Doppler Navigation with Starlink LEO Satellite Signals of Opportunity	Doppler,network	1	https://doi.org/10.33012/2023.18669	cr02,cr03,cr05,cr07,cr23,oa02,oa04,oa05,oa06,oa07,oa21	KF,STAN,simulation
+2023-02-13	A Map-Matching Based Positioning Method Using Doppler Tracking and Estimation by a Software-Defined Receiver for Multi-Constellation LEO Satellites	Doppler	1	https://doi.org/10.33012/2023.18660	oa06,oa08	-
+2023-02-07	A Survey on IoT Positioning Leveraging LPWAN, GNSS, and LEO-PNT	GNSS	1	https://doi.org/10.1109/jiot.2023.3243207	cr00,cr16,cr17,cr23,oa00,oa03,oa13,oa16,oa20,oa21	-
+2023-01-06	Performance-Driven Design of Carrier Phase Differential Navigation Frameworks With Megaconstellation LEO Satellites	network,phase	1	https://doi.org/10.1109/taes.2023.3234521	oa12	DOP,cm,simulation
+2023-01-01	The Potential of LEO-PNT Mega-Constellations for Ionospheric 3-D Imaging: A Simulation Study	general	1	https://doi.org/10.1109/jstars.2023.3299415	oa00,oa16,oa20,oa23	simulation
+2023-01-01	Performance Limits for Navigation based on Signals of Opportunity from Low Earth Orbit Satellites	general	1	https://openalex.org/W7250691074	oa04	-
+2023-01-01	Integration of Communication and Navigation Technologies toward LEO-Enabled 6G Networks: A Survey	general	1	https://doi.org/10.34133/space.0092	oa17,oa20,oa21,oa23	-
+2023-01-01	Integrated Navigation and Communication Service for LEO Satellites Based on BDS-3 Global Short Message Communication	GNSS	1	https://doi.org/10.1109/access.2023.3236670	oa03,oa19	simulation
+2023-01-01	In-Orbit Demonstration of Precise Point Positioning for Real-Time On-Board High-Accuracy Orbit Estimation of LEO Satellites	general	1	https://doi.org/10.26077/dr1y-zw26	oa13	-
+2023-01-01	A method for high-precision time transfer between low earth orbit spacecraft and Beidou satellite and its preliminary test verification	GNSS,time	1	https://doi.org/10.1360/sspma-2023-0116	oa19	simulation
+2023	Precision Orbit Determination for LEO Based on BDS Navigation Data	orbit	0	https://doi.org/10.1007/978-981-19-9968-0_66	cr15	-
+2023	Doppler Positioning of LEO Satellites Based on Orbit Error Compensation and Weighting	Doppler	1	https://doi.org/10.1109/tim.2023.3286001	cr22,oa04,oa05,oa06,oa10,oa12,oa29	-
+2023	Analysis of Baseline Impact on Differential Doppler Positioning and Performance Improvement Method for LEO Opportunistic Navigation	Doppler,network	1	https://doi.org/10.1109/tim.2023.3235456	cr05,cr22,oa04,oa05,oa06,oa29	ML-est,simulation
+2023	Analysis and Simulation of Doppler Shift of LEO Satellite	Doppler	0	https://doi.org/10.1007/978-981-99-3951-0_1	cr05	simulation
+2022-12-26	Real-Time LEO Satellite Orbits Based on Batch Least-Squares Orbit Determination with Short-Term Orbit Prediction	orbit	1	https://doi.org/10.3390/rs15010133	oa14,oa15,oa20	KF,LS,cm,field
+2022-12-16	Characteristics analysis and prediction of Low Earth Orbit (LEO) satellite clock corrections by using least-squares harmonic estimation	time	0	https://doi.org/10.1007/s10291-022-01377-2	cr15	LS
+2022-12-02	Sub-Decimeter Onboard Orbit Determination of LEO Satellites Using SSR Corrections: A Galileo-Based Case Study for the Sentinel-6A Satellite	orbit	1	https://doi.org/10.3390/rs14236121	oa15,oa19	KF,cm
+2022-11-11	Satellite Ephemeris Broadcasting Architecture for 5G Integrated LEO Satellite Internet	orbit	0	https://doi.org/10.1109/icct56141.2022.10073398	cr15,cr18	-
+2022-10-31	Opportunistic localization using LEO signals	general	1	https://doi.org/10.1109/ieeeconf56349.2022.10051941	oa03,oa16,oa20,oa21	-
+2022-10-30	Positioning Performance of LEO Mega Constellations in Deep Urban Canyon Environments	general	1	https://doi.org/10.1109/wpmc55625.2022.10014853	oa11	DOP
+2022-10-24	Precise orbit determination for a large LEO constellation with inter-satellite links and the measurements from different ground networks: a simulation study	orbit	1	https://doi.org/10.1186/s43020-022-00083-1	oa19	simulation
+2022-10-20	Prospects for Low Earth Orbit Individual and Swarm Smallsat Position, Navigation and Timing Without GNSS	GNSS,time	1	https://doi.org/10.33012/2022.18367	oa01	-
+2022-10-20	PNT Through Optimised LEO Constellation and INS	fusion	1	https://doi.org/10.33012/2022.18325	cr00,cr16,cr17,cr20,cr23,oa07	KF
+2022-10-20	LEO Satellites for PNT, the Next Step for Precise Positioning Applications	general	0	https://doi.org/10.33012/2022.18436	cr00,cr16,cr17,cr23	-
+2022-10-20	DOP Analysis for a LEO Navigation Constellation that Relies on Doppler Shift and Pseudorange	Doppler,range	1	https://doi.org/10.33012/2022.18430	cr03,cr05,oa05,oa11	DOP
+2022-10-20	Blind Receiver for LEO Beacon Estimation with Application to UAV Carrier Phase Differential Navigation	network,phase	1	https://doi.org/10.33012/2022.18582	oa05,oa12	-
+2022-10-18	Exploring Positioning Through Pseudoranges Using Low Earth Orbit Satellites	range	0	https://doi.org/10.1007/978-3-031-19945-5_28	oa01,oa04	-
+2022-10-13	Revisit the performance of Doppler positioning with LEO satellites	Doppler	1	https://doi.org/10.21203/rs.3.rs-2132081/v1	cr02,cr22	DOP,cm
+2022-10-03	A Quadrifilar Helix Antenna for LEO Satellite Navigation Augmentation Module	general	0	https://doi.org/10.1109/iaeac54830.2022.9929961	cr07	-
+2022-09-13	A Feasibility Study for Signal-in-Space Design for LEO-PNT Solutions With Miniaturized Satellites	general	1	https://doi.org/10.1109/jmass.2022.3206023	oa00,oa16,oa17	DOP
+2022-09-06	A High-Precision and Low-Cost Broadband LEO 3-Satellite Alternate Switching Ranging/INS Integrated Navigation and Positioning Algorithm	fusion,range	1	https://doi.org/10.3390/drones6090241	cr07,oa07,oa11,oa19	simulation
+2022-09-05	Integrated kinematic precise orbit determination and clock estimation for low Earth orbit satellites with onboard and regional ground observations	orbit,time	1	https://doi.org/10.1088/1361-6501/ac7f7e	oa04	simulation
+2022-09-01	Detection of Constrained Unknown Beacon Signals of Terrestrial Transmitters and LEO Satellites with Application to Navigation	general	1	https://doi.org/10.1109/vtc2022-fall57202.2022.10012987	oa04,oa05	-
+2022-07-14	High-order pseudorange rate measurement model for multi-constellation LEO/INS integration: Case of Iridium-NEXT, Orbcomm, and Globalstar	Doppler,fusion,range	1	https://doi.org/10.1177/09544100221113123	oa07,oa10,oa12	KF
+2022-07-11	Performance Bounds for Cooperative Localisation in the Starlink Network	general	1	https://arxiv.org/abs/2207.04691	ax0	-
+2022-07	A new ambiguity resolution method for LEO precise orbit determination	orbit,phase	0	https://doi.org/10.1007/s00190-022-01629-6	cr20	integer
+2022-06-28	Doppler frequency-code phase division multiple access technique for LEO navigation signals	Doppler	0	https://doi.org/10.1007/s10291-022-01283-7	cr05,oa05	-
+2022-06-06	Fused Low-Earth-Orbit GNSS	GNSS	1	https://doi.org/10.1109/taes.2022.3180000	cr04,oa01,oa03,oa04	-
+2022-06-01	Is LEO-Based Positioning with Mega-Constellations the Answer for Future Equal Access Localization?	general	1	https://doi.org/10.1109/mcom.001.2100841	oa17,oa22	-
+2022-05-24	Research on the Impact of BDS-2/3 Receiver ISB on LEO Satellite POD	orbit	1	https://doi.org/10.3390/rs14112514	oa20	cm
+2022-05-10	Single Satellite Positioning Error Analysis and Performance Simulation Based on LEO Constellation	general	0	https://doi.org/10.1007/978-981-19-2580-1_10	oa06	simulation
+2022-05-10	Design of LEO Navigation Signal System Based on Variable Period Spread Spectrum Code	general	0	https://doi.org/10.1007/978-981-19-2580-1_53	oa05	-
+2022-04-30	LEO based Satellite Navigation and Anti-Theft Tracking System for Automobiles	general	1	https://doi.org/10.22214/ijraset.2022.41316	cr07,oa03,oa07,oa11,oa12,oa13,oa21,oa29	-
+2022-04-12	Walker-delta constellation design for LEO-based navigation using small satellites	general	1	https://doi.org/10.1049/icp.2022.0627	oa11	-
+2022-04-07	Design optimisation of low earth orbit constellation based on BeiDou Satellite Navigation System precise point positioning	GNSS	1	https://doi.org/10.1049/rsn2.12257	oa01,oa04,oa11,oa12,oa13	DOP,cm,simulation
+2022-04	The First Carrier Phase Tracking and Positioning Results With Starlink LEO Satellite Signals	phase	0	https://doi.org/10.1109/taes.2021.3113880	cr02,cr23	-
+2022-03-26	Integrity Monitoring of PPP-RTK Positioning; Part II: LEO Augmentation	GNSS,integrity	1	https://doi.org/10.3390/rs14071599	cr14,cr17,oa14,oa17,oa20	integer,simulation
+2022-03-25	The Potential of LEO Satellite-Based Opportunistic Navigation for High Dynamic Applications	general	1	https://doi.org/10.3390/s22072541	cr07,oa03,oa04,oa05,oa07,oa08,oa09,oa11,oa12,oa15,oa23,oa29	-
+2022-03-05	First Results of Differential Doppler Positioning with Unknown Starlink Satellite Signals	Doppler,network	1	https://doi.org/10.1109/aero53065.2022.9843493	cr02,cr23,oa02,oa06	KF
+2022-03-01	Frequency design of LEO-based navigation augmentation signals for dual-band ionospheric-free ambiguity resolution	phase	0	https://doi.org/10.1007/s10291-022-01240-4	oa20	integer
+2022-02-14	Impact of Improved Oscillator Stability on LEO-Based Satellite Navigation	general	1	https://doi.org/10.33012/2022.18258	cr07,oa04,oa05,oa06	-
+2022-01-11	Simulation Experiment and Analysis of GNSS/INS/LEO/5G Integrated Navigation Based on Federated Filtering Algorithm	GNSS,fusion	1	https://doi.org/10.3390/s22020550	cr07,oa07	KF,simulation
+2022-01-02	An optimal design of the broadcast ephemeris for LEO navigation augmentation systems	orbit	1	https://doi.org/10.1080/10095020.2021.2017760	cr15,oa07,oa15	cm
+2022-01-01	Starlink receiver prototyping for opportunistic positioning	general	1	https://openalex.org/W7250454203	oa02,oa03	-
+2022-01-01	Position, Navigation, and Timing (PNT) Through Low Earth Orbit (LEO) Satellites: A Survey on Current Status, Challenges, and Opportunities	time	1	https://doi.org/10.1109/access.2022.3194050	oa01,oa03,oa04,oa07,oa08,oa11,oa12,oa15,oa16,oa17,oa19,oa20,oa21,oa22,oa23,oa29	learning
+2022	Study of PNT Signal and Its Performance on LEO Communication Constellation	general	0	https://doi.org/10.1007/978-981-19-2580-1_18	cr00,cr16,cr17	-
+2022	Research on Large Navigation Leo Enhanced Constellation	general	0	https://doi.org/10.1007/978-981-16-9492-9_335	cr05	-
+2022	Precise Onboard Time Synchronization for LEO Satellites	time	1	https://doi.org/10.33012/navi.531	cr16,oa03,oa13,oa15,oa16,oa23,oa29	cm
+2022	Node Assignment-Based Routing for Low-Earth Orbit Satellite Navigation Augmentation Networks	general	0	https://doi.org/10.1007/978-981-19-6052-9_43	cr04	-
+2022	Analysis on the Accuracy of LEO Satellite Orbit and Clock Error Estimation and Its Influence on PPP Performance	GNSS,time	0	https://doi.org/10.1007/978-981-19-2576-4_26	cr15	-
+2022	All-digital Compensation of Doppler Shift in LEO-LEO Optical Inter-satellite Links	Doppler	1	https://doi.org/10.1364/sppcom.2022.sptu3g.2	cr05	simulation
+2021-12-24	LEO Doppler-aided GNSS position estimation	Doppler,GNSS	0	https://doi.org/10.1007/s10291-021-01210-2	cr05,cr22,oa05,oa06,oa12	-
+2021-12-24	Integrity monitoring for precise orbit determination of LEO satellites	integrity,orbit	1	https://doi.org/10.1007/s10291-021-01200-4	oa15,oa17,oa19,oa20	-
+2021-12-01	First results from three years of GNSS interference monitoring from low Earth orbit	GNSS	1	https://doi.org/10.1002/navi.449	oa01	-
+2021-11-11	Acquisition, Doppler Tracking, and Positioning With Starlink LEO Satellites: First Results	Doppler	1	https://doi.org/10.1109/taes.2021.3127488	cr02,cr22,cr23,oa02,oa06	KF
+2021-11-03	Positioning Error Modeling with Signal Burst of LEO Constellation	general	0	https://doi.org/10.1007/978-3-030-90199-8_3	oa17,oa29	-
+2021-10-30	Navigation of Student Satellite in LEO with Minimal Sensors	general	0	https://doi.org/10.1007/978-981-15-8155-7_446	cr07,cr15,cr18	-
+2021-10-22	LEO Enhanced Global Navigation Satellite System (LeGNSS): progress, opportunities, and challenges	GNSS	1	https://doi.org/10.1080/10095020.2021.1978277	cr07,oa01,oa03,oa04,oa05,oa08,oa11,oa13,oa14,oa15,oa20,oa29	-
+2021-10-18	Precise Orbit Determination of LEO Satellites Based on Undifferenced GNSS Observations	GNSS,orbit	1	https://doi.org/10.1061/(asce)su.1943-5428.0000382	oa13,oa15,oa19	-
+2021-10-13	Opportunities in Commercial LEO Satellite Navigation	general	0	https://doi.org/10.33012/2021.18106	cr05,cr07,cr15,cr18	-
+2021-10-13	Next Generation Satellite Navigation from LEO	general	0	https://doi.org/10.33012/2021.18118	cr05,cr07,cr15,cr18	-
+2021-10-13	GDOP of Navigation using Pseudorange and Doppler Shift from a LEO Constellation	Doppler,range	1	https://doi.org/10.33012/2021.18008	cr03,cr05,oa05	DOP
+2021-10-13	Exploiting Starlink Signals for Navigation: First Results	general	1	https://doi.org/10.33012/2021.18122	cr03,oa02	-
+2021-10-13	Comparison of Neural Network Architectures for Simultaneous Tracking and Navigation with LEO Satellites	general	1	https://doi.org/10.33012/2021.18110	oa05,oa07,oa12,oa21	STAN,learning,simulation
+2021-10-13	Altimeter + INS/Giant LEO Constellation Dual-Satellite Integrated Navigation and Positioning Algorithm Based on Similar Ellipsoid Model and UKF	fusion	1	https://doi.org/10.3390/rs13204099	cr07,oa07,oa29	DOP,KF,simulation
+2021-09-28	Opportunistic In-Flight INS Alignment Using LEO Satellites and a Rotatory IMU Platform	fusion	1	https://doi.org/10.3390/aerospace8100280	oa07,oa11,oa12,oa23,oa29	KF,simulation
+2021-09	Precise Orbit Determination for LEO Satellites With Ambiguity Resolution: Improvement and Comparison	orbit,phase	1	https://doi.org/10.1029/2021jb022491	cr20	integer
+2021-08-21	Dual-Satellite Alternate Switching Ranging/INS Integrated Navigation Algorithm for Broadband LEO Constellation Independent of Altimeter and Continuous Observation	fusion,range	1	https://doi.org/10.3390/rs13163312	cr07,oa07	KF,simulation
+2021-08-18	Chirp pseudo‐noise signal and its receiving scheme for LEO enhanced GNSS	GNSS	1	https://doi.org/10.1049/rsn2.12162	oa13,oa20,oa22	simulation
+2021-07-16	Position and velocity estimation with a low Earth orbit regional navigation satellite constellation	general	1	https://doi.org/10.1177/09544100211031348	cr04	DOP,KF
+2021-06-11	Spectrum Compatibility Analysis Between LEO Navigation Augmentation Signals and GNSS Signals	GNSS	0	https://doi.org/10.1007/978-981-16-3142-9_11	oa05	-
+2021-06-08	LEO satellite clock analysis and prediction for positioning applications	time	1	https://doi.org/10.1080/10095020.2021.1917310	cr15,cr18,oa11,oa12,oa13,oa15,oa21	cm,field,simulation
+2021-05-31	Signal Acquisition of Luojia-1A Low Earth Orbit Navigation Augmentation System with Software Defined Receiver	signal	1	https://arxiv.org/abs/2105.14671 https://doi.org/10.1080/10095020.2021.1964386	ax1,oa01,oa04	field,simulation
+2021-05-21	A broadcast ephemeris design of LEO navigation augmentation satellites based on the integration-type ephemeris model	orbit	1	https://doi.org/10.1088/1361-6501/abfaf5	cr15,oa15,oa20	cm,field,simulation
+2021-05-19	Integrated Communication and Navigation for Ultra-Dense LEO Satellite Networks: Vision, Challenges and Solutions	general	1	https://arxiv.org/abs/2105.08985 https://doi.org/10.48550/arxiv.2105.08985	ax1,oa11,oa18	cm,simulation
+2021-05-14	Comparison of MEO, LEO, and Terrestrial IoT Configurations in Terms of GDOP and Achievable Positioning Accuracies	general	1	https://doi.org/10.1109/jrfid.2021.3079475	oa17	DOP
+2021-05-09	Location-Based Timing Advance Estimation for 5G Integrated LEO Satellite Communications	time	1	https://arxiv.org/abs/2105.03858 https://doi.org/10.1109/tvt.2021.3079936	ax1,oa09,oa18	bounds
+2021-05-03	Empowering the Tracking Performance of LEO-Based Positioning by Means of Meta-Signals	general	1	https://doi.org/10.1109/jrfid.2021.3077082	oa20,oa21,oa22	-
+2021-04-03	Precise real‐time navigation of LEO satellites using GNSS broadcast ephemerides	GNSS,orbit	1	https://doi.org/10.1002/navi.416	oa13,oa15,oa19,oa22,oa29	KF,field,simulation
+2021-04-01	Blind Doppler Tracking from OFDM Signals Transmitted by Broadband LEO Satellites	Doppler	1	https://doi.org/10.1109/vtc2021-spring51267.2021.9448678	oa06	-
+2021-03-31	Cooperative Beam Hopping for Accurate Positioning in Ultra-Dense LEO Satellite Networks	general	1	https://arxiv.org/abs/2103.16766 https://doi.org/10.1109/iccworkshops50388.2021.9473538	ax1,oa11,oa18	bounds,simulation
+2021-03-06	Opportunistic Navigation with Doppler Measurements from Iridium Next and Orbcomm LEO Satellites	Doppler	1	https://doi.org/10.1109/aero50100.2021.9438454	cr05,oa05,oa06,oa12,oa29	KF
+2021-03-06	Blind Doppler Tracking and Beacon Detection for Opportunistic Navigation with LEO Satellite Signals	Doppler	1	https://doi.org/10.1109/aero50100.2021.9438258	cr05,cr07,oa04,oa05,oa06,oa12	-
+2021-03-06	Assessing Machine Learning for LEO Satellite Orbit Determination in Simultaneous Tracking and Navigation	orbit	1	https://doi.org/10.1109/aero50100.2021.9438144	cr07,cr15,oa05,oa12,oa21,oa29	KF,STAN,learning
+2021-02-23	Single Differenced Doppler Positioning with Low Earth Orbit Signals of Opportunity and Angle of Arrival Estimation	Doppler,angle	1	https://doi.org/10.33012/2021.17845	cr04,cr10,oa04	-
+2021-02-15	Single-Satellite Integrated Navigation Algorithm Based on Broadband LEO Constellation Communication Links	general	1	https://doi.org/10.3390/rs13040703	cr07,oa07,oa11,oa12,oa15,oa29	KF,cm,simulation
+2021-01-13	Structure and Performance Analysis of Signal Acquisition and Doppler Tracking in LEO Augmented GNSS Receiver	Doppler,GNSS,signal	1	https://doi.org/10.3390/s21020525	cr22,oa05,oa13,oa22,oa29	simulation
+2021-01-01	Multi-Scene Doppler Power Spectrum Modeling of LEO Satellite Channel Based on Atlas Fingerprint Method	Doppler	1	https://doi.org/10.1109/access.2021.3051774	oa22	simulation
+2021	The Influence of Navigation and Remote Sensing LEO Satellite Attitude on BDS Augmentation	general	0	https://doi.org/10.1007/978-3-030-90196-7_13	cr07	-
+2021	Navigation Performance Analysis of LEO Augmented BDS-3 Navigation Constellation	GNSS	0	https://doi.org/10.1007/978-981-16-3138-2_49	cr05	-
+2021	High Precision Time Synchronization of LEO Constellation Based on PPP	GNSS,time	0	https://doi.org/10.1007/978-981-16-3146-7_6	cr16	-
+2021	Choosing an Ephemeris for Low Earth Orbit (LEO) Satellite Application	orbit	0	https://doi.org/10.1007/978-981-15-7511-2_66	cr15	-
+2020-12-31	BOCC: A new modulation based on chirp subcarriers for future BeiDou LEO navigation‐augmented signal	GNSS	1	https://doi.org/10.1049/ell2.12009	oa21	-
+2020-12-15	Research and simulation of LEO-based navigation augmentation	general	1	https://doi.org/10.1360/sspma-2020-0223	cr05,oa01,oa17	simulation
+2020-12-15	Navigation from Low Earth Orbit	general	0	https://doi.org/10.1002/9781119458555.ch43a	cr04	-
+2020-11-06	A More Reliable Orbit Initialization Method for LEO Precise Orbit Determination Using GNSS	GNSS,orbit	1	https://doi.org/10.3390/rs12213646	oa13	-
+2020-10-28	Performance Analysis of Simultaneous Tracking and Navigation with LEO Satellites	general	1	https://doi.org/10.33012/2020.17658	oa07,oa12,oa21	KF,STAN,field,simulation
+2020-10-28	Navigation using Carrier Doppler Shift from a LEO Constellation: TRANSIT on Steroids	Doppler	1	https://doi.org/10.1002/navi.438 https://doi.org/10.33012/2020.17667	cr05,oa02,oa05,oa08,oa11	DOP,LS,simulation
+2020-10-28	Navigation Using Doppler Shift From LEO Constellations and INS Data	Doppler,fusion	1	https://doi.org/10.1109/taes.2022.3162772 https://doi.org/10.33012/2020.17670	cr05,cr07,oa05,oa07	simulation
+2020-10-21	LEO Onboard Real-Time Orbit Determination Using GPS/BDS Data with an Optimal Stochastic Model	GNSS,orbit	1	https://doi.org/10.3390/rs12203458	oa15	cm
+2020-10-21	Dynamic GPS-based LEO orbit determination with 1 cm precision using the Bernese GNSS Software	GNSS,orbit	1	https://doi.org/10.1016/j.asr.2020.10.012	oa13	cm,integer
+2020-10-16	Multi-Constellation Software-Defined Receiver for Doppler Positioning with LEO Satellites	Doppler	1	https://doi.org/10.3390/s20205866	cr22,oa02,oa06,oa07,oa11,oa12,oa17,oa19,oa23,oa29	KF
+2020-10-15	Congestion avoidance routing algorithm for topology‐inhomogeneous low earth orbit satellite navigation augmentation network	general	1	https://doi.org/10.1002/sat.1382	cr04	simulation
+2020-10-14	Proposed Orbital Products for Positioning Using Mega-Constellation LEO Satellites	general	1	https://doi.org/10.3390/s20205806	oa11,oa15	cm,field
+2020-10-12	GDOP-based analysis of suitability of LEO constellations for future satellite-based positioning	general	1	https://doi.org/10.1109/wisee44079.2020.9262624	oa06,oa07,oa11,oa16,oa29	DOP
+2020-10-12	Empowering the Tracking Performance of LEO PNT by Means of Meta-Signals	general	1	https://doi.org/10.1109/wisee44079.2020.9262698	cr00,cr16,cr17,oa00,oa20,oa22	-
+2020-08-26	Angles-only relative navigation in low earth orbit	general	1	https://doi.org/10.4233/uuid:f2947dfb-1482-44f0-8f87-5fa3f5a27b6c	oa01	-
+2020-08-22	Satellite-to-satellite imaging in support of LEO optical navigation, using the ASTERIA CubeSat	general	0	https://doi.org/10.1117/12.2567794	cr07	-
+2020-07-23	Opportunistic Navigation with Iridium Next LEO Satellites	general	1	https://openalex.org/W3104542975	oa04,oa05,oa07,oa08,oa10,oa11,oa12,oa15,oa16,oa20,oa22,oa29	-
+2020-06-25	Real-Time Estimation of Low Earth Orbit (LEO) Satellite Clock Based on Ground Tracking Stations	time	1	https://doi.org/10.3390/rs12122050	cr15,oa20	DOP,cm,simulation
+2020-06-19	Exploring Implicit Pilots for Precise Estimation of LEO Satellite Downlink Doppler Frequency	Doppler	1	https://doi.org/10.1109/lcomm.2020.3003791	oa06	bounds,simulation
+2020-06-18	GNSS Spoofing Detection via Opportunistic IRIDIUM Signals	GNSS	1	https://arxiv.org/abs/2006.10284 https://doi.org/10.1145/3395351.3399350	ax3,cr10,oa10	field
+2020-04-30	LEO constellation optimization for LEO enhanced global navigation satellite system (LeGNSS)	GNSS	0	https://doi.org/10.1016/j.asr.2020.04.031	cr05,cr07,cr15,cr18,oa13	-
+2020-04-01	Navigation With Differential Carrier Phase Measurements From Megaconstellation LEO Satellites	network,phase	1	https://doi.org/10.1109/plans46316.2020.9110199	oa12	LS,integer
+2020-04	Precision Onboard Navigation for LEO Satellite based on Precise Point Positioning	general	0	https://doi.org/10.1109/plans46316.2020.9110158	cr07,cr11,cr13,cr18	-
+2020-01-01	Use of Doppler and Doppler Rate for RF Geolocation Using a Single LEO Satellite	Doppler	1	https://doi.org/10.1109/access.2020.2965931	oa05,oa06,oa08,oa09,oa22,oa29	KF,bounds
+2020-01-01	Low Earth Orbiter (LEO) Navigation Augmentation: Opportunities and Challenges	general	1	https://doi.org/10.15302/j-sscae-2020.02.018	oa04	-
+2020-01-01	Gauss Hermite H ∞ Filter for UAV Tracking Using LEO Satellites TDOA/FDOA Measurement—Part I	Doppler,range	1	https://doi.org/10.1109/access.2020.3032825	oa09	bounds,simulation
+2020	Simulation Analysis of LEO Satellite Navigation-Augmented Property Based on Beidou-3	GNSS	0	https://doi.org/10.1007/978-981-15-3715-8_12	cr07	simulation
+2019-12-27	Positioning Using IRIDIUM Satellite Signals of Opportunity in Weak Signal Environment	general	1	https://doi.org/10.3390/electronics9010037	cr10,oa10,oa12	field
+2019-11-27	Real-Time Kinematic Precise Orbit Determination for LEO Satellites Using Zero-Differenced Ambiguity Resolution	orbit,phase	1	https://doi.org/10.3390/rs11232815	oa15	cm,integer
+2019-11-04	BDS/GPS/LEO triple-frequency uncombined precise point positioning and its performance in harsh environments	GNSS	0	https://doi.org/10.1016/j.measurement.2019.107216	oa13	-
+2019-10-29	LEO-Augmented GNSS Based on Communication Navigation Integrated Signal	GNSS	1	https://doi.org/10.3390/s19214700	oa05,oa13	-
+2019-10-27	Integrated Precise Orbit Determination of Multi-GNSS and Large LEO Constellations	GNSS,orbit	1	https://doi.org/10.3390/rs11212514	oa13	cm,simulation
+2019-10-11	Orbit Modeling for Simultaneous Tracking and Navigation using LEO Satellite Signals	general	1	https://doi.org/10.33012/2019.17029	cr07,cr15,oa07,oa12,oa21	KF,STAN
+2019-10-11	Assessment of Differential Carrier Phase Measurements from Orbcomm LEO Satellite Signals for Opportunistic Navigation	network,phase	1	https://doi.org/10.33012/2019.17031	oa12	DOP
+2019-09-20	Positioning technology based on IRIDIUM signals of opportunity	general	0	https://doi.org/10.13700/j.bh.1001-5965.2018.0717	oa10	-
+2019-09-20	Analysis of iridium‐augmented GPS positioning performance	GNSS	1	https://doi.org/10.1049/joe.2019.0533	cr10	DOP,simulation
+2019-09-11	LEO Precise Orbit Determination with Inter-satellite Links	orbit	1	https://doi.org/10.3390/rs11182117	cr15,oa15,oa19	cm,simulation
+2019-09-01	Review of the development of LEO navigation-augmented GNSS	GNSS	1	https://doi.org/10.11947/j.agcs.2019.20190176	oa04	-
+2019-08-17	New-Age Satellite-Based Navigation -- STAN: Simultaneous Tracking and Navigation with LEO Satellite Signals	general	0	https://openalex.org/W2998591559	oa03,oa05,oa07,oa11,oa12,oa15,oa21,oa23,oa29	STAN
+2019-05-14	Estimation of Doppler Curve for LEO Satellites	Doppler	0	https://doi.org/10.1007/s11277-019-06517-5	cr05,cr22,oa06	-
+2019-05-04	The Challenges of LEO Based Navigation Augmentation System – Lessons Learned from Luojia-1A Satellite	general	0	https://doi.org/10.1007/978-981-13-7759-4_27	oa05,oa29	-
+2019-05	Alternative PNT based on Iridium Next LEO Satellites Doppler/INS Integrated Navigation System	Doppler,fusion	1	https://doi.org/10.23919/icins.2019.8769440	cr05,cr07,oa05,oa06,oa07	KF,simulation
+2019-04-17	Receiver Design for Doppler Positioning with Leo Satellites	Doppler	1	https://doi.org/10.1109/icassp.2019.8682554	cr02,cr05,cr22,oa06	KF,simulation
+2019-04	Simultaneous Tracking of Orbcomm LEO Satellites and Inertial Navigation System Aiding Using Doppler Measurements	Doppler,fusion	1	https://doi.org/10.1109/vtcspring.2019.8746485	cr05,oa05,oa06,oa07,oa12,oa21	KF,STAN
+2019-02-19	Performance Evaluation of Navigation Using LEO Satellite Signals with Periodically Transmitted Satellite Positions	general	1	https://doi.org/10.33012/2019.16743	cr07,oa02,oa05,oa06,oa07,oa12,oa21	STAN,simulation
+2019-02-17	Improved PPP Ambiguity Resolution with the Assistance of Multiple LEO Constellations and Signals	GNSS,phase	1	https://doi.org/10.3390/rs11040408	oa20	integer,simulation
+2019-01-22	GNSS RTK Positioning Augmented with Large LEO Constellation	GNSS	1	https://doi.org/10.3390/rs11030228	cr14,oa13	DOP,cm,simulation
+2019-01-07	BeiDou Augmented Navigation from Low Earth Orbit Satellites	GNSS	1	https://doi.org/10.3390/s19010198	cr04,oa01,oa11,oa29	DOP,cm,simulation
+2019	Tracking GNSS Signals in Low Earth Orbit and High Dynamic Missions	GNSS	0	https://doi.org/10.1007/978-981-13-3305-7_201	cr04	-
+2019	Satellite-Ground Link Planning for LEO Satellite Navigation Augmentation Networks	general	0	https://doi.org/10.1109/access.2019.2930626	cr07,cr15,cr18	-
+2019	New Method for Positioning Using IRIDIUM Satellite Signals of Opportunity	general	1	https://doi.org/10.1109/access.2019.2924470	cr10,oa10,oa11,oa12	field,simulation
+2019	LEO satellites Based Doppler Positioning Using Distributed nonlinear Estimation	Doppler	1	https://doi.org/10.1016/j.ifacol.2019.11.292	cr02,cr05,cr22,oa06	KF,LS,simulation
+2019	LEO Navigation Augmentation: Satellite Antenna PCV Requirement for Precise Positioning	general	0	https://doi.org/10.1007/978-981-13-7759-4_17	cr07,cr11,cr18	-
+2018-12-01	Strategy Design and Sensor Scheduling for Optical Navigation of Low Earth Orbit Satellites	general	0	https://doi.org/10.1109/jsen.2018.2871805	cr04	-
+2018-11-14	Initial Assessment of the LEO Based Navigation Signal Augmentation System from Luojia-1A Satellite	general	1	https://doi.org/10.3390/s18113919	oa08,oa15,oa17,oa19,oa20,oa22,oa29	cm
+2018-11-12	Detection and Decoding of AIS Navigation Messages by a Low Earth Orbit Satellite	general	0	https://doi.org/10.1007/978-3-319-94517-0_4	cr04	-
+2018-10-26	Inertial Navigation System Aiding with Orbcomm LEO Satellite Doppler Measurements	Doppler,fusion	1	https://doi.org/10.33012/2018.16059	cr05,cr07,oa05,oa06,oa07,oa12	-
+2018-08-16	LEO enhanced Global Navigation Satellite System (LeGNSS) for real-time precise positioning services	GNSS	0	https://doi.org/10.1016/j.asr.2018.08.017	cr07,cr18,oa01,oa13	-
+2018-06-22	Integrating BDS and GPS for precise relative orbit determination of LEO formation flying	GNSS,orbit	1	https://doi.org/10.1016/j.cja.2018.06.001	oa20	DOP,cm,simulation
+2018-06-21	Initial Assessment of Precise Point Positioning with LEO Enhanced Global Navigation Satellite Systems (LeGNSS)	GNSS	1	https://doi.org/10.3390/rs10070984	cr13,cr18,oa11,oa13,oa20	DOP,cm,integer,simulation
+2018-06	Broadband LEO Constellations for Navigation	general	0	https://doi.org/10.1002/navi.234	cr05	-
+2018-06	Angles-only relative orbit determination in low earth orbit	orbit	0	https://doi.org/10.1016/j.asr.2018.03.016	cr04	-
+2018-04-18	Satellite laser ranging to low Earth orbiters: orbit and network validation	range	0	https://doi.org/10.1007/s00190-018-1140-4	oa01,oa04	-
+2018-02-23	Recent PNT Improvements and Test Results Based on Low Earth Orbit Satellites	general	1	https://doi.org/10.33012/2018.15586 https://doi.org/10.33012/2018.15606	oa01	-
+2018-02-23	Navigation Augmentation based on LEO Communication Satellite Constellations	general	0	https://doi.org/10.33012/2018.15575	cr05,cr07,cr15,cr18	-
+2018-02-13	Autonomous orbit determination for formations of Cubesats beyond LEO	orbit	0	https://doi.org/10.1016/j.actaastro.2018.01.045	oa09,oa19	-
+2017-11-03	P2OD: Real-time Precise Onboard Orbit Determination for LEO Satellites	orbit	1	https://doi.org/10.33012/2017.15190	oa15	KF,LS,cm,field,integer
+2017-07	PPP augmentation and real-time precise orbit determination for LEO satellites	GNSS,orbit	0	https://doi.org/10.23919/chicc.2017.8028299	cr14	-
+2017-06-19	Autonomous orbit determination and navigation for formations of CubeSats beyond LEO	orbit	1	https://openalex.org/W2795286611	oa09,oa19,oa22	-
+2017-06	Joint Navigation and Synchronization in LEO Dual-Satellite Geolocation Systems	time	1	https://doi.org/10.1109/vtcspring.2017.8108339	cr07,oa09	KF,ML-est,simulation
+2017-04-07	Precise Real-Time Navigation of LEO Satellites Using a Single-Frequency GPS Receiver and Ultra-Rapid Ephemerides	GNSS,orbit	1	https://arxiv.org/abs/1704.02094 https://doi.org/10.1016/j.ast.2017.04.006	ax1	KF
+2017	Research on Doppler Locating Method of LEO Satellite Backup Navigation System	Doppler	0	https://doi.org/10.1007/978-981-10-4591-2_39	cr05,cr07,oa05,oa29	-
+2016-11-15	Real-time kinematic positioning of LEO satellites using a single-frequency GPS receiver	GNSS	1	https://arxiv.org/abs/1611.04683 https://doi.org/10.1007/s10291-016-0586-1	ax1,oa19	KF
+2016-11-08	Precise Onboard Orbit Determination for LEO Satellites with Real-Time Orbit and Clock Corrections	orbit,time	0	https://doi.org/10.33012/2016.14717	cr15	-
+2016-11-08	Leveraging Commercial Broadband LEO Constellations for Navigating	general	1	https://doi.org/10.33012/2016.14729	oa15	-
+2016-08	An statistical filtering models comparison for GNSS LEO satellite navigation	GNSS	0	https://doi.org/10.1109/camta.2016.7574089	cr07	-
+2016-06	Multipurpose Earth Orbit Navigation System for autonomous orbit determination during satellite low thrust LEO-MEO transfer	orbit	0	https://doi.org/10.1109/metroaerospace.2016.7573234	cr04,cr15	-
+2016-06	Integrated NRM/EKF for LEO satellite GPS based orbit determination	GNSS,orbit	0	https://doi.org/10.1109/metroaerospace.2016.7573259	cr15	KF
+2016-05	Analysis on the Performance Bound of Doppler Positioning Using One LEO Satellite	Doppler	1	https://doi.org/10.1109/vtcspring.2016.7504137	cr22,oa06	simulation
+2016-03-01	Algebraic solution for stationary emitter geolocation by a LEO satellite using Doppler frequency measurements	Doppler	1	https://doi.org/10.1109/icassp.2016.7472296	oa06	simulation
+2016	Relative Navigation for LEO Spacecraft Using Beidou-2 Regional Navigation System	GNSS	0	https://doi.org/10.1007/978-981-10-0940-2_4	cr05	-
+2016	Precise Orbit Determination of Navigation Satellite Using Joint Data from Regional Tracking Station and LEO	orbit	0	https://doi.org/10.1007/978-981-10-0940-2_20	cr15	-
+2016	An Effective Range Ambiguity Resolution for LEO Satellite with Unknown Phase Deviation	phase	0	https://doi.org/10.1587/transcom.2015ebp3324	cr20	integer
+2015-12-01	Joint synchronization and localization using iridium ring alert signal	time	1	https://doi.org/10.1109/icics.2015.7459985	oa10	-
+2015-12-01	A GPS-based on-board orbit propagator for low earth-orbiting CubeSats	GNSS	1	https://openalex.org/W2277563999	oa01,oa04	KF,simulation
+2015-10	Remote sensing with GPS signals on low Earth orbit satellite	GNSS	0	https://doi.org/10.1109/rpic.2015.7497148	cr04	-
+2015-10	Integrating GPS and LEO to accelerate convergence time of precise point positioning	GNSS	0	https://doi.org/10.1109/wcsp.2015.7341230	cr13	-
+2015-10	A method of time synchronization of uplink signal on LEO satellite	time	0	https://doi.org/10.1109/wcsp.2015.7341222	cr16	-
+2015-05	An autonomous hybrid navigation filter using earth magnetic field measurements for low earth orbit satellite	general	0	https://doi.org/10.1109/ceit.2015.7233163	cr04	-
+2015-01-01	Multi-spacecraft Autonomous Positioning System: LEO Demo Development	general	1	https://openalex.org/W1224285866	oa19	simulation
+2015-01-01	LEO satellite formation for SSP: energy and doppler analysis	Doppler	1	https://doi.org/10.1109/taes.2014.120333	oa06,oa29	-
+2015-01-01	GPS Based Reduced-Dynamic Orbit Determination for Low Earth Orbiters with Ambiguity Fixing	GNSS,orbit,phase	1	https://doi.org/10.1155/2015/723414	oa20	KF,integer
+2015-01-01	ARMA Prediction of SBAS Ephemeris and Clock Corrections for Low Earth Orbiting Satellites	orbit,time	1	https://doi.org/10.1155/2015/165178	oa15	simulation
+2014-10-10	A Method of Autonomous Orbit Determination Applied to LEO Satellite	orbit	0	https://doi.org/10.12733/jics20104697	cr15	-
+2014-09-18	An autonomous orbit determination method for MEO and LEO satellite	orbit	0	https://doi.org/10.1117/12.2068267	cr15	-
+2014-06-01	Simplified Orbit Determination Algorithm for Low Earth Orbit Satellites Using Spaceborne GPS Navigation Sensor	GNSS,orbit	1	https://doi.org/10.2478/arsa-2014-0007	cr04,oa01,oa15	KF,LS
+2014-05-08	Assessment of Using Doppler Shift of LEO Satellite to Aid GPS Positioning	Doppler,GNSS	1	https://openalex.org/W3145261885	oa05,oa06	field
+2014-05	Assessment of using Doppler shift of LEO satellites to aid GPS positioning	Doppler,GNSS	1	https://doi.org/10.1109/plans.2014.6851486	cr22,oa05,oa06	field
+2014-03-21	Basic performance of BeiDou-2 navigation satellite system used in LEO satellites precise orbit determination	GNSS,orbit	1	https://doi.org/10.1016/j.cja.2014.03.006	cr15,oa15	cm,simulation
+2014-01-01	Localization using LEO satellites	general	1	https://openalex.org/W2587331739	oa09,oa29	bounds,simulation
+2013-03-13	Ambiguity resolution performance with GPS and BeiDou for LEO formation flying	GNSS,phase	0	https://doi.org/10.1016/j.asr.2013.03.007	cr20,oa20	integer
+2013-01-24	Validation on flight data of a closed-loop approach for GPS-based relative navigation of LEO satellites	GNSS	0	https://doi.org/10.1016/j.actaastro.2013.01.005	oa19	-
+2013-01-01	Relative Navigation in LEO by Carrier-Phase Differential GPS with Intersatellite Ranging Augmentation	GNSS,network,phase,range	1	https://doi.org/10.1155/2013/627509	oa19	DOP,cm,simulation
+2011-10-13	Precise positioning of a geostationary data relay using LEO satellites	general	1	https://openalex.org/W2127388378	oa06	KF,cm,simulation
+2011-07-29	Preliminary analysis for a navigation system based on GPS and ORBCOMM constellations for cube-class nanosatellites	GNSS	1	https://openalex.org/W580827060	oa12	cm,simulation
+2010-06	Analysis of Iridium-Augmented GPS for Floating Carrier Phase Positioning	GNSS,phase	0	https://doi.org/10.1002/j.2161-4296.2010.tb01773.x	cr10	-
+2009-04	The Effect of GPS Ephemeris on the Accuracy of Precise Orbit Determination of LEO Satellite-borne GPS	GNSS,orbit	0	https://doi.org/10.1016/j.chinastron.2009.03.007	cr15	-
+2009	Smart sensor for low earth orbiting satellite navigation and positioning applications	general	0	https://doi.org/10.1049/cp.2009.1204	cr11	-
+2008-10-24	Improvements in autonomous GPS navigation of Low Earth Orbit satellites	GNSS	1	https://doi.org/10.5821/dissertation-2117-94337	oa01,oa07,oa15	-
+2008	Unscented Filtering for LEO Satellite Orbit Determination	orbit	0	https://doi.org/10.1007/978-0-387-47524-0_57	cr15	-
+2007-05	Research on LEO Satellites Time Synchronization with GPS Receivers Onboard	GNSS,time	0	https://doi.org/10.1109/freq.2007.4319208	cr16	-
+2007-01-01	Performance Assessment of Single and Dual Frequency, Commercial-based GPS Receiver for LEO Orbit	GNSS	1	https://openalex.org/W369586082	oa22	-
+2006-12-01	Phoenix-XNS - A Miniature Real-Time Navigation System for LEO Satellites	general	1	https://openalex.org/W2125691760	oa15	KF
+2006-01-01	Remote Sensing of Ocean, Ice and Land Surfaces Using Bistatically Scanner GNSS Signals From Low Earth Orbit.	GNSS	1	https://openalex.org/W2951521787	oa01,oa04	-
+2006-01-01	Precise Orbit Determination for Low Earth Orbit Satellites	orbit	1	https://openalex.org/W2150598005	oa15	KF,LS
+2005-10-17	LEO satellite aided positioning of interference source	general	1	https://doi.org/10.1117/12.658387	cr18,cr22,oa06	simulation
+2005-04-09	Rapid orbit determination of LEO satellites using IGS clock and ephemeris products	orbit,time	0	https://doi.org/10.1007/s10291-005-0131-0	cr15	-
+2005-01-01	Research on the positioning performance of LEO communication system with the assistance of GEO satellite	general	1	https://openalex.org/W2356890716	oa06,oa29	DOP,simulation
+2005-01-01	Orbit Calculation and Doppler Correction Algorithm in a LEO Satellite Small Ground Terminal	Doppler	1	https://openalex.org/W1555818910	oa06	-
+2004-06-22	On the Commonality Between Schuler-Period in Terrestrial INS and LEO Satellites	fusion	1	https://doi.org/10.2514/6.2004-4850	oa07	-
+2003-04	Application of two-satellite positioning system to LEO/MEO satellite orbit determination	orbit	0	https://doi.org/10.1016/s0275-1062(03)00042-0	cr15,cr18	-
+2002	Doppler Applications in LEO Satellite Communication Systems	Doppler	0	https://doi.org/10.1007/b117718	cr05,cr22	-
+2001-12-31	First XMM-Newton observations of strongly magnetic cataclysmic variables - II. Timing studies of DP Leo and WW Hor	time	1	https://arxiv.org/abs/astro-ph/0112567 https://doi.org/10.1046/j.1365-8711.2002.05279.x	ax1	-
+2001-11-23	An XMM-Newton timing analysis of the eclipsing polar DP Leo	time	1	https://arxiv.org/abs/astro-ph/0111457 https://doi.org/10.1051/0004-6361:20011651	ax1	-
+2000-09-22	Some Capabilities of a Joint GPS-LEO Navigation System	GNSS	1	https://openalex.org/W2592721818	oa12	cm
+1999-08-22	Doppler based adaptive control for LEO satellite communications systems	Doppler	0	https://doi.org/10.2514/6.1999-4404	cr05	-
+1999-06	Instant Active Positioning with One LEO Satellite	general	0	https://doi.org/10.1002/j.2161-4296.1999.tb02397.x	cr18,cr22	-
+1998-08-10	An innovative method for low cost, autonomous navigation for low Earth orbit satellites	general	0	https://doi.org/10.2514/6.1998-4183	cr04	-
+1998-03	Doppler characterization for LEO satellites	Doppler	0	https://doi.org/10.1109/26.662636	cr05,cr22	-
+1996	Doppler compensation and code acquisition techniques for LEO satellite mobile radio communications	Doppler	0	https://doi.org/10.1049/cp:19960398	cr22	-
+1995-11	Designing continuous-thrust low-Earth-orbit to geosynchronous-Earth-orbit transfers	time	0	https://doi.org/10.2514/3.26726	cr04	-
+1985-07	Low earth orbit navigation in the tracking and data acquisition system era	general	0	https://doi.org/10.2514/3.20008	cr04	-
+1984-01-09	Low earth orbit navigation in the TDAS era	general	0	https://doi.org/10.2514/6.1984-320	cr04	-
