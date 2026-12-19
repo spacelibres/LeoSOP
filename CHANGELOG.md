@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.51] — 2026-12-19
+
+### Fixed
+
+- Replaced the wall-clock-dependent 300 m/s threshold in the Earth rotation
+  velocity test. The transport term varies with distance from Earth's axis.
+  Check the vector and the position derivative at 93 fixed instants across
+  one orbit of the archived satellite. Propagation code is unchanged.
+
 ## [0.1.50] — 2026-12-19
 
 ### Added
