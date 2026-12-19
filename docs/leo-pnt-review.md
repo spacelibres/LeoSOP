@@ -1,6 +1,6 @@
 # 低轨卫星导航算法综述与 LeoSOP 验证路线
 
-2026-12-19 · [候选文献目录](leo-pnt-catalog.tsv) · [检索与筛选程序](../scripts/leo_literature.py) · [外场回放](field.md) · [现有网络估计器](network-pnt.md)
+2026-12-19 · [91 条厘米指标核查](leo-pnt-centimeter-audit.md) · [候选文献目录](leo-pnt-catalog.tsv) · [检索与筛选程序](../scripts/leo_literature.py) · [外场回放](field.md) · [现有网络估计器](network-pnt.md)
 
 **当前公开证据尚未验证普通 Starlink 下行能让本项目在真实环境稳定达到 1 cm 三维绝对定位。** 最值得先复现的是同星同波束识别、跨站轨钟联合估计、轨道协方差投影和独立站盲测。只用窄带频偏的方案仍值得做，可先衡量卫星关联、可用率和较粗定位。载波相位的毫米分辨率、星上定轨的厘米误差和地面用户的三维误差各有不同的真值。
 

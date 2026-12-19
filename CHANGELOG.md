@@ -7,6 +7,15 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.55] — 2026-12-19
+
+### Added
+
+- Traced all 91 centimetre keyword matches in the literature snapshot to their
+  [measurement, model or context](docs/leo-pnt-centimeter-audit.md). Separated
+  relative positions, GNSS augmentation, orbit products and calibration from
+  independent ground position evidence. Added an offline coverage check.
+
 ## [0.1.54] — 2026-12-19
 
 ### Added

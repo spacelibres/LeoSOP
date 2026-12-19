@@ -1,6 +1,9 @@
 """Offline checks for the LEO literature index."""
+import csv
 import json
+import re
 import unittest
+from pathlib import Path
 
 from leo_literature import candidates, parse, searches
 
@@ -57,6 +60,19 @@ class LiteratureTests(unittest.TestCase):
         self.assertEqual(row[3], 1)
         self.assertIn("https://arxiv.org/abs/2401.00123", row[4])
         self.assertEqual(row[6], "KF,cm,field,simulation")
+
+    def test_centimetre_audit_matches_snapshot(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        with (docs / "leo-pnt-catalog.tsv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        expected = {i: row["links"].split() for i, row in enumerate(rows, start=1)
+                    if "cm" in row["mentions"].split(",")}
+        self.assertEqual(len(expected), 91)
+        audit = (docs / "leo-pnt-centimeter-audit.md").read_text(encoding="utf-8")
+        entries = re.findall(r"^\| \[(\d+)\]\((https://[^)]+)\)", audit, re.MULTILINE)
+        self.assertCountEqual([int(i) for i, _ in entries], list(expected))
+        for index, url in entries:
+            self.assertIn(url, expected[int(index)])
 
     def test_unicode_titles(self):
         row, = candidates([("oa01", example("低轨卫星导航与精密定轨", "10.1/test"))])
