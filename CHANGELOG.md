@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.61] — 2026-12-19
+
+### Added
+
+- Added reproducible three-site NOAA CORS timing and GPS L1 float baseline controls. Held station positions are read after solving all paired windows. Marked the GODE antenna metadata discrepancy separately.
+
 ## [0.1.60] — 2026-12-19
 
 ### Added

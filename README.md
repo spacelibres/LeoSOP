@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.60" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.61" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -58,6 +58,10 @@ A monitor that bypasses the faulty hardware can still admit wrong integers.
 The [Sentinel-1A propagation control](docs/sentinel-orbit.md) compares two gravity models
 against precise orbits withheld from the estimator. This test measures spacecraft orbit error.
 It cannot validate a Starlink receiver position.
+
+A [three-site GPS timing experiment](docs/cors-control.md) uses a held NOAA L1 phase-center
+coordinate and seven disjoint three-hour windows. Its short-baseline results do not
+establish centimeter accuracy for Starlink.
 
 ## Evidence and scope
 
@@ -496,7 +500,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.60**.
+Current version: **0.1.61**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote
