@@ -1,0 +1,152 @@
+"""Independent synthetic generator in rotating ECEF, never field observations."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.integrate import solve_ivp
+
+from network_arc import Network, User, rms, score
+
+C = 299792458.
+W = 7.292115e-5
+MU = 3.986004418e14
+
+
+def trajectory(x, v, end):
+    """ECEF integration including centrifugal and Coriolis terms."""
+    def fun(t, state):
+        p = state[:3]
+        r = np.linalg.norm(p)
+        s = 1.5*1.08262668e-3*(6378137./r)**2
+        factor = 1+s*(np.array([1, 1, 3])-5*(p[2]/r)**2)
+        force = -MU/r**3*p*factor
+        force[:2] += W**2*p[:2]+2*W*np.array([state[4], -state[3]])
+        return np.r_[state[3:], force]
+
+    result = solve_ivp(fun, [0., end], np.r_[x, v], method="RK45",
+                       dense_output=True, max_step=2., rtol=1e-13, atol=1e-11)
+    if not result.success:
+        raise RuntimeError(result.message)
+    return result.sol
+
+
+def code(path, t, rx, bias, drift):
+    tau = np.zeros(len(rx))
+    for _ in range(6):
+        tx = path(t-tau)[:3].T
+        c, s = np.cos(tau*W), np.sin(tau*W)
+        x, y, z = tx.T
+        delta = np.column_stack((c*x+s*y, -s*x+c*y, z))-rx
+        rho = np.linalg.norm(delta, axis=1)
+        tau = rho/C
+    return rho-bias-drift*(t-tau)
+
+
+def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True):
+    rng = np.random.default_rng(seed)
+    start = 1400000000000000000
+    names = [f"R{i}" for i in range(14)] + ["test"]
+    xy = rng.uniform(-195000., 195000., (len(names), 2))
+    xy[-1] = xy[0]+[3000., 4000.]
+    sites = np.c_[np.sqrt(6371000.**2-np.sum(xy**2, axis=1)), xy]
+    yz = rng.uniform(-460000, 460000, (7, 2))
+    pos = np.c_[np.sqrt(6971000.**2-np.sum(yz**2, axis=1)), yz]
+    heading = rng.normal(size=pos.shape)
+    tangent = np.cross(pos, heading)
+    vel = np.sqrt(MU/6971000.)*tangent/np.linalg.norm(tangent, axis=1)[:, None]
+    vel -= np.cross([0, 0, W], pos)
+    trajectories = [trajectory(x, v, epochs[-1]+1) for x, v in zip(pos, vel)]
+    orbit = {str(i): dict(ecef_m=(x+rng.normal(0, 60., 3)).tolist(),
+                          velocity_mps=(v+rng.normal(0, .3, 3)).tolist())
+             for i, (x, v) in enumerate(zip(pos, vel))}
+    bias = rng.normal(0., 30., (7, 2))
+    drift = rng.normal(0., .5, (7, 2))
+    refs = {name: site.tolist() for name, site in zip(names[:-1], sites[:-1])}
+    data = dict(orbit_gps_ns=start, orbit0=orbit, epochs=[])
+    truth = dict(station="test", gps_ns=start+round(epochs[0]*1e9), ecef_m=sites[-1].tolist(),
+                 anchor="R0", products=[])
+    for t in epochs:
+        time = start+round(t*1e9)
+        rx_clock = rng.normal(0., 15., len(sites))
+        rx_clock[0] = 0.
+        test_drift = rng.normal()
+        rows, beams, orbits = [], [], {}
+        for i, path in enumerate(trajectories):
+            state = path(t)
+            orbits[str(i)] = dict(ecef_m=state[:3].tolist(), velocity_mps=state[3:].tolist())
+            for b in (0, 1):
+                beams.append(dict(satellite=str(i), beam=str(b),
+                                  clock_m=float(bias[i, b]+t*drift[i, b])))
+            group = (np.arange(len(sites)) >> (i % 3)) & 1
+            group[-1] = 0  # same beam as R0 for the short test baseline
+            args = (sites, bias[i, group], drift[i, group])
+            p = code(path, t, *args)
+            # Derivative from an independent symmetric range difference.
+            q = (code(path, t+.002, *args)-code(path, t-.002, *args))/.004
+            for j, name in enumerate(names):
+                measurement = p[j]+rx_clock[j]+noise*rng.normal()
+                row = dict(station=name, satellite=str(i), beam=str(group[j]), gps_ns=time,
+                           corrected_range_m=float(measurement), sigma_m=noise or .001)
+                if rate and name == "test":
+                    row.update(range_rate_mps=float(q[j]+test_drift+noise*.1*rng.normal()),
+                               rate_sigma_mps=(noise or .001)*.1)
+                rows.append(row)
+        data["epochs"].append(dict(gps_ns=time, anchor="R0", test_station="test",
+                                    references=refs.copy(), observations=rows))
+        truth["products"].append(dict(gps_ns=time, orbits=orbits, beams=beams))
+    return data, truth
+
+
+def run(trials):
+    panels = {}
+    for noise in (.001, .01):
+        pairs = {False: [], True: []}
+        products = []
+        for seed in range(trials):
+            data, truth = fixture(seed, noise)
+            try:
+                net = Network(data)
+                user = User(net, net.calibrate())
+                estimated = net.products(user.state, user.cov, user.paths)
+            except (ValueError, np.linalg.LinAlgError):
+                continue
+            for ouca in pairs:
+                try:
+                    x, cov, _ = user.estimate(ouca=ouca)
+                except (ValueError, np.linalg.LinAlgError):
+                    continue
+                result = dict(station=net.test, test_ecef_m=x[:3], anchor=net.anchor,
+                              products=estimated)
+                check = score(result, truth)
+                pairs[ouca].append((check["error_3d_m"], np.sqrt(np.trace(cov[:3, :3]))))
+                if ouca:
+                    products.append(check)
+        report = {}
+        for ouca, values in pairs.items():
+            errors = [e for e, _ in values]
+            report["ouca" if ouca else "instrument_only"] = dict(
+                attempts=trials, solved=len(errors), within_1cm=sum(e <= .01 for e in errors),
+                rms_m=rms(errors), formal_rms_m=rms([s for _, s in values]),
+                p95_m=float(np.percentile(errors, 95)) if errors else None)
+        for metric in ("orbit_3d_rms_m", "velocity_3d_rms_mps", "beam_rms_m"):
+            report[metric] = rms([p[metric] for p in products])
+        panels[str(noise)] = report
+    return dict(synthetic_only=True, absolute_cm_validated=False, seed_start=0,
+                reference_stations=14, satellites=7, beam_arcs=14, epochs_s=[1, 6, 14, 23, 33],
+                by_code_sigma_m=panels)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--trials", type=int, default=30)
+    cli.add_argument("--sample", type=Path, help="directory for a separate observation and truth file")
+    args = cli.parse_args()
+    if args.sample:
+        args.sample.mkdir(parents=True, exist_ok=True)
+        for filename, d in zip(("observations", "truth"), fixture()):
+            (args.sample/f"{filename}.json").write_text(json.dumps([d]), encoding="utf8")
+    else:
+        if args.trials < 1:
+            cli.error("Need at least one trial")
+        print(json.dumps(run(args.trials), indent=2, allow_nan=False))

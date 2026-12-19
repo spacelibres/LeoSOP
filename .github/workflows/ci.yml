@@ -40,3 +40,4 @@ jobs:
           python3 scripts/test-qin-timing.py
           python3 scripts/test-starloc.py
           python3 scripts/test-network-pnt.py
+          python3 scripts/test-network-arc.py

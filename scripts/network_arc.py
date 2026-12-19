@@ -1,0 +1,303 @@
+"""Multi-site short-arc adjustment and held-out static positioning."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from arc_orbit import C, ecef_state, geometry, propagate
+from network_pnt import check_epoch, fit, validate, vector
+
+
+def beam(row):
+    return row["satellite"], row["beam"]
+
+
+def seconds(ns, origin):
+    return (ns-origin)*1e-9
+
+
+def blocks(keys, start, width):
+    return {k: slice(start+i*width, start+(i+1)*width)
+            for i, k in enumerate(sorted(keys))}
+
+
+class Network:
+    """Only reference code observations enter the orbit and clock estimates."""
+
+    def __init__(self, document):
+        epochs = document["epochs"]
+        if len(epochs) < 3:
+            raise ValueError("Need at least three epochs")
+        first = epochs[0]
+        self.anchor, self.test = first["anchor"], first["test_station"]
+        self.refs = {k: vector(v) for k, v in first["references"].items()}
+        self.origin = document["orbit_gps_ns"]
+        self.times = [check_epoch(e) for e in epochs]
+        if (type(self.origin) is not int or not 0 <= self.origin < self.times[0]
+                or any(b <= a for a, b in zip(self.times, self.times[1:]))):
+            raise ValueError("Require increasing GPS times after integer orbit epoch")
+        self.end = seconds(self.times[-1], self.origin)
+        if self.end > 300:
+            raise ValueError("Split into short arcs of at most 300 s")
+        self.cal, self.held = [], []
+        for e in epochs:
+            validate(e, require_tx=False)
+            if any(e[k] != first[k] for k in ("anchor", "test_station", "references")):
+                raise ValueError("Changing sites or clock anchor within a static arc")
+            reference_beams = set()
+            satellites = set()
+            for row in e["observations"]:
+                if "tx_ecef_m" in row:
+                    raise ValueError("Use orbit0 only, not per-row satellite positions")
+                if row["station"] == self.test:
+                    self.held.append(row)
+                    satellites.add(row["satellite"])
+                else:
+                    self.cal.append(row)
+                    reference_beams.add(beam(row))
+            if len(satellites) < 4:
+                raise ValueError("Need four distinct test satellites at every epoch")
+            if any(beam(r) not in reference_beams for r in e["observations"]):
+                raise ValueError("No simultaneous reference for test beam")
+        orbit = document["orbit0"]
+        labels = {r["satellite"] for r in self.cal}
+        if set(orbit) != labels:
+            raise ValueError("Orbit inventory mismatch")
+        self.orbits = blocks(labels, 0, 6)
+        self.initial = {k: np.r_[vector(o["ecef_m"]), vector(o["velocity_mps"])]
+                        for k, o in orbit.items()}
+        keys = {beam(r) for r in self.cal}
+        if any(len({r["gps_ns"] for r in self.cal if beam(r) == key}) < 2 for key in keys):
+            raise ValueError("Each beam arc needs two or more reference epochs")
+        self.beams = blocks(keys, 6*len(labels), 2)
+        offset = 6*len(labels)+2*len(keys)
+        self.clocks = {(t, s): offset+i for i, (t, s) in enumerate(
+            (t, s) for t in self.times for s in sorted(set(self.refs)-{self.anchor}))}
+        self.size = offset+len(self.clocks)
+
+    def paths(self, x):
+        return {k: propagate(self.initial[k]+x[v], self.end) for k, v in self.orbits.items()}
+
+    def predict(self, rows, sites, state, paths):
+        """Range and receding rate minus equivalent transmit clock and drift.
+
+        Columns are reference state followed by three local ECEF derivatives.
+        Station clocks are added in the respective observation models.
+        """
+        n = len(rows)
+        p, q = np.empty(n), np.empty(n)
+        hp = np.zeros((n, self.size+3))
+        hq = np.zeros_like(hp)
+        times = np.array([seconds(r["gps_ns"], self.origin) for r in rows])
+        for sv, sl in self.orbits.items():
+            ii = np.array([i for i, r in enumerate(rows) if r["satellite"] == sv], dtype=int)
+            if len(ii) == 0:
+                continue
+            dist, rate, dr, dq = geometry(paths[sv], times[ii], sites[ii])
+            for j, i in enumerate(ii):
+                clock = self.beams[beam(rows[i])]
+                offset, drift = state[clock]
+                emitted = times[i]-dist[j]/C
+                p[i] = dist[j]-offset-drift*emitted
+                q[i] = rate[j]-drift*(1-rate[j]/C)
+                for h, jac in ((hp, dr), (hq, dq)):
+                    h[i, sl] = (1+drift/C)*jac[j, :6]
+                    h[i, -3:] = (1+drift/C)*jac[j, 6:]
+                hp[i, clock] = [-1., -emitted]
+                hq[i, clock] = [0., -(1-rate[j]/C)]
+        return p, q, hp, hq
+
+    def calibrate(self):
+        sites = np.array([self.refs[r["station"]] for r in self.cal])
+        measurements = np.array([r["corrected_range_m"] for r in self.cal])
+        sigma = np.array([r["sigma_m"] for r in self.cal])
+
+        def model(x):
+            p, _, hp, _ = self.predict(self.cal, sites, x, self.paths(x))
+            for i, r in enumerate(self.cal):
+                if r["station"] != self.anchor:
+                    idx = self.clocks[r["gps_ns"], r["station"]]
+                    p[i] += x[idx]
+                    hp[i, idx] = 1.
+            return measurements-p, hp[:, :self.size]
+
+        x, cov, info = fit(np.zeros(self.size), model, sigma)
+        return x, cov, info, self.paths(x)
+
+    def products(self, x, cov, paths):
+        records = []
+        for t in self.times:
+            dt = seconds(t, self.origin)
+            orbit, clocks = {}, []
+            for sv, sl in self.orbits.items():
+                y, transition = ecef_state(paths[sv], dt)
+                uncertainty = transition @ cov[sl, sl] @ transition.T
+                orbit[sv] = dict(ecef_m=y[:3].tolist(), velocity_mps=y[3:].tolist(),
+                                 covariance=uncertainty.tolist())
+            for (sv, name), sl in self.beams.items():
+                if not any(r["gps_ns"] == t and beam(r) == (sv, name) for r in self.cal):
+                    continue
+                h = np.array([1., dt])
+                clocks.append(dict(satellite=sv, beam=name, clock_m=float(h @ x[sl]),
+                                   drift_mps=float(x[sl][1]),
+                                   sigma_m=float(np.sqrt(h @ cov[sl, sl] @ h))))
+            records.append(dict(gps_ns=t, orbits=orbit, beams=clocks,
+                                receiver_clock_m={s: 0. if s == self.anchor else
+                                                  float(x[self.clocks[t, s]]) for s in self.refs}))
+        return records
+
+
+class User:
+    """Static station with independent local clock and range-rate bias per epoch."""
+
+    def __init__(self, net, calibration):
+        self.net = net
+        self.state, self.cov, self.info, self.paths = calibration
+        self.rows = net.held
+        rates = []
+        for i, r in enumerate(self.rows):
+            if "range_rate_mps" in r or "rate_sigma_mps" in r:
+                if (not np.isfinite(r.get("range_rate_mps", np.nan))
+                        or not np.isfinite(r.get("rate_sigma_mps", np.nan))
+                        or r["rate_sigma_mps"] <= 0):
+                    raise ValueError("Invalid range rate or sigma")
+                rates.append(i)
+        self.rates = np.array(rates, dtype=int)
+        epochs = sorted({self.rows[i]["gps_ns"] for i in rates})
+        self.clock = {t: 3+i for i, t in enumerate(net.times)}
+        self.drift = {t: 3+len(net.times)+i for i, t in enumerate(epochs)}
+        self.size = 3+len(net.times)+len(epochs)
+        self.observed = np.array([r["corrected_range_m"] for r in self.rows]
+                                 + [self.rows[i]["range_rate_mps"] for i in rates])
+        self.noise = np.diag([r["sigma_m"]**2 for r in self.rows]
+                             + [self.rows[i]["rate_sigma_mps"]**2 for i in rates])
+
+    def initial(self):
+        return np.r_[np.mean(list(self.net.refs.values()), axis=0), np.zeros(self.size-3)]
+
+    def linearize(self, x):
+        positions = np.broadcast_to(x[:3], (len(self.rows), 3))
+        p, q, hp, hq = self.net.predict(self.rows, positions, self.state, self.paths)
+        prediction = np.r_[p, q[self.rates]]
+        h = np.vstack((hp, hq[self.rates]))
+        local = np.zeros((len(h), self.size))
+        local[:, :3] = h[:, -3:]
+        for i, row in enumerate(self.rows):
+            local[i, self.clock[row["gps_ns"]]] = 1.
+        for i, j in enumerate(self.rates, start=len(p)):
+            local[i, self.drift[self.rows[j]["gps_ns"]]] = 1.
+        prediction += local[:, 3:] @ x[3:]
+        return self.observed-prediction, local, h[:, :-3]
+
+    def uncertainty(self, g):
+        # Same orbit/clock solution drives every user channel and every epoch.
+        r = self.noise + g @ self.cov @ g.T
+        return (r+r.T)*.5
+
+    def estimate(self, *, ouca=True):
+        def model(x):
+            return self.linearize(x)[:2]
+
+        x, cov, info = fit(self.initial(), model, self.noise)
+        if not ouca:
+            return x, cov, info
+        for _ in range(8):
+            _, _, g = self.linearize(x)
+            updated, cov, info = fit(x, model, self.uncertainty(g))
+            if np.linalg.norm(updated-x, np.inf) < 1e-5:
+                return updated, cov, info
+            x = updated
+        raise ValueError("User covariance iteration did not converge")
+
+
+def solve(document, *, ouca=True):
+    net = Network(document)
+    user = User(net, net.calibrate())
+    x, cov, info = user.estimate(ouca=ouca)
+    return dict(station=net.test, anchor=net.anchor, ouca=ouca,
+                test_ecef_m=x[:3].tolist(), covariance_m2=cov[:3, :3].tolist(),
+                formal_3d_rms_m=float(np.sqrt(np.trace(cov[:3, :3]))),
+                clock_m=[float(x[user.clock[t]]) for t in net.times],
+                drift_mps=[float(x[user.drift[t]]) if t in user.drift else None for t in net.times],
+                calibration=user.info, test_fit=info,
+                products=net.products(user.state, user.cov, user.paths))
+
+
+def score(result, truth):
+    """Compare with an independent static site. Optional product checks are all-or-none."""
+    if result["station"] != truth["station"] or check_epoch(truth) != result["products"][0]["gps_ns"]:
+        raise ValueError("Truth station or first epoch mismatch")
+    error = vector(result["test_ecef_m"])-vector(truth["ecef_m"])
+    metrics = dict(error_3d_m=float(np.linalg.norm(error)))
+    if "products" in truth:
+        if truth.get("anchor") != result["anchor"]:
+            raise ValueError("Truth clock datum mismatch")
+        expected = truth["products"]
+        if [check_epoch(r) for r in expected] != [p["gps_ns"] for p in result["products"]]:
+            raise ValueError("Truth product epoch mismatch")
+        orbit_errors, velocity_errors, clock_errors = [], [], []
+        for p, t in zip(result["products"], expected):
+            if p["orbits"].keys() != t["orbits"].keys():
+                raise ValueError("Truth satellite mismatch")
+            for sv, sat in p["orbits"].items():
+                for field, dest in (("ecef_m", orbit_errors), ("velocity_mps", velocity_errors)):
+                    dest.append(np.linalg.norm(vector(sat[field])-vector(t["orbits"][sv][field])))
+            clocks = {beam(b): b["clock_m"] for b in t["beams"]}
+            if (len(clocks) != len(t["beams"]) or set(clocks) != {beam(b) for b in p["beams"]}
+                    or not np.isfinite(list(clocks.values())).all()):
+                raise ValueError("Truth beam mismatch")
+            clock_errors.extend(b["clock_m"]-clocks[beam(b)] for b in p["beams"])
+        metrics.update(orbit_3d_rms_m=rms(orbit_errors), velocity_3d_rms_mps=rms(velocity_errors),
+                       beam_rms_m=rms(clock_errors))
+    return metrics
+
+
+def rms(errors):
+    return float(np.sqrt(np.mean(np.square(errors)))) if errors else None
+
+
+def batch(documents, truth_path=None, **options):
+    results = {}
+    for arc in documents:
+        if not arc["epochs"]:
+            raise ValueError("Empty observation arc")
+        first = arc["epochs"][0]
+        key = check_epoch(first), first["test_station"]
+        if key in results:
+            raise ValueError("Repeated arc key")
+        try:
+            results[key] = solve(arc, **options)
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            results[key] = dict(station=key[1], failure=str(exc))
+        results[key]["gps_ns"] = key[0]
+    if not results:
+        raise ValueError("No observation arcs")
+    summary = dict(attempts=len(results), solved=sum("failure" not in r for r in results.values()))
+    if truth_path is not None:
+        # All solutions and all failure flags have been frozen at this point.
+        truth = json.loads(truth_path.read_bytes())
+        keyed = {(check_epoch(t), t["station"]): t for t in truth}
+        if len(keyed) != len(truth) or keyed.keys() != results.keys():
+            raise ValueError("Need exactly one truth record for every attempted arc")
+        errors = []
+        for key, result in results.items():
+            vector(keyed[key]["ecef_m"])
+            if "failure" not in result:
+                result["score"] = score(result, keyed[key])
+                errors.append(result["score"]["error_3d_m"])
+        hits = sum(e <= .01 for e in errors)
+        summary.update(within_1cm=hits, fraction_all=hits/len(results), rms_3d_m=rms(errors),
+                       p95_3d_m=float(np.percentile(errors, 95)) if errors else None)
+    return dict(summary=summary, arcs=list(results.values()))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--observations", type=Path, required=True)
+    cli.add_argument("--truth", type=Path)
+    cli.add_argument("--instrument-only", action="store_true", help="omit OUCA for comparison")
+    args = cli.parse_args()
+    output = batch(json.loads(args.observations.read_bytes()), args.truth,
+                   ouca=not args.instrument_only)
+    print(json.dumps(output, allow_nan=False, indent=2))

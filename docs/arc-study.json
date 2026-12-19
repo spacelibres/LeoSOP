@@ -1,0 +1,59 @@
+{
+  "synthetic_only": true,
+  "absolute_cm_validated": false,
+  "seed_start": 0,
+  "reference_stations": 14,
+  "satellites": 7,
+  "beam_arcs": 14,
+  "epochs_s": [
+    1,
+    6,
+    14,
+    23,
+    33
+  ],
+  "by_code_sigma_m": {
+    "0.001": {
+      "instrument_only": {
+        "attempts": 100,
+        "solved": 100,
+        "within_1cm": 100,
+        "rms_m": 0.003223158842418832,
+        "formal_rms_m": 0.0026381018984706723,
+        "p95_m": 0.00642077609809791
+      },
+      "ouca": {
+        "attempts": 100,
+        "solved": 100,
+        "within_1cm": 100,
+        "rms_m": 0.003203108943046565,
+        "formal_rms_m": 0.0031504748674030273,
+        "p95_m": 0.006574963364125662
+      },
+      "orbit_3d_rms_m": 0.027936342347440347,
+      "velocity_3d_rms_mps": 0.0008181751985559409,
+      "beam_rms_m": 0.024829118565232632
+    },
+    "0.01": {
+      "instrument_only": {
+        "attempts": 100,
+        "solved": 100,
+        "within_1cm": 15,
+        "rms_m": 0.032210682586934075,
+        "formal_rms_m": 0.026381018633077694,
+        "p95_m": 0.06434996231958169
+      },
+      "ouca": {
+        "attempts": 100,
+        "solved": 100,
+        "within_1cm": 16,
+        "rms_m": 0.032012255512547085,
+        "formal_rms_m": 0.031504748261820086,
+        "p95_m": 0.06587112887197445
+      },
+      "orbit_3d_rms_m": 0.2793634749855815,
+      "velocity_3d_rms_mps": 0.008181752959787559,
+      "beam_rms_m": 0.24829123067611947
+    }
+  }
+}

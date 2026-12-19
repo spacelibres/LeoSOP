@@ -25,7 +25,7 @@ def check_epoch(doc):
     return t
 
 
-def validate(doc):
+def validate(doc, *, require_tx=True):
     time = check_epoch(doc)
     refs, test = doc["references"], doc["test_station"]
     if test in refs or doc["anchor"] not in refs:
@@ -41,7 +41,8 @@ def validate(doc):
             raise ValueError("Repeated observation or time mismatch")
         used.add(key)
         stations.add(r["station"])
-        vector(r["tx_ecef_m"])
+        if require_tx:
+            vector(r["tx_ecef_m"])
         for k in ("corrected_range_m", "sigma_m"):
             if not np.isfinite(r[k]) or r[k] <= 0:
                 raise ValueError("Require finite positive range and sigma")

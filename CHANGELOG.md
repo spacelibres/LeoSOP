@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.56] — 2026-12-19
+
+### Added
+
+- Added [short-arc network estimation](docs/network-arc.md) using J2 dynamics,
+  transmit-time range and range-rate derivatives, per-beam clock drifts and
+  full orbit/clock covariance propagation to a separate static user.
+- Added independent ECEF simulation, product truth checks and paired weighting
+  tests across 200 synthetic arcs. No qualifying StarLoc epochs were found.
+
 ## [0.1.55] — 2026-12-19
 
 ### Added
