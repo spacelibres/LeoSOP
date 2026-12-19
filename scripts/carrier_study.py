@@ -15,7 +15,7 @@ def case(seed, sigma, fault="none"):
         row = next(r for r in e["observations"] if r["station"] == "test" and r["satellite"] == "1")
         if fault == "slip" and e["gps_ns"] >= doc["epochs"][2]["gps_ns"]:
             row["phase"]["cycles"] += 1.
-        elif fault in ("bias", "calibrated", "uncertain"):
+        elif fault in ("bias", "calibrated", "uncertain", "blind", "transient", "unmonitored"):
             # Equipment delay, not a change to the injected integer.
             row["phase"]["cycles"] += .90
     if fault in ("calibrated", "uncertain"):
@@ -25,13 +25,30 @@ def case(seed, sigma, fault="none"):
             calibration.update(bias_cycles=.90, sigma_cycles=.02)
         else:
             calibration.update(sigma_cycles=.5)
+    # A monitor that sees a transient can veto it. A monitor blind to the
+    # affected path is deliberately wrong in the blind control.
+    if fault in ("transient", "unmonitored"):
+        ev = next(r for r in doc["carrier"]["evidence"]
+                  if r["station"] == "test" and r["satellite"] == "1")
+        if fault == "unmonitored":
+            ev["measurements"] = ev["measurements"][:8]
+        else:
+            for row in ev["measurements"][8:]:
+                row["observed_cycles"] += .90
+    if fault in ("bias", "calibrated"):
+        evidence = next(r for r in doc["carrier"]["evidence"]
+                        if r["station"] == "test" and r["satellite"] == "1")
+        for row in evidence["measurements"]:
+            row["observed_cycles"] += .90
     return doc, truth
 
 
 def run(trials):
     controls = [("clean", .0002, "none"), ("noisy", .002, "none"),
                 ("weak", .005, "none"), ("slip", .0002, "slip"), ("bias", .002, "bias"),
-                ("calibrated", .002, "calibrated"), ("uncertain", .002, "uncertain")]
+                ("calibrated", .002, "calibrated"), ("uncertain", .002, "uncertain"),
+                ("transient", .002, "transient"), ("unmonitored", .002, "unmonitored"),
+                ("blind", .002, "blind")]
     errors = {name: [] for name, _, _ in controls}
     records = {name: dict(attempts=trials, phase_sigma_m=sigma, fault=fault,
                           fixed=0, false_fixes=0, float_only=0, code_only=0, failed=0)

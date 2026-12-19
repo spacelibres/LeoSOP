@@ -114,11 +114,23 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                     continuous = p[j]+rx_clock[j]+phase_sigma*phase_rng.normal()
                     cycles = continuous/wavelength+ambiguity[side, i]+receiver_phase[side]+tx_phase[i]
                     row["phase"] = dict(wavelength_m=wavelength, sigma_m=phase_sigma or .0002,
-                                        cycles=float(cycles), arc="lock1")
+                                        cycles=float(cycles), arc="lock1", chain=name+"-rx")
                 rows.append(row)
         data["epochs"].append(dict(gps_ns=time, anchor="R0", test_station="test",
                                     references=refs.copy(), observations=rows))
         truth["products"].append(dict(gps_ns=time, orbits=orbits, beams=beams))
+    if phase_sigma is not None:
+        # Synthetic split-reference measurements. The receiver inputs are
+        # unchanged across studies, only equipment fault cases change them.
+        data["carrier"]["evidence"] = [
+            dict(station=item["station"], satellite=item["satellite"], beam=item["beam"],
+                 chain=item["station"]+"-rx", wavelength_m=wavelength, unwrapped=True,
+                 reference_sigma_cycles=0., measurements=[
+                     dict(gps_ns=stamp+j*100000000, observed_cycles=float(j), reference_cycles=float(j))
+                     for stamp in (start-1000000000, time+1000000000) for j in range(4)] + [
+                     dict(gps_ns=e["gps_ns"], observed_cycles=0., reference_cycles=0.)
+                     for e in data["epochs"]])
+            for item in data["carrier"]["calibration"]]
     return data, truth
 
 

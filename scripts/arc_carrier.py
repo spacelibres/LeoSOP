@@ -3,6 +3,7 @@ import numpy as np
 from scipy.stats import chi2
 
 from phase_lambda import candidates
+from phase_reference import checked_calibration
 
 
 def check_phase(row, wavelength):
@@ -28,14 +29,10 @@ class Carrier:
                      for r in net.cal if r["station"] == base and "phase" in r}
         # Each calibration belongs to one receiver, satellite and beam.
         # Its uncertainty is shared, not new white noise at each epoch.
-        calibration = {}
-        for item in config.get("calibration", []):
-            key = (item["station"], item["satellite"], item["beam"])
-            if (key in calibration or key[0] not in (net.test, base)
-                    or not np.isfinite(item["bias_cycles"])
-                    or not np.isfinite(item["sigma_cycles"]) or item["sigma_cycles"] < 0):
-                raise ValueError("Invalid or repeated phase calibration")
-            calibration[key] = item["bias_cycles"], item["sigma_cycles"], len(calibration)
+        self.corrections, self.issue = checked_calibration(config, net, self.wavelength)
+        self.calibrated = self.calibrated and self.issue is None
+        calibration = {k: (v["bias_cycles"], v["sigma_cycles"], i)
+                       for i, (k, v) in enumerate(self.corrections.items())}
         factors = []
         base_rows, pairs, single, variance, differences = [], [], [], [], []
         self.labels = []
@@ -61,6 +58,11 @@ class Carrier:
                     if correction is None:
                         self.calibrated = False
                         continue
+                    channel = self.corrections[site, sv, beam]
+                    if self.issue is None and channel.get("chain") != (
+                            user if site == net.test else ref).get("chain"):
+                        self.calibrated = False
+                        self.issue = "receiver chain changed after calibration"
                     bias, sigma, column = correction
                     diff -= sign*bias
                     weights[column] = sign*self.wavelength*sigma
@@ -118,7 +120,7 @@ def attempt_fix(user, estimate, report):
     x, cov, _ = estimate
     phase = user.carrier
     if not phase.calibrated:
-        report["reason"] = "missing or unconfirmed phase calibration"
+        report["reason"] = phase.issue or "missing or unconfirmed phase calibration"
         return estimate
     if any(label["count"] < 2 for label in phase.labels):
         report["reason"] = "insufficient repeated phase observations"

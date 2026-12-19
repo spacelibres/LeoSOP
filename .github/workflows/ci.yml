@@ -42,3 +42,4 @@ jobs:
           python3 scripts/test-network-pnt.py
           python3 scripts/test-network-arc.py
           python3 scripts/test-network-carrier.py
+          python3 scripts/test-station-capture.py

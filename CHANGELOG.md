@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.59] — 2026-12-19
+
+### Added
+
+- Added a PPS/sample-counter station recorder with sealed journals, strict common schedules and held-site assembly.
+- Require beam-specific unwrapped reference evidence before, during and after the arc for integer fixing. Added paired drift, missing monitor and blind monitor controls.
+
 ## [0.1.58] — 2026-12-19
 
 ### Added

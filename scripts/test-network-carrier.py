@@ -136,9 +136,9 @@ class PhaseTests(unittest.TestCase):
         first = arc.solve(d, fix=True)
         second = arc.solve(biased, fix=True)
         self.assertEqual(first["products"], second["products"])
-        # A nearly integral equipment delay can defeat formal tests.
-        if second["carrier"]["status"] == "fixed":
-            self.assertGreater(arc.score(second, truth)["wrong_integer_arcs"], 0)
+        self.assertEqual(second["carrier"]["status"], "float")
+        self.assertIn("disagree", second["carrier"]["reason"])
+        self.assertNotIn("wrong_integer_arcs", arc.score(second, truth))
 
     def test_unavailable_or_uncertain_channel_calibration_prevents_fix(self):
         d, _ = case(0, .002, "uncertain")
