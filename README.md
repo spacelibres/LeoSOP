@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.51" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.52" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -22,6 +22,10 @@ See the [public data audit and reproduction commands](docs/field.md),
 The [Misko replay](docs/misko.md) independently fits two five-minute DS24 scans,
 checks 24 receiver-control experiments and recomputes 455 paired position scores.
 Neither scan demonstrates centimetre accuracy.
+
+The [StarLoc replay](docs/starloc.md) checks all eleven sessions against
+separately recorded GNSS logs. The three channels share a single array.
+Spectral checks distinguish sparse IQ windows from complete recording files.
 In 52 measured sessions the fixed-height Doppler-rate fit reached 10 mm
 in 0 cases. Four sessions contained at least one second with four or more
 assigned satellite IDs. Their median surface chord error was 8.22 km.
@@ -458,7 +462,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.51**.
+Current version: **0.1.52**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

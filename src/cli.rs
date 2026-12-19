@@ -957,6 +957,10 @@ fn cmd_data_audit() -> Result<()> {
         qin["accepted"], qin["distinct_states"], field["course"]["accepted"], field["course"]["identical_qin_states"]);
     println!("StarLoc: {} sessions. Grigg: {} images with at least four IDs. Neither supplies calibrated ranges.",
         field["starloc"]["records"].as_array().context("missing StarLoc results")?.len(), field["grigg"]["images_with_four_or_more"]);
+    let sl: serde_json::Value = serde_json::from_str(include_str!("../docs/starloc.json"))?;
+    let s = &sl["summary"];
+    println!("StarLoc single array, {} simultaneous sites, at most {} labels per sample. Fixed TLE median horizontal GNSS discrepancy {} m. No independent centimetre truth.",
+        s["simultaneous_sites"], s["max_simultaneous"], s["models"]["fixed"]["median_m"]);
     println!("StarAngle: {} multi-satellite windows (4+ IDs, 1 s bins), {}/{} within 1 cm. Site-assisted labels, TLE and fixed height, no blind 3D validation.",
         stats["multi_windows"], stats["all"]["within_1cm"], stats["all"]["attempts"]);
     let m: serde_json::Value = serde_json::from_str(include_str!("../docs/misko-results.json"))?;

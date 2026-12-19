@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -87,6 +88,8 @@ def download(row, root, workers, offline):
             for data in pool.map(block, range(i, min(total, i+workers*STEP), STEP)):
                 f.write(data)
             f.flush()
+            if row["group"] in ("box", "box-duplicate", "starloc-raw"):
+                os.fsync(f.fileno())
             if i // 100000000 != f.tell() // 100000000:
                 print(row["path"], f.tell(), "/", total, flush=True)
     verify(temp, row)

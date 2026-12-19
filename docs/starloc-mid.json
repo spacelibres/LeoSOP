@@ -1,0 +1,12 @@
+{
+  "mode": "midpoints",
+  "summary": {
+    "windows": 243,
+    "signal_median_db": 12.062,
+    "control_median_db": 3.952,
+    "above_control": 225
+  },
+  "raw_receipts": [],
+  "missing": [],
+  "window_set_sha256": "bb5160704d049fa19cd899b5b55866d1feebe4849797c3974105af214dbed017"
+}

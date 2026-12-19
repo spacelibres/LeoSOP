@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.52] — 2026-12-19
+
+### Added
+
+- Replayed all 11 StarLoc tone sessions with exact sample grouping, station
+  time checks, fixed and along-track orbit models, and post-fit GNSS scoring.
+- Checked 243 IQ midpoints and 774 windows from completed long files, with
+  displaced frequency controls. Added incremental checks for arriving files
+  and an explicit distinction between single-array and multi-site evidence.
+
 ## [0.1.51] — 2026-12-19
 
 ### Fixed

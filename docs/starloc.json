@@ -1,0 +1,510 @@
+{
+  "summary": {
+    "sessions": 11,
+    "overlapping_pairs": 0,
+    "labels_per_session_sum": 81,
+    "satellite_ticks": 168858,
+    "epochs": 156663,
+    "multi_epochs": 12194,
+    "max_simultaneous": 3,
+    "four_plus": 0,
+    "later_tle_labels": 12,
+    "simultaneous_sites": 1,
+    "calibrated_pseudoranges": 0,
+    "beam_ids": 0,
+    "independent_cm_reference": false,
+    "absolute_cm_validated": false,
+    "models": {
+      "fixed": {
+        "attempts": 11,
+        "solved": 11,
+        "within_cm": 0,
+        "median_m": 3554.84,
+        "best_m": 2348.688
+      },
+      "along_track": {
+        "attempts": 11,
+        "solved": 11,
+        "within_cm": 0,
+        "median_m": 8792.164,
+        "best_m": 2974.337
+      }
+    },
+    "earlier_epoch_only": {
+      "fixed": {
+        "attempts": 11,
+        "solved": 10,
+        "within_cm": 0,
+        "median_m": 3429.338,
+        "best_m": 2348.688
+      },
+      "along_track": {
+        "attempts": 11,
+        "solved": 10,
+        "within_cm": 0,
+        "median_m": 8374.739,
+        "best_m": 2974.337
+      }
+    }
+  },
+  "records": [
+    {
+      "observation": "obs_0",
+      "duration_s": 882.16856,
+      "labels": 8,
+      "unique_satellite_ticks": 16966,
+      "fit_points": 1974,
+      "coverage": {
+        "epochs": 15597,
+        "max_simultaneous": 2,
+        "multi_epochs": 1369,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 880,
+        "horizontal_scatter_p95_m": 4.044
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 93.3835,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 3554.84
+        },
+        "along_track": {
+          "rms_hz": 84.1723,
+          "max_abs_shift_s": 1.96749,
+          "horizontal_m": 9317.009
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 93.3835,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 3554.84
+        },
+        "along_track": {
+          "rms_hz": 84.1723,
+          "max_abs_shift_s": 1.96749,
+          "horizontal_m": 9317.009
+        }
+      }
+    },
+    {
+      "observation": "obs_1",
+      "duration_s": 884.16237,
+      "labels": 7,
+      "unique_satellite_ticks": 15137,
+      "fit_points": 1731,
+      "coverage": {
+        "epochs": 14951,
+        "max_simultaneous": 2,
+        "multi_epochs": 186,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 882,
+        "horizontal_scatter_p95_m": 4.436
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 108.0224,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2952.646
+        },
+        "along_track": {
+          "rms_hz": 101.7992,
+          "max_abs_shift_s": 1.41,
+          "horizontal_m": 4073.258
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 108.0224,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2952.646
+        },
+        "along_track": {
+          "rms_hz": 101.7992,
+          "max_abs_shift_s": 1.41,
+          "horizontal_m": 4073.258
+        }
+      }
+    },
+    {
+      "observation": "obs_2",
+      "duration_s": 881.78636,
+      "labels": 7,
+      "unique_satellite_ticks": 16676,
+      "fit_points": 1879,
+      "coverage": {
+        "epochs": 14045,
+        "max_simultaneous": 3,
+        "multi_epochs": 2630,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 880,
+        "horizontal_scatter_p95_m": 1.273
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 94.5473,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2651.849
+        },
+        "along_track": {
+          "rms_hz": 84.2105,
+          "max_abs_shift_s": 2.42401,
+          "horizontal_m": 6943.176
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 94.5473,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2651.849
+        },
+        "along_track": {
+          "rms_hz": 84.2105,
+          "max_abs_shift_s": 2.42401,
+          "horizontal_m": 6943.176
+        }
+      }
+    },
+    {
+      "observation": "obs_3",
+      "duration_s": 884.311974,
+      "labels": 6,
+      "unique_satellite_ticks": 12427,
+      "fit_points": 1460,
+      "coverage": {
+        "epochs": 10031,
+        "max_simultaneous": 2,
+        "multi_epochs": 2396,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 882,
+        "horizontal_scatter_p95_m": 1.365
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 95.4744,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4270.584
+        },
+        "along_track": {
+          "rms_hz": 90.628,
+          "max_abs_shift_s": 1.21093,
+          "horizontal_m": 8792.164
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 95.4744,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4270.584
+        },
+        "along_track": {
+          "rms_hz": 90.628,
+          "max_abs_shift_s": 1.21093,
+          "horizontal_m": 8792.164
+        }
+      }
+    },
+    {
+      "observation": "obs_4",
+      "duration_s": 883.009764,
+      "labels": 7,
+      "unique_satellite_ticks": 15951,
+      "fit_points": 1727,
+      "coverage": {
+        "epochs": 15951,
+        "max_simultaneous": 1,
+        "multi_epochs": 0,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 881,
+        "horizontal_scatter_p95_m": 3.393
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 127.0862,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4312.578
+        },
+        "along_track": {
+          "rms_hz": 108.3073,
+          "max_abs_shift_s": 3.77699,
+          "horizontal_m": 7858.041
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 127.0862,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4312.578
+        },
+        "along_track": {
+          "rms_hz": 108.3073,
+          "max_abs_shift_s": 3.77699,
+          "horizontal_m": 7858.041
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "duration_s": 882.213332,
+      "labels": 12,
+      "unique_satellite_ticks": 27736,
+      "fit_points": 2785,
+      "coverage": {
+        "epochs": 24317,
+        "max_simultaneous": 2,
+        "multi_epochs": 3419,
+        "four_plus": 0
+      },
+      "tle_after_start": 8,
+      "gnss": {
+        "seconds": 880,
+        "horizontal_scatter_p95_m": 3.272
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 109.7637,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 3372.9
+        },
+        "along_track": {
+          "rms_hz": 98.3839,
+          "max_abs_shift_s": 2.17555,
+          "horizontal_m": 9912.786
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 92.9211,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 3303.837
+        },
+        "along_track": {
+          "rms_hz": 71.0309,
+          "max_abs_shift_s": 3.92805,
+          "horizontal_m": 23214.85
+        }
+      }
+    },
+    {
+      "observation": "obs_6",
+      "duration_s": 883.353926,
+      "labels": 4,
+      "unique_satellite_ticks": 9936,
+      "fit_points": 1155,
+      "coverage": {
+        "epochs": 9936,
+        "max_simultaneous": 1,
+        "multi_epochs": 0,
+        "four_plus": 0
+      },
+      "tle_after_start": 2,
+      "gnss": {
+        "seconds": 881,
+        "horizontal_scatter_p95_m": 3.944
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 120.0188,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4650.748
+        },
+        "along_track": {
+          "rms_hz": 110.9906,
+          "max_abs_shift_s": 2.1885,
+          "horizontal_m": 9868.638
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "failure": "fewer than four earlier-epoch labels"
+        },
+        "along_track": {
+          "failure": "fewer than four earlier-epoch labels"
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "duration_s": 882.2632,
+      "labels": 7,
+      "unique_satellite_ticks": 15980,
+      "fit_points": 1693,
+      "coverage": {
+        "epochs": 13943,
+        "max_simultaneous": 2,
+        "multi_epochs": 2037,
+        "four_plus": 0
+      },
+      "tle_after_start": 2,
+      "gnss": {
+        "seconds": 880,
+        "horizontal_scatter_p95_m": 2.626
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 146.3476,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2554.045
+        },
+        "along_track": {
+          "rms_hz": 120.6709,
+          "max_abs_shift_s": 3.38394,
+          "horizontal_m": 9216.633
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 126.7238,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2379.121
+        },
+        "along_track": {
+          "rms_hz": 97.1466,
+          "max_abs_shift_s": 2.95752,
+          "horizontal_m": 12256.446
+        }
+      }
+    },
+    {
+      "observation": "obs_8",
+      "duration_s": 883.301328,
+      "labels": 8,
+      "unique_satellite_ticks": 18514,
+      "fit_points": 2144,
+      "coverage": {
+        "epochs": 18473,
+        "max_simultaneous": 2,
+        "multi_epochs": 41,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 881,
+        "horizontal_scatter_p95_m": 6.502
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 99.2743,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4280.46
+        },
+        "along_track": {
+          "rms_hz": 86.3777,
+          "max_abs_shift_s": 4.06098,
+          "horizontal_m": 20258.247
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 99.2743,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 4280.46
+        },
+        "along_track": {
+          "rms_hz": 86.3777,
+          "max_abs_shift_s": 4.06098,
+          "horizontal_m": 20258.247
+        }
+      }
+    },
+    {
+      "observation": "obs_9",
+      "duration_s": 882.807744,
+      "labels": 8,
+      "unique_satellite_ticks": 9097,
+      "fit_points": 1315,
+      "coverage": {
+        "epochs": 9097,
+        "max_simultaneous": 1,
+        "multi_epochs": 0,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 880,
+        "horizontal_scatter_p95_m": 4.246
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 80.5768,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2348.688
+        },
+        "along_track": {
+          "rms_hz": 76.369,
+          "max_abs_shift_s": 1.36705,
+          "horizontal_m": 2974.337
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 80.5768,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 2348.688
+        },
+        "along_track": {
+          "rms_hz": 76.369,
+          "max_abs_shift_s": 1.36705,
+          "horizontal_m": 2974.337
+        }
+      }
+    },
+    {
+      "observation": "obs_10",
+      "duration_s": 884.572598,
+      "labels": 7,
+      "unique_satellite_ticks": 10438,
+      "fit_points": 1940,
+      "coverage": {
+        "epochs": 10322,
+        "max_simultaneous": 2,
+        "multi_epochs": 116,
+        "four_plus": 0
+      },
+      "tle_after_start": 0,
+      "gnss": {
+        "seconds": 882,
+        "horizontal_scatter_p95_m": 2.857
+      },
+      "models": {
+        "fixed": {
+          "rms_hz": 165.2514,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 8157.462
+        },
+        "along_track": {
+          "rms_hz": 158.8854,
+          "max_abs_shift_s": 2.61547,
+          "horizontal_m": 7957.315
+        }
+      },
+      "earlier_epoch_only": {
+        "fixed": {
+          "rms_hz": 165.2514,
+          "max_abs_shift_s": 0.0,
+          "horizontal_m": 8157.462
+        },
+        "along_track": {
+          "rms_hz": 158.8854,
+          "max_abs_shift_s": 2.61547,
+          "horizontal_m": 7957.315
+        }
+      }
+    }
+  ]
+}

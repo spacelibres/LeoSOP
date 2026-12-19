@@ -48,4 +48,6 @@ fn distinguishes_archived_measurements_from_eligible_fixes() {
     assert!(report.contains("8451 unique CFO measurements"));
     assert!(report.contains("No matched precise satellite clocks"));
     assert!(report.contains("455 paired recordings"));
+    assert!(report.contains("at most 3 labels per sample"));
+    assert!(report.contains("No independent centimetre truth"));
 }
