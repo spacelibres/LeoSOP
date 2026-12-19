@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.57] — 2026-12-19
+
+### Added
+
+- Added [same-beam carrier double differences](docs/network-carrier.md),
+  calibrated channel biases with shared uncertainty, float estimates, optional
+  LAMBDA fixing and fallback checks. Extended held-out scoring to integer truth.
+- Added 700 paired simulations including slips and a deliberate calibration
+  fault that produces false fixes. No field centimetre claim is made.
+
 ## [0.1.56] — 2026-12-19
 
 ### Added

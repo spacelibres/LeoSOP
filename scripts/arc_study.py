@@ -43,7 +43,7 @@ def code(path, t, rx, bias, drift):
     return rho-bias-drift*(t-tau)
 
 
-def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True):
+def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, phase_sigma=None):
     rng = np.random.default_rng(seed)
     start = 1400000000000000000
     names = [f"R{i}" for i in range(14)] + ["test"]
@@ -66,11 +66,29 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True):
     data = dict(orbit_gps_ns=start, orbit0=orbit, epochs=[])
     truth = dict(station="test", gps_ns=start+round(epochs[0]*1e9), ecef_m=sites[-1].tolist(),
                  anchor="R0", products=[])
+    if phase_sigma is not None:
+        phase_rng = np.random.default_rng([seed, 991])
+        wavelength = C/11.325e9
+        data["carrier"] = dict(base="R0", pivot="0", wavelength_m=wavelength,
+                               integer_calibrated=True,
+                               calibration=[dict(station=name, satellite=str(i), beam="0",
+                                                 bias_cycles=0., sigma_cycles=0.)
+                                            for name in ("R0", "test") for i in range(len(pos))])
+        ambiguity = phase_rng.integers(-50000, 50000, (2, len(pos)))
+        single = ambiguity[1]-ambiguity[0]
+        truth["phase_dd"] = dict(base="R0", pivot="0", epochs=[])
+        # Common transmitter offsets cancel on the baseline. Common receiver
+        # phase biases cancel between satellites of this single wavelength.
+        tx_phase = phase_rng.uniform(-.5, .5, len(pos))
     for t in epochs:
         time = start+round(t*1e9)
         rx_clock = rng.normal(0., 15., len(sites))
         rx_clock[0] = 0.
         test_drift = rng.normal()
+        if phase_sigma is not None:
+            receiver_phase = phase_rng.uniform(-.5, .5, 2)
+            truth["phase_dd"]["epochs"].append(dict(
+                gps_ns=time, cycles={str(j): int(single[j]-single[0]) for j in range(1, len(pos))}))
         rows, beams, orbits = [], [], {}
         for i, path in enumerate(trajectories):
             state = path(t)
@@ -91,6 +109,12 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True):
                 if rate and name == "test":
                     row.update(range_rate_mps=float(q[j]+test_drift+noise*.1*rng.normal()),
                                rate_sigma_mps=(noise or .001)*.1)
+                if phase_sigma is not None and name in ("R0", "test"):
+                    side = int(name == "test")
+                    continuous = p[j]+rx_clock[j]+phase_sigma*phase_rng.normal()
+                    cycles = continuous/wavelength+ambiguity[side, i]+receiver_phase[side]+tx_phase[i]
+                    row["phase"] = dict(wavelength_m=wavelength, sigma_m=phase_sigma or .0002,
+                                        cycles=float(cycles), arc="lock1")
                 rows.append(row)
         data["epochs"].append(dict(gps_ns=time, anchor="R0", test_station="test",
                                     references=refs.copy(), observations=rows))

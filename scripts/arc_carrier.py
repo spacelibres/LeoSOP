@@ -1,0 +1,146 @@
+"""Same-beam, common-wavelength carrier double differences on static baselines."""
+import numpy as np
+from scipy.stats import chi2
+
+from phase_lambda import candidates
+
+
+def check_phase(row, wavelength):
+    value = row["phase"]
+    if not isinstance(value.get("arc"), str) or not value["arc"].strip():
+        raise ValueError("Missing continuous phase arc identifier")
+    if (not np.isfinite(value["cycles"]) or not np.isfinite(value["sigma_m"])
+            or value["sigma_m"] <= 0 or value["wavelength_m"] != wavelength):
+        raise ValueError("Invalid phase, uncertainty or mixed wavelengths")
+    return value
+
+
+class Carrier:
+    def __init__(self, config, net, state, paths):
+        base = config["base"]
+        self.pivot = config["pivot"]
+        self.calibrated = config.get("integer_calibrated") is True
+        self.wavelength = config["wavelength_m"]
+        if (base not in net.refs or not np.isfinite(self.wavelength)
+                or self.wavelength <= 0):
+            raise ValueError("Invalid carrier base or wavelength")
+        reference = {(r["gps_ns"], r["satellite"], r["beam"]): r
+                     for r in net.cal if r["station"] == base and "phase" in r}
+        # Each calibration belongs to one receiver, satellite and beam.
+        # Its uncertainty is shared, not new white noise at each epoch.
+        calibration = {}
+        for item in config.get("calibration", []):
+            key = (item["station"], item["satellite"], item["beam"])
+            if (key in calibration or key[0] not in (net.test, base)
+                    or not np.isfinite(item["bias_cycles"])
+                    or not np.isfinite(item["sigma_cycles"]) or item["sigma_cycles"] < 0):
+                raise ValueError("Invalid or repeated phase calibration")
+            calibration[key] = item["bias_cycles"], item["sigma_cycles"], len(calibration)
+        factors = []
+        base_rows, pairs, single, variance, differences = [], [], [], [], []
+        self.labels = []
+        last = {}
+        for k, t in enumerate(net.times):
+            epoch = {}
+            for i, row in enumerate(net.held):
+                if row["gps_ns"] != t or "phase" not in row:
+                    continue
+                sv, beam = row["satellite"], row["beam"]
+                other = reference.get((t, sv, beam))
+                if other is None or sv in epoch:
+                    raise ValueError("Need one simultaneous same-beam phase pair per satellite")
+                user = check_phase(row, self.wavelength)
+                ref = check_phase(other, self.wavelength)
+                epoch[sv] = len(pairs), (beam, user["arc"], ref["arc"])
+                pairs.append(i)
+                base_rows.append(other)
+                diff = user["cycles"] - ref["cycles"]
+                weights = np.zeros(len(calibration))
+                for site, sign in ((net.test, 1.), (base, -1.)):
+                    correction = calibration.get((site, sv, beam))
+                    if correction is None:
+                        self.calibrated = False
+                        continue
+                    bias, sigma, column = correction
+                    diff -= sign*bias
+                    weights[column] = sign*self.wavelength*sigma
+                single.append(self.wavelength*diff)
+                factors.append(weights)
+                variance.append(user["sigma_m"]**2+ref["sigma_m"]**2)
+            if not epoch:
+                continue
+            if self.pivot not in epoch or len(epoch) < 2:
+                raise ValueError("Need pivot and another satellite for double differences")
+            pivot_index, pivot_lock = epoch[self.pivot]
+            for sv, (index, lock) in sorted(epoch.items()):
+                if sv == self.pivot:
+                    continue
+                # Losing either endpoint, the pivot or an epoch starts a new integer.
+                identity = lock, pivot_lock
+                previous = last.get(sv)
+                if previous is None or previous[:2] != (k-1, identity):
+                    column = len(self.labels)
+                    self.labels.append(dict(satellite=sv, start_gps_ns=t, count=0))
+                else:
+                    column = previous[2]
+                self.labels[column]["count"] += 1
+                last[sv] = k, identity, column
+                differences.append((index, pivot_index, column))
+        if not differences:
+            raise ValueError("No usable double differences")
+        self.pairs = np.array(pairs)
+        self.dd = np.zeros((len(differences), len(pairs)))
+        self.design = np.zeros((len(differences), len(self.labels)))
+        for i, (sat, pivot, column) in enumerate(differences):
+            self.dd[i, sat], self.dd[i, pivot] = 1., -1.
+            self.design[i, column] = self.wavelength
+        self.observed = self.dd @ single
+        # The repeated pivot contributes covariance to every same-epoch pair.
+        self.noise = (self.dd * variance) @ self.dd.T
+        shared = self.dd @ np.array(factors)
+        self.noise += shared @ shared.T
+        sites = np.broadcast_to(net.refs[base], (len(pairs), 3))
+        self.base_p, _, self.base_h, _ = net.predict(base_rows, sites, state, paths)
+
+    def linearize(self, x, p, hp):
+        prediction = self.dd @ (p[self.pairs]-self.base_p) + self.design @ x
+        geometry = self.dd @ hp[self.pairs, -3:]
+        network = self.dd @ (hp[self.pairs, :-3]-self.base_h[:, :-3])
+        return self.observed-prediction, geometry, network
+
+
+def consistent(info):
+    return info["dof"] > 0 and info["chi2"] <= chi2.ppf(.999, info["dof"])
+
+
+def attempt_fix(user, estimate, report):
+    """Only accept a complete, calibrated and validated integer set."""
+    x, cov, _ = estimate
+    phase = user.carrier
+    if not phase.calibrated:
+        report["reason"] = "missing or unconfirmed phase calibration"
+        return estimate
+    if any(label["count"] < 2 for label in phase.labels):
+        report["reason"] = "insufficient repeated phase observations"
+        return estimate
+    try:
+        search = candidates(x[user.free:], cov[user.free:, user.free:])
+        best, second = search["distances"]
+        report.update(search)
+        report["ratio"] = second/best if best > 0 else None
+        if search["bootstrap_success"] < .999:
+            report["reason"] = "low bootstrap probability"
+        elif second <= 3*best:
+            report["reason"] = "ambiguous integer ratio"
+        elif best > chi2.ppf(.999, len(phase.labels)):
+            report["reason"] = "inconsistent integer residual"
+        else:
+            fixed = search["candidates"][0]
+            final = user.estimate(fixed=np.asarray(fixed), start=x[:user.free])
+            if consistent(final[2]):
+                report.update(status="fixed", fixed_cycles=fixed)
+                return final
+            report["reason"] = "fixed residual rejected"
+    except (ValueError, np.linalg.LinAlgError) as exc:
+        report["reason"] = str(exc)
+    return estimate

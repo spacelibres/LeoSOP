@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import block_diag
+
+from arc_carrier import Carrier, attempt_fix, consistent
 
 from arc_orbit import C, ecef_state, geometry, propagate
 from network_pnt import check_epoch, fit, validate, vector
@@ -151,7 +154,7 @@ class Network:
 class User:
     """Static station with independent local clock and range-rate bias per epoch."""
 
-    def __init__(self, net, calibration):
+    def __init__(self, net, calibration, carrier=None):
         self.net = net
         self.state, self.cov, self.info, self.paths = calibration
         self.rows = net.held
@@ -172,6 +175,12 @@ class User:
                                  + [self.rows[i]["range_rate_mps"] for i in rates])
         self.noise = np.diag([r["sigma_m"]**2 for r in self.rows]
                              + [self.rows[i]["rate_sigma_mps"]**2 for i in rates])
+        self.free = self.size
+        self.carrier = None
+        if carrier is not None:
+            self.carrier = Carrier(carrier, net, self.state, self.paths)
+            self.noise = block_diag(self.noise, self.carrier.noise)
+            self.size += len(self.carrier.labels)
 
     def initial(self):
         return np.r_[np.mean(list(self.net.refs.values()), axis=0), np.zeros(self.size-3)]
@@ -188,22 +197,35 @@ class User:
         for i, j in enumerate(self.rates, start=len(p)):
             local[i, self.drift[self.rows[j]["gps_ns"]]] = 1.
         prediction += local[:, 3:] @ x[3:]
-        return self.observed-prediction, local, h[:, :-3]
+        residual, network = self.observed-prediction, h[:, :-3]
+        if self.carrier is not None:
+            dd, geometry, projected = self.carrier.linearize(x[self.free:], p, hp)
+            columns = np.zeros((len(dd), self.size))
+            columns[:, :3] = geometry
+            columns[:, self.free:] = self.carrier.design
+            residual = np.r_[residual, dd]
+            local = np.vstack((local, columns))
+            network = np.vstack((network, projected))
+        return residual, local, network
 
     def uncertainty(self, g):
         # Same orbit/clock solution drives every user channel and every epoch.
         r = self.noise + g @ self.cov @ g.T
         return (r+r.T)*.5
 
-    def estimate(self, *, ouca=True):
-        def model(x):
-            return self.linearize(x)[:2]
+    def estimate(self, *, ouca=True, fixed=None, start=None):
+        def system(x):
+            return self.linearize(x if fixed is None else np.r_[x, fixed])
 
-        x, cov, info = fit(self.initial(), model, self.noise)
+        def model(x):
+            residual, h, _ = system(x)
+            return residual, h[:, :len(x)]
+
+        x, cov, info = fit(self.initial() if start is None else start, model, self.noise)
         if not ouca:
             return x, cov, info
         for _ in range(8):
-            _, _, g = self.linearize(x)
+            _, _, g = system(x)
             updated, cov, info = fit(x, model, self.uncertainty(g))
             if np.linalg.norm(updated-x, np.inf) < 1e-5:
                 return updated, cov, info
@@ -211,11 +233,27 @@ class User:
         raise ValueError("User covariance iteration did not converge")
 
 
-def solve(document, *, ouca=True):
-    net = Network(document)
-    user = User(net, net.calibrate())
-    x, cov, info = user.estimate(ouca=ouca)
-    return dict(station=net.test, anchor=net.anchor, ouca=ouca,
+def position(net, calibration, carrier=None, *, ouca=True, fix=False):
+    if fix and (carrier is None or not ouca):
+        raise ValueError("Integer fixing requires carrier configuration and full covariance")
+    user = User(net, calibration, carrier)
+    estimate = user.estimate(ouca=ouca)
+    report = dict(status="code_only")
+    if user.carrier is not None:
+        x, cov, info = estimate
+        report = dict(status="float", pivot=user.carrier.pivot, base=carrier["base"],
+                      calibration_complete=user.carrier.calibrated,
+                      fix_requested=fix, wavelength_m=user.carrier.wavelength,
+                      arcs=user.carrier.labels, float_cycles=x[user.free:].tolist(),
+                      float_sigma_cycles=np.sqrt(np.diag(cov)[user.free:]).tolist(),
+                      float_test_ecef_m=x[:3].tolist(), float_fit=info)
+        if not consistent(user.info) or not consistent(info):
+            report.update(status="code_only", reason="reference or float residual rejected")
+            estimate = User(net, calibration).estimate(ouca=ouca)
+        elif fix:
+            estimate = attempt_fix(user, estimate, report)
+    x, cov, info = estimate
+    return dict(station=net.test, anchor=net.anchor, ouca=ouca, carrier=report,
                 test_ecef_m=x[:3].tolist(), covariance_m2=cov[:3, :3].tolist(),
                 formal_3d_rms_m=float(np.sqrt(np.trace(cov[:3, :3]))),
                 clock_m=[float(x[user.clock[t]]) for t in net.times],
@@ -224,12 +262,35 @@ def solve(document, *, ouca=True):
                 products=net.products(user.state, user.cov, user.paths))
 
 
+def solve(document, *, ouca=True, fix=False):
+    net = Network(document)
+    if document.get("carrier") is None and any("phase" in r for r in net.held):
+        raise ValueError("Phase observations require a carrier configuration")
+    return position(net, net.calibrate(), document.get("carrier"), ouca=ouca, fix=fix)
+
+
 def score(result, truth):
     """Compare with an independent static site. Optional product checks are all-or-none."""
     if result["station"] != truth["station"] or check_epoch(truth) != result["products"][0]["gps_ns"]:
         raise ValueError("Truth station or first epoch mismatch")
     error = vector(result["test_ecef_m"])-vector(truth["ecef_m"])
     metrics = dict(error_3d_m=float(np.linalg.norm(error)))
+    carrier = result.get("carrier", {})
+    if carrier.get("status") == "fixed" and "phase_dd" in truth:
+        expected = truth["phase_dd"]
+        epochs = [r["gps_ns"] for r in result["products"]]
+        if (any(expected[k] != carrier[k] for k in ("base", "pivot"))
+                or [check_epoch(e) for e in expected["epochs"]] != epochs):
+            raise ValueError("Truth phase datum or epoch mismatch")
+        mismatches = 0
+        for label, fixed in zip(carrier["arcs"], carrier["fixed_cycles"], strict=True):
+            start = epochs.index(label["start_gps_ns"])
+            reference = [e["cycles"][label["satellite"]]
+                         for e in expected["epochs"][start:start+label["count"]]]
+            if not all(type(n) is int for n in reference):
+                raise ValueError("Require integer ambiguity truth")
+            mismatches += int(any(n != fixed for n in reference))
+        metrics["wrong_integer_arcs"] = mismatches
     if "products" in truth:
         if truth.get("anchor") != result["anchor"]:
             raise ValueError("Truth clock datum mismatch")
@@ -274,6 +335,7 @@ def batch(documents, truth_path=None, **options):
     if not results:
         raise ValueError("No observation arcs")
     summary = dict(attempts=len(results), solved=sum("failure" not in r for r in results.values()))
+    summary["fixed"] = sum(r.get("carrier", {}).get("status") == "fixed" for r in results.values())
     if truth_path is not None:
         # All solutions and all failure flags have been frozen at this point.
         truth = json.loads(truth_path.read_bytes())
@@ -286,6 +348,10 @@ def batch(documents, truth_path=None, **options):
             if "failure" not in result:
                 result["score"] = score(result, keyed[key])
                 errors.append(result["score"]["error_3d_m"])
+        checked = [r["score"]["wrong_integer_arcs"] for r in results.values()
+                   if "wrong_integer_arcs" in r.get("score", {})]
+        summary.update(fixed_checked=len(checked),
+                       false_fixes=sum(n > 0 for n in checked) if checked else None)
         hits = sum(e <= .01 for e in errors)
         summary.update(within_1cm=hits, fraction_all=hits/len(results), rms_3d_m=rms(errors),
                        p95_3d_m=float(np.percentile(errors, 95)) if errors else None)
@@ -297,7 +363,10 @@ if __name__ == "__main__":
     cli.add_argument("--observations", type=Path, required=True)
     cli.add_argument("--truth", type=Path)
     cli.add_argument("--instrument-only", action="store_true", help="omit OUCA for comparison")
+    cli.add_argument("--fix", action="store_true", help="attempt validated carrier integer fixing")
     args = cli.parse_args()
+    if args.fix and args.instrument_only:
+        cli.error("--fix requires full covariance")
     output = batch(json.loads(args.observations.read_bytes()), args.truth,
-                   ouca=not args.instrument_only)
+                   ouca=not args.instrument_only, fix=args.fix)
     print(json.dumps(output, allow_nan=False, indent=2))
