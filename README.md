@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.64" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.65" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -73,6 +73,10 @@ comparison and its limitations. Neither model has independent Starlink orbit tru
 The [split-reference procedure](docs/split-reference.md) now requires receiver reversals,
 temperature coverage and signed pilot observations before integer fixing. Earlier
 single-path calibration records remain usable for float analysis only.
+
+The [WUT splitter replay](docs/splitter-control.md) checks a real common antenna and
+two receiver clocks. Its zero-baseline closure measures relative consistency,
+with no independent Starlink positioning or integer truth.
 
 ## Evidence and scope
 
@@ -511,7 +515,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.64**.
+Current version: **0.1.65**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

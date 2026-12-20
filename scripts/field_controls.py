@@ -1,5 +1,5 @@
 """Download immutable experiment inputs and reject missing or revised products."""
-from hashlib import sha256
+from hashlib import file_digest
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def verify(path, metadata):
-    if (path.stat().st_size != metadata["bytes"]
-            or sha256(path.read_bytes()).hexdigest() != metadata["sha256"]):
-        raise ValueError(f"Product differs from the pinned experiment: {path.name}")
+    with path.open("rb") as stream:
+        if (path.stat().st_size != metadata["bytes"]
+                or file_digest(stream, "sha256").hexdigest() != metadata["sha256"]):
+            raise ValueError(f"Product differs from the pinned experiment: {path.name}")
 
 
 def products(group, fetch=False, directory=None, *, include=None):

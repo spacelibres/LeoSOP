@@ -1,0 +1,37 @@
+{
+  "BROADCAST_ORBIT.zip": {
+    "url": "https://zenodo.org/api/records/15118153/files/BROADCAST_ORBIT.zip/content",
+    "bytes": 497596,
+    "sha256": "1a32157a89d5f0106b37fd726f08429a87cd59fb6ca37f43283bc013428d62ba"
+  },
+  "IGS0OPSFIN_20240670000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/067/IGS0OPSFIN_20240670000_01D_15M_ORB.SP3.gz",
+    "bytes": 100809,
+    "sha256": "9787cfd2dc595ed9685c90469e9694974b103ef063933321b23e647027c4d60a"
+  },
+  "IGS0OPSFIN_20240680000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/068/IGS0OPSFIN_20240680000_01D_15M_ORB.SP3.gz",
+    "bytes": 98751,
+    "sha256": "c6de367f88d944ccd413a7d97c16a93bd867033ced1a4de3819021c1b40880a3"
+  },
+  "IGS0OPSFIN_20240690000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/069/IGS0OPSFIN_20240690000_01D_15M_ORB.SP3.gz",
+    "bytes": 100772,
+    "sha256": "52a715eac0a599cd65a304b340e1753b97b59a20b96e81eaa50402e013dbcc53"
+  },
+  "readme.txt": {
+    "url": "https://zenodo.org/api/records/15118153/files/readme.txt/content",
+    "bytes": 3017,
+    "sha256": "441215095d6802ea7d458f1bf6865b7eaabae2b9ed280f27628412d9d3b7bcbb"
+  },
+  "WUT000POL_R_2024068.zip": {
+    "url": "https://zenodo.org/api/records/15118153/files/WUT000POL_R_2024068.zip/content",
+    "bytes": 257964865,
+    "sha256": "b5fb7116ba01ec2fcef9f7163bb6ad26eb691dec40085b719db04618378feb87"
+  },
+  "WUT100POL_R_2024068.zip": {
+    "url": "https://zenodo.org/api/records/15118153/files/WUT100POL_R_2024068.zip/content",
+    "bytes": 258112072,
+    "sha256": "fff1a8da7c268ca6742ea6ccb9f582bf44344b9b14a667114527e84c3cecade6"
+  }
+}

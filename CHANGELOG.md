@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.65] — 2026-12-20
+
+### Added
+
+- Replayed a complete day of 1 Hz WUT0/WUT1 GPS L1 splitter measurements with IGS orbits and clocks. Compared 24 unconstrained float baselines and 288 phase holdouts with known digital bias controls.
+
 ## [0.1.64] — 2026-12-20
 
 ### Added
