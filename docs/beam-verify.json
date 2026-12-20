@@ -1,0 +1,93 @@
+{
+  "windows": 14284,
+  "records": [
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5731",
+      "windows": 479,
+      "longest": 3,
+      "max_step_cycles": 0.038458496958004185,
+      "span_cycles": 0.038458496958004185
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-1397",
+      "windows": 1914,
+      "longest": 11,
+      "max_step_cycles": 0.04757991981551113,
+      "span_cycles": 0.06252220592302704
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5733",
+      "windows": 1422,
+      "longest": 5,
+      "max_step_cycles": 0.040710353521085596,
+      "span_cycles": 0.040710353521085596
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-2069",
+      "windows": 213,
+      "longest": 0,
+      "max_step_cycles": 0.0,
+      "span_cycles": 0.0
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-6349",
+      "windows": 1260,
+      "longest": 2,
+      "max_step_cycles": 0.00932216443279621,
+      "span_cycles": 0.00932216443279621
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5937",
+      "windows": 1543,
+      "longest": 4,
+      "max_step_cycles": 0.042877219307489334,
+      "span_cycles": 0.042877219307489334
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-3451",
+      "windows": 1894,
+      "longest": 22,
+      "max_step_cycles": 0.04160242889676269,
+      "span_cycles": 0.07929216787681237
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-2725",
+      "windows": 1442,
+      "longest": 2,
+      "max_step_cycles": 0.03621382599748724,
+      "span_cycles": 0.03621382599748724
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-5793",
+      "windows": 587,
+      "longest": 3,
+      "max_step_cycles": 0.03938957419487554,
+      "span_cycles": 0.03938957419487554
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-4281",
+      "windows": 2101,
+      "longest": 10,
+      "max_step_cycles": 0.04969643706383042,
+      "span_cycles": 0.06515891764819148
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-6229",
+      "windows": 1429,
+      "longest": 6,
+      "max_step_cycles": 0.042076077224975084,
+      "span_cycles": 0.08363101245711313
+    }
+  ]
+}

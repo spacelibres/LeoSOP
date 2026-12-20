@@ -1,0 +1,85 @@
+{
+  "snapshot": "starloc-long78.json",
+  "metadata_only": true,
+  "sessions": {
+    "obs_0": {
+      "complete": true,
+      "epochs": 1369,
+      "disjoint": 789,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_1": {
+      "complete": true,
+      "epochs": 186,
+      "disjoint": 159,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_2": {
+      "complete": true,
+      "epochs": 2630,
+      "disjoint": 1580,
+      "three_labels": 1,
+      "four_or_more": 0
+    },
+    "obs_3": {
+      "complete": true,
+      "epochs": 2396,
+      "disjoint": 1338,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_4": {
+      "complete": true,
+      "epochs": 0,
+      "disjoint": 0,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_5": {
+      "complete": true,
+      "epochs": 3419,
+      "disjoint": 1944,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_6": {
+      "complete": true,
+      "epochs": 0,
+      "disjoint": 0,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_7": {
+      "complete": true,
+      "epochs": 2037,
+      "disjoint": 1082,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_8": {
+      "complete": true,
+      "epochs": 41,
+      "disjoint": 39,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_9": {
+      "complete": true,
+      "epochs": 0,
+      "disjoint": 0,
+      "three_labels": 0,
+      "four_or_more": 0
+    },
+    "obs_10": {
+      "complete": true,
+      "epochs": 116,
+      "disjoint": 116,
+      "three_labels": 0,
+      "four_or_more": 0
+    }
+  },
+  "multi_epochs": 12194,
+  "complete_multi_epochs": 12194
+}

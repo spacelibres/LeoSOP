@@ -1,0 +1,34 @@
+{
+  "previous_snapshot": "starloc-long74.json",
+  "current_snapshot": "starloc-long78.json",
+  "retained_channels": 28,
+  "complete_channels": 33,
+  "verified_previous_iq_windows": 36582,
+  "new_iq_windows": 0,
+  "previous_window_set_sha256": "53d6cb79534faea631e53b285c34e619fa75f280bd42b4ec40dc107314c14b6d",
+  "current_window_set_sha256": "53d6cb79534faea631e53b285c34e619fa75f280bd42b4ec40dc107314c14b6d",
+  "added_sessions": [
+    "obs_4",
+    "obs_6"
+  ],
+  "all_epochs": {
+    "epochs": 0,
+    "three_labels": 0,
+    "four_or_more": 0,
+    "all_above": 0,
+    "phase_within": 0,
+    "control_phase_within": 0,
+    "both": 0,
+    "control_both": 0
+  },
+  "disjoint": {
+    "epochs": 0,
+    "three_labels": 0,
+    "four_or_more": 0,
+    "all_above": 0,
+    "phase_within": 0,
+    "control_phase_within": 0,
+    "both": 0,
+    "control_both": 0
+  }
+}

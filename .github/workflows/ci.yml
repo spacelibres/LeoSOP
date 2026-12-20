@@ -61,3 +61,4 @@ jobs:
           python3 scripts/test-cors-net.py
           python3 scripts/test-cors-common.py
           python3 scripts/test-witness-study.py
+          python3 scripts/test-beam-track.py

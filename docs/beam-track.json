@@ -1,0 +1,1965 @@
+{
+  "channels": {
+    "obs_0": [
+      "md5:a6ef6e293e6d9cb04649feb409e623ac",
+      "md5:a6ef6e293e6d9cb04649feb409e623ac",
+      "md5:a6ef6e293e6d9cb04649feb409e623ac"
+    ],
+    "obs_1": [
+      "sha256:b6338bdc65be9dd5de81a5b8763190b9da931ba26dc8ffa15d69acdf014e0927",
+      "sha256:cb33ccabea7fd7de56439b6077ed7b3a2746aaf130b7c3f8b0800bcca776a685",
+      "sha256:447b760ec828d41b55130ea25a9dadba91af558223c8e15f972153093e1e5d55"
+    ],
+    "obs_2": [
+      "sha256:fa52d048ea9900e9f70323de894ff3fce70cf18a58b1b8f14b76019d4d7e98cf",
+      "sha256:6baa94b4ec65c0bb9606852f0ba4f837bd5674235aa39f27c4315ac3b0584177",
+      "sha256:a04fb9a32bd6fbcf2d101b59368312bc651e8b68afd0ef173f264097299b9478"
+    ],
+    "obs_3": [
+      "sha256:624c6ba782be9d8699fc792d8973b056a5030fc4fb2854896f6add4a1dd29f35",
+      "sha256:0fc15d1b0545cc52355b2dc03cce099dbaf7cbe2d5b857c77c3492a5cf83d399",
+      "sha256:c52625ed9f595b0e415eccfdd6e9188eed07b070824111cb23b9517ba0e325cf"
+    ],
+    "obs_4": [
+      "sha256:e067a81b7d921429996131cca4fa4f9ee9369885356c173afce905bb839c44d1",
+      "sha256:2e09c2f870f4beedc27a9caaf2de7b8e01709e8b9b553c52dbe7d470d06f5252",
+      "sha256:08aa27234d362f2b5db44026a498d2d197ad71508338ae224c161017197dad58"
+    ],
+    "obs_5": [
+      "sha256:a8e8138e31a3fd36cdbeb9b9f33afaf109c035f5ef6d35d61a68715273dd511d",
+      "sha256:4bd7455de10af6e0aa0701b39480245d0e62ffb9f4a1b8f3db5fd727afaf52b5",
+      "sha256:4b0a7ad7439294048dcad394df1b3514d6fafed00a4f36d7a266f1201373446c"
+    ],
+    "obs_6": [
+      "sha256:baad96159d4eaa1e75f1db509715575a4ec3c97238397560c652f1ef9e0c0cb6",
+      "sha256:be98dfbf0a00858076efb050572c7d92d2afb25fb88c43ec4ef4586817ff2a0c",
+      "sha256:277ddd846b410687532112a0a6a09811ef9109344587dde0038e89576695c44a"
+    ],
+    "obs_7": [
+      "sha256:9855ec85624ca78d403c907b98bc2d03788ed186dc73ca03c1534ee67abbf846",
+      "sha256:29af32bed42daf975eff8f7e1c2e1ce492d97f6261db903573e8749e57d90846",
+      "sha256:2809c8dc5d24d02baab2ae0c49557a6754f30608d6cf96f92cc31221868efbc5"
+    ],
+    "obs_8": [
+      "sha256:4efa11569c306b5966859e26e9329276148f8a5e40630a2384a057e48e5f4ba1",
+      "sha256:cffb31a322e12a68365624ba18ede1452295e15801aa8cf4289a38ece1ea717f",
+      "sha256:da77ae75e2802e8ce45f54cfa9261cd9c3bcf387fc4b7fc08c1c1a7d11e99929"
+    ],
+    "obs_9": [
+      "sha256:ba2b4b559ca6178c6fb78b6acedc55c884486e37d25b5bccd15c83c8bbc6ba3d",
+      "sha256:804a89ad25c7de2b2d948c1a8c2ebd11497dc0f8f368605f73cfa042f341d9c8",
+      "sha256:4eb37a450f78f81901b9dd6900a7f674d1107a6c5a9996e88cdfeee16ddf5413"
+    ],
+    "obs_10": [
+      "sha256:0b1514a2e9c67886d157b92d6e1c19a89c40f48ec7664a7de6db2fdfbecdec24",
+      "sha256:33fac5b765fc0c6bee7eff8b5fbfe7548ffed79c2946abc9514aa494f207bd81",
+      "sha256:da0f2c592a3fcd96aceb7b65159403fde80100b1984a5eb830fccc2c703490eb"
+    ]
+  },
+  "available": 168858,
+  "tracks": 81,
+  "identified_beams": false,
+  "hardware_lock_verified": false,
+  "absolute_cycles": false,
+  "threshold_cycles": 0.05,
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "samples_per_window": 28000,
+  "sample_rate_hz": 2000000,
+  "ordered_inputs_sha256": "cc0223581ee785d04f12fb07e30382021f0e059ed2d820929f191aa7db4f9c4f",
+  "summary": {
+    "signal": {
+      "windows": 98509,
+      "above": 53850,
+      "linked_pairs": 7489,
+      "arcs": 46361,
+      "longest_linked_windows": 22,
+      "longest_ms": 308.0
+    },
+    "control": {
+      "windows": 98509,
+      "above": 4971,
+      "linked_pairs": 3,
+      "arcs": 4968,
+      "longest_linked_windows": 2,
+      "longest_ms": 28.0
+    }
+  },
+  "records": [
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-2021",
+      "available": 3033,
+      "signal": {
+        "windows": 1716,
+        "above": 739,
+        "linked_pairs": 40,
+        "arcs": 699,
+        "longest_linked_windows": 4,
+        "first_center": 378182001,
+        "last_center": 378266001
+      },
+      "control": {
+        "windows": 1716,
+        "above": 109,
+        "linked_pairs": 0,
+        "arcs": 109,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-2325",
+      "available": 1631,
+      "signal": {
+        "windows": 980,
+        "above": 400,
+        "linked_pairs": 13,
+        "arcs": 387,
+        "longest_linked_windows": 3,
+        "first_center": 434014001,
+        "last_center": 434070001
+      },
+      "control": {
+        "windows": 980,
+        "above": 51,
+        "linked_pairs": 0,
+        "arcs": 51,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-2369",
+      "available": 1638,
+      "signal": {
+        "windows": 880,
+        "above": 557,
+        "linked_pairs": 99,
+        "arcs": 458,
+        "longest_linked_windows": 6,
+        "first_center": 1745758001,
+        "last_center": 1745898001
+      },
+      "control": {
+        "windows": 880,
+        "above": 43,
+        "linked_pairs": 0,
+        "arcs": 43,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-4193",
+      "available": 1898,
+      "signal": {
+        "windows": 1090,
+        "above": 270,
+        "linked_pairs": 4,
+        "arcs": 266,
+        "longest_linked_windows": 3,
+        "first_center": 897386001,
+        "last_center": 897442001
+      },
+      "control": {
+        "windows": 1090,
+        "above": 112,
+        "linked_pairs": 0,
+        "arcs": 112,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-4211",
+      "available": 3720,
+      "signal": {
+        "windows": 1943,
+        "above": 825,
+        "linked_pairs": 129,
+        "arcs": 696,
+        "longest_linked_windows": 7,
+        "first_center": 1561966001,
+        "last_center": 1562134001
+      },
+      "control": {
+        "windows": 1943,
+        "above": 117,
+        "linked_pairs": 0,
+        "arcs": 117,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-4623",
+      "available": 1980,
+      "signal": {
+        "windows": 1114,
+        "above": 1037,
+        "linked_pairs": 187,
+        "arcs": 850,
+        "longest_linked_windows": 6,
+        "first_center": 1745016001,
+        "last_center": 1745156001
+      },
+      "control": {
+        "windows": 1114,
+        "above": 3,
+        "linked_pairs": 0,
+        "arcs": 3,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-4687",
+      "available": 862,
+      "signal": {
+        "windows": 568,
+        "above": 237,
+        "linked_pairs": 8,
+        "arcs": 229,
+        "longest_linked_windows": 2,
+        "first_center": 1630972001,
+        "last_center": 1631000001
+      },
+      "control": {
+        "windows": 568,
+        "above": 43,
+        "linked_pairs": 0,
+        "arcs": 43,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_0",
+      "label": "STARLINK-5679",
+      "available": 2204,
+      "signal": {
+        "windows": 1287,
+        "above": 876,
+        "linked_pairs": 95,
+        "arcs": 781,
+        "longest_linked_windows": 5,
+        "first_center": 119504001,
+        "last_center": 119616001
+      },
+      "control": {
+        "windows": 1287,
+        "above": 31,
+        "linked_pairs": 0,
+        "arcs": 31,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-1673",
+      "available": 2495,
+      "signal": {
+        "windows": 1354,
+        "above": 972,
+        "linked_pairs": 142,
+        "arcs": 830,
+        "longest_linked_windows": 5,
+        "first_center": 300216001,
+        "last_center": 300328001
+      },
+      "control": {
+        "windows": 1354,
+        "above": 27,
+        "linked_pairs": 0,
+        "arcs": 27,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-3545",
+      "available": 2587,
+      "signal": {
+        "windows": 1367,
+        "above": 1124,
+        "linked_pairs": 376,
+        "arcs": 748,
+        "longest_linked_windows": 16,
+        "first_center": 1452752001,
+        "last_center": 1453172001
+      },
+      "control": {
+        "windows": 1367,
+        "above": 14,
+        "linked_pairs": 0,
+        "arcs": 14,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-3571",
+      "available": 3150,
+      "signal": {
+        "windows": 1664,
+        "above": 1124,
+        "linked_pairs": 121,
+        "arcs": 1003,
+        "longest_linked_windows": 4,
+        "first_center": 1650012001,
+        "last_center": 1650096001
+      },
+      "control": {
+        "windows": 1664,
+        "above": 48,
+        "linked_pairs": 0,
+        "arcs": 48,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-4679",
+      "available": 1976,
+      "signal": {
+        "windows": 1229,
+        "above": 689,
+        "linked_pairs": 43,
+        "arcs": 646,
+        "longest_linked_windows": 4,
+        "first_center": 62762001,
+        "last_center": 62846001
+      },
+      "control": {
+        "windows": 1229,
+        "above": 36,
+        "linked_pairs": 0,
+        "arcs": 36,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-5617",
+      "available": 1394,
+      "signal": {
+        "windows": 914,
+        "above": 401,
+        "linked_pairs": 18,
+        "arcs": 383,
+        "longest_linked_windows": 4,
+        "first_center": 773906001,
+        "last_center": 773990001
+      },
+      "control": {
+        "windows": 914,
+        "above": 60,
+        "linked_pairs": 0,
+        "arcs": 60,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-5689",
+      "available": 972,
+      "signal": {
+        "windows": 570,
+        "above": 396,
+        "linked_pairs": 67,
+        "arcs": 329,
+        "longest_linked_windows": 6,
+        "first_center": 741356001,
+        "last_center": 741496001
+      },
+      "control": {
+        "windows": 570,
+        "above": 16,
+        "linked_pairs": 0,
+        "arcs": 16,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_1",
+      "label": "STARLINK-5757",
+      "available": 2563,
+      "signal": {
+        "windows": 1444,
+        "above": 721,
+        "linked_pairs": 83,
+        "arcs": 638,
+        "longest_linked_windows": 5,
+        "first_center": 1367562001,
+        "last_center": 1367674001
+      },
+      "control": {
+        "windows": 1444,
+        "above": 99,
+        "linked_pairs": 0,
+        "arcs": 99,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-1907",
+      "available": 3301,
+      "signal": {
+        "windows": 1739,
+        "above": 809,
+        "linked_pairs": 85,
+        "arcs": 724,
+        "longest_linked_windows": 4,
+        "first_center": 857752001,
+        "last_center": 857836001
+      },
+      "control": {
+        "windows": 1739,
+        "above": 105,
+        "linked_pairs": 0,
+        "arcs": 105,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-2071",
+      "available": 1660,
+      "signal": {
+        "windows": 994,
+        "above": 486,
+        "linked_pairs": 56,
+        "arcs": 430,
+        "longest_linked_windows": 5,
+        "first_center": 1483860001,
+        "last_center": 1483972001
+      },
+      "control": {
+        "windows": 994,
+        "above": 78,
+        "linked_pairs": 0,
+        "arcs": 78,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-4049",
+      "available": 2773,
+      "signal": {
+        "windows": 1516,
+        "above": 997,
+        "linked_pairs": 122,
+        "arcs": 875,
+        "longest_linked_windows": 5,
+        "first_center": 1510698001,
+        "last_center": 1510810001
+      },
+      "control": {
+        "windows": 1516,
+        "above": 29,
+        "linked_pairs": 0,
+        "arcs": 29,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-5085",
+      "available": 3478,
+      "signal": {
+        "windows": 1789,
+        "above": 1276,
+        "linked_pairs": 276,
+        "arcs": 1000,
+        "longest_linked_windows": 9,
+        "first_center": 940688001,
+        "last_center": 940912001
+      },
+      "control": {
+        "windows": 1789,
+        "above": 40,
+        "linked_pairs": 0,
+        "arcs": 40,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-5743",
+      "available": 3101,
+      "signal": {
+        "windows": 1714,
+        "above": 925,
+        "linked_pairs": 128,
+        "arcs": 797,
+        "longest_linked_windows": 10,
+        "first_center": 829094001,
+        "last_center": 829346001
+      },
+      "control": {
+        "windows": 1714,
+        "above": 96,
+        "linked_pairs": 0,
+        "arcs": 96,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-5769",
+      "available": 2011,
+      "signal": {
+        "windows": 1190,
+        "above": 581,
+        "linked_pairs": 18,
+        "arcs": 563,
+        "longest_linked_windows": 2,
+        "first_center": 1412824001,
+        "last_center": 1412852001
+      },
+      "control": {
+        "windows": 1190,
+        "above": 62,
+        "linked_pairs": 0,
+        "arcs": 62,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_2",
+      "label": "STARLINK-5793",
+      "available": 352,
+      "signal": {
+        "windows": 278,
+        "above": 116,
+        "linked_pairs": 2,
+        "arcs": 114,
+        "longest_linked_windows": 2,
+        "first_center": 716492001,
+        "last_center": 716520001
+      },
+      "control": {
+        "windows": 278,
+        "above": 18,
+        "linked_pairs": 0,
+        "arcs": 18,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-1455",
+      "available": 3706,
+      "signal": {
+        "windows": 1911,
+        "above": 550,
+        "linked_pairs": 24,
+        "arcs": 526,
+        "longest_linked_windows": 4,
+        "first_center": 756700001,
+        "last_center": 756784001
+      },
+      "control": {
+        "windows": 1911,
+        "above": 179,
+        "linked_pairs": 0,
+        "arcs": 179,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-1621",
+      "available": 640,
+      "signal": {
+        "windows": 456,
+        "above": 263,
+        "linked_pairs": 7,
+        "arcs": 256,
+        "longest_linked_windows": 3,
+        "first_center": 802270001,
+        "last_center": 802326001
+      },
+      "control": {
+        "windows": 456,
+        "above": 17,
+        "linked_pairs": 0,
+        "arcs": 17,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-1635",
+      "available": 2569,
+      "signal": {
+        "windows": 1440,
+        "above": 677,
+        "linked_pairs": 110,
+        "arcs": 567,
+        "longest_linked_windows": 8,
+        "first_center": 1456042001,
+        "last_center": 1456238001
+      },
+      "control": {
+        "windows": 1440,
+        "above": 115,
+        "linked_pairs": 0,
+        "arcs": 115,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-4187",
+      "available": 1095,
+      "signal": {
+        "windows": 687,
+        "above": 653,
+        "linked_pairs": 52,
+        "arcs": 601,
+        "longest_linked_windows": 4,
+        "first_center": 605472001,
+        "last_center": 605556001
+      },
+      "control": {
+        "windows": 687,
+        "above": 0,
+        "linked_pairs": 0,
+        "arcs": 0,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-5779",
+      "available": 1167,
+      "signal": {
+        "windows": 685,
+        "above": 571,
+        "linked_pairs": 104,
+        "arcs": 467,
+        "longest_linked_windows": 5,
+        "first_center": 1335474001,
+        "last_center": 1335586001
+      },
+      "control": {
+        "windows": 685,
+        "above": 10,
+        "linked_pairs": 0,
+        "arcs": 10,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_3",
+      "label": "STARLINK-5781",
+      "available": 3250,
+      "signal": {
+        "windows": 1767,
+        "above": 1123,
+        "linked_pairs": 267,
+        "arcs": 856,
+        "longest_linked_windows": 12,
+        "first_center": 723114001,
+        "last_center": 723422001
+      },
+      "control": {
+        "windows": 1767,
+        "above": 93,
+        "linked_pairs": 0,
+        "arcs": 93,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-1397",
+      "available": 3680,
+      "signal": {
+        "windows": 1914,
+        "above": 1165,
+        "linked_pairs": 298,
+        "arcs": 867,
+        "longest_linked_windows": 11,
+        "first_center": 319578001,
+        "last_center": 319858001
+      },
+      "control": {
+        "windows": 1914,
+        "above": 66,
+        "linked_pairs": 0,
+        "arcs": 66,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-2069",
+      "available": 273,
+      "signal": {
+        "windows": 213,
+        "above": 87,
+        "linked_pairs": 0,
+        "arcs": 87,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      },
+      "control": {
+        "windows": 213,
+        "above": 9,
+        "linked_pairs": 0,
+        "arcs": 9,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-3451",
+      "available": 3709,
+      "signal": {
+        "windows": 1894,
+        "above": 1691,
+        "linked_pairs": 768,
+        "arcs": 923,
+        "longest_linked_windows": 22,
+        "first_center": 1537004001,
+        "last_center": 1537592001
+      },
+      "control": {
+        "windows": 1894,
+        "above": 16,
+        "linked_pairs": 0,
+        "arcs": 16,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5731",
+      "available": 792,
+      "signal": {
+        "windows": 479,
+        "above": 406,
+        "linked_pairs": 31,
+        "arcs": 375,
+        "longest_linked_windows": 3,
+        "first_center": 176554001,
+        "last_center": 176610001
+      },
+      "control": {
+        "windows": 479,
+        "above": 12,
+        "linked_pairs": 0,
+        "arcs": 12,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5733",
+      "available": 2333,
+      "signal": {
+        "windows": 1422,
+        "above": 978,
+        "linked_pairs": 97,
+        "arcs": 881,
+        "longest_linked_windows": 5,
+        "first_center": 824292001,
+        "last_center": 824404001
+      },
+      "control": {
+        "windows": 1422,
+        "above": 37,
+        "linked_pairs": 0,
+        "arcs": 37,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-5937",
+      "available": 2796,
+      "signal": {
+        "windows": 1543,
+        "above": 1325,
+        "linked_pairs": 167,
+        "arcs": 1158,
+        "longest_linked_windows": 4,
+        "first_center": 1379840001,
+        "last_center": 1379924001
+      },
+      "control": {
+        "windows": 1543,
+        "above": 14,
+        "linked_pairs": 0,
+        "arcs": 14,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_4",
+      "label": "STARLINK-6349",
+      "available": 2368,
+      "signal": {
+        "windows": 1260,
+        "above": 269,
+        "linked_pairs": 1,
+        "arcs": 268,
+        "longest_linked_windows": 2,
+        "first_center": 1058428001,
+        "last_center": 1058456001
+      },
+      "control": {
+        "windows": 1260,
+        "above": 135,
+        "linked_pairs": 0,
+        "arcs": 135,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-1547",
+      "available": 2014,
+      "signal": {
+        "windows": 1129,
+        "above": 854,
+        "linked_pairs": 134,
+        "arcs": 720,
+        "longest_linked_windows": 5,
+        "first_center": 1333416001,
+        "last_center": 1333528001
+      },
+      "control": {
+        "windows": 1129,
+        "above": 24,
+        "linked_pairs": 0,
+        "arcs": 24,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-2009",
+      "available": 3480,
+      "signal": {
+        "windows": 1855,
+        "above": 740,
+        "linked_pairs": 32,
+        "arcs": 708,
+        "longest_linked_windows": 3,
+        "first_center": 441896001,
+        "last_center": 441952001
+      },
+      "control": {
+        "windows": 1855,
+        "above": 128,
+        "linked_pairs": 0,
+        "arcs": 128,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-4123",
+      "available": 2288,
+      "signal": {
+        "windows": 1240,
+        "above": 1027,
+        "linked_pairs": 239,
+        "arcs": 788,
+        "longest_linked_windows": 7,
+        "first_center": 1740242001,
+        "last_center": 1740410001
+      },
+      "control": {
+        "windows": 1240,
+        "above": 13,
+        "linked_pairs": 0,
+        "arcs": 13,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-4485",
+      "available": 1671,
+      "signal": {
+        "windows": 942,
+        "above": 362,
+        "linked_pairs": 34,
+        "arcs": 328,
+        "longest_linked_windows": 4,
+        "first_center": 423696001,
+        "last_center": 423780001
+      },
+      "control": {
+        "windows": 942,
+        "above": 75,
+        "linked_pairs": 0,
+        "arcs": 75,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-5033",
+      "available": 3766,
+      "signal": {
+        "windows": 1907,
+        "above": 261,
+        "linked_pairs": 0,
+        "arcs": 261,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      },
+      "control": {
+        "windows": 1907,
+        "above": 238,
+        "linked_pairs": 1,
+        "arcs": 237,
+        "longest_linked_windows": 2,
+        "first_center": 486192001,
+        "last_center": 486220001
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-5095",
+      "available": 728,
+      "signal": {
+        "windows": 452,
+        "above": 376,
+        "linked_pairs": 39,
+        "arcs": 337,
+        "longest_linked_windows": 3,
+        "first_center": 281484001,
+        "last_center": 281540001
+      },
+      "control": {
+        "windows": 452,
+        "above": 4,
+        "linked_pairs": 0,
+        "arcs": 4,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-5853",
+      "available": 2385,
+      "signal": {
+        "windows": 1334,
+        "above": 481,
+        "linked_pairs": 22,
+        "arcs": 459,
+        "longest_linked_windows": 3,
+        "first_center": 1457778001,
+        "last_center": 1457834001
+      },
+      "control": {
+        "windows": 1334,
+        "above": 89,
+        "linked_pairs": 0,
+        "arcs": 89,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-5855",
+      "available": 2136,
+      "signal": {
+        "windows": 1105,
+        "above": 651,
+        "linked_pairs": 108,
+        "arcs": 543,
+        "longest_linked_windows": 6,
+        "first_center": 498106001,
+        "last_center": 498246001
+      },
+      "control": {
+        "windows": 1105,
+        "above": 45,
+        "linked_pairs": 0,
+        "arcs": 45,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-6171",
+      "available": 1385,
+      "signal": {
+        "windows": 811,
+        "above": 727,
+        "linked_pairs": 119,
+        "arcs": 608,
+        "longest_linked_windows": 8,
+        "first_center": 852768001,
+        "last_center": 852964001
+      },
+      "control": {
+        "windows": 811,
+        "above": 6,
+        "linked_pairs": 0,
+        "arcs": 6,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-6177",
+      "available": 2358,
+      "signal": {
+        "windows": 1284,
+        "above": 712,
+        "linked_pairs": 70,
+        "arcs": 642,
+        "longest_linked_windows": 4,
+        "first_center": 69034001,
+        "last_center": 69118001
+      },
+      "control": {
+        "windows": 1284,
+        "above": 59,
+        "linked_pairs": 0,
+        "arcs": 59,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-6209",
+      "available": 3959,
+      "signal": {
+        "windows": 2085,
+        "above": 1153,
+        "linked_pairs": 107,
+        "arcs": 1046,
+        "longest_linked_windows": 6,
+        "first_center": 1277780001,
+        "last_center": 1277920001
+      },
+      "control": {
+        "windows": 2085,
+        "above": 90,
+        "linked_pairs": 0,
+        "arcs": 90,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_5",
+      "label": "STARLINK-6233",
+      "available": 1566,
+      "signal": {
+        "windows": 901,
+        "above": 695,
+        "linked_pairs": 123,
+        "arcs": 572,
+        "longest_linked_windows": 5,
+        "first_center": 361704001,
+        "last_center": 361816001
+      },
+      "control": {
+        "windows": 901,
+        "above": 15,
+        "linked_pairs": 0,
+        "arcs": 15,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-2725",
+      "available": 2635,
+      "signal": {
+        "windows": 1442,
+        "above": 475,
+        "linked_pairs": 16,
+        "arcs": 459,
+        "longest_linked_windows": 2,
+        "first_center": 488040001,
+        "last_center": 488068001
+      },
+      "control": {
+        "windows": 1442,
+        "above": 106,
+        "linked_pairs": 0,
+        "arcs": 106,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-4281",
+      "available": 3982,
+      "signal": {
+        "windows": 2101,
+        "above": 1083,
+        "linked_pairs": 138,
+        "arcs": 945,
+        "longest_linked_windows": 10,
+        "first_center": 1003450001,
+        "last_center": 1003702001
+      },
+      "control": {
+        "windows": 2101,
+        "above": 96,
+        "linked_pairs": 0,
+        "arcs": 96,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-5793",
+      "available": 880,
+      "signal": {
+        "windows": 587,
+        "above": 273,
+        "linked_pairs": 7,
+        "arcs": 266,
+        "longest_linked_windows": 3,
+        "first_center": 574532001,
+        "last_center": 574588001
+      },
+      "control": {
+        "windows": 587,
+        "above": 41,
+        "linked_pairs": 0,
+        "arcs": 41,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_6",
+      "label": "STARLINK-6229",
+      "available": 2439,
+      "signal": {
+        "windows": 1429,
+        "above": 721,
+        "linked_pairs": 103,
+        "arcs": 618,
+        "longest_linked_windows": 6,
+        "first_center": 1500086001,
+        "last_center": 1500226001
+      },
+      "control": {
+        "windows": 1429,
+        "above": 78,
+        "linked_pairs": 0,
+        "arcs": 78,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-1217",
+      "available": 2091,
+      "signal": {
+        "windows": 1123,
+        "above": 752,
+        "linked_pairs": 75,
+        "arcs": 677,
+        "longest_linked_windows": 4,
+        "first_center": 114590001,
+        "last_center": 114674001
+      },
+      "control": {
+        "windows": 1123,
+        "above": 38,
+        "linked_pairs": 0,
+        "arcs": 38,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-1375",
+      "available": 3855,
+      "signal": {
+        "windows": 2011,
+        "above": 462,
+        "linked_pairs": 12,
+        "arcs": 450,
+        "longest_linked_windows": 3,
+        "first_center": 739816001,
+        "last_center": 739872001
+      },
+      "control": {
+        "windows": 2011,
+        "above": 217,
+        "linked_pairs": 0,
+        "arcs": 217,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-2615",
+      "available": 2722,
+      "signal": {
+        "windows": 1490,
+        "above": 369,
+        "linked_pairs": 19,
+        "arcs": 350,
+        "longest_linked_windows": 3,
+        "first_center": 1556086001,
+        "last_center": 1556142001
+      },
+      "control": {
+        "windows": 1490,
+        "above": 164,
+        "linked_pairs": 1,
+        "arcs": 163,
+        "longest_linked_windows": 2,
+        "first_center": 1574426001,
+        "last_center": 1574454001
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-3583",
+      "available": 1111,
+      "signal": {
+        "windows": 680,
+        "above": 404,
+        "linked_pairs": 54,
+        "arcs": 350,
+        "longest_linked_windows": 4,
+        "first_center": 1231510001,
+        "last_center": 1231594001
+      },
+      "control": {
+        "windows": 680,
+        "above": 34,
+        "linked_pairs": 0,
+        "arcs": 34,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-3781",
+      "available": 3057,
+      "signal": {
+        "windows": 1613,
+        "above": 970,
+        "linked_pairs": 149,
+        "arcs": 821,
+        "longest_linked_windows": 5,
+        "first_center": 696542001,
+        "last_center": 696654001
+      },
+      "control": {
+        "windows": 1613,
+        "above": 61,
+        "linked_pairs": 1,
+        "arcs": 60,
+        "longest_linked_windows": 2,
+        "first_center": 726348001,
+        "last_center": 726376001
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-5087",
+      "available": 1692,
+      "signal": {
+        "windows": 1000,
+        "above": 406,
+        "linked_pairs": 24,
+        "arcs": 382,
+        "longest_linked_windows": 3,
+        "first_center": 1457750001,
+        "last_center": 1457806001
+      },
+      "control": {
+        "windows": 1000,
+        "above": 63,
+        "linked_pairs": 0,
+        "arcs": 63,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_7",
+      "label": "STARLINK-5733",
+      "available": 1452,
+      "signal": {
+        "windows": 829,
+        "above": 749,
+        "linked_pairs": 157,
+        "arcs": 592,
+        "longest_linked_windows": 8,
+        "first_center": 1333472001,
+        "last_center": 1333668001
+      },
+      "control": {
+        "windows": 829,
+        "above": 6,
+        "linked_pairs": 0,
+        "arcs": 6,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-1967",
+      "available": 3316,
+      "signal": {
+        "windows": 1854,
+        "above": 1056,
+        "linked_pairs": 142,
+        "arcs": 914,
+        "longest_linked_windows": 8,
+        "first_center": 226520001,
+        "last_center": 226716001
+      },
+      "control": {
+        "windows": 1854,
+        "above": 93,
+        "linked_pairs": 0,
+        "arcs": 93,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-2083",
+      "available": 2627,
+      "signal": {
+        "windows": 1439,
+        "above": 268,
+        "linked_pairs": 17,
+        "arcs": 251,
+        "longest_linked_windows": 5,
+        "first_center": 282394001,
+        "last_center": 282506001
+      },
+      "control": {
+        "windows": 1439,
+        "above": 174,
+        "linked_pairs": 0,
+        "arcs": 174,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-2121",
+      "available": 1136,
+      "signal": {
+        "windows": 675,
+        "above": 426,
+        "linked_pairs": 38,
+        "arcs": 388,
+        "longest_linked_windows": 4,
+        "first_center": 879018001,
+        "last_center": 879102001
+      },
+      "control": {
+        "windows": 675,
+        "above": 25,
+        "linked_pairs": 0,
+        "arcs": 25,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-4761",
+      "available": 2211,
+      "signal": {
+        "windows": 1242,
+        "above": 909,
+        "linked_pairs": 187,
+        "arcs": 722,
+        "longest_linked_windows": 7,
+        "first_center": 1463140001,
+        "last_center": 1463308001
+      },
+      "control": {
+        "windows": 1242,
+        "above": 23,
+        "linked_pairs": 0,
+        "arcs": 23,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-5441",
+      "available": 2727,
+      "signal": {
+        "windows": 1524,
+        "above": 1276,
+        "linked_pairs": 179,
+        "arcs": 1097,
+        "longest_linked_windows": 8,
+        "first_center": 87304001,
+        "last_center": 87500001
+      },
+      "control": {
+        "windows": 1524,
+        "above": 12,
+        "linked_pairs": 0,
+        "arcs": 12,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-5857",
+      "available": 2039,
+      "signal": {
+        "windows": 1199,
+        "above": 784,
+        "linked_pairs": 99,
+        "arcs": 685,
+        "longest_linked_windows": 6,
+        "first_center": 936908001,
+        "last_center": 937048001
+      },
+      "control": {
+        "windows": 1199,
+        "above": 32,
+        "linked_pairs": 0,
+        "arcs": 32,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-5907",
+      "available": 2680,
+      "signal": {
+        "windows": 1588,
+        "above": 848,
+        "linked_pairs": 57,
+        "arcs": 791,
+        "longest_linked_windows": 5,
+        "first_center": 358162001,
+        "last_center": 358274001
+      },
+      "control": {
+        "windows": 1588,
+        "above": 45,
+        "linked_pairs": 0,
+        "arcs": 45,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_8",
+      "label": "STARLINK-5949",
+      "available": 1778,
+      "signal": {
+        "windows": 945,
+        "above": 893,
+        "linked_pairs": 185,
+        "arcs": 708,
+        "longest_linked_windows": 8,
+        "first_center": 1548666001,
+        "last_center": 1548862001
+      },
+      "control": {
+        "windows": 945,
+        "above": 3,
+        "linked_pairs": 0,
+        "arcs": 3,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-3361",
+      "available": 265,
+      "signal": {
+        "windows": 180,
+        "above": 120,
+        "linked_pairs": 3,
+        "arcs": 117,
+        "longest_linked_windows": 2,
+        "first_center": 851032001,
+        "last_center": 851060001
+      },
+      "control": {
+        "windows": 180,
+        "above": 4,
+        "linked_pairs": 0,
+        "arcs": 4,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-3501",
+      "available": 339,
+      "signal": {
+        "windows": 266,
+        "above": 108,
+        "linked_pairs": 1,
+        "arcs": 107,
+        "longest_linked_windows": 2,
+        "first_center": 1536710001,
+        "last_center": 1536738001
+      },
+      "control": {
+        "windows": 266,
+        "above": 23,
+        "linked_pairs": 0,
+        "arcs": 23,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-3505",
+      "available": 1333,
+      "signal": {
+        "windows": 837,
+        "above": 684,
+        "linked_pairs": 64,
+        "arcs": 620,
+        "longest_linked_windows": 4,
+        "first_center": 361942001,
+        "last_center": 362026001
+      },
+      "control": {
+        "windows": 837,
+        "above": 12,
+        "linked_pairs": 0,
+        "arcs": 12,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-3507",
+      "available": 232,
+      "signal": {
+        "windows": 188,
+        "above": 107,
+        "linked_pairs": 3,
+        "arcs": 104,
+        "longest_linked_windows": 2,
+        "first_center": 1045450001,
+        "last_center": 1045478001
+      },
+      "control": {
+        "windows": 188,
+        "above": 10,
+        "linked_pairs": 0,
+        "arcs": 10,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-4553",
+      "available": 4413,
+      "signal": {
+        "windows": 2252,
+        "above": 812,
+        "linked_pairs": 113,
+        "arcs": 699,
+        "longest_linked_windows": 9,
+        "first_center": 1644804001,
+        "last_center": 1645028001
+      },
+      "control": {
+        "windows": 2252,
+        "above": 166,
+        "linked_pairs": 0,
+        "arcs": 166,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-4559",
+      "available": 125,
+      "signal": {
+        "windows": 109,
+        "above": 84,
+        "linked_pairs": 3,
+        "arcs": 81,
+        "longest_linked_windows": 3,
+        "first_center": 946862001,
+        "last_center": 946918001
+      },
+      "control": {
+        "windows": 109,
+        "above": 2,
+        "linked_pairs": 0,
+        "arcs": 2,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-5749",
+      "available": 914,
+      "signal": {
+        "windows": 515,
+        "above": 491,
+        "linked_pairs": 90,
+        "arcs": 401,
+        "longest_linked_windows": 7,
+        "first_center": 492968001,
+        "last_center": 493136001
+      },
+      "control": {
+        "windows": 515,
+        "above": 0,
+        "linked_pairs": 0,
+        "arcs": 0,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_9",
+      "label": "STARLINK-5799",
+      "available": 1476,
+      "signal": {
+        "windows": 897,
+        "above": 339,
+        "linked_pairs": 5,
+        "arcs": 334,
+        "longest_linked_windows": 2,
+        "first_center": 1421252001,
+        "last_center": 1421280001
+      },
+      "control": {
+        "windows": 897,
+        "above": 71,
+        "linked_pairs": 0,
+        "arcs": 71,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-1737",
+      "available": 975,
+      "signal": {
+        "windows": 975,
+        "above": 401,
+        "linked_pairs": 15,
+        "arcs": 386,
+        "longest_linked_windows": 4,
+        "first_center": 586390001,
+        "last_center": 586474001
+      },
+      "control": {
+        "windows": 975,
+        "above": 65,
+        "linked_pairs": 0,
+        "arcs": 65,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-2279",
+      "available": 1167,
+      "signal": {
+        "windows": 1167,
+        "above": 484,
+        "linked_pairs": 28,
+        "arcs": 456,
+        "longest_linked_windows": 4,
+        "first_center": 1342278001,
+        "last_center": 1342362001
+      },
+      "control": {
+        "windows": 1167,
+        "above": 64,
+        "linked_pairs": 0,
+        "arcs": 64,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-2377",
+      "available": 1571,
+      "signal": {
+        "windows": 1571,
+        "above": 757,
+        "linked_pairs": 129,
+        "arcs": 628,
+        "longest_linked_windows": 8,
+        "first_center": 512106001,
+        "last_center": 512302001
+      },
+      "control": {
+        "windows": 1571,
+        "above": 87,
+        "linked_pairs": 0,
+        "arcs": 87,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-3271",
+      "available": 1854,
+      "signal": {
+        "windows": 1854,
+        "above": 801,
+        "linked_pairs": 78,
+        "arcs": 723,
+        "longest_linked_windows": 6,
+        "first_center": 691110001,
+        "last_center": 691250001
+      },
+      "control": {
+        "windows": 1854,
+        "above": 115,
+        "linked_pairs": 0,
+        "arcs": 115,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-4075",
+      "available": 1552,
+      "signal": {
+        "windows": 1552,
+        "above": 263,
+        "linked_pairs": 2,
+        "arcs": 261,
+        "longest_linked_windows": 2,
+        "first_center": 405258001,
+        "last_center": 405286001
+      },
+      "control": {
+        "windows": 1552,
+        "above": 183,
+        "linked_pairs": 0,
+        "arcs": 183,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-6123",
+      "available": 2238,
+      "signal": {
+        "windows": 2238,
+        "above": 1271,
+        "linked_pairs": 167,
+        "arcs": 1104,
+        "longest_linked_windows": 6,
+        "first_center": 1606346001,
+        "last_center": 1606486001
+      },
+      "control": {
+        "windows": 2238,
+        "above": 95,
+        "linked_pairs": 0,
+        "arcs": 95,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    },
+    {
+      "observation": "obs_10",
+      "label": "STARLINK-6359",
+      "available": 1081,
+      "signal": {
+        "windows": 1081,
+        "above": 649,
+        "linked_pairs": 65,
+        "arcs": 584,
+        "longest_linked_windows": 4,
+        "first_center": 622566001,
+        "last_center": 622650001
+      },
+      "control": {
+        "windows": 1081,
+        "above": 37,
+        "linked_pairs": 0,
+        "arcs": 37,
+        "longest_linked_windows": 0,
+        "first_center": null,
+        "last_center": null
+      }
+    }
+  ]
+}

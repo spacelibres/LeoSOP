@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.77" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.78" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -103,6 +103,8 @@ can remain invisible. Field integer integrity has not been established.
 [Common-mode GPS test](docs/cors-common.md) separates simultaneous local phase steps from changes seen at remote stations. It cannot recover a constant offset present at lock.
 
 [Per-beam witness continuity](docs/witness-continuity.md) detects modeled phase steps that can cancel across receivers and sites. The simulations report both false rejections and unchanged ambiguity-origin risk.
+
+[Complete 33-channel StarLoc replay](docs/beam-track.md) tests all 11 sessions, including obs_4 and obs_6. A single track's differential phase passed for 308 ms. Simultaneous labels passed the separate joint criterion for at most 42 ms.
 
 ## Evidence and scope
 
@@ -541,7 +543,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.77**.
+Current version: **0.1.78**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

@@ -1,5 +1,7 @@
 # StarLoc 单阵列实测复验
 
+最新的[33 路长录波与连续相位报告](beam-track.md)覆盖全部 11 场。下文的早期下载数量保留作历史对照。
+
 [多站轨道与波束钟差解算](network-pnt.md)另列输入条件、可辨识性检查和合成对照结果。
 
 [逐组数据](starloc.json) · [原始 IQ 中点](starloc-mid.json) · [长录波快照](starloc-long.json) · [下载来源](field-sources.json)

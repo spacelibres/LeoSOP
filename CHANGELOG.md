@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.78] — 2026-12-20
+
+### Added
+
+- Completed all 33 StarLoc recording channels. Tracked differential phase across 81 labels and independently checked both newly completed sessions by FFT.
+
 ## [0.1.77] — 2026-12-20
 
 ### Added
