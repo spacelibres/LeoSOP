@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.80] — 2026-12-20
+
+### Added
+
+- Projected station and satellite clocks out of GPS orbit updates. Tested station-height delay corrections, radial error leakage and six matched estimators across five held days.
+
 ## [0.1.79] — 2026-12-20
 
 ### Added

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.79" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.80" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -107,6 +107,8 @@ can remain invisible. Field integer integrity has not been established.
 [Complete 33-channel StarLoc replay](docs/beam-track.md) tests all 11 sessions, including obs_4 and obs_6. A single track's differential phase passed for 308 ms. Simultaneous labels passed the separate joint criterion for at most 42 ms.
 
 [Receiver counter reset](docs/reset.md) verifies the first witness register and phase history before integer fixing. This requires a new hardware capability and does not recover absolute propagation integers.
+
+[Clock and radial orbit comparison](docs/cors-clock.md) reduces relative GPS clock RMS from 54.08 to 18.86 mm using height-dependent delay. No regional orbit mode met the precision threshold.
 
 ## Evidence and scope
 
@@ -545,7 +547,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.79**.
+Current version: **0.1.80**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

@@ -106,7 +106,7 @@ def phase_change(series):
     return ALPHA*a+(1-ALPHA)*b
 
 
-def rows_for_epoch(stations, orbit, k, count):
+def rows_for_epoch(stations, orbit, k, count, *, zenith_m=None):
     result, baseline = {}, {}
     for sv, grid in orbit.items():
         earlier, prior = grid[k-2:k, 3]
@@ -123,7 +123,10 @@ def rows_for_epoch(stations, orbit, k, count):
             a = predict(coeff, site, -1, series[0][0], prior, rate)
             b = predict(coeff, site, 0, series[-1][0], prior, rate)
             if a is not None and b is not None:
-                result[station, sv] = b[1], phase-(b[0]-a[0]), PHASE_SIGMA/min(a[2], b[2])
+                residual = phase-(b[0]-a[0])
+                if zenith_m is not None:
+                    residual -= (zenith_m[station]-2.4)*(1/b[2]-1/a[2])
+                result[station, sv] = b[1], residual, PHASE_SIGMA/min(a[2], b[2])
     return prune(result), baseline
 
 
