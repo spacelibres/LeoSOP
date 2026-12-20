@@ -13,7 +13,7 @@ from station_capture import record
 from waveform import C, SIZE
 
 
-def generate(folder):
+def generate(folder, *, with_transfer=False):
     sample(folder)
     plan = json.loads((folder/"plan.json").read_bytes())
     stations = list(plan["captures"])
@@ -29,6 +29,18 @@ def generate(folder):
         events.append(dict(gps_ns=t, satellite=sv, beam=beam, burst_id=f"sim-{n}", center_hz=11325000000,
                            stations=sites))
         signals[t, sv, beam] = n, rng.normal(size=SIZE)+1j*rng.normal(size=SIZE)
+    if with_transfer:
+        from transfer_study import simulator
+        # Only this fixture producer can use the simulated clock states.
+        transfer = simulator(json.loads((folder/"truth.json").read_bytes())[0], 0)
+        transmitted = {(r["tx_gps_ns"], r["satellite"], r["beam"]): r for r in transfer["samples"]}
+        for event in events:
+            event["tx_gps_ns"] = event["gps_ns"]
+            tick = transmitted[event["gps_ns"], event["satellite"], event["beam"]]
+            tick["burst_id"] = event["burst_id"]
+        path = folder/"sim-clock-transfer.json"
+        path.write_text(json.dumps(transfer), encoding="utf8")
+        plan["clock_transfer_file"] = dict(path=path.name, sha256=sha256(path.read_bytes()).hexdigest())
     mapping = folder/"assignments.json"
     mapping.write_text(json.dumps(dict(source_id="synthetic-schedule", events=events)), encoding="utf8")
     plan["burst_file"] = dict(path=mapping.name, sha256=sha256(mapping.read_bytes()).hexdigest())
@@ -74,4 +86,6 @@ def generate(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    generate(parser.parse_args().directory)
+    parser.add_argument("--with-transfer", action="store_true", help="simulate paired receiver and frame tags")
+    args = parser.parse_args()
+    generate(args.directory, with_transfer=args.with_transfer)

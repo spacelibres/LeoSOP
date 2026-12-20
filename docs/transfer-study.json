@@ -1,0 +1,3586 @@
+{
+  "synthetic_only": true,
+  "absolute_cm_validated": false,
+  "first_seed": 0,
+  "injected_bias_m": 0.1,
+  "summary": {
+    "ground": {
+      "attempts": 100,
+      "solved": 100,
+      "disagreements": 0,
+      "within_cm": 16,
+      "over_cm": 84,
+      "position_rms_m": 0.032012255512547085,
+      "orbit_rms_m": 0.2793634749855815,
+      "beam_rms_m": 0.24829123067611947
+    },
+    "transfer": {
+      "attempts": 100,
+      "solved": 100,
+      "disagreements": 0,
+      "within_cm": 21,
+      "over_cm": 79,
+      "position_rms_m": 0.028932847279085863,
+      "orbit_rms_m": 0.10365797964460677,
+      "beam_rms_m": 0.005433737425162435
+    },
+    "radius_transfer": {
+      "attempts": 100,
+      "solved": 100,
+      "disagreements": 0,
+      "within_cm": 20,
+      "over_cm": 80,
+      "position_rms_m": 0.02870244371189743,
+      "orbit_rms_m": 0.023101695269592742,
+      "beam_rms_m": 0.005076643975659223
+    },
+    "single_beam": {
+      "attempts": 100,
+      "solved": 0,
+      "disagreements": 100,
+      "within_cm": 0,
+      "over_cm": 0,
+      "position_rms_m": null,
+      "orbit_rms_m": null,
+      "beam_rms_m": null
+    },
+    "shared": {
+      "attempts": 100,
+      "solved": 99,
+      "disagreements": 1,
+      "within_cm": 23,
+      "over_cm": 76,
+      "position_rms_m": 0.028435616433685636,
+      "orbit_rms_m": 0.11314651735428193,
+      "beam_rms_m": 0.03802627719034206
+    },
+    "shared_with_radius": {
+      "attempts": 100,
+      "solved": 5,
+      "disagreements": 95,
+      "within_cm": 1,
+      "over_cm": 4,
+      "position_rms_m": 0.02899762989157636,
+      "orbit_rms_m": 0.0713612900946574,
+      "beam_rms_m": 0.035762562224164005
+    }
+  },
+  "trials": [
+    {
+      "ground": {
+        "error_3d_m": 0.004652742395471886,
+        "orbit_3d_rms_m": 0.20469679393532014,
+        "velocity_3d_rms_mps": 0.006687858839651123,
+        "beam_rms_m": 0.18914981801370226
+      },
+      "transfer": {
+        "error_3d_m": 0.00511954629656136,
+        "orbit_3d_rms_m": 0.06258096974592489,
+        "velocity_3d_rms_mps": 0.0010650483953453635,
+        "beam_rms_m": 0.00461823741983743,
+        "max_abs_correlation": 0.8435949069726756
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.006444463329402004,
+        "orbit_3d_rms_m": 0.014267304181063343,
+        "velocity_3d_rms_mps": 0.0006878090551960587,
+        "beam_rms_m": 0.004584964856178938,
+        "max_abs_correlation": 0.8474644423871145
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.0067008765099927994,
+        "orbit_3d_rms_m": 0.080350191832665,
+        "velocity_3d_rms_mps": 0.0011955669698669512,
+        "beam_rms_m": 0.03784706139049415,
+        "max_abs_correlation": 0.8435948870081044
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02280822801764353,
+        "orbit_3d_rms_m": 0.2539514360746172,
+        "velocity_3d_rms_mps": 0.009473374363065522,
+        "beam_rms_m": 0.23763857916520503
+      },
+      "transfer": {
+        "error_3d_m": 0.029533258829721208,
+        "orbit_3d_rms_m": 0.05976217478037255,
+        "velocity_3d_rms_mps": 0.0015171065384150942,
+        "beam_rms_m": 0.004723097074205759,
+        "max_abs_correlation": 0.8206885541504245
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02335551156177112,
+        "orbit_3d_rms_m": 0.020763449609623633,
+        "velocity_3d_rms_mps": 0.000907730433287845,
+        "beam_rms_m": 0.00406642922744887,
+        "max_abs_correlation": 0.8263174781786153
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02965353309065721,
+        "orbit_3d_rms_m": 0.07186938488180969,
+        "velocity_3d_rms_mps": 0.0015171905055398368,
+        "beam_rms_m": 0.0369778959339514,
+        "max_abs_correlation": 0.8206885418063091
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03523867468368506,
+        "orbit_3d_rms_m": 0.18864022202554936,
+        "velocity_3d_rms_mps": 0.010002338932413656,
+        "beam_rms_m": 0.16397463835048182
+      },
+      "transfer": {
+        "error_3d_m": 0.03359772253128421,
+        "orbit_3d_rms_m": 0.11226248625337365,
+        "velocity_3d_rms_mps": 0.001830055524401277,
+        "beam_rms_m": 0.005910419052419543,
+        "max_abs_correlation": 0.38887493409782586
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03803062335383925,
+        "orbit_3d_rms_m": 0.016655027962137935,
+        "velocity_3d_rms_mps": 0.0010336244595075953,
+        "beam_rms_m": 0.005595002097802588,
+        "max_abs_correlation": 0.7759578916749444
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03295291477916339,
+        "orbit_3d_rms_m": 0.11270767226539162,
+        "velocity_3d_rms_mps": 0.0019221667517212932,
+        "beam_rms_m": 0.03669693467272863,
+        "max_abs_correlation": 0.38887491774166394
+      },
+      "shared_with_radius": {
+        "error_3d_m": 0.04020074793672528,
+        "orbit_3d_rms_m": 0.07053674241878893,
+        "velocity_3d_rms_mps": 0.0011379410169322784,
+        "beam_rms_m": 0.0352026510888549,
+        "max_abs_correlation": 0.7759578567342951
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0316880145312929,
+        "orbit_3d_rms_m": 0.14480284408350436,
+        "velocity_3d_rms_mps": 0.008024854812044051,
+        "beam_rms_m": 0.13245038445573704
+      },
+      "transfer": {
+        "error_3d_m": 0.03019395378380805,
+        "orbit_3d_rms_m": 0.033168079866367356,
+        "velocity_3d_rms_mps": 0.0013721137978009626,
+        "beam_rms_m": 0.0043968809055186684,
+        "max_abs_correlation": 0.37140520643949804
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03438017009461761,
+        "orbit_3d_rms_m": 0.01992131313815231,
+        "velocity_3d_rms_mps": 0.0009154114652580545,
+        "beam_rms_m": 0.004071390002111918,
+        "max_abs_correlation": 0.7752552657675164
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.031150354380770417,
+        "orbit_3d_rms_m": 0.06165083509316541,
+        "velocity_3d_rms_mps": 0.0012853639473750361,
+        "beam_rms_m": 0.04113753540183082,
+        "max_abs_correlation": 0.37140517664974426
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.019719630709023318,
+        "orbit_3d_rms_m": 0.5186269208935874,
+        "velocity_3d_rms_mps": 0.011113131891511661,
+        "beam_rms_m": 0.5034160450598535
+      },
+      "transfer": {
+        "error_3d_m": 0.020743635939274963,
+        "orbit_3d_rms_m": 0.12201846879485512,
+        "velocity_3d_rms_mps": 0.0013750978032418377,
+        "beam_rms_m": 0.005684351769419314,
+        "max_abs_correlation": 0.7611206076885804
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.018792521162736935,
+        "orbit_3d_rms_m": 0.026119865071813807,
+        "velocity_3d_rms_mps": 0.0008535550980470117,
+        "beam_rms_m": 0.004859102004133642,
+        "max_abs_correlation": 0.8512048050098935
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.021435182772449345,
+        "orbit_3d_rms_m": 0.13310733014475287,
+        "velocity_3d_rms_mps": 0.0014349467844055883,
+        "beam_rms_m": 0.03533451897398136,
+        "max_abs_correlation": 0.7611205726386823
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06475457300741908,
+        "orbit_3d_rms_m": 0.15511742033858167,
+        "velocity_3d_rms_mps": 0.004255041565553901,
+        "beam_rms_m": 0.14076341243608295
+      },
+      "transfer": {
+        "error_3d_m": 0.05638825243411336,
+        "orbit_3d_rms_m": 0.02938667256964289,
+        "velocity_3d_rms_mps": 0.001286504466947771,
+        "beam_rms_m": 0.005199052962100481,
+        "max_abs_correlation": 0.45881697718644743
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.04643154738457449,
+        "orbit_3d_rms_m": 0.02291593507301918,
+        "velocity_3d_rms_mps": 0.001307042581972522,
+        "beam_rms_m": 0.00405325564628311,
+        "max_abs_correlation": 0.7463952606197847
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.055336003768530276,
+        "orbit_3d_rms_m": 0.04979268237947743,
+        "velocity_3d_rms_mps": 0.0012290022994805208,
+        "beam_rms_m": 0.036791788634000636,
+        "max_abs_correlation": 0.4588169581650383
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0010667027961690642,
+        "orbit_3d_rms_m": 0.5040323767728045,
+        "velocity_3d_rms_mps": 0.017034649024427282,
+        "beam_rms_m": 0.4912735162453897
+      },
+      "transfer": {
+        "error_3d_m": 0.010035750358022913,
+        "orbit_3d_rms_m": 0.0920556152245204,
+        "velocity_3d_rms_mps": 0.0019229473835914162,
+        "beam_rms_m": 0.006092451257375398,
+        "max_abs_correlation": 0.6597338184067739
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010580399532142123,
+        "orbit_3d_rms_m": 0.02311363215274004,
+        "velocity_3d_rms_mps": 0.0007675196534090118,
+        "beam_rms_m": 0.005717998154121818,
+        "max_abs_correlation": 0.821900255546833
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.009944886030277536,
+        "orbit_3d_rms_m": 0.09825242095062524,
+        "velocity_3d_rms_mps": 0.0019979807697538534,
+        "beam_rms_m": 0.038472661928280465,
+        "max_abs_correlation": 0.6597338116715787
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.015252037457332054,
+        "orbit_3d_rms_m": 0.11681532243122333,
+        "velocity_3d_rms_mps": 0.0035862294956468047,
+        "beam_rms_m": 0.09529367166242052
+      },
+      "transfer": {
+        "error_3d_m": 0.01942891162964374,
+        "orbit_3d_rms_m": 0.06006305100479961,
+        "velocity_3d_rms_mps": 0.0011265469268662183,
+        "beam_rms_m": 0.0052596823155166535,
+        "max_abs_correlation": 0.3999434626974518
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.01825992831056781,
+        "orbit_3d_rms_m": 0.014895963002037885,
+        "velocity_3d_rms_mps": 0.000933432820879087,
+        "beam_rms_m": 0.005310526076003359,
+        "max_abs_correlation": 0.6542709869862253
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01855758773449981,
+        "orbit_3d_rms_m": 0.06786476050898824,
+        "velocity_3d_rms_mps": 0.001262124286970628,
+        "beam_rms_m": 0.03844978116413661,
+        "max_abs_correlation": 0.3999434599002737
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0030468430954824037,
+        "orbit_3d_rms_m": 0.5340973690983899,
+        "velocity_3d_rms_mps": 0.008571625364402502,
+        "beam_rms_m": 0.5179615877466642
+      },
+      "transfer": {
+        "error_3d_m": 0.0066233240103465525,
+        "orbit_3d_rms_m": 0.11745850287115668,
+        "velocity_3d_rms_mps": 0.0015104051907801248,
+        "beam_rms_m": 0.006405854247501421,
+        "max_abs_correlation": 0.6282421826263651
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.017239312119171027,
+        "orbit_3d_rms_m": 0.025302219934047555,
+        "velocity_3d_rms_mps": 0.0011100999115316887,
+        "beam_rms_m": 0.005134137887367234,
+        "max_abs_correlation": 0.6302981129683046
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.009602159071746347,
+        "orbit_3d_rms_m": 0.11900011815029936,
+        "velocity_3d_rms_mps": 0.001637192642580293,
+        "beam_rms_m": 0.03364586868252354,
+        "max_abs_correlation": 0.6282421720000744
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03834059922348541,
+        "orbit_3d_rms_m": 0.16433926341982094,
+        "velocity_3d_rms_mps": 0.007960704338279508,
+        "beam_rms_m": 0.15439014488833622
+      },
+      "transfer": {
+        "error_3d_m": 0.04403445324674275,
+        "orbit_3d_rms_m": 0.049708913070021475,
+        "velocity_3d_rms_mps": 0.0014555495438264936,
+        "beam_rms_m": 0.005448415423060013,
+        "max_abs_correlation": 0.4976841665694052
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.04146263367537871,
+        "orbit_3d_rms_m": 0.01936403447664857,
+        "velocity_3d_rms_mps": 0.0009449539969934796,
+        "beam_rms_m": 0.004474076669265128,
+        "max_abs_correlation": 0.7996512425075855
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.04523933169251147,
+        "orbit_3d_rms_m": 0.07186060415935702,
+        "velocity_3d_rms_mps": 0.0014534998666974111,
+        "beam_rms_m": 0.03901412206063332,
+        "max_abs_correlation": 0.4976841715321713
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01804206465925752,
+        "orbit_3d_rms_m": 0.3168995205064587,
+        "velocity_3d_rms_mps": 0.011021745140401114,
+        "beam_rms_m": 0.17215928837326142
+      },
+      "transfer": {
+        "error_3d_m": 0.018707940123251793,
+        "orbit_3d_rms_m": 0.2154202632773479,
+        "velocity_3d_rms_mps": 0.0022417531106776576,
+        "beam_rms_m": 0.008872969257239538,
+        "max_abs_correlation": 0.30510821599198557
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010696459070124394,
+        "orbit_3d_rms_m": 0.03707991623824326,
+        "velocity_3d_rms_mps": 0.0011485678460853778,
+        "beam_rms_m": 0.0075149365340592455,
+        "max_abs_correlation": 0.5438838623061537
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.017668381113060388,
+        "orbit_3d_rms_m": 0.24423582242628447,
+        "velocity_3d_rms_mps": 0.002479382162475415,
+        "beam_rms_m": 0.04145485412432182,
+        "max_abs_correlation": 0.30510823936425824
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.009701796472696433,
+        "orbit_3d_rms_m": 0.19676113825130023,
+        "velocity_3d_rms_mps": 0.006535614550592619,
+        "beam_rms_m": 0.18898455968372618
+      },
+      "transfer": {
+        "error_3d_m": 0.01057254933756488,
+        "orbit_3d_rms_m": 0.07524799900871133,
+        "velocity_3d_rms_mps": 0.0016006764332120575,
+        "beam_rms_m": 0.004951909280807397,
+        "max_abs_correlation": 0.7491435507555945
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.008565438522031784,
+        "orbit_3d_rms_m": 0.02095155329322365,
+        "velocity_3d_rms_mps": 0.0010484346968779857,
+        "beam_rms_m": 0.004983623915856042,
+        "max_abs_correlation": 0.7668860461191523
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.010946543745775634,
+        "orbit_3d_rms_m": 0.08809200987034499,
+        "velocity_3d_rms_mps": 0.0018751365827501254,
+        "beam_rms_m": 0.03954234608720112,
+        "max_abs_correlation": 0.7491435512806582
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.024889759058594245,
+        "orbit_3d_rms_m": 0.3830028749875584,
+        "velocity_3d_rms_mps": 0.009985245804118923,
+        "beam_rms_m": 0.3753745562035227
+      },
+      "transfer": {
+        "error_3d_m": 0.024375133777912394,
+        "orbit_3d_rms_m": 0.08232438489603768,
+        "velocity_3d_rms_mps": 0.0018593339258837541,
+        "beam_rms_m": 0.007913034868086921,
+        "max_abs_correlation": 0.7121242028510218
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.029938502238635686,
+        "orbit_3d_rms_m": 0.022729703744540117,
+        "velocity_3d_rms_mps": 0.0008089830987911032,
+        "beam_rms_m": 0.0059698825293994185,
+        "max_abs_correlation": 0.7890735199434267
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02459802532763094,
+        "orbit_3d_rms_m": 0.10041821260495114,
+        "velocity_3d_rms_mps": 0.0019646867581227406,
+        "beam_rms_m": 0.041929028661608816,
+        "max_abs_correlation": 0.7121241513827099
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01590107790046644,
+        "orbit_3d_rms_m": 0.24996238043170074,
+        "velocity_3d_rms_mps": 0.004375830202550684,
+        "beam_rms_m": 0.21295714079730532
+      },
+      "transfer": {
+        "error_3d_m": 0.022219833889474058,
+        "orbit_3d_rms_m": 0.11368458159000135,
+        "velocity_3d_rms_mps": 0.0014026613989320702,
+        "beam_rms_m": 0.004555217700425749,
+        "max_abs_correlation": 0.8581811108903796
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.020490887996931526,
+        "orbit_3d_rms_m": 0.015216782099808014,
+        "velocity_3d_rms_mps": 0.0009846989830907043,
+        "beam_rms_m": 0.003933949980140821,
+        "max_abs_correlation": 0.8504495735048828
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02312288342616306,
+        "orbit_3d_rms_m": 0.11280807708011507,
+        "velocity_3d_rms_mps": 0.0014483948358819654,
+        "beam_rms_m": 0.03553156445925356,
+        "max_abs_correlation": 0.8581811106216716
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.011117773389134989,
+        "orbit_3d_rms_m": 0.11936456088631782,
+        "velocity_3d_rms_mps": 0.007498257991624141,
+        "beam_rms_m": 0.11354438697118989
+      },
+      "transfer": {
+        "error_3d_m": 0.008512394948800621,
+        "orbit_3d_rms_m": 0.044914135982415504,
+        "velocity_3d_rms_mps": 0.0013000447681159432,
+        "beam_rms_m": 0.006911293413528883,
+        "max_abs_correlation": 0.5434267851388072
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.009118841818796328,
+        "orbit_3d_rms_m": 0.02182284197687414,
+        "velocity_3d_rms_mps": 0.0010963121886434573,
+        "beam_rms_m": 0.007636041144281025,
+        "max_abs_correlation": 0.692712348052393
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.008352298412710318,
+        "orbit_3d_rms_m": 0.06650616437223762,
+        "velocity_3d_rms_mps": 0.001391764942083061,
+        "beam_rms_m": 0.03868006581419268,
+        "max_abs_correlation": 0.5434268252974814
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0328228142847098,
+        "orbit_3d_rms_m": 0.21620267669669677,
+        "velocity_3d_rms_mps": 0.00947999769962775,
+        "beam_rms_m": 0.2023234053176315
+      },
+      "transfer": {
+        "error_3d_m": 0.03145131724271119,
+        "orbit_3d_rms_m": 0.04589014034118859,
+        "velocity_3d_rms_mps": 0.002185735667714405,
+        "beam_rms_m": 0.008004090573452124,
+        "max_abs_correlation": 0.47333909809618196
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.032649353732696236,
+        "orbit_3d_rms_m": 0.02004803846529704,
+        "velocity_3d_rms_mps": 0.000750828322680079,
+        "beam_rms_m": 0.0070986136560413655,
+        "max_abs_correlation": 0.8329144389888933
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.031057837524301062,
+        "orbit_3d_rms_m": 0.08278664284753057,
+        "velocity_3d_rms_mps": 0.002306714237493573,
+        "beam_rms_m": 0.03896180282932234,
+        "max_abs_correlation": 0.4733390756450997
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0025930861540063668,
+        "orbit_3d_rms_m": 0.465186714844685,
+        "velocity_3d_rms_mps": 0.00803109793835607,
+        "beam_rms_m": 0.4522626237683064
+      },
+      "transfer": {
+        "error_3d_m": 0.007769288193650698,
+        "orbit_3d_rms_m": 0.0518734917181116,
+        "velocity_3d_rms_mps": 0.001397712155725071,
+        "beam_rms_m": 0.005108508369096717,
+        "max_abs_correlation": 0.3846680293334874
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.008778606934019752,
+        "orbit_3d_rms_m": 0.017735486027933713,
+        "velocity_3d_rms_mps": 0.0011040618157933612,
+        "beam_rms_m": 0.005134249544866407,
+        "max_abs_correlation": 0.6425967647183805
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.006954557935836927,
+        "orbit_3d_rms_m": 0.07080484521362743,
+        "velocity_3d_rms_mps": 0.0014809731585459713,
+        "beam_rms_m": 0.03714030527165601,
+        "max_abs_correlation": 0.3846680112922186
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.026304590099107367,
+        "orbit_3d_rms_m": 0.18224726833297247,
+        "velocity_3d_rms_mps": 0.010028498623039539,
+        "beam_rms_m": 0.1426283469109349
+      },
+      "transfer": {
+        "error_3d_m": 0.025758432902251844,
+        "orbit_3d_rms_m": 0.14316705535240656,
+        "velocity_3d_rms_mps": 0.0023023943950859836,
+        "beam_rms_m": 0.006485990433964777,
+        "max_abs_correlation": 0.5626252306033424
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02799196774683454,
+        "orbit_3d_rms_m": 0.021879484622253257,
+        "velocity_3d_rms_mps": 0.0015390079848785112,
+        "beam_rms_m": 0.005427716145724077,
+        "max_abs_correlation": 0.799634207823933
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.026949496682298332,
+        "orbit_3d_rms_m": 0.16535691642570685,
+        "velocity_3d_rms_mps": 0.002373960206017,
+        "beam_rms_m": 0.03890277079080092,
+        "max_abs_correlation": 0.5626252614487056
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.006610687644494332,
+        "orbit_3d_rms_m": 0.1938632231550395,
+        "velocity_3d_rms_mps": 0.004691620057400219,
+        "beam_rms_m": 0.18350849901824845
+      },
+      "transfer": {
+        "error_3d_m": 0.00550666419044698,
+        "orbit_3d_rms_m": 0.05793869286699987,
+        "velocity_3d_rms_mps": 0.0016943601050484639,
+        "beam_rms_m": 0.00554657371195217,
+        "max_abs_correlation": 0.5519640852420086
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.009437347575099689,
+        "orbit_3d_rms_m": 0.017844556554226183,
+        "velocity_3d_rms_mps": 0.0006153958505580752,
+        "beam_rms_m": 0.004723525360595183,
+        "max_abs_correlation": 0.7089082759233545
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.005912300260906811,
+        "orbit_3d_rms_m": 0.07691161559884553,
+        "velocity_3d_rms_mps": 0.0017309926615059071,
+        "beam_rms_m": 0.0350148231018063,
+        "max_abs_correlation": 0.5519641203707132
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02485414155249862,
+        "orbit_3d_rms_m": 0.2430132474027534,
+        "velocity_3d_rms_mps": 0.0056554347918623595,
+        "beam_rms_m": 0.18611345267717702
+      },
+      "transfer": {
+        "error_3d_m": 0.023157918864054088,
+        "orbit_3d_rms_m": 0.11007858461988561,
+        "velocity_3d_rms_mps": 0.0023392153177684695,
+        "beam_rms_m": 0.0040703480558506545,
+        "max_abs_correlation": 0.5713682019924878
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.023779359779095816,
+        "orbit_3d_rms_m": 0.02476582544022958,
+        "velocity_3d_rms_mps": 0.0008035073652125431,
+        "beam_rms_m": 0.003593200341133707,
+        "max_abs_correlation": 0.8265223684119696
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.023029593284280975,
+        "orbit_3d_rms_m": 0.15481900502632723,
+        "velocity_3d_rms_mps": 0.0024945843809288104,
+        "beam_rms_m": 0.0367231995625895,
+        "max_abs_correlation": 0.5713682211594552
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.007083403260500482,
+        "orbit_3d_rms_m": 0.25515550401410725,
+        "velocity_3d_rms_mps": 0.005383050072869158,
+        "beam_rms_m": 0.23956297610994023
+      },
+      "transfer": {
+        "error_3d_m": 0.014081541012015114,
+        "orbit_3d_rms_m": 0.06873924424838929,
+        "velocity_3d_rms_mps": 0.0014539205649569738,
+        "beam_rms_m": 0.005577644126919408,
+        "max_abs_correlation": 0.7626270851867402
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.012986771303066755,
+        "orbit_3d_rms_m": 0.028506287433052977,
+        "velocity_3d_rms_mps": 0.0011115787477143405,
+        "beam_rms_m": 0.004793994916424289,
+        "max_abs_correlation": 0.8236564045836726
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01724167483805474,
+        "orbit_3d_rms_m": 0.06515098992878733,
+        "velocity_3d_rms_mps": 0.001461412629308726,
+        "beam_rms_m": 0.04013586434994167,
+        "max_abs_correlation": 0.7626271329245458
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03683400092369458,
+        "orbit_3d_rms_m": 0.3518439723582387,
+        "velocity_3d_rms_mps": 0.009505273630780981,
+        "beam_rms_m": 0.3333729933425451
+      },
+      "transfer": {
+        "error_3d_m": 0.032966681051170274,
+        "orbit_3d_rms_m": 0.040528963566517265,
+        "velocity_3d_rms_mps": 0.0009504323983630158,
+        "beam_rms_m": 0.00500299186694146,
+        "max_abs_correlation": 0.6216545261871117
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03640519472647268,
+        "orbit_3d_rms_m": 0.017532175446792354,
+        "velocity_3d_rms_mps": 0.0005351813596879426,
+        "beam_rms_m": 0.0043875624584492935,
+        "max_abs_correlation": 0.8246780620176695
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.032930889276638495,
+        "orbit_3d_rms_m": 0.056556749731628636,
+        "velocity_3d_rms_mps": 0.0010157146398144428,
+        "beam_rms_m": 0.03958352854853147,
+        "max_abs_correlation": 0.6216545347352579
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.013554499585965668,
+        "orbit_3d_rms_m": 0.3217306627165664,
+        "velocity_3d_rms_mps": 0.012442372064202942,
+        "beam_rms_m": 0.22931446905464514
+      },
+      "transfer": {
+        "error_3d_m": 0.015651361046659793,
+        "orbit_3d_rms_m": 0.18312729343159412,
+        "velocity_3d_rms_mps": 0.0020348936148943822,
+        "beam_rms_m": 0.0061291454132466,
+        "max_abs_correlation": 0.46486625944836996
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.014756720298904786,
+        "orbit_3d_rms_m": 0.02305819298328132,
+        "velocity_3d_rms_mps": 0.0009333041839323741,
+        "beam_rms_m": 0.005196283166024394,
+        "max_abs_correlation": 0.8061562434405309
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.015212412752716923,
+        "orbit_3d_rms_m": 0.18652372285239824,
+        "velocity_3d_rms_mps": 0.0020848498692672087,
+        "beam_rms_m": 0.03983249853183278,
+        "max_abs_correlation": 0.46486626143264337
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06252640281249297,
+        "orbit_3d_rms_m": 0.10781846219324326,
+        "velocity_3d_rms_mps": 0.004358231130027694,
+        "beam_rms_m": 0.08771850088228586
+      },
+      "transfer": {
+        "error_3d_m": 0.07006293144553674,
+        "orbit_3d_rms_m": 0.05440724243672672,
+        "velocity_3d_rms_mps": 0.001757842809909172,
+        "beam_rms_m": 0.004013020866028617,
+        "max_abs_correlation": 0.35960614619353515
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.06423160973831231,
+        "orbit_3d_rms_m": 0.027281344111131204,
+        "velocity_3d_rms_mps": 0.001368105852273514,
+        "beam_rms_m": 0.0034492044000352102,
+        "max_abs_correlation": 0.572922202201767
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.06945173756241509,
+        "orbit_3d_rms_m": 0.0733911467272872,
+        "velocity_3d_rms_mps": 0.001787196672703674,
+        "beam_rms_m": 0.037628511699145877,
+        "max_abs_correlation": 0.35960614177670297
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03587427188011898,
+        "orbit_3d_rms_m": 0.10230436650107488,
+        "velocity_3d_rms_mps": 0.004801419576612565,
+        "beam_rms_m": 0.07329451497433272
+      },
+      "transfer": {
+        "error_3d_m": 0.03655367392470679,
+        "orbit_3d_rms_m": 0.059004291616297305,
+        "velocity_3d_rms_mps": 0.0035357772738017256,
+        "beam_rms_m": 0.006608385308555965,
+        "max_abs_correlation": 0.3726265605972133
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.030188823949479464,
+        "orbit_3d_rms_m": 0.021799615258780193,
+        "velocity_3d_rms_mps": 0.001275438007600841,
+        "beam_rms_m": 0.006647669519793687,
+        "max_abs_correlation": 0.6129928127482158
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.036000140417537976,
+        "orbit_3d_rms_m": 0.09178756520168597,
+        "velocity_3d_rms_mps": 0.003684632069933236,
+        "beam_rms_m": 0.03900202214206428,
+        "max_abs_correlation": 0.3726265375724598
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.026118542539694926,
+        "orbit_3d_rms_m": 0.3622402739763571,
+        "velocity_3d_rms_mps": 0.009328181145620106,
+        "beam_rms_m": 0.26739649979907376
+      },
+      "transfer": {
+        "error_3d_m": 0.021627314819096452,
+        "orbit_3d_rms_m": 0.09382115017102774,
+        "velocity_3d_rms_mps": 0.0018639001240122468,
+        "beam_rms_m": 0.006117882028606305,
+        "max_abs_correlation": 0.2723387735929757
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0203901188850554,
+        "orbit_3d_rms_m": 0.03683107212231167,
+        "velocity_3d_rms_mps": 0.0010587440249397637,
+        "beam_rms_m": 0.005610758410328279,
+        "max_abs_correlation": 0.6612413539080726
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022663290418672353,
+        "orbit_3d_rms_m": 0.10279180988123661,
+        "velocity_3d_rms_mps": 0.0017930341614098254,
+        "beam_rms_m": 0.038617429287280444,
+        "max_abs_correlation": 0.27233876403683027
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.023938772878385837,
+        "orbit_3d_rms_m": 0.20188724029655822,
+        "velocity_3d_rms_mps": 0.0043124874035086426,
+        "beam_rms_m": 0.14273632625026964
+      },
+      "transfer": {
+        "error_3d_m": 0.01984811802268303,
+        "orbit_3d_rms_m": 0.1014286469049032,
+        "velocity_3d_rms_mps": 0.0013820428930946865,
+        "beam_rms_m": 0.0026178065006958328,
+        "max_abs_correlation": 0.8105893225482846
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.01567087955614323,
+        "orbit_3d_rms_m": 0.016934670819264357,
+        "velocity_3d_rms_mps": 0.0007954783174158455,
+        "beam_rms_m": 0.0029657315875238986,
+        "max_abs_correlation": 0.8026815319727314
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022496534885718702,
+        "orbit_3d_rms_m": 0.10179083311028209,
+        "velocity_3d_rms_mps": 0.0014511305868096676,
+        "beam_rms_m": 0.037739059292292064,
+        "max_abs_correlation": 0.8105892508539783
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02537092169800729,
+        "orbit_3d_rms_m": 0.18975036932486106,
+        "velocity_3d_rms_mps": 0.007888215368023773,
+        "beam_rms_m": 0.1791681970780768
+      },
+      "transfer": {
+        "error_3d_m": 0.021893035167323622,
+        "orbit_3d_rms_m": 0.03655376562451258,
+        "velocity_3d_rms_mps": 0.0016964387265566054,
+        "beam_rms_m": 0.004861222795572929,
+        "max_abs_correlation": 0.3987896468318649
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.024452150693378576,
+        "orbit_3d_rms_m": 0.03945219751385935,
+        "velocity_3d_rms_mps": 0.0016136118072034137,
+        "beam_rms_m": 0.004201317172695243,
+        "max_abs_correlation": 0.7113640171169362
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02122363560003305,
+        "orbit_3d_rms_m": 0.04615435001303013,
+        "velocity_3d_rms_mps": 0.0019002707002842686,
+        "beam_rms_m": 0.03510581408710271,
+        "max_abs_correlation": 0.39878962720972355
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02361245786582896,
+        "orbit_3d_rms_m": 0.29801973449035657,
+        "velocity_3d_rms_mps": 0.007278403796184736,
+        "beam_rms_m": 0.24227179650703407
+      },
+      "transfer": {
+        "error_3d_m": 0.018136168174197914,
+        "orbit_3d_rms_m": 0.10807943771212154,
+        "velocity_3d_rms_mps": 0.0019036958365822004,
+        "beam_rms_m": 0.006823469522726686,
+        "max_abs_correlation": 0.7548352617181532
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.012447224766596505,
+        "orbit_3d_rms_m": 0.016684597980074396,
+        "velocity_3d_rms_mps": 0.001087377308690513,
+        "beam_rms_m": 0.005830556229705068,
+        "max_abs_correlation": 0.7799322783893865
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.018400992364385534,
+        "orbit_3d_rms_m": 0.11549001529823312,
+        "velocity_3d_rms_mps": 0.001983923128745844,
+        "beam_rms_m": 0.03642638231580568,
+        "max_abs_correlation": 0.7548352662687423
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.013244820413458317,
+        "orbit_3d_rms_m": 0.14685543775196697,
+        "velocity_3d_rms_mps": 0.00727698757841507,
+        "beam_rms_m": 0.10974068025487357
+      },
+      "transfer": {
+        "error_3d_m": 0.01815594553988464,
+        "orbit_3d_rms_m": 0.06812620258897367,
+        "velocity_3d_rms_mps": 0.0013559236910470548,
+        "beam_rms_m": 0.006601917093749032,
+        "max_abs_correlation": 0.8039404922345067
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.013903889909385219,
+        "orbit_3d_rms_m": 0.025766113030546173,
+        "velocity_3d_rms_mps": 0.0007951500623725417,
+        "beam_rms_m": 0.006213072796257602,
+        "max_abs_correlation": 0.827254722309563
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022888631139293243,
+        "orbit_3d_rms_m": 0.07748063286160238,
+        "velocity_3d_rms_mps": 0.0013635651121757769,
+        "beam_rms_m": 0.037126256784079395,
+        "max_abs_correlation": 0.8039405193269086
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02025145192021727,
+        "orbit_3d_rms_m": 0.25476865684427624,
+        "velocity_3d_rms_mps": 0.00840158466894374,
+        "beam_rms_m": 0.2310375626449403
+      },
+      "transfer": {
+        "error_3d_m": 0.023525534638989966,
+        "orbit_3d_rms_m": 0.061387677435001516,
+        "velocity_3d_rms_mps": 0.0014030767995825053,
+        "beam_rms_m": 0.006501121555272443,
+        "max_abs_correlation": 0.8380886230126823
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.024536364694945637,
+        "orbit_3d_rms_m": 0.016449725762236845,
+        "velocity_3d_rms_mps": 0.001004453822128843,
+        "beam_rms_m": 0.006481538372785178,
+        "max_abs_correlation": 0.8175254227531996
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022702163237153777,
+        "orbit_3d_rms_m": 0.07706550714389575,
+        "velocity_3d_rms_mps": 0.0013730430542342239,
+        "beam_rms_m": 0.036808550221062594,
+        "max_abs_correlation": 0.8380886368520276
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0794076372040782,
+        "orbit_3d_rms_m": 0.2785107257429051,
+        "velocity_3d_rms_mps": 0.010240661470079505,
+        "beam_rms_m": 0.20210184598461917
+      },
+      "transfer": {
+        "error_3d_m": 0.040610338297625045,
+        "orbit_3d_rms_m": 0.1336659381417065,
+        "velocity_3d_rms_mps": 0.002789095674471923,
+        "beam_rms_m": 0.004297347459765558,
+        "max_abs_correlation": 0.5790273035025088
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03975526131417092,
+        "orbit_3d_rms_m": 0.025005997203921798,
+        "velocity_3d_rms_mps": 0.0014502612117869452,
+        "beam_rms_m": 0.004166262325756938,
+        "max_abs_correlation": 0.7329728353874663
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.011021438779029894,
+        "orbit_3d_rms_m": 0.41698581285324815,
+        "velocity_3d_rms_mps": 0.00830573284851757,
+        "beam_rms_m": 0.4059532497261688
+      },
+      "transfer": {
+        "error_3d_m": 0.01227032706834503,
+        "orbit_3d_rms_m": 0.037545864043758544,
+        "velocity_3d_rms_mps": 0.0018039103594849357,
+        "beam_rms_m": 0.0059660759979962,
+        "max_abs_correlation": 0.5919921625392948
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.01296051955473332,
+        "orbit_3d_rms_m": 0.02352598370722653,
+        "velocity_3d_rms_mps": 0.0012581679305880295,
+        "beam_rms_m": 0.00586237482146704,
+        "max_abs_correlation": 0.7144972635905414
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.013546313804177729,
+        "orbit_3d_rms_m": 0.07378635188531679,
+        "velocity_3d_rms_mps": 0.0018827769768026215,
+        "beam_rms_m": 0.0374467729318707,
+        "max_abs_correlation": 0.5919919886031776
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02532815033219343,
+        "orbit_3d_rms_m": 0.24935175846450372,
+        "velocity_3d_rms_mps": 0.006157237156421186,
+        "beam_rms_m": 0.16844984513744793
+      },
+      "transfer": {
+        "error_3d_m": 0.025923966779494035,
+        "orbit_3d_rms_m": 0.142029976798981,
+        "velocity_3d_rms_mps": 0.0013634592534195356,
+        "beam_rms_m": 0.004449026538840728,
+        "max_abs_correlation": 0.397303933907979
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02659242017368849,
+        "orbit_3d_rms_m": 0.015504533682280162,
+        "velocity_3d_rms_mps": 0.0010011017412728525,
+        "beam_rms_m": 0.004423319826271903,
+        "max_abs_correlation": 0.5748071150213988
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.0255190181428212,
+        "orbit_3d_rms_m": 0.15074757584557005,
+        "velocity_3d_rms_mps": 0.0014034690625347468,
+        "beam_rms_m": 0.04015592996855826,
+        "max_abs_correlation": 0.3973039411205511
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02096993826389727,
+        "orbit_3d_rms_m": 0.21178904105938573,
+        "velocity_3d_rms_mps": 0.007419409726452565,
+        "beam_rms_m": 0.1995705886601953
+      },
+      "transfer": {
+        "error_3d_m": 0.021875680418058086,
+        "orbit_3d_rms_m": 0.039971045143846,
+        "velocity_3d_rms_mps": 0.0005654362678814011,
+        "beam_rms_m": 0.004718004480119002,
+        "max_abs_correlation": 0.750434639982952
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.019599778025129515,
+        "orbit_3d_rms_m": 0.01787446012627643,
+        "velocity_3d_rms_mps": 0.000619756573505209,
+        "beam_rms_m": 0.004797777443207363,
+        "max_abs_correlation": 0.8093738580787844
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.023289485777069588,
+        "orbit_3d_rms_m": 0.07081180855916154,
+        "velocity_3d_rms_mps": 0.0005918042728127696,
+        "beam_rms_m": 0.03857868540954329,
+        "max_abs_correlation": 0.7504346605895666
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.09170067483969332,
+        "orbit_3d_rms_m": 0.24963901580861378,
+        "velocity_3d_rms_mps": 0.0070453103799599445,
+        "beam_rms_m": 0.2241785562877837
+      },
+      "transfer": {
+        "error_3d_m": 0.06770196936392531,
+        "orbit_3d_rms_m": 0.08007062892366246,
+        "velocity_3d_rms_mps": 0.0015293972714590903,
+        "beam_rms_m": 0.0037948175063992613,
+        "max_abs_correlation": 0.5326175000724751
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.07377676592428324,
+        "orbit_3d_rms_m": 0.023544693903636383,
+        "velocity_3d_rms_mps": 0.000792058750816403,
+        "beam_rms_m": 0.0038146127180199775,
+        "max_abs_correlation": 0.6653600611417362
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.06751689285388332,
+        "orbit_3d_rms_m": 0.09182953790843383,
+        "velocity_3d_rms_mps": 0.0015420958588619998,
+        "beam_rms_m": 0.0380712087179446,
+        "max_abs_correlation": 0.532617498462756
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.004299155959465846,
+        "orbit_3d_rms_m": 0.2957188322526919,
+        "velocity_3d_rms_mps": 0.007570200125614143,
+        "beam_rms_m": 0.28073878436347316
+      },
+      "transfer": {
+        "error_3d_m": 0.00526992958875423,
+        "orbit_3d_rms_m": 0.16905038252179658,
+        "velocity_3d_rms_mps": 0.001999126708727474,
+        "beam_rms_m": 0.005429376698305149,
+        "max_abs_correlation": 0.6678285884375027
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.004531258064939056,
+        "orbit_3d_rms_m": 0.018315303886236714,
+        "velocity_3d_rms_mps": 0.0010976445781384406,
+        "beam_rms_m": 0.004469203897177872,
+        "max_abs_correlation": 0.7550670158713091
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.005467555950389706,
+        "orbit_3d_rms_m": 0.1909532425966505,
+        "velocity_3d_rms_mps": 0.002179813771942069,
+        "beam_rms_m": 0.038768236869950824,
+        "max_abs_correlation": 0.6678285337835633
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.004441272393265812,
+        "orbit_3d_rms_m": 0.22167078032296905,
+        "velocity_3d_rms_mps": 0.005595907324009414,
+        "beam_rms_m": 0.21027968739725098
+      },
+      "transfer": {
+        "error_3d_m": 0.004464869914302807,
+        "orbit_3d_rms_m": 0.05426454937431136,
+        "velocity_3d_rms_mps": 0.0013784425298304418,
+        "beam_rms_m": 0.005819964412741001,
+        "max_abs_correlation": 0.6437511746639306
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.005772078801954654,
+        "orbit_3d_rms_m": 0.02296887628133843,
+        "velocity_3d_rms_mps": 0.00073411394070014,
+        "beam_rms_m": 0.005611544951394533,
+        "max_abs_correlation": 0.7494889658635708
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.004386213942209185,
+        "orbit_3d_rms_m": 0.07576976037564277,
+        "velocity_3d_rms_mps": 0.0014765140757978686,
+        "beam_rms_m": 0.03922445909843238,
+        "max_abs_correlation": 0.643751146263548
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01341448351189283,
+        "orbit_3d_rms_m": 0.2269482033745171,
+        "velocity_3d_rms_mps": 0.004936836966116162,
+        "beam_rms_m": 0.1707520065846988
+      },
+      "transfer": {
+        "error_3d_m": 0.009310309402552999,
+        "orbit_3d_rms_m": 0.12749363312552392,
+        "velocity_3d_rms_mps": 0.0014891528742034883,
+        "beam_rms_m": 0.004169521855629302,
+        "max_abs_correlation": 0.8616532822051433
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0065094540449440585,
+        "orbit_3d_rms_m": 0.021802991834618125,
+        "velocity_3d_rms_mps": 0.000819899055047711,
+        "beam_rms_m": 0.004737725346611495,
+        "max_abs_correlation": 0.8501304488364994
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.009593355925247335,
+        "orbit_3d_rms_m": 0.13214610703656596,
+        "velocity_3d_rms_mps": 0.0016452072660098585,
+        "beam_rms_m": 0.03743373240176154,
+        "max_abs_correlation": 0.8616532790230934
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.046832207615708915,
+        "orbit_3d_rms_m": 0.16059744232086268,
+        "velocity_3d_rms_mps": 0.007778048909398074,
+        "beam_rms_m": 0.14497978725063432
+      },
+      "transfer": {
+        "error_3d_m": 0.03998033039647989,
+        "orbit_3d_rms_m": 0.04830669589079628,
+        "velocity_3d_rms_mps": 0.0012616459629912885,
+        "beam_rms_m": 0.005727656629163116,
+        "max_abs_correlation": 0.3564562261032759
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.04086710824355818,
+        "orbit_3d_rms_m": 0.028152676609286446,
+        "velocity_3d_rms_mps": 0.0012055651555686327,
+        "beam_rms_m": 0.005713391413649687,
+        "max_abs_correlation": 0.6406151013641435
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03640969735731293,
+        "orbit_3d_rms_m": 0.06731092661194059,
+        "velocity_3d_rms_mps": 0.00142306426331562,
+        "beam_rms_m": 0.03868123357096088,
+        "max_abs_correlation": 0.3564562304793398
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.001847736427494537,
+        "orbit_3d_rms_m": 0.11993651987027149,
+        "velocity_3d_rms_mps": 0.007398789394477753,
+        "beam_rms_m": 0.09434741678202684
+      },
+      "transfer": {
+        "error_3d_m": 0.0036151618560390287,
+        "orbit_3d_rms_m": 0.04150624909726742,
+        "velocity_3d_rms_mps": 0.000742996553245255,
+        "beam_rms_m": 0.003503305129639715,
+        "max_abs_correlation": 0.813084902176748
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.012198865743998682,
+        "orbit_3d_rms_m": 0.02727312127583413,
+        "velocity_3d_rms_mps": 0.0009707472087096785,
+        "beam_rms_m": 0.004155581017694597,
+        "max_abs_correlation": 0.863764847568938
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.0032980637833338873,
+        "orbit_3d_rms_m": 0.044753085777116425,
+        "velocity_3d_rms_mps": 0.0008029064997845183,
+        "beam_rms_m": 0.03636363509405495,
+        "max_abs_correlation": 0.8130848780557787
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.013577588995046224,
+        "orbit_3d_rms_m": 0.2219990699299506,
+        "velocity_3d_rms_mps": 0.007076685306207282,
+        "beam_rms_m": 0.1493773901405368
+      },
+      "transfer": {
+        "error_3d_m": 0.010287944904527885,
+        "orbit_3d_rms_m": 0.08909058843546473,
+        "velocity_3d_rms_mps": 0.0014441570856169334,
+        "beam_rms_m": 0.004364039261058325,
+        "max_abs_correlation": 0.5327484940743807
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.011098345866445558,
+        "orbit_3d_rms_m": 0.023888379942033758,
+        "velocity_3d_rms_mps": 0.0008918243388979809,
+        "beam_rms_m": 0.004027893241807661,
+        "max_abs_correlation": 0.7211944926606182
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.00944687651797678,
+        "orbit_3d_rms_m": 0.10512558373377051,
+        "velocity_3d_rms_mps": 0.0014651806090818392,
+        "beam_rms_m": 0.037784973948182525,
+        "max_abs_correlation": 0.5327484747623444
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.05971031815571004,
+        "orbit_3d_rms_m": 0.3946363262459053,
+        "velocity_3d_rms_mps": 0.004523151612445877,
+        "beam_rms_m": 0.3713212737169123
+      },
+      "transfer": {
+        "error_3d_m": 0.03367091266693918,
+        "orbit_3d_rms_m": 0.08745676850405625,
+        "velocity_3d_rms_mps": 0.0010869526517456266,
+        "beam_rms_m": 0.004689683398012189,
+        "max_abs_correlation": 0.3771575430912712
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03321592582734418,
+        "orbit_3d_rms_m": 0.018921732116736076,
+        "velocity_3d_rms_mps": 0.0007313072606538975,
+        "beam_rms_m": 0.0046398312304218765,
+        "max_abs_correlation": 0.579391349914345
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.033323207445569644,
+        "orbit_3d_rms_m": 0.08295007784810737,
+        "velocity_3d_rms_mps": 0.0010115841717249388,
+        "beam_rms_m": 0.040324483794970084,
+        "max_abs_correlation": 0.37715752810760367
+      },
+      "shared_with_radius": {
+        "error_3d_m": 0.03467397031798452,
+        "orbit_3d_rms_m": 0.07217600430383948,
+        "velocity_3d_rms_mps": 0.0013292762937433128,
+        "beam_rms_m": 0.03838489491891373,
+        "max_abs_correlation": 0.5793914282293342
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03526378501718341,
+        "orbit_3d_rms_m": 0.5100917761277933,
+        "velocity_3d_rms_mps": 0.009925011341270185,
+        "beam_rms_m": 0.5080901158965107
+      },
+      "transfer": {
+        "error_3d_m": 0.0352581001302413,
+        "orbit_3d_rms_m": 0.09316737443325315,
+        "velocity_3d_rms_mps": 0.0020643006480489073,
+        "beam_rms_m": 0.004259820719150516,
+        "max_abs_correlation": 0.7415106958262044
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.039050970947050526,
+        "orbit_3d_rms_m": 0.01580233574729277,
+        "velocity_3d_rms_mps": 0.0010266587484809339,
+        "beam_rms_m": 0.004105063039233667,
+        "max_abs_correlation": 0.7584433916636468
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03296090619862253,
+        "orbit_3d_rms_m": 0.08460655023274878,
+        "velocity_3d_rms_mps": 0.0019545830958955096,
+        "beam_rms_m": 0.03823621072460334,
+        "max_abs_correlation": 0.7415106937925607
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.011088642902915752,
+        "orbit_3d_rms_m": 0.20591747484713147,
+        "velocity_3d_rms_mps": 0.010558635816461048,
+        "beam_rms_m": 0.18384344852988352
+      },
+      "transfer": {
+        "error_3d_m": 0.0116695584166179,
+        "orbit_3d_rms_m": 0.08879370306766095,
+        "velocity_3d_rms_mps": 0.0029292755858460525,
+        "beam_rms_m": 0.0038152702051486086,
+        "max_abs_correlation": 0.7114701974742661
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.013814555843029201,
+        "orbit_3d_rms_m": 0.0188697733012841,
+        "velocity_3d_rms_mps": 0.000857468523272955,
+        "beam_rms_m": 0.003654906729694676,
+        "max_abs_correlation": 0.7341070643843598
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.012327267015624439,
+        "orbit_3d_rms_m": 0.09245410055818064,
+        "velocity_3d_rms_mps": 0.0031449592101977617,
+        "beam_rms_m": 0.03740569984884728,
+        "max_abs_correlation": 0.7114701789889114
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.019107747662738227,
+        "orbit_3d_rms_m": 0.3715020580863005,
+        "velocity_3d_rms_mps": 0.009346632201908895,
+        "beam_rms_m": 0.330629445056356
+      },
+      "transfer": {
+        "error_3d_m": 0.009069199741077297,
+        "orbit_3d_rms_m": 0.11131080128671278,
+        "velocity_3d_rms_mps": 0.0020863522455032164,
+        "beam_rms_m": 0.00657288767675253,
+        "max_abs_correlation": 0.6595654443038076
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.008953797758480559,
+        "orbit_3d_rms_m": 0.03142884831662588,
+        "velocity_3d_rms_mps": 0.0011170225437471492,
+        "beam_rms_m": 0.006271634432840686,
+        "max_abs_correlation": 0.8186562015027137
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.010945278834552919,
+        "orbit_3d_rms_m": 0.12627620172251416,
+        "velocity_3d_rms_mps": 0.002217966846970767,
+        "beam_rms_m": 0.03685128258384983,
+        "max_abs_correlation": 0.6595654712910655
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.022762364642420967,
+        "orbit_3d_rms_m": 0.18211193124781855,
+        "velocity_3d_rms_mps": 0.007695625027054963,
+        "beam_rms_m": 0.09983065685127152
+      },
+      "transfer": {
+        "error_3d_m": 0.019144040654066302,
+        "orbit_3d_rms_m": 0.11616531808019862,
+        "velocity_3d_rms_mps": 0.0017797007167114783,
+        "beam_rms_m": 0.004104086689293524,
+        "max_abs_correlation": 0.3326216422516274
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.017103980457383088,
+        "orbit_3d_rms_m": 0.020161388727975793,
+        "velocity_3d_rms_mps": 0.0009105539064151099,
+        "beam_rms_m": 0.004327025482309745,
+        "max_abs_correlation": 0.614149236474121
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.019554083034568473,
+        "orbit_3d_rms_m": 0.13353784227966037,
+        "velocity_3d_rms_mps": 0.001797986896433002,
+        "beam_rms_m": 0.03594716793048001,
+        "max_abs_correlation": 0.3326216266086857
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01521099476515423,
+        "orbit_3d_rms_m": 0.1960764412345012,
+        "velocity_3d_rms_mps": 0.008845224021702671,
+        "beam_rms_m": 0.15562432075633978
+      },
+      "transfer": {
+        "error_3d_m": 0.015490699841356998,
+        "orbit_3d_rms_m": 0.1172407071488473,
+        "velocity_3d_rms_mps": 0.0020129695099751115,
+        "beam_rms_m": 0.005179114991828593,
+        "max_abs_correlation": 0.5336919930892884
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.014180061315287547,
+        "orbit_3d_rms_m": 0.02118157219239192,
+        "velocity_3d_rms_mps": 0.0010729927030117496,
+        "beam_rms_m": 0.004782651303889625,
+        "max_abs_correlation": 0.7389335592902331
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01601410837764155,
+        "orbit_3d_rms_m": 0.1433149863670074,
+        "velocity_3d_rms_mps": 0.002239342058388209,
+        "beam_rms_m": 0.03883645075163849,
+        "max_abs_correlation": 0.5336919833708267
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01025611144687789,
+        "orbit_3d_rms_m": 0.19378228174062762,
+        "velocity_3d_rms_mps": 0.007435044732952652,
+        "beam_rms_m": 0.14702654457292938
+      },
+      "transfer": {
+        "error_3d_m": 0.011654867470970285,
+        "orbit_3d_rms_m": 0.16399488367783663,
+        "velocity_3d_rms_mps": 0.0018955667744252,
+        "beam_rms_m": 0.005551137527390736,
+        "max_abs_correlation": 0.38355012519294956
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010164492301396794,
+        "orbit_3d_rms_m": 0.022829910938741555,
+        "velocity_3d_rms_mps": 0.0013538961176874644,
+        "beam_rms_m": 0.0053715393998104224,
+        "max_abs_correlation": 0.568485904065178
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.012252778702022026,
+        "orbit_3d_rms_m": 0.16965395709454426,
+        "velocity_3d_rms_mps": 0.0018225681080685338,
+        "beam_rms_m": 0.03808476851056451,
+        "max_abs_correlation": 0.3835501137236219
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03736791122077615,
+        "orbit_3d_rms_m": 0.3950845083089336,
+        "velocity_3d_rms_mps": 0.007099536584985015,
+        "beam_rms_m": 0.37640200939316554
+      },
+      "transfer": {
+        "error_3d_m": 0.03166454657630137,
+        "orbit_3d_rms_m": 0.04464910971212025,
+        "velocity_3d_rms_mps": 0.0015224730679341712,
+        "beam_rms_m": 0.00623865138006559,
+        "max_abs_correlation": 0.6088271962593546
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.027731247428861978,
+        "orbit_3d_rms_m": 0.031556810212812446,
+        "velocity_3d_rms_mps": 0.0011372278301022283,
+        "beam_rms_m": 0.006329248560658282,
+        "max_abs_correlation": 0.73745035863841
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.030203027143769514,
+        "orbit_3d_rms_m": 0.062063844977555904,
+        "velocity_3d_rms_mps": 0.0015809216098899715,
+        "beam_rms_m": 0.03521289656928577,
+        "max_abs_correlation": 0.6088271851113074
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.024099873717684156,
+        "orbit_3d_rms_m": 0.19327471712782834,
+        "velocity_3d_rms_mps": 0.00429485855264129,
+        "beam_rms_m": 0.18963905165717562
+      },
+      "transfer": {
+        "error_3d_m": 0.02008962600903795,
+        "orbit_3d_rms_m": 0.038673843800515056,
+        "velocity_3d_rms_mps": 0.0011134146854471358,
+        "beam_rms_m": 0.0064251510032923,
+        "max_abs_correlation": 0.8007342216326909
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02008214822591949,
+        "orbit_3d_rms_m": 0.020486095058438795,
+        "velocity_3d_rms_mps": 0.0011278475262176514,
+        "beam_rms_m": 0.006432141325566099,
+        "max_abs_correlation": 0.7931702940815012
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01915150785891955,
+        "orbit_3d_rms_m": 0.050453007908822595,
+        "velocity_3d_rms_mps": 0.0012065699615892598,
+        "beam_rms_m": 0.03485537040565735,
+        "max_abs_correlation": 0.8007342154322494
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.018608803962009587,
+        "orbit_3d_rms_m": 0.3352157838270218,
+        "velocity_3d_rms_mps": 0.011556180164558885,
+        "beam_rms_m": 0.31403835515403145
+      },
+      "transfer": {
+        "error_3d_m": 0.01559522088535404,
+        "orbit_3d_rms_m": 0.09334107930640334,
+        "velocity_3d_rms_mps": 0.0015751682721206167,
+        "beam_rms_m": 0.0065547669580832985,
+        "max_abs_correlation": 0.6441140439520439
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.023619307686242565,
+        "orbit_3d_rms_m": 0.014862070791848307,
+        "velocity_3d_rms_mps": 0.0008585000686373659,
+        "beam_rms_m": 0.00701854375025847,
+        "max_abs_correlation": 0.7999244411768957
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.012084113479692828,
+        "orbit_3d_rms_m": 0.09704576899715434,
+        "velocity_3d_rms_mps": 0.0016164621005530409,
+        "beam_rms_m": 0.038342896280897966,
+        "max_abs_correlation": 0.6441140123786068
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.019495808884980894,
+        "orbit_3d_rms_m": 0.2146544133591957,
+        "velocity_3d_rms_mps": 0.007104883961407916,
+        "beam_rms_m": 0.15071363619979664
+      },
+      "transfer": {
+        "error_3d_m": 0.022958945651661244,
+        "orbit_3d_rms_m": 0.1389247976609066,
+        "velocity_3d_rms_mps": 0.00197227667676222,
+        "beam_rms_m": 0.005478314905885166,
+        "max_abs_correlation": 0.71009741902057
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02188150419697551,
+        "orbit_3d_rms_m": 0.01988724228337054,
+        "velocity_3d_rms_mps": 0.0007342402229863809,
+        "beam_rms_m": 0.005005910955675266,
+        "max_abs_correlation": 0.817922470341434
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.021758637692005645,
+        "orbit_3d_rms_m": 0.16940676851284375,
+        "velocity_3d_rms_mps": 0.002153580680139162,
+        "beam_rms_m": 0.03968677077698341,
+        "max_abs_correlation": 0.7100974602605674
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.019107501144854284,
+        "orbit_3d_rms_m": 0.29008023186782,
+        "velocity_3d_rms_mps": 0.008554080308681449,
+        "beam_rms_m": 0.24657375434790008
+      },
+      "transfer": {
+        "error_3d_m": 0.014927661893628789,
+        "orbit_3d_rms_m": 0.06658322883228342,
+        "velocity_3d_rms_mps": 0.0010046965586713653,
+        "beam_rms_m": 0.006380304447314787,
+        "max_abs_correlation": 0.4298447751675206
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.019245108499080156,
+        "orbit_3d_rms_m": 0.016923556802646865,
+        "velocity_3d_rms_mps": 0.0007072864283538101,
+        "beam_rms_m": 0.005222384396443607,
+        "max_abs_correlation": 0.704885608256032
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.014373288106087796,
+        "orbit_3d_rms_m": 0.06454055003696955,
+        "velocity_3d_rms_mps": 0.0010614720657744397,
+        "beam_rms_m": 0.037906405078721096,
+        "max_abs_correlation": 0.4298447151281404
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.010786577228319829,
+        "orbit_3d_rms_m": 0.35843934828324026,
+        "velocity_3d_rms_mps": 0.009603783081801763,
+        "beam_rms_m": 0.2894710106183978
+      },
+      "transfer": {
+        "error_3d_m": 0.026199493436916316,
+        "orbit_3d_rms_m": 0.06113773548979011,
+        "velocity_3d_rms_mps": 0.0017416260686519943,
+        "beam_rms_m": 0.006248512550256168,
+        "max_abs_correlation": 0.7182397496391024
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02956252688426649,
+        "orbit_3d_rms_m": 0.023572830901058845,
+        "velocity_3d_rms_mps": 0.0013765271450409062,
+        "beam_rms_m": 0.005259613061563267,
+        "max_abs_correlation": 0.7558329986822246
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02430535370622878,
+        "orbit_3d_rms_m": 0.06572775173384407,
+        "velocity_3d_rms_mps": 0.001668213477182228,
+        "beam_rms_m": 0.03588265473066749,
+        "max_abs_correlation": 0.7182397714243755
+      },
+      "shared_with_radius": {
+        "error_3d_m": 0.02606865400783837,
+        "orbit_3d_rms_m": 0.055240790823359434,
+        "velocity_3d_rms_mps": 0.001544956309000726,
+        "beam_rms_m": 0.03316330999132004,
+        "max_abs_correlation": 0.7558329679980506
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0248995795977396,
+        "orbit_3d_rms_m": 0.14809136465865969,
+        "velocity_3d_rms_mps": 0.006046570721757168,
+        "beam_rms_m": 0.12013890598140232
+      },
+      "transfer": {
+        "error_3d_m": 0.02710521820053257,
+        "orbit_3d_rms_m": 0.042466012905427335,
+        "velocity_3d_rms_mps": 0.0013146278619785205,
+        "beam_rms_m": 0.0063273439003278305,
+        "max_abs_correlation": 0.3359691351325977
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.025570409960720842,
+        "orbit_3d_rms_m": 0.021815897276364897,
+        "velocity_3d_rms_mps": 0.0012832177131416784,
+        "beam_rms_m": 0.0049584830682085496,
+        "max_abs_correlation": 0.5291101763761502
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02312052347440972,
+        "orbit_3d_rms_m": 0.056501700358050994,
+        "velocity_3d_rms_mps": 0.0014300035213950636,
+        "beam_rms_m": 0.03979414388314735,
+        "max_abs_correlation": 0.33596911381294586
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02578038924622147,
+        "orbit_3d_rms_m": 0.1566019132163329,
+        "velocity_3d_rms_mps": 0.0075220302230618475,
+        "beam_rms_m": 0.14785462356742576
+      },
+      "transfer": {
+        "error_3d_m": 0.028330345237348738,
+        "orbit_3d_rms_m": 0.06154708722906537,
+        "velocity_3d_rms_mps": 0.0011490909238158211,
+        "beam_rms_m": 0.006357656522344696,
+        "max_abs_correlation": 0.6442373442810164
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.03221133449330813,
+        "orbit_3d_rms_m": 0.016160144712835667,
+        "velocity_3d_rms_mps": 0.0007621303773013891,
+        "beam_rms_m": 0.006417813865540446,
+        "max_abs_correlation": 0.8236060821595017
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.028477251828800326,
+        "orbit_3d_rms_m": 0.08417924281459081,
+        "velocity_3d_rms_mps": 0.0012940801137980666,
+        "beam_rms_m": 0.037215584836974715,
+        "max_abs_correlation": 0.6442373070822102
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.037706840258246055,
+        "orbit_3d_rms_m": 0.27288709450904763,
+        "velocity_3d_rms_mps": 0.0037903890872274543,
+        "beam_rms_m": 0.17923492305116567
+      },
+      "transfer": {
+        "error_3d_m": 0.030440431443904466,
+        "orbit_3d_rms_m": 0.0852532580151063,
+        "velocity_3d_rms_mps": 0.00162249186859979,
+        "beam_rms_m": 0.0037978617819318422,
+        "max_abs_correlation": 0.606975119875008
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.031216070479324037,
+        "orbit_3d_rms_m": 0.024187337510607292,
+        "velocity_3d_rms_mps": 0.0010243741258571613,
+        "beam_rms_m": 0.004038814483402979,
+        "max_abs_correlation": 0.7596583090695757
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.032332317106853393,
+        "orbit_3d_rms_m": 0.10896903993283694,
+        "velocity_3d_rms_mps": 0.0017763454397578852,
+        "beam_rms_m": 0.03655020010406844,
+        "max_abs_correlation": 0.6069751616334729
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06582982550561213,
+        "orbit_3d_rms_m": 0.17140469358579272,
+        "velocity_3d_rms_mps": 0.008093795921978767,
+        "beam_rms_m": 0.16091239214204128
+      },
+      "transfer": {
+        "error_3d_m": 0.06492689982811652,
+        "orbit_3d_rms_m": 0.039346113704331054,
+        "velocity_3d_rms_mps": 0.0015465334967267545,
+        "beam_rms_m": 0.00538982794735144,
+        "max_abs_correlation": 0.6406260539970947
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.06147230674337333,
+        "orbit_3d_rms_m": 0.020857627904741608,
+        "velocity_3d_rms_mps": 0.0011625313836692043,
+        "beam_rms_m": 0.004748351985868139,
+        "max_abs_correlation": 0.7683791837889609
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.06517094671359372,
+        "orbit_3d_rms_m": 0.05070330761840187,
+        "velocity_3d_rms_mps": 0.0016038732785380305,
+        "beam_rms_m": 0.036658078677319475,
+        "max_abs_correlation": 0.6406260490503003
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03625280629016628,
+        "orbit_3d_rms_m": 0.1741551709959,
+        "velocity_3d_rms_mps": 0.006026635441011608,
+        "beam_rms_m": 0.16457876099163687
+      },
+      "transfer": {
+        "error_3d_m": 0.028459389777846948,
+        "orbit_3d_rms_m": 0.0702629144762916,
+        "velocity_3d_rms_mps": 0.0021047934035822234,
+        "beam_rms_m": 0.00628265349092999,
+        "max_abs_correlation": 0.4355145266105868
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.016911298637822578,
+        "orbit_3d_rms_m": 0.021040522187273127,
+        "velocity_3d_rms_mps": 0.0008196797242622855,
+        "beam_rms_m": 0.0045274417016714745,
+        "max_abs_correlation": 0.6850190553797162
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02780261267302052,
+        "orbit_3d_rms_m": 0.08469942714125814,
+        "velocity_3d_rms_mps": 0.00202209375475501,
+        "beam_rms_m": 0.039947173089780394,
+        "max_abs_correlation": 0.43551451887680737
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01597700462993785,
+        "orbit_3d_rms_m": 0.2741968451879924,
+        "velocity_3d_rms_mps": 0.004695031284367101,
+        "beam_rms_m": 0.22623483325214938
+      },
+      "transfer": {
+        "error_3d_m": 0.018589415636093447,
+        "orbit_3d_rms_m": 0.09137488404037174,
+        "velocity_3d_rms_mps": 0.001388630950188999,
+        "beam_rms_m": 0.004978436957642914,
+        "max_abs_correlation": 0.44143164716802674
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.022125283422160788,
+        "orbit_3d_rms_m": 0.021335131443943885,
+        "velocity_3d_rms_mps": 0.0010247298882265963,
+        "beam_rms_m": 0.0051488332762790285,
+        "max_abs_correlation": 0.6428575064892219
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.020112426917093144,
+        "orbit_3d_rms_m": 0.09687255319450272,
+        "velocity_3d_rms_mps": 0.0014272159783378549,
+        "beam_rms_m": 0.0380557429310322,
+        "max_abs_correlation": 0.44143164536392476
+      },
+      "shared_with_radius": {
+        "error_3d_m": 0.026280113279838056,
+        "orbit_3d_rms_m": 0.06290673770951423,
+        "velocity_3d_rms_mps": 0.0012482852717018136,
+        "beam_rms_m": 0.03626438746565013,
+        "max_abs_correlation": 0.6428575056853889
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02256133627062149,
+        "orbit_3d_rms_m": 0.2841658311281605,
+        "velocity_3d_rms_mps": 0.00475159646506541,
+        "beam_rms_m": 0.20736896707055516
+      },
+      "transfer": {
+        "error_3d_m": 0.019994361152459936,
+        "orbit_3d_rms_m": 0.09803226944390787,
+        "velocity_3d_rms_mps": 0.0014456323219722987,
+        "beam_rms_m": 0.0037751243960909833,
+        "max_abs_correlation": 0.8430675615740589
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.01880143499964881,
+        "orbit_3d_rms_m": 0.025248657624315416,
+        "velocity_3d_rms_mps": 0.0011704199585263503,
+        "beam_rms_m": 0.004267961213014532,
+        "max_abs_correlation": 0.8688235626404996
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01781180947788719,
+        "orbit_3d_rms_m": 0.08651871924877799,
+        "velocity_3d_rms_mps": 0.0013483542999819715,
+        "beam_rms_m": 0.03704861598932524,
+        "max_abs_correlation": 0.8430674292194865
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.004081991226017258,
+        "orbit_3d_rms_m": 0.22293724574360713,
+        "velocity_3d_rms_mps": 0.007075207297807734,
+        "beam_rms_m": 0.18147528213664507
+      },
+      "transfer": {
+        "error_3d_m": 0.0069644269599086215,
+        "orbit_3d_rms_m": 0.10122029221002672,
+        "velocity_3d_rms_mps": 0.001457677944300918,
+        "beam_rms_m": 0.00492968319632558,
+        "max_abs_correlation": 0.6656649986169383
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010512416230002541,
+        "orbit_3d_rms_m": 0.022775396943310346,
+        "velocity_3d_rms_mps": 0.0007440753993197773,
+        "beam_rms_m": 0.003488234038970762,
+        "max_abs_correlation": 0.8097820459314921
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.006986942929953268,
+        "orbit_3d_rms_m": 0.100099088073823,
+        "velocity_3d_rms_mps": 0.0014654541156319464,
+        "beam_rms_m": 0.03579525199656048,
+        "max_abs_correlation": 0.6656649743356821
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.08574242673599815,
+        "orbit_3d_rms_m": 0.32273324348133686,
+        "velocity_3d_rms_mps": 0.008153298019237002,
+        "beam_rms_m": 0.26071890853425683
+      },
+      "transfer": {
+        "error_3d_m": 0.08736704898404654,
+        "orbit_3d_rms_m": 0.14900187682221303,
+        "velocity_3d_rms_mps": 0.0018700901174043393,
+        "beam_rms_m": 0.003979704814568128,
+        "max_abs_correlation": 0.7243841811551301
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.09913074157218656,
+        "orbit_3d_rms_m": 0.03030999616574196,
+        "velocity_3d_rms_mps": 0.0015976898406108624,
+        "beam_rms_m": 0.00453967468435936,
+        "max_abs_correlation": 0.8169928418349863
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.08478703500784607,
+        "orbit_3d_rms_m": 0.1421132332285044,
+        "velocity_3d_rms_mps": 0.001781028232971163,
+        "beam_rms_m": 0.04000587653280602,
+        "max_abs_correlation": 0.7243840977666223
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.011134647039355761,
+        "orbit_3d_rms_m": 0.18095523409014694,
+        "velocity_3d_rms_mps": 0.005008955686316945,
+        "beam_rms_m": 0.17718487591470275
+      },
+      "transfer": {
+        "error_3d_m": 0.009266603047934344,
+        "orbit_3d_rms_m": 0.06879056975451169,
+        "velocity_3d_rms_mps": 0.001664979157204075,
+        "beam_rms_m": 0.007183554315265591,
+        "max_abs_correlation": 0.5271660697484614
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.00915444670791185,
+        "orbit_3d_rms_m": 0.018528779414137105,
+        "velocity_3d_rms_mps": 0.0010669488851712313,
+        "beam_rms_m": 0.00665915817136937,
+        "max_abs_correlation": 0.80657191627226
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.009174479978721417,
+        "orbit_3d_rms_m": 0.08080542205977093,
+        "velocity_3d_rms_mps": 0.0016940512757181547,
+        "beam_rms_m": 0.04173941055786114,
+        "max_abs_correlation": 0.5271660691323795
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.030347708438593083,
+        "orbit_3d_rms_m": 0.2620359305442391,
+        "velocity_3d_rms_mps": 0.008282854651608896,
+        "beam_rms_m": 0.23748905782240645
+      },
+      "transfer": {
+        "error_3d_m": 0.02698503550791301,
+        "orbit_3d_rms_m": 0.13794680599494313,
+        "velocity_3d_rms_mps": 0.0018881329890824347,
+        "beam_rms_m": 0.0032248905995387787,
+        "max_abs_correlation": 0.6976574698018887
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.026508151989955545,
+        "orbit_3d_rms_m": 0.01269578346626633,
+        "velocity_3d_rms_mps": 0.0008337679080250223,
+        "beam_rms_m": 0.0031401842488869365,
+        "max_abs_correlation": 0.7990980329792172
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02728749166199418,
+        "orbit_3d_rms_m": 0.14014357248574094,
+        "velocity_3d_rms_mps": 0.0018379919024320392,
+        "beam_rms_m": 0.038403952119750076,
+        "max_abs_correlation": 0.6976574741574953
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.009743334714110841,
+        "orbit_3d_rms_m": 0.2683284191908818,
+        "velocity_3d_rms_mps": 0.008363027209346466,
+        "beam_rms_m": 0.20301582877925758
+      },
+      "transfer": {
+        "error_3d_m": 0.003956907039080975,
+        "orbit_3d_rms_m": 0.18486675750346435,
+        "velocity_3d_rms_mps": 0.0020771832870986506,
+        "beam_rms_m": 0.004859729590680945,
+        "max_abs_correlation": 0.5011318715686508
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0061383999640596005,
+        "orbit_3d_rms_m": 0.05385608149766194,
+        "velocity_3d_rms_mps": 0.0011593444783952898,
+        "beam_rms_m": 0.005236901944539158,
+        "max_abs_correlation": 0.7675091759896063
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.004017451261568151,
+        "orbit_3d_rms_m": 0.19326668336603312,
+        "velocity_3d_rms_mps": 0.002065518072743208,
+        "beam_rms_m": 0.03760489462651494,
+        "max_abs_correlation": 0.5011318533399262
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.036297512962786695,
+        "orbit_3d_rms_m": 0.18407268920551745,
+        "velocity_3d_rms_mps": 0.005594925382714811,
+        "beam_rms_m": 0.17130812520426156
+      },
+      "transfer": {
+        "error_3d_m": 0.03137431332780901,
+        "orbit_3d_rms_m": 0.03518219634973123,
+        "velocity_3d_rms_mps": 0.001503390874444135,
+        "beam_rms_m": 0.005646501880694404,
+        "max_abs_correlation": 0.6327382687190682
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.029334874053730683,
+        "orbit_3d_rms_m": 0.02094137075654033,
+        "velocity_3d_rms_mps": 0.0007935833530623009,
+        "beam_rms_m": 0.004888352374488163,
+        "max_abs_correlation": 0.7449501759749128
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03167429970755622,
+        "orbit_3d_rms_m": 0.044555598071742024,
+        "velocity_3d_rms_mps": 0.0014591466744842134,
+        "beam_rms_m": 0.03853416306949074,
+        "max_abs_correlation": 0.6327383100891394
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0186713429970065,
+        "orbit_3d_rms_m": 0.21312385523671065,
+        "velocity_3d_rms_mps": 0.0034118392531497736,
+        "beam_rms_m": 0.11799425783371141
+      },
+      "transfer": {
+        "error_3d_m": 0.022679403652071346,
+        "orbit_3d_rms_m": 0.09484685165285707,
+        "velocity_3d_rms_mps": 0.0011498231430428732,
+        "beam_rms_m": 0.004897780419508112,
+        "max_abs_correlation": 0.7598710576991778
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.026772404504503047,
+        "orbit_3d_rms_m": 0.01361181109155933,
+        "velocity_3d_rms_mps": 0.0008572027427832688,
+        "beam_rms_m": 0.005995887110747596,
+        "max_abs_correlation": 0.8332186584277446
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022593527101802964,
+        "orbit_3d_rms_m": 0.10445498606452827,
+        "velocity_3d_rms_mps": 0.0012722074954456372,
+        "beam_rms_m": 0.03783767247871365,
+        "max_abs_correlation": 0.7598710010492119
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.011842103984534233,
+        "orbit_3d_rms_m": 0.12414042806598959,
+        "velocity_3d_rms_mps": 0.0037648886489267497,
+        "beam_rms_m": 0.06284131157599838
+      },
+      "transfer": {
+        "error_3d_m": 0.012418214159403893,
+        "orbit_3d_rms_m": 0.13212469410757058,
+        "velocity_3d_rms_mps": 0.002807286417182725,
+        "beam_rms_m": 0.004231967891518325,
+        "max_abs_correlation": 0.8640842923936324
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.00825997182043443,
+        "orbit_3d_rms_m": 0.029913008642516788,
+        "velocity_3d_rms_mps": 0.001316110990205274,
+        "beam_rms_m": 0.0038564232726508575,
+        "max_abs_correlation": 0.8641465654735407
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.015264382199608245,
+        "orbit_3d_rms_m": 0.14756524681554953,
+        "velocity_3d_rms_mps": 0.002654882918183228,
+        "beam_rms_m": 0.03904301980557849,
+        "max_abs_correlation": 0.8640842805031832
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.05838742020622216,
+        "orbit_3d_rms_m": 0.25985897965980276,
+        "velocity_3d_rms_mps": 0.008390569684449508,
+        "beam_rms_m": 0.17668235742384367
+      },
+      "transfer": {
+        "error_3d_m": 0.04779857551180571,
+        "orbit_3d_rms_m": 0.17619407345631027,
+        "velocity_3d_rms_mps": 0.0027145461139447763,
+        "beam_rms_m": 0.004663652201459036,
+        "max_abs_correlation": 0.8072711304070254
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.04053011678064443,
+        "orbit_3d_rms_m": 0.02903089647519085,
+        "velocity_3d_rms_mps": 0.0014295264346668802,
+        "beam_rms_m": 0.004169411624146628,
+        "max_abs_correlation": 0.8506090585801475
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.04841862779869851,
+        "orbit_3d_rms_m": 0.18136808019640405,
+        "velocity_3d_rms_mps": 0.0027480394720584282,
+        "beam_rms_m": 0.039582120722426166,
+        "max_abs_correlation": 0.80727114755335
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.013895144005114721,
+        "orbit_3d_rms_m": 0.2974909957398559,
+        "velocity_3d_rms_mps": 0.012405577292353073,
+        "beam_rms_m": 0.28916874755359845
+      },
+      "transfer": {
+        "error_3d_m": 0.007666522582420283,
+        "orbit_3d_rms_m": 0.10301636250072749,
+        "velocity_3d_rms_mps": 0.0018001196715494486,
+        "beam_rms_m": 0.004061106699094018,
+        "max_abs_correlation": 0.7942085692708072
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.006631961890968353,
+        "orbit_3d_rms_m": 0.03494067792451456,
+        "velocity_3d_rms_mps": 0.0011437464392427973,
+        "beam_rms_m": 0.004415663796455801,
+        "max_abs_correlation": 0.8485137899053616
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.007287756368663567,
+        "orbit_3d_rms_m": 0.11282793864860766,
+        "velocity_3d_rms_mps": 0.001867367063423796,
+        "beam_rms_m": 0.03702725550027755,
+        "max_abs_correlation": 0.7942085297022953
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.03172221838112004,
+        "orbit_3d_rms_m": 0.12847119119593645,
+        "velocity_3d_rms_mps": 0.0050041801955355006,
+        "beam_rms_m": 0.12146230085594119
+      },
+      "transfer": {
+        "error_3d_m": 0.04163239922727866,
+        "orbit_3d_rms_m": 0.03888419390691809,
+        "velocity_3d_rms_mps": 0.0022671571893300973,
+        "beam_rms_m": 0.0042627164605219346,
+        "max_abs_correlation": 0.5958954870018285
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0414735243846913,
+        "orbit_3d_rms_m": 0.020370622878440773,
+        "velocity_3d_rms_mps": 0.0007477671212980821,
+        "beam_rms_m": 0.0038734124721324092,
+        "max_abs_correlation": 0.8021488474595622
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03925767583264795,
+        "orbit_3d_rms_m": 0.04629126425845788,
+        "velocity_3d_rms_mps": 0.0021183711174458165,
+        "beam_rms_m": 0.03769040950405878,
+        "max_abs_correlation": 0.5958954349929325
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01666560394800322,
+        "orbit_3d_rms_m": 0.15449371646394802,
+        "velocity_3d_rms_mps": 0.006562213704586979,
+        "beam_rms_m": 0.11618766269954252
+      },
+      "transfer": {
+        "error_3d_m": 0.01131812942520125,
+        "orbit_3d_rms_m": 0.0962201650859701,
+        "velocity_3d_rms_mps": 0.00108226447506432,
+        "beam_rms_m": 0.005121094380577139,
+        "max_abs_correlation": 0.48542763992611826
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.008390185594377035,
+        "orbit_3d_rms_m": 0.009846207642290475,
+        "velocity_3d_rms_mps": 0.0005002014196534288,
+        "beam_rms_m": 0.0046813381144308235,
+        "max_abs_correlation": 0.7538011652017734
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.006529726611193405,
+        "orbit_3d_rms_m": 0.11035945322309092,
+        "velocity_3d_rms_mps": 0.0012806894248546805,
+        "beam_rms_m": 0.03683804184938541,
+        "max_abs_correlation": 0.48542759761090476
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.018063899340832433,
+        "orbit_3d_rms_m": 0.2545306071028849,
+        "velocity_3d_rms_mps": 0.005895284749133543,
+        "beam_rms_m": 0.23044200870612255
+      },
+      "transfer": {
+        "error_3d_m": 0.012770340725039183,
+        "orbit_3d_rms_m": 0.05934067822243707,
+        "velocity_3d_rms_mps": 0.0014382860988055245,
+        "beam_rms_m": 0.007525219367267579,
+        "max_abs_correlation": 0.6763245189427005
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.015300947376526552,
+        "orbit_3d_rms_m": 0.026768449188606307,
+        "velocity_3d_rms_mps": 0.0011586066664689624,
+        "beam_rms_m": 0.0064759040304071605,
+        "max_abs_correlation": 0.7618196983282765
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.01295250065921635,
+        "orbit_3d_rms_m": 0.058042863265185894,
+        "velocity_3d_rms_mps": 0.001524828410938994,
+        "beam_rms_m": 0.03779509292175886,
+        "max_abs_correlation": 0.6763245193503752
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02401993543678487,
+        "orbit_3d_rms_m": 0.11809967315612864,
+        "velocity_3d_rms_mps": 0.005511162952762029,
+        "beam_rms_m": 0.09041533778606431
+      },
+      "transfer": {
+        "error_3d_m": 0.023422408602697467,
+        "orbit_3d_rms_m": 0.04821447642699901,
+        "velocity_3d_rms_mps": 0.0016353337057562096,
+        "beam_rms_m": 0.004199223596089848,
+        "max_abs_correlation": 0.556931886370976
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.022721804545625755,
+        "orbit_3d_rms_m": 0.0194511291553038,
+        "velocity_3d_rms_mps": 0.0011401788031779833,
+        "beam_rms_m": 0.0037769925183569857,
+        "max_abs_correlation": 0.8116379396193234
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022694680951659378,
+        "orbit_3d_rms_m": 0.05830477686917471,
+        "velocity_3d_rms_mps": 0.0015506131215554412,
+        "beam_rms_m": 0.038623388758770395,
+        "max_abs_correlation": 0.556931880566218
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.016537230735305927,
+        "orbit_3d_rms_m": 0.24245078950407226,
+        "velocity_3d_rms_mps": 0.00680496112787693,
+        "beam_rms_m": 0.1529500931339833
+      },
+      "transfer": {
+        "error_3d_m": 0.0030756766440917347,
+        "orbit_3d_rms_m": 0.18916125351477245,
+        "velocity_3d_rms_mps": 0.002416900038878258,
+        "beam_rms_m": 0.002595904728426211,
+        "max_abs_correlation": 0.5598964819430922
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.005804181120093338,
+        "orbit_3d_rms_m": 0.01833275799147727,
+        "velocity_3d_rms_mps": 0.000846011735607465,
+        "beam_rms_m": 0.0022416455965906497,
+        "max_abs_correlation": 0.6949346043690411
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.00555534804857783,
+        "orbit_3d_rms_m": 0.2045030534408042,
+        "velocity_3d_rms_mps": 0.00244244944714186,
+        "beam_rms_m": 0.037874915934671585,
+        "max_abs_correlation": 0.5598965263594623
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02224567919020064,
+        "orbit_3d_rms_m": 0.20519160143971044,
+        "velocity_3d_rms_mps": 0.0067416571147533065,
+        "beam_rms_m": 0.2002263158384717
+      },
+      "transfer": {
+        "error_3d_m": 0.015884423045974018,
+        "orbit_3d_rms_m": 0.05551959676540744,
+        "velocity_3d_rms_mps": 0.002099589889138762,
+        "beam_rms_m": 0.0050229545845127755,
+        "max_abs_correlation": 0.4833928147651214
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.011014378205228671,
+        "orbit_3d_rms_m": 0.028210030053593693,
+        "velocity_3d_rms_mps": 0.000958155467114726,
+        "beam_rms_m": 0.006132247742428396,
+        "max_abs_correlation": 0.783607687280865
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.016649879022171823,
+        "orbit_3d_rms_m": 0.06832767445621002,
+        "velocity_3d_rms_mps": 0.0020987554322403593,
+        "beam_rms_m": 0.036661842365613685,
+        "max_abs_correlation": 0.48339280431187454
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.08295028239812534,
+        "orbit_3d_rms_m": 0.7503750164780012,
+        "velocity_3d_rms_mps": 0.009773550752733992,
+        "beam_rms_m": 0.687796838356356
+      },
+      "transfer": {
+        "error_3d_m": 0.0769575197065734,
+        "orbit_3d_rms_m": 0.31639502328275504,
+        "velocity_3d_rms_mps": 0.0030424602196234924,
+        "beam_rms_m": 0.0054937745483686845,
+        "max_abs_correlation": 0.6308485987360721
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.07306376673044251,
+        "orbit_3d_rms_m": 0.021516242734447986,
+        "velocity_3d_rms_mps": 0.0012113494754940717,
+        "beam_rms_m": 0.005506511259707962,
+        "max_abs_correlation": 0.8311427054361914
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.07465974257291665,
+        "orbit_3d_rms_m": 0.31917088012223427,
+        "velocity_3d_rms_mps": 0.0030588845623489877,
+        "beam_rms_m": 0.03781123768853219,
+        "max_abs_correlation": 0.6308486337278345
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02374245059795349,
+        "orbit_3d_rms_m": 0.20593610407325916,
+        "velocity_3d_rms_mps": 0.00751963859323819,
+        "beam_rms_m": 0.11714726235116071
+      },
+      "transfer": {
+        "error_3d_m": 0.03226486470801053,
+        "orbit_3d_rms_m": 0.14661614974293907,
+        "velocity_3d_rms_mps": 0.0017194102651104423,
+        "beam_rms_m": 0.005532226099726091,
+        "max_abs_correlation": 0.6754024278909566
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.028339476407222414,
+        "orbit_3d_rms_m": 0.018898279770926774,
+        "velocity_3d_rms_mps": 0.0006535188477134162,
+        "beam_rms_m": 0.004986532192458283,
+        "max_abs_correlation": 0.8072769907248484
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.032468583213691476,
+        "orbit_3d_rms_m": 0.15115386401168454,
+        "velocity_3d_rms_mps": 0.001776167511605299,
+        "beam_rms_m": 0.03518531636059312,
+        "max_abs_correlation": 0.6754024314209605
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06665589283285857,
+        "orbit_3d_rms_m": 0.22349113237330584,
+        "velocity_3d_rms_mps": 0.01146324762946911,
+        "beam_rms_m": 0.19714071217923237
+      },
+      "transfer": {
+        "error_3d_m": 0.050921317904283114,
+        "orbit_3d_rms_m": 0.07322479500949669,
+        "velocity_3d_rms_mps": 0.0018433923154018324,
+        "beam_rms_m": 0.006479589378102265,
+        "max_abs_correlation": 0.4821477759431137
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0498309878946166,
+        "orbit_3d_rms_m": 0.025640405457449646,
+        "velocity_3d_rms_mps": 0.0011519412764199326,
+        "beam_rms_m": 0.00630322712531541,
+        "max_abs_correlation": 0.7129947575744928
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.04648818375551222,
+        "orbit_3d_rms_m": 0.08376611442204232,
+        "velocity_3d_rms_mps": 0.0018267351141064456,
+        "beam_rms_m": 0.041069656729244584,
+        "max_abs_correlation": 0.48214776717992647
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.01404144446349129,
+        "orbit_3d_rms_m": 0.1956112124512154,
+        "velocity_3d_rms_mps": 0.006490416682418034,
+        "beam_rms_m": 0.19012037627142364
+      },
+      "transfer": {
+        "error_3d_m": 0.00839625345210124,
+        "orbit_3d_rms_m": 0.05401933938396858,
+        "velocity_3d_rms_mps": 0.0026167500580529914,
+        "beam_rms_m": 0.007043269080589385,
+        "max_abs_correlation": 0.6948286050108583
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.0057144214032654244,
+        "orbit_3d_rms_m": 0.02290077398249982,
+        "velocity_3d_rms_mps": 0.0013119855309392608,
+        "beam_rms_m": 0.006885910996602711,
+        "max_abs_correlation": 0.7885097165002153
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.008752954369945568,
+        "orbit_3d_rms_m": 0.06588900856176678,
+        "velocity_3d_rms_mps": 0.002608658148155304,
+        "beam_rms_m": 0.041812588136010104,
+        "max_abs_correlation": 0.6948286110309252
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.032021325535042826,
+        "orbit_3d_rms_m": 0.2553530351703024,
+        "velocity_3d_rms_mps": 0.006958687724191676,
+        "beam_rms_m": 0.2237860097407084
+      },
+      "transfer": {
+        "error_3d_m": 0.02512236883147435,
+        "orbit_3d_rms_m": 0.13630892072621095,
+        "velocity_3d_rms_mps": 0.001442012294514699,
+        "beam_rms_m": 0.005809661240357022,
+        "max_abs_correlation": 0.681794492779931
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.022412116183385056,
+        "orbit_3d_rms_m": 0.017221010724343625,
+        "velocity_3d_rms_mps": 0.0006412460008813779,
+        "beam_rms_m": 0.0061070051143841285,
+        "max_abs_correlation": 0.750673654151823
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.019876983664092223,
+        "orbit_3d_rms_m": 0.14841349307456572,
+        "velocity_3d_rms_mps": 0.0014293740349339626,
+        "beam_rms_m": 0.04031776870292685,
+        "max_abs_correlation": 0.6817945031013806
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02058724119952473,
+        "orbit_3d_rms_m": 0.1745055019981251,
+        "velocity_3d_rms_mps": 0.009231460557469566,
+        "beam_rms_m": 0.16781127519622907
+      },
+      "transfer": {
+        "error_3d_m": 0.008787081633026588,
+        "orbit_3d_rms_m": 0.039787023584417804,
+        "velocity_3d_rms_mps": 0.0011368997697272685,
+        "beam_rms_m": 0.005798214341015996,
+        "max_abs_correlation": 0.3006350411611177
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.007651070868436194,
+        "orbit_3d_rms_m": 0.022643901837125693,
+        "velocity_3d_rms_mps": 0.0009577940575978008,
+        "beam_rms_m": 0.005259320976041932,
+        "max_abs_correlation": 0.6439307275945708
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.00845972195990313,
+        "orbit_3d_rms_m": 0.059662354060341975,
+        "velocity_3d_rms_mps": 0.0011864721850872474,
+        "beam_rms_m": 0.03737507888919543,
+        "max_abs_correlation": 0.3006350304944001
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.005107300723553118,
+        "orbit_3d_rms_m": 0.38463613410557734,
+        "velocity_3d_rms_mps": 0.013842152197595495,
+        "beam_rms_m": 0.3780375483929873
+      },
+      "transfer": {
+        "error_3d_m": 0.009580258308012218,
+        "orbit_3d_rms_m": 0.14408365275072557,
+        "velocity_3d_rms_mps": 0.0019598953472503584,
+        "beam_rms_m": 0.005998767712003653,
+        "max_abs_correlation": 0.4057368268266872
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010086155197002789,
+        "orbit_3d_rms_m": 0.019586175288514848,
+        "velocity_3d_rms_mps": 0.0009862831136400597,
+        "beam_rms_m": 0.00584901880323666,
+        "max_abs_correlation": 0.7291993158044394
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.009006282666146304,
+        "orbit_3d_rms_m": 0.15162474105135565,
+        "velocity_3d_rms_mps": 0.001969418732992068,
+        "beam_rms_m": 0.03757161010203274,
+        "max_abs_correlation": 0.40573682927977484
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.012142197091790034,
+        "orbit_3d_rms_m": 0.17114675647000024,
+        "velocity_3d_rms_mps": 0.005204401350735272,
+        "beam_rms_m": 0.13429104029460207
+      },
+      "transfer": {
+        "error_3d_m": 0.007470943250273442,
+        "orbit_3d_rms_m": 0.06627256402605537,
+        "velocity_3d_rms_mps": 0.0017862324474024194,
+        "beam_rms_m": 0.005149659028992319,
+        "max_abs_correlation": 0.7800932178699473
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.005616274483216563,
+        "orbit_3d_rms_m": 0.017125985536622725,
+        "velocity_3d_rms_mps": 0.0008387041641159408,
+        "beam_rms_m": 0.0038312565335070956,
+        "max_abs_correlation": 0.7769979213421498
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.008001276087938908,
+        "orbit_3d_rms_m": 0.06714227699015443,
+        "velocity_3d_rms_mps": 0.0018182438739496325,
+        "beam_rms_m": 0.037094642092309754,
+        "max_abs_correlation": 0.7800931965035549
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06059251598916332,
+        "orbit_3d_rms_m": 0.19928543220660858,
+        "velocity_3d_rms_mps": 0.011134927316845827,
+        "beam_rms_m": 0.1876975926188896
+      },
+      "transfer": {
+        "error_3d_m": 0.0586707741230068,
+        "orbit_3d_rms_m": 0.025829779647526963,
+        "velocity_3d_rms_mps": 0.0012101689855228731,
+        "beam_rms_m": 0.0041074741565461335,
+        "max_abs_correlation": 0.6549461969465956
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.058699166317601095,
+        "orbit_3d_rms_m": 0.018204822607690473,
+        "velocity_3d_rms_mps": 0.001150103414000145,
+        "beam_rms_m": 0.004218040130422145,
+        "max_abs_correlation": 0.7652800718472204
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.05861585011853107,
+        "orbit_3d_rms_m": 0.04416814564589951,
+        "velocity_3d_rms_mps": 0.0011425344813452702,
+        "beam_rms_m": 0.03761921428631858,
+        "max_abs_correlation": 0.6549462001555314
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.024442043605634275,
+        "orbit_3d_rms_m": 0.37941024492855374,
+        "velocity_3d_rms_mps": 0.013034077867325642,
+        "beam_rms_m": 0.23540381670801439
+      },
+      "transfer": {
+        "error_3d_m": 0.03335219038096488,
+        "orbit_3d_rms_m": 0.21876743584900493,
+        "velocity_3d_rms_mps": 0.002543838866117065,
+        "beam_rms_m": 0.0035694434516195524,
+        "max_abs_correlation": 0.6748313885364416
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.028129617565984196,
+        "orbit_3d_rms_m": 0.021471511885670112,
+        "velocity_3d_rms_mps": 0.0008977839089954454,
+        "beam_rms_m": 0.0024510390824454315,
+        "max_abs_correlation": 0.8006811148386194
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.03147400839042018,
+        "orbit_3d_rms_m": 0.2178875892520619,
+        "velocity_3d_rms_mps": 0.002537394321837777,
+        "beam_rms_m": 0.037917081574217706,
+        "max_abs_correlation": 0.6748314165580878
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.008237888176976522,
+        "orbit_3d_rms_m": 0.2523676477211004,
+        "velocity_3d_rms_mps": 0.006781936293419564,
+        "beam_rms_m": 0.14582763458521034
+      },
+      "transfer": {
+        "error_3d_m": 0.004269959165860496,
+        "orbit_3d_rms_m": 0.16036685103307635,
+        "velocity_3d_rms_mps": 0.0016006907273418062,
+        "beam_rms_m": 0.0034189560072924717,
+        "max_abs_correlation": 0.7351997602173174
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.005187413912374643,
+        "orbit_3d_rms_m": 0.01603459010006856,
+        "velocity_3d_rms_mps": 0.0007732919584861012,
+        "beam_rms_m": 0.0037183602910793342,
+        "max_abs_correlation": 0.8177113578952308
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.00391381284200988,
+        "orbit_3d_rms_m": 0.15850276525066853,
+        "velocity_3d_rms_mps": 0.0016329542770922667,
+        "beam_rms_m": 0.03676508914015031,
+        "max_abs_correlation": 0.7351997865558149
+      },
+      "shared_with_radius": {
+        "error_3d_m": 0.003963491967711286,
+        "orbit_3d_rms_m": 0.09093161370779165,
+        "velocity_3d_rms_mps": 0.0008744839298656078,
+        "beam_rms_m": 0.03559868754219899,
+        "max_abs_correlation": 0.8177113055325793
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.020164085546866127,
+        "orbit_3d_rms_m": 0.16510885360421604,
+        "velocity_3d_rms_mps": 0.005778030275185799,
+        "beam_rms_m": 0.12366882382621085
+      },
+      "transfer": {
+        "error_3d_m": 0.019077063659855262,
+        "orbit_3d_rms_m": 0.10753011480573137,
+        "velocity_3d_rms_mps": 0.0019603290046730994,
+        "beam_rms_m": 0.004161563961903918,
+        "max_abs_correlation": 0.5193894479815633
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.01580136416212948,
+        "orbit_3d_rms_m": 0.020513905678965036,
+        "velocity_3d_rms_mps": 0.0005008989317706051,
+        "beam_rms_m": 0.003356609737722656,
+        "max_abs_correlation": 0.757975375848129
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.0184987310371421,
+        "orbit_3d_rms_m": 0.11725056113313005,
+        "velocity_3d_rms_mps": 0.001903890891564631,
+        "beam_rms_m": 0.04007225141499312,
+        "max_abs_correlation": 0.5193894427376217
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.032005461238272685,
+        "orbit_3d_rms_m": 0.3708869313075841,
+        "velocity_3d_rms_mps": 0.018396603884987463,
+        "beam_rms_m": 0.33621211539160384
+      },
+      "transfer": {
+        "error_3d_m": 0.02952879798390392,
+        "orbit_3d_rms_m": 0.15323475198988604,
+        "velocity_3d_rms_mps": 0.002363647120492918,
+        "beam_rms_m": 0.0048495552366496835,
+        "max_abs_correlation": 0.5574649195625281
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.027038328896007977,
+        "orbit_3d_rms_m": 0.027361958116336706,
+        "velocity_3d_rms_mps": 0.0010058865483766229,
+        "beam_rms_m": 0.004605824524475377,
+        "max_abs_correlation": 0.6744051897217672
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.028312167396145275,
+        "orbit_3d_rms_m": 0.16342062910414382,
+        "velocity_3d_rms_mps": 0.0023217396264425248,
+        "beam_rms_m": 0.036211499810159704,
+        "max_abs_correlation": 0.5574649184070226
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.018263045785227878,
+        "orbit_3d_rms_m": 0.3072619936694558,
+        "velocity_3d_rms_mps": 0.007890873061889164,
+        "beam_rms_m": 0.27967635014396086
+      },
+      "transfer": {
+        "error_3d_m": 0.020191585665489925,
+        "orbit_3d_rms_m": 0.06425265213161446,
+        "velocity_3d_rms_mps": 0.0026345716099861675,
+        "beam_rms_m": 0.00538572527077763,
+        "max_abs_correlation": 0.576000696049475
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.020654114647955593,
+        "orbit_3d_rms_m": 0.02658461239959473,
+        "velocity_3d_rms_mps": 0.0016132513339865795,
+        "beam_rms_m": 0.004489881599268165,
+        "max_abs_correlation": 0.8093885397094234
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.022068027262501115,
+        "orbit_3d_rms_m": 0.07679504316078375,
+        "velocity_3d_rms_mps": 0.002713213981328068,
+        "beam_rms_m": 0.03912636471083436,
+        "max_abs_correlation": 0.576000690143595
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.008125414050759226,
+        "orbit_3d_rms_m": 0.13063182878626342,
+        "velocity_3d_rms_mps": 0.003949961287935532,
+        "beam_rms_m": 0.12618277186683227
+      },
+      "transfer": {
+        "error_3d_m": 0.006713217618308417,
+        "orbit_3d_rms_m": 0.025774149891339214,
+        "velocity_3d_rms_mps": 0.0010105288256434311,
+        "beam_rms_m": 0.005910742051533907,
+        "max_abs_correlation": 0.5455370963743601
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.008303146670813513,
+        "orbit_3d_rms_m": 0.01919500523212714,
+        "velocity_3d_rms_mps": 0.0009724689298164887,
+        "beam_rms_m": 0.006058004681687388,
+        "max_abs_correlation": 0.5711300196990563
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.006859298803270136,
+        "orbit_3d_rms_m": 0.044828557484100535,
+        "velocity_3d_rms_mps": 0.001112506712106724,
+        "beam_rms_m": 0.03880429136186191,
+        "max_abs_correlation": 0.5455371061298525
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.06420032714064124,
+        "orbit_3d_rms_m": 0.2113044495124395,
+        "velocity_3d_rms_mps": 0.008870928144540909,
+        "beam_rms_m": 0.1945140274565831
+      },
+      "transfer": {
+        "error_3d_m": 0.05199609401751555,
+        "orbit_3d_rms_m": 0.06853828662927419,
+        "velocity_3d_rms_mps": 0.000874758297892575,
+        "beam_rms_m": 0.004475060928893735,
+        "max_abs_correlation": 0.7108999117698835
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.048772222647494826,
+        "orbit_3d_rms_m": 0.01612698789144263,
+        "velocity_3d_rms_mps": 0.0007347853509986669,
+        "beam_rms_m": 0.0039982237223288725,
+        "max_abs_correlation": 0.7407947752408094
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.053076379350757444,
+        "orbit_3d_rms_m": 0.08792725101810726,
+        "velocity_3d_rms_mps": 0.0008578024010278771,
+        "beam_rms_m": 0.037967705147787745,
+        "max_abs_correlation": 0.7108998900015796
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.013002650753194558,
+        "orbit_3d_rms_m": 0.1987848089242163,
+        "velocity_3d_rms_mps": 0.008097634264808492,
+        "beam_rms_m": 0.17504641857512046
+      },
+      "transfer": {
+        "error_3d_m": 0.016557523527947097,
+        "orbit_3d_rms_m": 0.058729008756511214,
+        "velocity_3d_rms_mps": 0.00200228411823416,
+        "beam_rms_m": 0.004088723361726512,
+        "max_abs_correlation": 0.36567619625131853
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.010391232387284685,
+        "orbit_3d_rms_m": 0.017085339607775377,
+        "velocity_3d_rms_mps": 0.0008286844553624696,
+        "beam_rms_m": 0.004074971718781209,
+        "max_abs_correlation": 0.734297324325772
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.017197383448639265,
+        "orbit_3d_rms_m": 0.06515869876085723,
+        "velocity_3d_rms_mps": 0.0021586581246191305,
+        "beam_rms_m": 0.036300320797137166,
+        "max_abs_correlation": 0.3656761844810191
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.02092053473178403,
+        "orbit_3d_rms_m": 0.1803262553064487,
+        "velocity_3d_rms_mps": 0.008165501007933396,
+        "beam_rms_m": 0.15097184325230373
+      },
+      "transfer": {
+        "error_3d_m": 0.015432122852925783,
+        "orbit_3d_rms_m": 0.06565679749639779,
+        "velocity_3d_rms_mps": 0.0014002211783967701,
+        "beam_rms_m": 0.005517547854585543,
+        "max_abs_correlation": 0.5664065714464013
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.015501390339491918,
+        "orbit_3d_rms_m": 0.021744309082400878,
+        "velocity_3d_rms_mps": 0.000851143273358008,
+        "beam_rms_m": 0.005836503710482971,
+        "max_abs_correlation": 0.7820222489532308
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.015514826341223401,
+        "orbit_3d_rms_m": 0.06511351767459608,
+        "velocity_3d_rms_mps": 0.0014246086938950945,
+        "beam_rms_m": 0.036163110333354995,
+        "max_abs_correlation": 0.5664065041197608
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.019778356057487765,
+        "orbit_3d_rms_m": 0.40429131828434406,
+        "velocity_3d_rms_mps": 0.005821155371256057,
+        "beam_rms_m": 0.38330603062708307
+      },
+      "transfer": {
+        "error_3d_m": 0.025595055583207703,
+        "orbit_3d_rms_m": 0.03220644831338231,
+        "velocity_3d_rms_mps": 0.0014807067110308913,
+        "beam_rms_m": 0.005314004831809619,
+        "max_abs_correlation": 0.8199711983409071
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.02645338679914034,
+        "orbit_3d_rms_m": 0.025926110215069298,
+        "velocity_3d_rms_mps": 0.0010251496269107585,
+        "beam_rms_m": 0.004575389985699902,
+        "max_abs_correlation": 0.8105276902839591
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.02544263245848861,
+        "orbit_3d_rms_m": 0.04771547626795627,
+        "velocity_3d_rms_mps": 0.001438628816014905,
+        "beam_rms_m": 0.03679614789271168,
+        "max_abs_correlation": 0.8199712148969288
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.009138996216300549,
+        "orbit_3d_rms_m": 0.3204097316607152,
+        "velocity_3d_rms_mps": 0.007853340279771494,
+        "beam_rms_m": 0.3093337718206867
+      },
+      "transfer": {
+        "error_3d_m": 0.01160984069455554,
+        "orbit_3d_rms_m": 0.03169736783945843,
+        "velocity_3d_rms_mps": 0.0014110999752310527,
+        "beam_rms_m": 0.006307557845803817,
+        "max_abs_correlation": 0.47023274158257267
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.020870063303866176,
+        "orbit_3d_rms_m": 0.024758607394371815,
+        "velocity_3d_rms_mps": 0.0012703628141540852,
+        "beam_rms_m": 0.005652567807764263,
+        "max_abs_correlation": 0.7787869218573401
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.010878392834488331,
+        "orbit_3d_rms_m": 0.04959462317075936,
+        "velocity_3d_rms_mps": 0.0014223524825102945,
+        "beam_rms_m": 0.04111773715801581,
+        "max_abs_correlation": 0.47023273364692064
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.0192111378208673,
+        "orbit_3d_rms_m": 0.20965284606655646,
+        "velocity_3d_rms_mps": 0.008732902682601861,
+        "beam_rms_m": 0.19323595375519273
+      },
+      "transfer": {
+        "error_3d_m": 0.010586852444223221,
+        "orbit_3d_rms_m": 0.08130555955545016,
+        "velocity_3d_rms_mps": 0.0014900636198424302,
+        "beam_rms_m": 0.0057294461518713905,
+        "max_abs_correlation": 0.33126949796641375
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.015512481151283472,
+        "orbit_3d_rms_m": 0.01817336332753043,
+        "velocity_3d_rms_mps": 0.0010461427068161396,
+        "beam_rms_m": 0.005117835734615795,
+        "max_abs_correlation": 0.7521595684756834
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.010143114273754689,
+        "orbit_3d_rms_m": 0.08898112014722392,
+        "velocity_3d_rms_mps": 0.0014879300380100284,
+        "beam_rms_m": 0.03819675053544618,
+        "max_abs_correlation": 0.3312694954531724
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    },
+    {
+      "ground": {
+        "error_3d_m": 0.020556014623978124,
+        "orbit_3d_rms_m": 0.5433276165196705,
+        "velocity_3d_rms_mps": 0.009516567829072087,
+        "beam_rms_m": 0.5452215048046207
+      },
+      "transfer": {
+        "error_3d_m": 0.01492532188326065,
+        "orbit_3d_rms_m": 0.08512170068241529,
+        "velocity_3d_rms_mps": 0.0018976585064855581,
+        "beam_rms_m": 0.006644194699524794,
+        "max_abs_correlation": 0.31254512684935054
+      },
+      "radius_transfer": {
+        "error_3d_m": 0.015555762445890454,
+        "orbit_3d_rms_m": 0.028517196194682366,
+        "velocity_3d_rms_mps": 0.001012375867761348,
+        "beam_rms_m": 0.005730971754940233,
+        "max_abs_correlation": 0.6212452544424703
+      },
+      "single_beam": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      },
+      "shared": {
+        "error_3d_m": 0.015135699757981099,
+        "orbit_3d_rms_m": 0.09223187419298826,
+        "velocity_3d_rms_mps": 0.0018930105960225587,
+        "beam_rms_m": 0.03700628897613991,
+        "max_abs_correlation": 0.3125451312095571
+      },
+      "shared_with_radius": {
+        "failure": "Ground-only and independent frame clocks disagree"
+      }
+    }
+  ]
+}

@@ -23,6 +23,9 @@ def signatures(user, g, fixed):
         satellites, gains = user.net.radial.response(user.paths, user.cov)
         for satellite, gain in zip(satellites, gains.T, strict=True):
             yield "radius", satellite, -g @ gain
+    if user.net.transfer:
+        for kind, key, gain in user.net.transfer.response(user.cov):
+            yield "clock_"+kind, key, -g @ gain
     if fixed:
         for i, column in enumerate(phase.design.T):
             v = np.zeros(len(g))

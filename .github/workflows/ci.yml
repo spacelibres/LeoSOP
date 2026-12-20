@@ -76,3 +76,4 @@ jobs:
           python3 scripts/test-swarm-orbit.py
           python3 scripts/test-starlink-onboard.py
           python3 scripts/test-onboard-arc.py
+          python3 scripts/test-beam-transfer.py

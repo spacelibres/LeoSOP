@@ -12,6 +12,7 @@ import sys
 from network_arc import Network
 import pps_evidence
 import radial
+from beam_transfer import bind_events, load_transfer
 from waveform import audit, capture_clips, load_schedule
 
 NS = 1_000_000_000
@@ -80,6 +81,10 @@ def read_station(path, station, limit):
 def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
+    if "clock_transfer" in plan:
+        raise ValueError("Require a separately pinned frame-clock transfer file")
+    if "clock_transfer_file" in plan:
+        plan["clock_transfer"] = load_transfer(path.parent, plan["clock_transfer_file"])
     if "antenna_tie" in plan:
         raise ValueError("Use a separate pinned antenna tie")
     if "antenna_tie_files" in plan:
@@ -147,8 +152,7 @@ def assemble(plan, captures, *, require_waveform=False, require_pps=False):
         raise ValueError("Duplicate receiver chain")
     arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
-    if "antenna_tie_files" in plan:
-        from position_integrity import check_ties
+    if "antenna_tie_files" in plan or "clock_transfer_file" in plan:
         devices = stations | {s[schedule[0]]["chain"] for s in series.values()}
         for item in plan.get("pps_evidence", {}).values():
             devices.update([item["oscillator_id"], item["monitor_id"]])
@@ -157,9 +161,17 @@ def assemble(plan, captures, *, require_waveform=False, require_pps=False):
         for channel in plan.get("carrier", {}).get("evidence", []):
             for sample in channel["measurements"]:
                 devices.update(sample[k] for k in ("reference_chain", "source_id", "sensor_id") if k in sample)
+    if "antenna_tie_files" in plan:
+        from position_integrity import check_ties
         check_ties(plan["antenna_tie"], plan["test_station"], schedule[0], devices)
         arc["antenna_tie"] = deepcopy(plan["antenna_tie"])
         arc["antenna_tie_sha256"] = [item["sha256"] for item in plan["antenna_tie_files"]]
+        devices.update(item["source_id"] for item in plan["antenna_tie"])
+    if "clock_transfer_file" in plan:
+        devices.add(plan.get("burst_schedule", {}).get("source_id"))
+        bind_events(plan["clock_transfer"], plan, devices, series)
+        arc["clock_transfer"] = deepcopy(plan["clock_transfer"])
+        arc["clock_transfer_sha256"] = plan["clock_transfer_file"]["sha256"]
     if "radial_file" in plan:
         arc["radial_observations"] = deepcopy(plan["radial_observations"])
         arc["radial_sha256"] = plan["radial_file"]["sha256"]

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.92" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.93" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -133,6 +133,8 @@ can remain invisible. Field integer integrity has not been established.
 [STARLINK-30178 onboard GPS](docs/ut-30178.md) adds 1,440 observation epochs. Time alignment is inferred, L5 has gross discrepancies, and the alternating L1 comparisons are internal checks only.
 
 [Onboard short arcs](docs/onboard-arc.md) pair every sixth epoch with past-only orbit fits and audit repeated slots and millisecond L5 offsets without treating held-out GPS as truth.
+
+[Frame clock transfer](docs/beam-transfer.md) binds picosecond comparator records to scheduled bursts, checks common and beam-specific errors before fitting, and reports radial correlations and position effects. Physical calibration is still missing.
 
 ## Evidence and scope
 
@@ -571,7 +573,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.92**.
+Current version: **0.1.93**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.93] — 2026-12-20
+
+### Added
+
+- Tie independent onboard receiver and per-beam frame metrology to orbit adjustment, compare before assimilation, and audit common timing errors against separate radius observations.
+
 ## [0.1.92] — 2026-12-20
 
 ### Added

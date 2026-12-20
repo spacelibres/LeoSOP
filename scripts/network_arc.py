@@ -11,6 +11,7 @@ from arc_carrier import Carrier, attempt_fix, consistent, witness_checks
 from arc_orbit import C, MODELS, ecef_state, geometry, propagate
 from network_pnt import check_epoch, fit, validate, vector
 from radial import Radial
+from beam_transfer import Transfer
 
 
 def beam(row):
@@ -83,6 +84,7 @@ class Network:
             (t, s) for t in self.times for s in sorted(set(self.refs)-{self.anchor}))}
         self.size = offset+len(self.clocks)
         self.radial = Radial(document["radial_observations"], self) if "radial_observations" in document else None
+        self.transfer = Transfer(document["clock_transfer"], self) if "clock_transfer" in document else None
 
     def paths(self, x):
         return {k: propagate(self.initial[k]+x[v], self.end, self.gravity_model) for k, v in self.orbits.items()}
@@ -137,6 +139,20 @@ class Network:
             return measurements-p, hp[:, :self.size]
 
         x, cov, info = fit(np.zeros(self.size), model, sigma)
+        if self.transfer:
+            tie = self.transfer
+            comparison = tie.compare(x, cov)
+            if not consistent(info) or not comparison["passed"]:
+                raise ValueError("Ground-only and independent frame clocks disagree")
+
+            def coupled(state):
+                residual, design = model(state)
+                return np.r_[residual, tie.z-tie.design@state], np.vstack((design, tie.design))
+
+            x, cov, info = fit(x, coupled, np.r_[sigma, np.ones(len(tie.z))])
+            if not consistent(info):
+                raise ValueError("Rejected joint orbit and frame-clock residual")
+            info["clock_transfer"] = comparison
         paths = self.paths(x)
         if self.radial:
             info["radial"] = self.radial.report(paths, cov, self)
@@ -148,9 +164,10 @@ class Network:
         records = []
         for t in self.times:
             dt = seconds(t, self.origin)
-            orbit, clocks = {}, []
+            orbit, clocks, transitions = {}, [], {}
             for sv, sl in self.orbits.items():
                 y, transition = ecef_state(paths[sv], dt)
+                transitions[sv] = transition
                 uncertainty = transition @ cov[sl, sl] @ transition.T
                 orbit[sv] = dict(ecef_m=y[:3].tolist(), velocity_mps=y[3:].tolist(),
                                  covariance=uncertainty.tolist())
@@ -158,9 +175,16 @@ class Network:
                 if not any(r["gps_ns"] == t and beam(r) == (sv, name) for r in self.cal):
                     continue
                 h = np.array([1., dt])
+                details = {}
+                if self.transfer:
+                    point = np.asarray(orbit[sv]["ecef_m"])
+                    unit = point/np.linalg.norm(point)
+                    radial_variance = unit @ np.asarray(orbit[sv]["covariance"])[:3, :3] @ unit
+                    cross = unit @ transitions[sv][:3] @ cov[self.orbits[sv], sl] @ h
+                    details.update(radial_clock_correlation=float(cross/np.sqrt(radial_variance*(h @ cov[sl, sl] @ h))))
                 clocks.append(dict(satellite=sv, beam=name, clock_m=float(h @ x[sl]),
                                    drift_mps=float(x[sl][1]),
-                                   sigma_m=float(np.sqrt(h @ cov[sl, sl] @ h))))
+                                   sigma_m=float(np.sqrt(h @ cov[sl, sl] @ h)), **details))
             records.append(dict(gps_ns=t, orbits=orbit, beams=clocks,
                                 receiver_clock_m={s: 0. if s == self.anchor else
                                                   float(x[self.clocks[t, s]]) for s in self.refs}))
