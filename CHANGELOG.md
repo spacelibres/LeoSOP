@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.91] — 2026-12-20
+
+### Added
+
+- Audit a day of UT Austin STARLINK-30178 GPS observations. Solve per-epoch L1 states with IGS products, check held L5, and evaluate two-minute orbit interpolation and forward prediction separately.
+
 ## [0.1.90] — 2026-12-20
 
 ### Added

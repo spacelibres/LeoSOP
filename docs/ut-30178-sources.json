@@ -1,0 +1,32 @@
+{
+  "2024-02-23_STARLINK-30178_57447_v2_receiver_obs_1.csv": {
+    "url": "https://rnl-data.ae.utexas.edu/datastore/integrationTestData/2024-02-23_STARLINK-30178_57447_v2_receiver_obs_1.csv",
+    "bytes": 1890761,
+    "sha256": "cead8fb1b639f3ac481ff5cb8f9b6a0a74447d85c5089b838271e7a90697d168"
+  },
+  "2024-02-23_STARLINK-30178_57447_v2_receiver_time_1.csv": {
+    "url": "https://rnl-data.ae.utexas.edu/datastore/integrationTestData/2024-02-23_STARLINK-30178_57447_v2_receiver_time_1.csv",
+    "bytes": 107708,
+    "sha256": "2ced732536c0ab979866e09d551423793e0e30a010ce5dd76c3271053f5542fe"
+  },
+  "57447-2024054.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=57447&epoch=2460363.5",
+    "bytes": 725,
+    "sha256": "aa3893c7f911207f77c5ba986e887668cf2299edd2a0c542b414eb4f269a121b"
+  },
+  "IGS0OPSFIN_20240530000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/053/IGS0OPSFIN_20240530000_01D_15M_ORB.SP3.gz",
+    "bytes": 100372,
+    "sha256": "8ff5f75f110ab0b9bc57f58155e6dad13f43f2a6cd6f4e9f9ef1f15b26cc6aec"
+  },
+  "IGS0OPSFIN_20240540000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/054/IGS0OPSFIN_20240540000_01D_15M_ORB.SP3.gz",
+    "bytes": 100804,
+    "sha256": "e9ebc706296218bb27022cfe998ae90b3b7012722a917d5a481965a5dce3e5b7"
+  },
+  "IGS0OPSFIN_20240550000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2024/055/IGS0OPSFIN_20240550000_01D_15M_ORB.SP3.gz",
+    "bytes": 100717,
+    "sha256": "6a1848fa6e9a7b20fa98838e104b643f8ad4f0027c2aea803ba6b0a36a45e3db"
+  }
+}

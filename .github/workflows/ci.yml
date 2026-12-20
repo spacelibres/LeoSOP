@@ -74,3 +74,4 @@ jobs:
           python3 scripts/test-swarm-slr.py
           python3 scripts/test-position-integrity.py
           python3 scripts/test-swarm-orbit.py
+          python3 scripts/test-starlink-onboard.py
