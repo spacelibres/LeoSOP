@@ -47,3 +47,4 @@ jobs:
           python3 scripts/test-orbit-control.py
           python3 scripts/test-cors-control.py
           python3 scripts/test-starloc-phase.py
+          python3 scripts/test-split-reference.py

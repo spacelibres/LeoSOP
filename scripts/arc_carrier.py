@@ -52,20 +52,23 @@ class Carrier:
                 pairs.append(i)
                 base_rows.append(other)
                 diff = user["cycles"] - ref["cycles"]
-                weights = np.zeros(len(calibration))
+                weights = np.zeros(3*len(calibration))
                 for site, sign in ((net.test, 1.), (base, -1.)):
                     correction = calibration.get((site, sv, beam))
                     if correction is None:
                         self.calibrated = False
                         continue
                     channel = self.corrections[site, sv, beam]
-                    if self.issue is None and channel.get("chain") != (
-                            user if site == net.test else ref).get("chain"):
-                        self.calibrated = False
-                        self.issue = "receiver chain changed after calibration"
                     bias, sigma, column = correction
+                    factors_t = [0., 0.]
+                    if self.issue is None:
+                        sample = channel["epochs"][k]
+                        if sample["gps_ns"] != t:
+                            raise ValueError("Mismatched thermal correction time")
+                        bias, factors_t = sample["bias_cycles"], sample["fit_factors_cycles"]
                     diff -= sign*bias
-                    weights[column] = sign*self.wavelength*sigma
+                    start = 3*column
+                    weights[start:start+3] = sign*self.wavelength*np.array([sigma, *factors_t])
                 single.append(self.wavelength*diff)
                 factors.append(weights)
                 variance.append(user["sigma_m"]**2+ref["sigma_m"]**2)

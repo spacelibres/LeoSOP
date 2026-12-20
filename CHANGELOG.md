@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.64] — 2026-12-20
+
+### Added
+
+- Separated beam-specific DUT phase, splitter imbalance and thermal drift with common-source ABBA reversals and withheld signed challenges. Propagated time-correlated fit uncertainty and added a packet replay plus explicit downstream blind controls.
+
 ## [0.1.63] — 2026-12-19
 
 ### Added

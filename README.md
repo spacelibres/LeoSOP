@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.63" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.64" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -69,6 +69,10 @@ certify carrier integer fixing.
 
 [Qin gravity-model replay](docs/qin-timing.md) reports both the short-arc broadcast
 comparison and its limitations. Neither model has independent Starlink orbit truth here.
+
+The [split-reference procedure](docs/split-reference.md) now requires receiver reversals,
+temperature coverage and signed pilot observations before integer fixing. Earlier
+single-path calibration records remain usable for float analysis only.
 
 ## Evidence and scope
 
@@ -507,7 +511,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.63**.
+Current version: **0.1.64**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

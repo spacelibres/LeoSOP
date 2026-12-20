@@ -31,9 +31,9 @@ def case(seed, sigma, fault="none"):
         ev = next(r for r in doc["carrier"]["evidence"]
                   if r["station"] == "test" and r["satellite"] == "1")
         if fault == "unmonitored":
-            ev["measurements"] = ev["measurements"][:8]
+            ev["measurements"] = ev["measurements"][:16]
         else:
-            for row in ev["measurements"][8:]:
+            for row in ev["measurements"][16:]:
                 row["observed_cycles"] += .90
     if fault in ("bias", "calibrated"):
         evidence = next(r for r in doc["carrier"]["evidence"]

@@ -1,0 +1,92 @@
+{
+  "synthetic_only": true,
+  "seed_start": 0,
+  "phase_sigma_m": 0.002,
+  "bias_cycles": 0.9,
+  "slope_cycles_per_c": 0.04,
+  "fixture_asymmetry_cycles": 0.23,
+  "monitor_sigma_cycles": 0.001,
+  "panels": {
+    "calibrated": {
+      "attempts": 100,
+      "fixed": 98,
+      "false_fixes": 0,
+      "float_only": 2,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 80
+    },
+    "no_swap": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "legacy": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "out_of_range": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "sensor_shift": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "post_shift": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "detected": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "pilot_bypass": {
+      "attempts": 100,
+      "fixed": 0,
+      "false_fixes": 0,
+      "float_only": 100,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 27
+    },
+    "downstream": {
+      "attempts": 100,
+      "fixed": 95,
+      "false_fixes": 95,
+      "float_only": 5,
+      "code_only": 0,
+      "failed": 0,
+      "within_1cm": 72
+    }
+  }
+}

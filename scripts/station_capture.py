@@ -109,8 +109,10 @@ def assemble(plan, captures):
                 channel = channels.get((station, check["satellite"], check["beam"]))
                 if not channel or channel["chain"] != packet["chain"]:
                     raise ValueError("Unmatched phase monitor")
-                channel["measurements"].append(dict(gps_ns=t,
-                    observed_cycles=check["observed_cycles"], reference_cycles=check["reference_cycles"]))
+                if any(k in check for k in ("gps_ns", "station", "chain")):
+                    raise ValueError("Monitor must inherit time, site and chain from packet")
+                sample = {k: v for k, v in check.items() if k not in ("beam", "satellite")}
+                channel["measurements"].append(dict(sample, gps_ns=t))
             rows.extend(dict(r, station=station, gps_ns=t) for r in packet["observations"])
         e = {k: plan[k] for k in ("anchor", "test_station", "references")}
         arc["epochs"].append(dict(e, gps_ns=t, observations=rows))
