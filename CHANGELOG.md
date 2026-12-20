@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.69] — 2026-12-20
+
+### Added
+
+- Replayed 9,496 simultaneous StarLoc track epochs, including 5,434 disjoint windows. Added a real IQ cross-channel and cross-label phase comparison, an eleven-session coverage inventory and a sixth complete triplet.
+
 ## [0.1.68] — 2026-12-20
 
 ### Added

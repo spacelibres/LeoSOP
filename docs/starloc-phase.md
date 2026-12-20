@@ -65,3 +65,9 @@ python scripts/starloc_iq.py --long --out current-long.json
 python scripts/starloc_phase.py --holdout obs_0 --fetch-probes --out obs0.json
 python scripts/starloc_iq.py --long --out current-long.json
 ```
+
+## v0.1.69 新增录波与共同采样点
+
+[长录波快照](starloc-long69.json)含 21/33 路，obs_9 三路均已完成。共 1,530 个抽样窗口，1,369 个目标频点强于错频对照。obs_9 为 197/216 个。[obs_9 的 64 个非中点三通道时窗](starloc-phase69.json)内，原频点变化绝对值中位数为 0.10439 周，错频对照为 0.24921 周。对第 1 路注入 0.90 周旋转，在受影响且原先稳定的 45 个通道对中，全窗恒定偏移后仍有 45 个通过，中点切换后有 0 个通过，最后四分之一开始时切换后有 17 个通过。复现命令为 `python scripts/starloc_phase.py --holdout obs_9 --out obs9.json`。
+
+[多标签共同采样点分析](starloc-common.md)对每个时刻的全部标签共用同一组三通道 IQ。obs_9 的单标签相位实验可以执行，但没有同一采样点多标签交集。

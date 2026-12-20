@@ -52,3 +52,4 @@ jobs:
           python3 scripts/test-output-phase.py
           python3 scripts/test-startup-phase.py
           python3 scripts/test-startup-grid.py
+          python3 scripts/test-starloc-common.py

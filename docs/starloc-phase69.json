@@ -1,0 +1,98 @@
+{
+  "single_station_per_session": true,
+  "beam_identified": false,
+  "integer_calibration": false,
+  "threshold_cycles": 0.05,
+  "midpoint_window_set_sha256": "bb5160704d049fa19cd899b5b55866d1feebe4849797c3974105af214dbed017",
+  "input_sha256": "23b8b018510077bd2bbde507b2a3c6aa33fc0f9084c8b8bf49f9cfc2597cce0d",
+  "raw_windows": 435,
+  "midpoints": {
+    "groups": 81,
+    "stats": {
+      "original": {
+        "pair_count": 243,
+        "median_cycles": 0.08093238342146038,
+        "p95_cycles": 0.3892229866709911,
+        "pairs_within": 75,
+        "all_pairs_within": 11
+      },
+      "channel1_late": {
+        "pair_count": 243,
+        "median_cycles": 0.09471910896324164,
+        "p95_cycles": 0.4098736169534639,
+        "pairs_within": 69,
+        "all_pairs_within": 7
+      },
+      "control": {
+        "pair_count": 243,
+        "median_cycles": 0.2446578987146124,
+        "p95_cycles": 0.4706265167862401,
+        "pairs_within": 30,
+        "all_pairs_within": 1
+      },
+      "channel1_constant": {
+        "pair_count": 243,
+        "median_cycles": 0.08093238342146038,
+        "p95_cycles": 0.3892229866709911,
+        "pairs_within": 75,
+        "all_pairs_within": 11
+      },
+      "channel1_step": {
+        "pair_count": 243,
+        "median_cycles": 0.10901180413095983,
+        "p95_cycles": 0.3910907338380929,
+        "pairs_within": 51,
+        "all_pairs_within": 4
+      }
+    },
+    "initially_within": 53,
+    "still_within_constant": 53,
+    "still_within_step": 0,
+    "still_within_late": 26
+  },
+  "holdout_non_midpoints": "obs_9",
+  "additional": {
+    "groups": 64,
+    "stats": {
+      "original": {
+        "pair_count": 192,
+        "median_cycles": 0.10438819459735568,
+        "p95_cycles": 0.42449562824432213,
+        "pairs_within": 60,
+        "all_pairs_within": 7
+      },
+      "channel1_late": {
+        "pair_count": 192,
+        "median_cycles": 0.1188399140674336,
+        "p95_cycles": 0.4458202206208094,
+        "pairs_within": 42,
+        "all_pairs_within": 2
+      },
+      "control": {
+        "pair_count": 192,
+        "median_cycles": 0.2492119550776865,
+        "p95_cycles": 0.4714157126940659,
+        "pairs_within": 20,
+        "all_pairs_within": 0
+      },
+      "channel1_constant": {
+        "pair_count": 192,
+        "median_cycles": 0.10438819459735567,
+        "p95_cycles": 0.4244956282443222,
+        "pairs_within": 60,
+        "all_pairs_within": 7
+      },
+      "channel1_step": {
+        "pair_count": 192,
+        "median_cycles": 0.13598075103432922,
+        "p95_cycles": 0.45614362429292676,
+        "pairs_within": 27,
+        "all_pairs_within": 1
+      }
+    },
+    "initially_within": 45,
+    "still_within_constant": 45,
+    "still_within_step": 0,
+    "still_within_late": 17
+  }
+}

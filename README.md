@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.68" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.69" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -85,6 +85,8 @@ can remain invisible. Field integer integrity has not been established.
 [Startup phase checks](docs/startup-phase.md) compare frozen receiver histories with separate signed counter and I/Q logs. The paired trials include a shared whole-turn error that passes both checks.
 
 [Measured startup sensitivity](docs/startup-grid.md) covers 288 GPS zero-baseline blocks. A digital shift of 0.99 cycles passed every fractional check. The [StarLoc replay](docs/starloc-phase.md) now includes 20 of 33 long channels.
+
+[Joint StarLoc IQ replay](docs/starloc-common.md) checks all labels at exactly the same sample. Of 5,434 disjoint windows, 90 passed both spectral and phase-change checks. The array has one site and no independent beam or position truth.
 
 ## Evidence and scope
 
@@ -523,7 +525,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.68**.
+Current version: **0.1.69**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote
