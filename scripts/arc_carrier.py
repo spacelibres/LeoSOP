@@ -6,7 +6,7 @@ from phase_lambda import candidates
 from phase_reference import checked_calibration
 from output_phase import validate_output
 from startup_phase import validate_startup
-from phase_origin import check_origins
+from phase_origin import check_origins, check_reset
 
 
 def check_phase(row, wavelength):
@@ -99,6 +99,7 @@ class Carrier:
         self.output_checks = []
         self.startup_checks = []
         self.origin_checks = []
+        self.reset_checks = []
         if self.calibrated:
             try:
                 paired = base_rows+[net.held[i] for i in pairs]
@@ -125,6 +126,15 @@ class Carrier:
             except (KeyError, ValueError, TypeError, OverflowError) as exc:
                 self.calibrated = False
                 self.issue = "origin check: "+str(exc)
+        if self.calibrated:
+            try:
+                self.reset_checks = check_reset(config, history)
+                if not all(c["passed"] for c in self.reset_checks):
+                    raise ValueError("First witness register disagrees with reset command")
+                self.history = history
+            except (KeyError, ValueError, TypeError, OverflowError) as exc:
+                self.calibrated = False
+                self.issue = "reset check: "+str(exc)
         self.pairs = np.array(pairs)
         self.dd = np.zeros((len(differences), len(pairs)))
         self.design = np.zeros((len(differences), len(self.labels)))
@@ -180,12 +190,56 @@ def continuity(rows, modeled, times, wavelength):
     return checks
 
 
-def witness_checks(user, xyz):
+def reset_bridge(user, rows, modeled, xyz):
+    """Check the path from the first latch through all history to the first live epoch."""
+    net, carrier = user.net, user.carrier
+    site = rows[0]["station"]
+    indices = [i for i, r in enumerate(rows) if r["gps_ns"] == net.times[0]]
+    keys = [(site, rows[i]["satellite"], rows[i]["beam"]) for i in indices]
+    if set(keys) != {k for k in carrier.history if k[0] == site} or len(keys) < 4:
+        raise ValueError("Require a complete common first epoch")
+    epochs = carrier.history[keys[0]][1]
+    if epochs[0] <= net.origin or any(carrier.history[k][1] != epochs for k in keys):
+        raise ValueError("Unmodeled or asynchronous startup history")
+    samples = [dict(gps_ns=t, station=site, satellite=s, beam=b)
+               for _, s, b in keys for t in epochs]
+    prediction, _, _, _ = net.predict(samples, np.broadcast_to(xyz, (len(samples), 3)),
+                                      user.state, user.paths)
+    z = np.array([[m["reference_cycles"] for m in carrier.history[k][0]["samples"]] for k in keys])
+    residual = z-prediction.reshape(z.shape)/carrier.wavelength
+    first = [rows[i]["phase"]["witness"]["cycles"]-modeled[i]/carrier.wavelength for i in indices]
+    # Reference every sample to reset so a sub-threshold ramp cannot accumulate
+    # unnoticed. Remove station-common phase independently at each timestamp.
+    delta = np.column_stack((residual[:, 1:], first))-residual[:, :1]
+    delta -= np.median(delta, axis=0)
+    if not np.isfinite(delta).all():
+        raise ValueError("Invalid reset residual")
+    stamps = epochs[1:]+[net.times[0]]
+    checks = []
+    for k, values in zip(keys, delta, strict=True):
+        peak = int(np.argmax(abs(values)))
+        checks.append(dict(station=site, satellite=k[1], beam=k[2], samples=len(stamps),
+                           peak_gps_ns=stamps[peak], signed_peak_cycles=float(values[peak]),
+                           passed=bool(abs(values[peak]) < .5)))
+    return checks
+
+
+def witness_checks(user, xyz, report):
     """Use the float state and code-calibrated transmitter predictions only as a veto."""
     phase = user.carrier
     held = [user.rows[i] for i in phase.pairs]
     sites = np.broadcast_to(xyz, (len(held), 3))
     p, _, _, _ = user.net.predict(held, sites, user.state, user.paths)
+    try:
+        report["reset_bridge"] = (
+            reset_bridge(user, phase.base_rows, phase.base_p, user.net.refs[phase.base_rows[0]["station"]])
+            + reset_bridge(user, held, p, xyz))
+        if not all(c["passed"] for c in report["reset_bridge"]):
+            raise ValueError("Witness moved by half a cycle since reset")
+    except ValueError as exc:
+        phase.calibrated = False
+        phase.issue = "reset bridge: "+str(exc)
+        report.update(calibration_complete=False, calibration_issue=phase.issue)
     return (continuity(phase.base_rows, phase.base_p, user.net.times, phase.wavelength)
             + continuity(held, p, user.net.times, phase.wavelength))
 

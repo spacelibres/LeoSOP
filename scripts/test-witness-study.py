@@ -41,13 +41,15 @@ class WitnessTests(unittest.TestCase):
             np.testing.assert_allclose(sol["test_ecef_m"], expected["test_ecef_m"], rtol=0, atol=1.e-6)
 
     def test_invariant_datum(self):
-        clean, shifted = self.trial("clean"), self.trial("from_start")
-        for sol in (clean, shifted, self.trial("all_satellites")):
+        clean = self.trial("clean")
+        for sol in (clean, self.trial("all_satellites")):
             self.assertFalse(sol["carrier"]["absolute_integer_origin_verified"])
             self.assertEqual(sol["carrier"]["status"], "fixed")
             self.assertTrue(all(c["passed"] for c in sol["carrier"]["continuity_checks"]))
             np.testing.assert_allclose(sol["test_ecef_m"], clean["test_ecef_m"], rtol=0, atol=1.e-6)
-        self.assertEqual(score(shifted, self.truth)["wrong_integer_arcs"], 1)
+        shifted = self.trial("from_start")
+        self.assertEqual(shifted["carrier"]["status"], "float")
+        self.assertNotIn("wrong_integer_arcs", score(shifted, self.truth))
 
     def test_beam_change_and_missing_support(self):
         times = [1, 2]

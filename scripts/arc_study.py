@@ -83,17 +83,31 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                                calibration=[dict(station=name, satellite=str(i), beam="0",
                                                  bias_cycles=0., sigma_cycles=0.)
                                             for name in ("R0", "test") for i in range(len(pos))])
-        ambiguity = phase_rng.integers(-50000, 50000, (2, len(pos)))
-        # Paired initialisation of co-located trackers on the same wavefront.
-        # The unknown satellite-dependent path is common to the two replicas.
-        # Only the prescribed local offsets are visible to the solver.
+        # Simulate hardware initialization before generating either receiver's
+        # outputs. The witness register starts at zero on the first sampled
+        # wavefront. The geometric integer is unknown to the receiver.
         commanded = np.where(np.arange(len(pos)) % 2 == 0, 1, -1)
-        witness_integer = ambiguity + receiver_origins[:, :1] - commanded
+        # Consume the former ambiguity draw so the measurement noise in the
+        # paired v0.1.77 experiments stays identical at every seed.
+        phase_rng.integers(-50000, 50000, (2, len(pos)))
+        tx_phase = phase_rng.uniform(-.5, .5, len(pos))
+        start_times = epochs[0] + np.arange(-30, 0)*.01
+        if start_times[0] < .1:
+            raise ValueError("Require pre-lock orbit support")
+        lock_phase = np.empty((2, len(pos), 30))
+        reset_rng = np.random.default_rng([seed, 7901])
+        reset_noise = reset_rng.normal(0., .0002/wavelength, (2, len(pos)))
+        local = reset_rng.uniform(-.5, .5, (2, 2, 30))
+        for i, path in enumerate(trajectories):
+            for j, tick in enumerate(start_times):
+                rho = code(path, tick, sites[[0, -1]], bias[i, 0], drift[i, 0])
+                lock_phase[:, i, j] = rho/wavelength + tx_phase[i]
+        witness_integer = -np.rint(lock_phase[:, :, 0]+local[:, 1, :1]+reset_noise).astype(np.int64)
+        ambiguity = witness_integer - receiver_origins[:, :1] + commanded
         single = ambiguity[1]-ambiguity[0]
         truth["phase_dd"] = dict(base="R0", pivot="0", epochs=[])
         # Common transmitter offsets cancel on the baseline. Common receiver
         # phase biases cancel between satellites of this single wavelength.
-        tx_phase = phase_rng.uniform(-.5, .5, len(pos))
     for t in epochs:
         time = start+round(t*1e9)
         rx_clock = rng.normal(0., 15., len(sites))
@@ -149,16 +163,17 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
         # oscillator state. Neither solved ambiguity nor scoring truth enters them.
         taps = np.random.default_rng([seed, 7031])
         for side, site in enumerate(("R0", "test")):
-            common = witness_rng.uniform(-.5, .5, (2, 30))
+            common = local[side]
             for i in range(len(pos)):
                 samples, reads = [], []
                 for j in range(30):
-                    sky = witness_rng.uniform(1e7, 3e7)
+                    sky = lock_phase[side, i, j]
                     x = sky+ambiguity[side, i]+common[0, j]+witness_rng.normal(0., phase_sigma/wavelength)
                     y = sky+witness_integer[side, i]+common[1, j]+witness_rng.normal(0., .0002/wavelength)
-                    stamp = start-(30-j)*10000000
+                    stamp = start+round(float(start_times[j])*1e9)
                     first = sky+ambiguity[side, i]+common[0, j]+taps.normal(0., .0002/wavelength)
-                    second = sky+witness_integer[side, i]+common[1, j]+taps.normal(0., .0002/wavelength)
+                    noise = reset_noise[side, i] if j == 0 else taps.normal(0., .0002/wavelength)
+                    second = sky+witness_integer[side, i]+common[1, j]+noise
                     reads.append(dict(gps_ns=stamp, dut=latch(first), witness=latch(second)))
                     samples.append(dict(gps_ns=stamp, temperature_c=25.,
                                         cycles=float(x), reference_cycles=float(y)))
@@ -170,7 +185,8 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                 origins.append(dict(station=site, satellite=str(i), beam="0", chain=site+"-rx",
                                     reference_chain=site+"-reference", arc="lock1", reference_arc="ref1",
                                     controller_id=site+"-controller", paired_reset=True,
-                                    command_gps_ns=start-500000000, gps_ns=start-300000000,
+                                    command_gps_ns=reads[0]["gps_ns"]-200000000, gps_ns=reads[0]["gps_ns"],
+                                    witness_preset_turns=0,
                                     wavelength_m=wavelength, relative_turns=int(commanded[i])))
         data["carrier"]["origin_receipts"] = origins
         data["carrier"]["startup_counters"] = counters

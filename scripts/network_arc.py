@@ -250,6 +250,7 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
                       output_checks=user.carrier.output_checks,
                       startup_checks=user.carrier.startup_checks,
                       origin_checks=user.carrier.origin_checks,
+                      reset_checks=user.carrier.reset_checks, reset_bridge=[],
                       continuity_checks=[], absolute_integer_origin_verified=False,
                       integer_datum="receiver-reported double differences within each arc",
                       channel_biases=list(user.carrier.corrections.values()),
@@ -258,7 +259,7 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
                       float_sigma_cycles=np.sqrt(np.diag(cov)[user.free:]).tolist(),
                       float_test_ecef_m=x[:3].tolist(), float_fit=info)
         if user.carrier.calibrated:
-            report["continuity_checks"] = witness_checks(user, x[:3])
+            report["continuity_checks"] = witness_checks(user, x[:3], report)
         if not consistent(user.info) or not consistent(info):
             report.update(status="code_only", reason="reference or float residual rejected")
             estimate = User(net, calibration).estimate(ouca=ouca)

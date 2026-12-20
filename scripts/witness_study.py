@@ -10,7 +10,8 @@ from arc_study import fixture
 from network_arc import Network, position, score
 from split_study import inject
 
-SCENARIOS = ("clean", "both_sites", "pivot", "local_pair", "all_satellites", "from_start")
+SCENARIOS = ("clean", "both_sites", "pivot", "local_pair", "all_satellites", "from_start",
+             "missing_reset", "after_reset", "ramp", "first_live")
 
 
 def modify(doc, mode, seed):
@@ -18,6 +19,28 @@ def modify(doc, mode, seed):
         raise ValueError("Unknown perturbation")
     inject(doc, "shared_pair" if mode == "from_start" else "calibrated", seed)
     if mode in ("clean", "from_start"):
+        return
+    if mode == "missing_reset":
+        del doc["carrier"]["origin_receipts"][0]["witness_preset_turns"]
+        return
+    if mode in ("after_reset", "ramp", "first_live"):
+        from math import atan2, tau
+        from split_study import latch
+        def samples(field):
+            return next(r["samples"] for r in doc["carrier"][field]
+                        if r["station"] == "test" and r["satellite"] == "1")
+        history = samples("output_history")
+        for j, (h, raw) in enumerate(zip(history, samples("startup_counters"), strict=True)):
+            shift = j/(len(history)-1) if mode == "ramp" else float(j > 0 and mode == "after_reset")
+            h["cycles"] += shift
+            h["reference_cycles"] += shift
+            for side in ("dut", "witness"):
+                v = raw[side]
+                raw[side] = latch(v["turns"]+atan2(v["q"], v["i"])/tau+shift)
+        for e in doc["epochs"]:
+            row = next(r for r in e["observations"] if r["station"] == "test" and r["satellite"] == "1")
+            row["phase"]["cycles"] += 1
+            row["phase"]["witness"]["cycles"] += 1
         return
     for epoch in doc["epochs"][2:]:
         for row in epoch["observations"]:
@@ -35,7 +58,8 @@ def modify(doc, mode, seed):
 
 def study(n):
     results = {s: dict(attempted=n, solved=0, fixed=0, code_only=0, float=0,
-                       flagged=0, matched_both_sites=0, wrong_labels=0, within_cm=0)
+                       flagged=0, reset_veto=0, bridge_veto=0,
+                       matched_both_sites=0, wrong_labels=0, within_cm=0)
                for s in SCENARIOS}
     for seed in range(n):
         original, truth = fixture(seed, .01, phase_sigma=.002)
@@ -54,6 +78,9 @@ def study(n):
             totals["within_cm"] += int(metrics["error_3d_m"] <= .01)
             totals["wrong_labels"] += int(metrics.get("wrong_integer_arcs", 0) > 0)
             checks = report["continuity_checks"]
+            issue = report.get("calibration_issue") or ""
+            totals["reset_veto"] += int(issue.startswith("reset check:"))
+            totals["bridge_veto"] += int(issue.startswith("reset bridge:"))
             totals["flagged"] += int(any(not c["passed"] for c in checks))
             sv = "0" if scenario == "pivot" else "1"
             sign = -1. if scenario == "pivot" else 1.

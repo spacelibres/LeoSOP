@@ -91,16 +91,18 @@ class OriginTests(unittest.TestCase):
             self.assertEqual(result["test_ecef_m"], ref["test_ecef_m"])
             self.assertEqual(report["float_cycles"], clean["carrier"]["float_cycles"])
 
-    def test_both_replicas_can_share_a_fault(self):
+    def test_shared_error_passes_relative_check_but_fails_zero(self):
         clean, upstream = copy.deepcopy(self.doc), copy.deepcopy(self.doc)
         inject(clean, "calibrated", 0)
         inject(upstream, "shared_pair", 0)
         a, b = map(self.result, (clean, upstream))
         self.assertEqual(a["carrier"]["status"], "fixed")
-        self.assertEqual(b["carrier"]["status"], "fixed")
+        self.assertTrue(all(c["passed"] for c in b["carrier"]["origin_checks"]))
+        self.assertEqual(b["carrier"]["status"], "float")
+        self.assertIn("reset check", b["carrier"]["reason"])
         self.assertEqual(score(a, self.truth)["wrong_integer_arcs"], 0)
-        self.assertEqual(score(b, self.truth)["wrong_integer_arcs"], 1)
-        for v, w in zip(a["test_ecef_m"], b["test_ecef_m"], strict=True):
+        self.assertNotIn("wrong_integer_arcs", score(b, self.truth))
+        for v, w in zip(a["carrier"]["float_test_ecef_m"], b["test_ecef_m"], strict=True):
             self.assertAlmostEqual(v, w, delta=1.e-6)
 
     def test_controller_files_are_separate_and_pinned(self):

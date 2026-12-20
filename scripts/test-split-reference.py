@@ -75,8 +75,8 @@ class ReversalTests(unittest.TestCase):
             if mode == "calibrated":
                 self.assertEqual(checked["wrong_integer_arcs"], 0)
             elif mode == "shared_pair":
-                # A common shift upstream of both receivers is invisible.
-                self.assertGreater(checked["wrong_integer_arcs"], 0)
+                self.assertNotIn("wrong_integer_arcs", checked)
+                self.assertIn("reset check", result["carrier"]["reason"])
             else:
                 self.assertNotEqual(result["carrier"]["status"], "fixed", mode)
 

@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.79] — 2026-12-20
+
+### Added
+
+- Required a hardware zero command and independent first counter readback. Checked unwrapped phase from reset through the first live sample and replayed 1,000 simulation cases.
+
 ## [0.1.78] — 2026-12-20
 
 ### Added
