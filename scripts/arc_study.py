@@ -50,11 +50,15 @@ def code(path, t, rx, bias, drift):
 
 
 def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, phase_sigma=None,
-            model="j2", antenna_offset_m=None, pre_latch_cycles=0.):
+            model="j2", antenna_offset_m=None, pre_latch_cycles=0., layout_seed=None,
+            start_gps_ns=1400000000000000000):
     rng = np.random.default_rng(seed)
-    start = 1400000000000000000
+    start = start_gps_ns
     names = [f"R{i}" for i in range(14)] + ["test"]
     xy = rng.uniform(-195000., 195000., (len(names), 2))
+    if layout_seed is not None:
+        # A repeated occupation keeps all sites while changing sky and noise.
+        xy = np.random.default_rng(layout_seed).uniform(-195000., 195000., (len(names), 2))
     xy[-1] = xy[0]+[3000., 4000.]
     sites = np.c_[np.sqrt(6371000.**2-np.sum(xy**2, axis=1)), xy]
     yz = rng.uniform(-460000, 460000, (7, 2))

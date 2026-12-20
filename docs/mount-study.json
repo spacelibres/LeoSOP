@@ -1,0 +1,5614 @@
+{
+  "synthetic_only": true,
+  "absolute_cm_validated": false,
+  "summary": {
+    "correct": {
+      "attempts": 100,
+      "solved": 100,
+      "all_inputs_passed": 52,
+      "range_alarm": 0,
+      "weak_geometry": 71,
+      "controlled_pass": 24,
+      "controlled_over_cm": 0,
+      "rotation_alarm": 0,
+      "alarm_among_candidates": 0,
+      "passed": 52,
+      "passed_over_cm": 0,
+      "first_rms_m": 0.008005314028669344,
+      "mark_rms_m": 0.008522722075015152,
+      "lever_rms_m": 0.008512990740328604
+    },
+    "shared_wrong_ties": {
+      "attempts": 100,
+      "solved": 100,
+      "all_inputs_passed": 52,
+      "range_alarm": 0,
+      "weak_geometry": 71,
+      "controlled_pass": 0,
+      "controlled_over_cm": 0,
+      "rotation_alarm": 98,
+      "alarm_among_candidates": 52,
+      "passed": 0,
+      "passed_over_cm": 0,
+      "first_rms_m": 0.03034801713071535,
+      "mark_rms_m": 0.008522722075015152,
+      "lever_rms_m": 0.008512990740328604
+    },
+    "common_translation": {
+      "attempts": 100,
+      "solved": 100,
+      "all_inputs_passed": 52,
+      "range_alarm": 100,
+      "weak_geometry": 71,
+      "controlled_pass": 0,
+      "controlled_over_cm": 0,
+      "rotation_alarm": 0,
+      "alarm_among_candidates": 0,
+      "passed": 52,
+      "passed_over_cm": 52,
+      "first_rms_m": 0.03034801737955184,
+      "mark_rms_m": 0.030897249056975842,
+      "lever_rms_m": 0.008512990740328604
+    },
+    "shared_datum": {
+      "attempts": 100,
+      "solved": 100,
+      "all_inputs_passed": 52,
+      "range_alarm": 0,
+      "weak_geometry": 71,
+      "controlled_pass": 24,
+      "controlled_over_cm": 24,
+      "rotation_alarm": 0,
+      "alarm_among_candidates": 0,
+      "passed": 52,
+      "passed_over_cm": 52,
+      "first_rms_m": 0.03034801737955184,
+      "mark_rms_m": 0.030897249056975842,
+      "lever_rms_m": 0.008512990740328604
+    }
+  },
+  "trials": [
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.00038768607236166304,
+        "first_error_m": 0.0006767568725041677,
+        "lever_error_m": 0.000266529732764805
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.00038768607236166304,
+        "first_error_m": 0.030579182376687147,
+        "lever_error_m": 0.000266529732764805
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030325338765452813,
+        "first_error_m": 0.030579183307947514,
+        "lever_error_m": 0.000266529732764805
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030325338765452813,
+        "first_error_m": 0.030579183307947514,
+        "lever_error_m": 0.000266529732764805
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011371926247231252,
+        "first_error_m": 0.0014747603974401208,
+        "lever_error_m": 0.0005101696362416445
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011371926247231252,
+        "first_error_m": 0.028754661611741075,
+        "lever_error_m": 0.0005101696362416445
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028990904921175804,
+        "first_error_m": 0.028754661611741075,
+        "lever_error_m": 0.0005101696362416445
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028990904921175804,
+        "first_error_m": 0.028754661611741075,
+        "lever_error_m": 0.0005101696362416445
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014942390824005181,
+        "first_error_m": 0.0006020586159034428,
+        "lever_error_m": 0.0016245261115338178
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014942390824005181,
+        "first_error_m": 0.030581890895091793,
+        "lever_error_m": 0.0016245261115338178
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030202462397558465,
+        "first_error_m": 0.030581890895091793,
+        "lever_error_m": 0.0016245261115338178
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030202462397558465,
+        "first_error_m": 0.030581890895091793,
+        "lever_error_m": 0.0016245261115338178
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0009012540737631658,
+        "first_error_m": 0.0004976585368718971,
+        "lever_error_m": 0.0008139159075045599
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0009012540737631658,
+        "first_error_m": 0.0303728499598352,
+        "lever_error_m": 0.0008139159075045599
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03069457818396899,
+        "first_error_m": 0.0303728499598352,
+        "lever_error_m": 0.0008139159075045599
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03069457818396899,
+        "first_error_m": 0.0303728499598352,
+        "lever_error_m": 0.0008139159075045599
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0015216090813808484,
+        "first_error_m": 0.000655566375683047,
+        "lever_error_m": 0.0011326763801701762
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0015216090813808484,
+        "first_error_m": 0.030014144633511805,
+        "lever_error_m": 0.0011326763801701762
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030448211980624963,
+        "first_error_m": 0.030014144633511805,
+        "lever_error_m": 0.0011326763801701762
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030448211980624963,
+        "first_error_m": 0.030014144633511805,
+        "lever_error_m": 0.0011326763801701762
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014960696274366413,
+        "first_error_m": 0.0016039811538776634,
+        "lever_error_m": 0.0014755178124618263
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014960696274366413,
+        "first_error_m": 0.03146726029583404,
+        "lever_error_m": 0.0014755178124618263
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.031216872868202603,
+        "first_error_m": 0.03146726029583404,
+        "lever_error_m": 0.0014755178124618263
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.031216872868202603,
+        "first_error_m": 0.03146726029583404,
+        "lever_error_m": 0.0014755178124618263
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0013236480163347055,
+        "first_error_m": 0.0019565630549815004,
+        "lever_error_m": 0.0007807490095101005
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0013236480163347055,
+        "first_error_m": 0.028605619103484296,
+        "lever_error_m": 0.0007807490095101005
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029310370849441506,
+        "first_error_m": 0.028605619103484296,
+        "lever_error_m": 0.0007807490095101005
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029310370849441506,
+        "first_error_m": 0.028605619103484296,
+        "lever_error_m": 0.0007807490095101005
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001032769788410003,
+        "first_error_m": 0.0005523969093483264,
+        "lever_error_m": 0.0003334685265353289
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001032769788410003,
+        "first_error_m": 0.029479586552530718,
+        "lever_error_m": 0.0003334685265353289
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02924627839139728,
+        "first_error_m": 0.029479586552530718,
+        "lever_error_m": 0.0003334685265353289
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02924627839139728,
+        "first_error_m": 0.029479586552530718,
+        "lever_error_m": 0.0003334685265353289
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0034049239962268183,
+        "first_error_m": 0.0014917179573243852,
+        "lever_error_m": 0.003334957625273658
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0034049239962268183,
+        "first_error_m": 0.0314111383749658,
+        "lever_error_m": 0.003334957625273658
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02969411054729412,
+        "first_error_m": 0.0314111383749658,
+        "lever_error_m": 0.003334957625273658
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02969411054729412,
+        "first_error_m": 0.0314111383749658,
+        "lever_error_m": 0.003334957625273658
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.00037514733666162695,
+        "first_error_m": 0.0003151932111362573,
+        "lever_error_m": 0.0004411819041215363
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.00037514733666162695,
+        "first_error_m": 0.029858822189918335,
+        "lever_error_m": 0.0004411819041215363
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030089595268273456,
+        "first_error_m": 0.029858823121199626,
+        "lever_error_m": 0.0004411819041215363
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030089595268273456,
+        "first_error_m": 0.029858823121199626,
+        "lever_error_m": 0.0004411819041215363
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0009187141516546662,
+        "first_error_m": 0.0013959673869336122,
+        "lever_error_m": 0.0007474015576663359
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0009187141516546662,
+        "first_error_m": 0.028889269085815357,
+        "lever_error_m": 0.0007474015576663359
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02968212528638497,
+        "first_error_m": 0.028889270016753763,
+        "lever_error_m": 0.0007474015576663359
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02968212528638497,
+        "first_error_m": 0.028889270016753763,
+        "lever_error_m": 0.0007474015576663359
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0019510140863972288,
+        "first_error_m": 0.00044708393170251356,
+        "lever_error_m": 0.0022847514920349143
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0019510140863972288,
+        "first_error_m": 0.029688248218347806,
+        "lever_error_m": 0.0022847514920349143
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030217214327649008,
+        "first_error_m": 0.029688248218347806,
+        "lever_error_m": 0.0022847514920349143
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030217214327649008,
+        "first_error_m": 0.029688248218347806,
+        "lever_error_m": 0.0022847514920349143
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001532107583706619,
+        "first_error_m": 0.0011109811970767278,
+        "lever_error_m": 0.001358427238704773
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001532107583706619,
+        "first_error_m": 0.029079861760197497,
+        "lever_error_m": 0.001358427238704773
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029227287773615745,
+        "first_error_m": 0.029079861760197497,
+        "lever_error_m": 0.001358427238704773
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029227287773615745,
+        "first_error_m": 0.029079861760197497,
+        "lever_error_m": 0.001358427238704773
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020273205757905437,
+        "first_error_m": 0.0012031709775878281,
+        "lever_error_m": 0.0019671174839040457
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020273205757905437,
+        "first_error_m": 0.02959382041060507,
+        "lever_error_m": 0.0019671174839040457
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030256870231671347,
+        "first_error_m": 0.02959382041060507,
+        "lever_error_m": 0.0019671174839040457
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030256870231671347,
+        "first_error_m": 0.02959382041060507,
+        "lever_error_m": 0.0019671174839040457
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0025155735855212267,
+        "first_error_m": 0.001885248729535683,
+        "lever_error_m": 0.002389417374144497
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0025155735855212267,
+        "first_error_m": 0.031801591270098614,
+        "lever_error_m": 0.002389417374144497
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03156452086489891,
+        "first_error_m": 0.031801591270098614,
+        "lever_error_m": 0.002389417374144497
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03156452086489891,
+        "first_error_m": 0.031801591270098614,
+        "lever_error_m": 0.002389417374144497
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001749525172104773,
+        "first_error_m": 0.0018726206550962019,
+        "lever_error_m": 0.0019035862136356978
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001749525172104773,
+        "first_error_m": 0.028531548168421985,
+        "lever_error_m": 0.0019035862136356978
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029782314608662663,
+        "first_error_m": 0.028531548168421985,
+        "lever_error_m": 0.0019035862136356978
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029782314608662663,
+        "first_error_m": 0.028531548168421985,
+        "lever_error_m": 0.0019035862136356978
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0007917251447211462,
+        "first_error_m": 0.0003369168800103243,
+        "lever_error_m": 0.0010202515936520982
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0007917251447211462,
+        "first_error_m": 0.02968082607847508,
+        "lever_error_m": 0.0010202515936520982
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03000941123027307,
+        "first_error_m": 0.029680827009791567,
+        "lever_error_m": 0.0010202515936520982
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03000941123027307,
+        "first_error_m": 0.029680827009791567,
+        "lever_error_m": 0.0010202515936520982
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0008130456672995488,
+        "first_error_m": 0.0006338367983964446,
+        "lever_error_m": 0.0007565171329535682
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0008130456672995488,
+        "first_error_m": 0.0304881182955594,
+        "lever_error_m": 0.0007565171329535682
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030460678896842553,
+        "first_error_m": 0.03048811922679874,
+        "lever_error_m": 0.0007565171329535682
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030460678896842553,
+        "first_error_m": 0.03048811922679874,
+        "lever_error_m": 0.0007565171329535682
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0017100471281591126,
+        "first_error_m": 0.001037399143640624,
+        "lever_error_m": 0.0016791482833738243
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0017100471281591126,
+        "first_error_m": 0.029395643590226072,
+        "lever_error_m": 0.0016791482833738243
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029156853159817787,
+        "first_error_m": 0.02939564452117324,
+        "lever_error_m": 0.0016791482833738243
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029156853159817787,
+        "first_error_m": 0.02939564452117324,
+        "lever_error_m": 0.0016791482833738243
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004373531593893431,
+        "first_error_m": 0.0012912780616528617,
+        "lever_error_m": 0.004210031326349168
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004373531593893431,
+        "first_error_m": 0.028746713901683967,
+        "lever_error_m": 0.004210031326349168
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03056999274516241,
+        "first_error_m": 0.028746713901683967,
+        "lever_error_m": 0.004210031326349168
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03056999274516241,
+        "first_error_m": 0.028746713901683967,
+        "lever_error_m": 0.004210031326349168
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0045262116788715055,
+        "first_error_m": 0.0032159670183165073,
+        "lever_error_m": 0.004656849952629991
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0045262116788715055,
+        "first_error_m": 0.03304298201293529,
+        "lever_error_m": 0.004656849952629991
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03063351162253409,
+        "first_error_m": 0.03304298201293529,
+        "lever_error_m": 0.004656849952629991
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03063351162253409,
+        "first_error_m": 0.03304298201293529,
+        "lever_error_m": 0.004656849952629991
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0020906909687317373,
+        "first_error_m": 0.0007537825065012387,
+        "lever_error_m": 0.0021366896070081237
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0020906909687317373,
+        "first_error_m": 0.030453177058506725,
+        "lever_error_m": 0.0021366896070081237
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030721559683458664,
+        "first_error_m": 0.03045317798964437,
+        "lever_error_m": 0.0021366896070081237
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030721559683458664,
+        "first_error_m": 0.03045317798964437,
+        "lever_error_m": 0.0021366896070081237
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0020882644862638294,
+        "first_error_m": 0.0019822180029041283,
+        "lever_error_m": 0.0017209432519450312
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0020882644862638294,
+        "first_error_m": 0.03197895137833648,
+        "lever_error_m": 0.0017209432519450312
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.031091788527094967,
+        "first_error_m": 0.03197895137833648,
+        "lever_error_m": 0.0017209432519450312
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.031091788527094967,
+        "first_error_m": 0.03197895137833648,
+        "lever_error_m": 0.0017209432519450312
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0025863449814597034,
+        "first_error_m": 0.0017049526325289643,
+        "lever_error_m": 0.002705506735071493
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0025863449814597034,
+        "first_error_m": 0.02835961177515606,
+        "lever_error_m": 0.002705506735071493
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029454056783863012,
+        "first_error_m": 0.02835961177515606,
+        "lever_error_m": 0.002705506735071493
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029454056783863012,
+        "first_error_m": 0.02835961177515606,
+        "lever_error_m": 0.002705506735071493
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0008089810001967314,
+        "first_error_m": 0.0006353311780737189,
+        "lever_error_m": 0.0008644768293983752
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0008089810001967314,
+        "first_error_m": 0.02937620880372368,
+        "lever_error_m": 0.0008644768293983752
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02972111287418513,
+        "first_error_m": 0.02937620880372368,
+        "lever_error_m": 0.0008644768293983752
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02972111287418513,
+        "first_error_m": 0.02937620880372368,
+        "lever_error_m": 0.0008644768293983752
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014317749408630043,
+        "first_error_m": 0.0008180533511127105,
+        "lever_error_m": 0.001636715245512495
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014317749408630043,
+        "first_error_m": 0.030578212756227463,
+        "lever_error_m": 0.001636715245512495
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0299391864122661,
+        "first_error_m": 0.030578212756227463,
+        "lever_error_m": 0.001636715245512495
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0299391864122661,
+        "first_error_m": 0.030578212756227463,
+        "lever_error_m": 0.001636715245512495
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0019058850827100371,
+        "first_error_m": 0.0010387943546787339,
+        "lever_error_m": 0.0012978977386324472
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0019058850827100371,
+        "first_error_m": 0.030976387299362314,
+        "lever_error_m": 0.0012978977386324472
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03179665079496252,
+        "first_error_m": 0.030976387299362314,
+        "lever_error_m": 0.0012978977386324472
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03179665079496252,
+        "first_error_m": 0.030976387299362314,
+        "lever_error_m": 0.0012978977386324472
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0005713994904763508,
+        "first_error_m": 0.0005030569376017119,
+        "lever_error_m": 0.00036065420502112884
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0005713994904763508,
+        "first_error_m": 0.02984453108777932,
+        "lever_error_m": 0.00036065420502112884
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029509782153475866,
+        "first_error_m": 0.02984453108777932,
+        "lever_error_m": 0.00036065420502112884
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029509782153475866,
+        "first_error_m": 0.02984453108777932,
+        "lever_error_m": 0.00036065420502112884
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002590879787453748,
+        "first_error_m": 0.001610823103488549,
+        "lever_error_m": 0.0026477128883609004
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002590879787453748,
+        "first_error_m": 0.03146098630429176,
+        "lever_error_m": 0.0026477128883609004
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.031527470849115884,
+        "first_error_m": 0.031460987235387254,
+        "lever_error_m": 0.0026477128883609004
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.031527470849115884,
+        "first_error_m": 0.031460987235387254,
+        "lever_error_m": 0.0026477128883609004
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020568317745949024,
+        "first_error_m": 0.0005230128827852183,
+        "lever_error_m": 0.002013451366423612
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020568317745949024,
+        "first_error_m": 0.029629636089996653,
+        "lever_error_m": 0.002013451366423612
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029030765654413877,
+        "first_error_m": 0.029629637021247785,
+        "lever_error_m": 0.002013451366423612
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029030765654413877,
+        "first_error_m": 0.029629637021247785,
+        "lever_error_m": 0.002013451366423612
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0014380302223716607,
+        "first_error_m": 0.0006349103055752906,
+        "lever_error_m": 0.0013842187273504657
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0014380302223716607,
+        "first_error_m": 0.030375909195224208,
+        "lever_error_m": 0.0013842187273504657
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029849836165404788,
+        "first_error_m": 0.030375910126413,
+        "lever_error_m": 0.0013842187273504657
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029849836165404788,
+        "first_error_m": 0.030375910126413,
+        "lever_error_m": 0.0013842187273504657
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.0829627631259859,
+        "first_error_m": 0.07903239899008467,
+        "lever_error_m": 0.08277083284928526
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.0829627631259859,
+        "first_error_m": 0.04953501953540954,
+        "lever_error_m": 0.08277083284928526
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.07761245680349577,
+        "first_error_m": 0.04953501953540954,
+        "lever_error_m": 0.08277083284928526
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.07761245680349577,
+        "first_error_m": 0.04953501953540954,
+        "lever_error_m": 0.08277083284928526
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0011121215067004873,
+        "first_error_m": 0.0007563955828551531,
+        "lever_error_m": 0.0011141369944322752
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0011121215067004873,
+        "first_error_m": 0.029285704771009596,
+        "lever_error_m": 0.0011141369944322752
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0300121130675241,
+        "first_error_m": 0.029285705702299353,
+        "lever_error_m": 0.0011141369944322752
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0300121130675241,
+        "first_error_m": 0.029285705702299353,
+        "lever_error_m": 0.0011141369944322752
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0008762921198047662,
+        "first_error_m": 0.0008221913607151216,
+        "lever_error_m": 0.0008701725048926936
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0008762921198047662,
+        "first_error_m": 0.02933929338501594,
+        "lever_error_m": 0.0008701725048926936
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02954083768097026,
+        "first_error_m": 0.02933929338501594,
+        "lever_error_m": 0.0008701725048926936
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02954083768097026,
+        "first_error_m": 0.02933929338501594,
+        "lever_error_m": 0.0008701725048926936
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001207767527434803,
+        "first_error_m": 0.0006208948331288104,
+        "lever_error_m": 0.0013047054220732116
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001207767527434803,
+        "first_error_m": 0.029521582599884712,
+        "lever_error_m": 0.0013047054220732116
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02988705430591038,
+        "first_error_m": 0.029521582599884712,
+        "lever_error_m": 0.0013047054220732116
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02988705430591038,
+        "first_error_m": 0.029521582599884712,
+        "lever_error_m": 0.0013047054220732116
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0014968576315761933,
+        "first_error_m": 0.00032395742970655207,
+        "lever_error_m": 0.0017056359868497877
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0014968576315761933,
+        "first_error_m": 0.029904706044538074,
+        "lever_error_m": 0.0017056359868497877
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030612901147812822,
+        "first_error_m": 0.029904706044538074,
+        "lever_error_m": 0.0017056359868497877
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030612901147812822,
+        "first_error_m": 0.029904706044538074,
+        "lever_error_m": 0.0017056359868497877
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0013957178201949524,
+        "first_error_m": 0.00022132190104526985,
+        "lever_error_m": 0.0016079632837028381
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0013957178201949524,
+        "first_error_m": 0.030084198084010614,
+        "lever_error_m": 0.0016079632837028381
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030313307102923147,
+        "first_error_m": 0.030084198084010614,
+        "lever_error_m": 0.0016079632837028381
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030313307102923147,
+        "first_error_m": 0.030084198084010614,
+        "lever_error_m": 0.0016079632837028381
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014997907603868641,
+        "first_error_m": 0.001459672133742906,
+        "lever_error_m": 0.0016487554084443838
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0014997907603868641,
+        "first_error_m": 0.03136399190150108,
+        "lever_error_m": 0.0016487554084443838
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03077530218829713,
+        "first_error_m": 0.03136399190150108,
+        "lever_error_m": 0.0016487554084443838
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03077530218829713,
+        "first_error_m": 0.03136399190150108,
+        "lever_error_m": 0.0016487554084443838
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0021812611981915555,
+        "first_error_m": 0.0007166682963977296,
+        "lever_error_m": 0.0021829189080220545
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0021812611981915555,
+        "first_error_m": 0.030598719140666482,
+        "lever_error_m": 0.0021829189080220545
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0308128155915376,
+        "first_error_m": 0.030598719140666482,
+        "lever_error_m": 0.0021829189080220545
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0308128155915376,
+        "first_error_m": 0.030598719140666482,
+        "lever_error_m": 0.0021829189080220545
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0008357276107107765,
+        "first_error_m": 0.0006866289347714618,
+        "lever_error_m": 0.0009031065106091616
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0008357276107107765,
+        "first_error_m": 0.029925290688349416,
+        "lever_error_m": 0.0009031065106091616
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029693069110518812,
+        "first_error_m": 0.029925290688349416,
+        "lever_error_m": 0.0009031065106091616
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029693069110518812,
+        "first_error_m": 0.029925290688349416,
+        "lever_error_m": 0.0009031065106091616
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0038148342214924945,
+        "first_error_m": 0.004646117349449949,
+        "lever_error_m": 0.004210787511693571
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0038148342214924945,
+        "first_error_m": 0.03426192689209267,
+        "lever_error_m": 0.004210787511693571
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0313123834476262,
+        "first_error_m": 0.03426192782186477,
+        "lever_error_m": 0.004210787511693571
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0313123834476262,
+        "first_error_m": 0.03426192782186477,
+        "lever_error_m": 0.004210787511693571
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004133202444536142,
+        "first_error_m": 0.0011061442008554758,
+        "lever_error_m": 0.004375360521413265
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004133202444536142,
+        "first_error_m": 0.031052052205481656,
+        "lever_error_m": 0.004375360521413265
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03046718311038503,
+        "first_error_m": 0.031052052205481656,
+        "lever_error_m": 0.004375360521413265
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03046718311038503,
+        "first_error_m": 0.031052052205481656,
+        "lever_error_m": 0.004375360521413265
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0019289980072507013,
+        "first_error_m": 0.0003069730134013264,
+        "lever_error_m": 0.0020665501550570604
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0019289980072507013,
+        "first_error_m": 0.02993286652724408,
+        "lever_error_m": 0.0020665501550570604
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03000532554169193,
+        "first_error_m": 0.029932867458520127,
+        "lever_error_m": 0.0020665501550570604
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03000532554169193,
+        "first_error_m": 0.029932867458520127,
+        "lever_error_m": 0.0020665501550570604
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011869636187455603,
+        "first_error_m": 0.0005691723495020326,
+        "lever_error_m": 0.001201652777019623
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011869636187455603,
+        "first_error_m": 0.029723854527441203,
+        "lever_error_m": 0.001201652777019623
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029360761194561335,
+        "first_error_m": 0.029723854527441203,
+        "lever_error_m": 0.001201652777019623
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029360761194561335,
+        "first_error_m": 0.029723854527441203,
+        "lever_error_m": 0.001201652777019623
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0007739114189913534,
+        "first_error_m": 0.0005729891884369214,
+        "lever_error_m": 0.0009044954978795266
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0007739114189913534,
+        "first_error_m": 0.029441014578924514,
+        "lever_error_m": 0.0009044954978795266
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02988995304786794,
+        "first_error_m": 0.02944101551023873,
+        "lever_error_m": 0.0009044954978795266
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02988995304786794,
+        "first_error_m": 0.02944101551023873,
+        "lever_error_m": 0.0009044954978795266
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002142609960217893,
+        "first_error_m": 0.0007078990416151831,
+        "lever_error_m": 0.002283316579427328
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002142609960217893,
+        "first_error_m": 0.030524309137520286,
+        "lever_error_m": 0.002283316579427328
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03004170770935274,
+        "first_error_m": 0.030524310068727824,
+        "lever_error_m": 0.002283316579427328
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03004170770935274,
+        "first_error_m": 0.030524310068727824,
+        "lever_error_m": 0.002283316579427328
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0007695420203001633,
+        "first_error_m": 0.0015470287902535165,
+        "lever_error_m": 0.000508853173829369
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0007695420203001633,
+        "first_error_m": 0.028551802560167625,
+        "lever_error_m": 0.000508853173829369
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029584109229351077,
+        "first_error_m": 0.02855180349132927,
+        "lever_error_m": 0.000508853173829369
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029584109229351077,
+        "first_error_m": 0.02855180349132927,
+        "lever_error_m": 0.000508853173829369
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0021455625531415982,
+        "first_error_m": 0.0011955715036193516,
+        "lever_error_m": 0.002384329540502398
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0021455625531415982,
+        "first_error_m": 0.02911376049487462,
+        "lever_error_m": 0.002384329540502398
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029660949046112293,
+        "first_error_m": 0.02911376049487462,
+        "lever_error_m": 0.002384329540502398
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029660949046112293,
+        "first_error_m": 0.02911376049487462,
+        "lever_error_m": 0.002384329540502398
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001824316592700747,
+        "first_error_m": 0.0014434512491059925,
+        "lever_error_m": 0.0018782854382975959
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001824316592700747,
+        "first_error_m": 0.03126651767714394,
+        "lever_error_m": 0.0018782854382975959
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030248736055991838,
+        "first_error_m": 0.03126651767714394,
+        "lever_error_m": 0.0018782854382975959
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030248736055991838,
+        "first_error_m": 0.03126651767714394,
+        "lever_error_m": 0.0018782854382975959
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001044048567142138,
+        "first_error_m": 0.0007654099036645063,
+        "lever_error_m": 0.0010815863394637317
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001044048567142138,
+        "first_error_m": 0.030530277704789714,
+        "lever_error_m": 0.0010815863394637317
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03006065556748471,
+        "first_error_m": 0.030530277704789714,
+        "lever_error_m": 0.0010815863394637317
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03006065556748471,
+        "first_error_m": 0.030530277704789714,
+        "lever_error_m": 0.0010815863394637317
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0016356321698238188,
+        "first_error_m": 0.00037680245017526336,
+        "lever_error_m": 0.0014142192621349019
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0016356321698238188,
+        "first_error_m": 0.029674629950552034,
+        "lever_error_m": 0.0014142192621349019
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02906116157264909,
+        "first_error_m": 0.029674629950552034,
+        "lever_error_m": 0.0014142192621349019
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02906116157264909,
+        "first_error_m": 0.029674629950552034,
+        "lever_error_m": 0.0014142192621349019
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0012099565602246786,
+        "first_error_m": 0.0007195393247917209,
+        "lever_error_m": 0.0013020599400946865
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0012099565602246786,
+        "first_error_m": 0.029353336187855728,
+        "lever_error_m": 0.0013020599400946865
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029293124761962445,
+        "first_error_m": 0.029353336187855728,
+        "lever_error_m": 0.0013020599400946865
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029293124761962445,
+        "first_error_m": 0.029353336187855728,
+        "lever_error_m": 0.0013020599400946865
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008091117320946694,
+        "first_error_m": 0.0008279568567514826,
+        "lever_error_m": 0.000568220009249068
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008091117320946694,
+        "first_error_m": 0.030105542746283687,
+        "lever_error_m": 0.000568220009249068
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030438990248161345,
+        "first_error_m": 0.030105542746283687,
+        "lever_error_m": 0.000568220009249068
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030438990248161345,
+        "first_error_m": 0.030105542746283687,
+        "lever_error_m": 0.000568220009249068
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0014012537197558728,
+        "first_error_m": 0.0014849676475706904,
+        "lever_error_m": 0.0010375898347668806
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0014012537197558728,
+        "first_error_m": 0.028792745454576957,
+        "lever_error_m": 0.0010375898347668806
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029376669982396644,
+        "first_error_m": 0.02879274638549647,
+        "lever_error_m": 0.0010375898347668806
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029376669982396644,
+        "first_error_m": 0.02879274638549647,
+        "lever_error_m": 0.0010375898347668806
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0017544773431403028,
+        "first_error_m": 0.0016156363430007282,
+        "lever_error_m": 0.001964028666548374
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0017544773431403028,
+        "first_error_m": 0.028650903628158222,
+        "lever_error_m": 0.001964028666548374
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02973221812118464,
+        "first_error_m": 0.028650903628158222,
+        "lever_error_m": 0.001964028666548374
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02973221812118464,
+        "first_error_m": 0.028650903628158222,
+        "lever_error_m": 0.001964028666548374
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0031533673657564024,
+        "first_error_m": 0.0014392261904805927,
+        "lever_error_m": 0.003347973055347749
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0031533673657564024,
+        "first_error_m": 0.031437717995351236,
+        "lever_error_m": 0.003347973055347749
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030524423561172343,
+        "first_error_m": 0.031437717995351236,
+        "lever_error_m": 0.003347973055347749
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030524423561172343,
+        "first_error_m": 0.031437717995351236,
+        "lever_error_m": 0.003347973055347749
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001217585014941716,
+        "first_error_m": 0.0005751053040804594,
+        "lever_error_m": 0.0008773946362735357
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001217585014941716,
+        "first_error_m": 0.029819434003672946,
+        "lever_error_m": 0.0008773946362735357
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029222543109051702,
+        "first_error_m": 0.029819434003672946,
+        "lever_error_m": 0.0008773946362735357
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029222543109051702,
+        "first_error_m": 0.029819434003672946,
+        "lever_error_m": 0.0008773946362735357
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001934185457602849,
+        "first_error_m": 0.0006056337204492794,
+        "lever_error_m": 0.0020138615055316092
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001934185457602849,
+        "first_error_m": 0.029395902769452444,
+        "lever_error_m": 0.0020138615055316092
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029948180597738964,
+        "first_error_m": 0.029395902769452444,
+        "lever_error_m": 0.0020138615055316092
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029948180597738964,
+        "first_error_m": 0.029395902769452444,
+        "lever_error_m": 0.0020138615055316092
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.00393016401920707,
+        "first_error_m": 0.00166919445208523,
+        "lever_error_m": 0.0040069867480611344
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.00393016401920707,
+        "first_error_m": 0.03151080362846186,
+        "lever_error_m": 0.0040069867480611344
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03020486167677837,
+        "first_error_m": 0.03151080362846186,
+        "lever_error_m": 0.0040069867480611344
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03020486167677837,
+        "first_error_m": 0.03151080362846186,
+        "lever_error_m": 0.0040069867480611344
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0016183029640429829,
+        "first_error_m": 0.0006875458468622094,
+        "lever_error_m": 0.0015954976237416464
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0016183029640429829,
+        "first_error_m": 0.02999855634184053,
+        "lever_error_m": 0.0015954976237416464
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029876204077584293,
+        "first_error_m": 0.02999855634184053,
+        "lever_error_m": 0.0015954976237416464
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029876204077584293,
+        "first_error_m": 0.02999855634184053,
+        "lever_error_m": 0.0015954976237416464
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002658793881883991,
+        "first_error_m": 0.0019037133723298876,
+        "lever_error_m": 0.0027193753677366506
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.002658793881883991,
+        "first_error_m": 0.031855955055875546,
+        "lever_error_m": 0.0027193753677366506
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030919449589900696,
+        "first_error_m": 0.031855955055875546,
+        "lever_error_m": 0.0027193753677366506
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030919449589900696,
+        "first_error_m": 0.031855955055875546,
+        "lever_error_m": 0.0027193753677366506
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0025525933535325137,
+        "first_error_m": 0.001428949122580442,
+        "lever_error_m": 0.002766697977477707
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0025525933535325137,
+        "first_error_m": 0.03136744614100021,
+        "lever_error_m": 0.002766697977477707
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030564787908838247,
+        "first_error_m": 0.03136744614100021,
+        "lever_error_m": 0.002766697977477707
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030564787908838247,
+        "first_error_m": 0.03136744614100021,
+        "lever_error_m": 0.002766697977477707
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0012585775395206218,
+        "first_error_m": 0.000813647615668064,
+        "lever_error_m": 0.0009954474249214418
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0012585775395206218,
+        "first_error_m": 0.0297438691735072,
+        "lever_error_m": 0.0009954474249214418
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029234143547889682,
+        "first_error_m": 0.0297438691735072,
+        "lever_error_m": 0.0009954474249214418
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029234143547889682,
+        "first_error_m": 0.0297438691735072,
+        "lever_error_m": 0.0009954474249214418
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001857400283861634,
+        "first_error_m": 0.0011753290514710858,
+        "lever_error_m": 0.001646841431273343
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001857400283861634,
+        "first_error_m": 0.03066739627120146,
+        "lever_error_m": 0.001646841431273343
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029521285450990937,
+        "first_error_m": 0.030667397202050296,
+        "lever_error_m": 0.001646841431273343
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029521285450990937,
+        "first_error_m": 0.030667397202050296,
+        "lever_error_m": 0.001646841431273343
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001483258598813112,
+        "first_error_m": 0.0010875225346807815,
+        "lever_error_m": 0.0016600000159436724
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001483258598813112,
+        "first_error_m": 0.030996516450535316,
+        "lever_error_m": 0.0016600000159436724
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03055884738416434,
+        "first_error_m": 0.030996516450535316,
+        "lever_error_m": 0.0016600000159436724
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03055884738416434,
+        "first_error_m": 0.030996516450535316,
+        "lever_error_m": 0.0016600000159436724
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0009209985416040459,
+        "first_error_m": 0.0008882667019534583,
+        "lever_error_m": 0.001007439231823037
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0009209985416040459,
+        "first_error_m": 0.03069023331769541,
+        "lever_error_m": 0.001007439231823037
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030122816451227673,
+        "first_error_m": 0.030690234248859884,
+        "lever_error_m": 0.001007439231823037
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030122816451227673,
+        "first_error_m": 0.030690234248859884,
+        "lever_error_m": 0.001007439231823037
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0005816945485194992,
+        "first_error_m": 0.000922852739211669,
+        "lever_error_m": 0.00036124379558738837
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0005816945485194992,
+        "first_error_m": 0.030757547409882027,
+        "lever_error_m": 0.00036124379558738837
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030490161621726613,
+        "first_error_m": 0.030757547409882027,
+        "lever_error_m": 0.00036124379558738837
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030490161621726613,
+        "first_error_m": 0.030757547409882027,
+        "lever_error_m": 0.00036124379558738837
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0008340114046967295,
+        "first_error_m": 0.00048509628014771136,
+        "lever_error_m": 0.0008140859634074287
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0008340114046967295,
+        "first_error_m": 0.03008962556357382,
+        "lever_error_m": 0.0008140859634074287
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030453095122725305,
+        "first_error_m": 0.03008962556357382,
+        "lever_error_m": 0.0008140859634074287
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030453095122725305,
+        "first_error_m": 0.03008962556357382,
+        "lever_error_m": 0.0008140859634074287
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0014216046674581425,
+        "first_error_m": 0.0002510919070540827,
+        "lever_error_m": 0.0013449629502407848
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0014216046674581425,
+        "first_error_m": 0.030190510455319983,
+        "lever_error_m": 0.0013449629502407848
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0303971192526368,
+        "first_error_m": 0.030190510455319983,
+        "lever_error_m": 0.0013449629502407848
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0303971192526368,
+        "first_error_m": 0.030190510455319983,
+        "lever_error_m": 0.0013449629502407848
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.00190829135942567,
+        "first_error_m": 0.001659632352302523,
+        "lever_error_m": 0.0018828018788040394
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.00190829135942567,
+        "first_error_m": 0.03162196822874275,
+        "lever_error_m": 0.0018828018788040394
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030653061550179654,
+        "first_error_m": 0.031621969160004655,
+        "lever_error_m": 0.0018828018788040394
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030653061550179654,
+        "first_error_m": 0.031621969160004655,
+        "lever_error_m": 0.0018828018788040394
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0028614111737971944,
+        "first_error_m": 0.0015152050236351437,
+        "lever_error_m": 0.0030181494589546667
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0028614111737971944,
+        "first_error_m": 0.028575073024640192,
+        "lever_error_m": 0.0030181494589546667
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030175077348905698,
+        "first_error_m": 0.028575073024640192,
+        "lever_error_m": 0.0030181494589546667
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030175077348905698,
+        "first_error_m": 0.028575073024640192,
+        "lever_error_m": 0.0030181494589546667
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001010268306889456,
+        "first_error_m": 0.000387728234161376,
+        "lever_error_m": 0.0010326336763837101
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001010268306889456,
+        "first_error_m": 0.029645207943317157,
+        "lever_error_m": 0.0010326336763837101
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029961507380687633,
+        "first_error_m": 0.029645207943317157,
+        "lever_error_m": 0.0010326336763837101
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029961507380687633,
+        "first_error_m": 0.029645207943317157,
+        "lever_error_m": 0.0010326336763837101
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.000788535484654627,
+        "first_error_m": 0.0010426921205220691,
+        "lever_error_m": 0.0009277779426333193
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.000788535484654627,
+        "first_error_m": 0.02900462193547996,
+        "lever_error_m": 0.0009277779426333193
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029444732414062386,
+        "first_error_m": 0.02900462193547996,
+        "lever_error_m": 0.0009277779426333193
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029444732414062386,
+        "first_error_m": 0.02900462193547996,
+        "lever_error_m": 0.0009277779426333193
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0013376720299851917,
+        "first_error_m": 0.001243890165831906,
+        "lever_error_m": 0.00083844860666591
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0013376720299851917,
+        "first_error_m": 0.028760854937281657,
+        "lever_error_m": 0.00083844860666591
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02880421646182445,
+        "first_error_m": 0.028760854937281657,
+        "lever_error_m": 0.00083844860666591
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02880421646182445,
+        "first_error_m": 0.028760854937281657,
+        "lever_error_m": 0.00083844860666591
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0009541111886340526,
+        "first_error_m": 0.0006878353477835573,
+        "lever_error_m": 0.0009647435981217937
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0009541111886340526,
+        "first_error_m": 0.030360982576514508,
+        "lever_error_m": 0.0009647435981217937
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030251774511973428,
+        "first_error_m": 0.030360982576514508,
+        "lever_error_m": 0.0009647435981217937
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030251774511973428,
+        "first_error_m": 0.030360982576514508,
+        "lever_error_m": 0.0009647435981217937
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0015525967285171692,
+        "first_error_m": 0.0008848534077509669,
+        "lever_error_m": 0.0013710510002003385
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0015525967285171692,
+        "first_error_m": 0.03057673041632477,
+        "lever_error_m": 0.0013710510002003385
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0306019295397016,
+        "first_error_m": 0.03057673041632477,
+        "lever_error_m": 0.0013710510002003385
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0306019295397016,
+        "first_error_m": 0.03057673041632477,
+        "lever_error_m": 0.0013710510002003385
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020897737460075947,
+        "first_error_m": 0.002071909081294972,
+        "lever_error_m": 0.002293528288515005
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0020897737460075947,
+        "first_error_m": 0.02818355570406462,
+        "lever_error_m": 0.002293528288515005
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028661909766543477,
+        "first_error_m": 0.028183556634840116,
+        "lever_error_m": 0.002293528288515005
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028661909766543477,
+        "first_error_m": 0.028183556634840116,
+        "lever_error_m": 0.002293528288515005
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.000864316446800753,
+        "first_error_m": 0.0005244018993285275,
+        "lever_error_m": 0.0008057150992264633
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.000864316446800753,
+        "first_error_m": 0.03020159155608651,
+        "lever_error_m": 0.0008057150992264633
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030227287089876997,
+        "first_error_m": 0.03020159155608651,
+        "lever_error_m": 0.0008057150992264633
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030227287089876997,
+        "first_error_m": 0.03020159155608651,
+        "lever_error_m": 0.0008057150992264633
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.0035636221951756896,
+        "first_error_m": 0.0011201836824898982,
+        "lever_error_m": 0.003865031868892517
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.0035636221951756896,
+        "first_error_m": 0.03084486337628675,
+        "lever_error_m": 0.003865031868892517
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.030358242780979004,
+        "first_error_m": 0.03084486430733707,
+        "lever_error_m": 0.003865031868892517
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert",
+          "mark_uncertainty"
+        ],
+        "mark_error_m": 0.030358242780979004,
+        "first_error_m": 0.03084486430733707,
+        "lever_error_m": 0.003865031868892517
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.002695631249755443,
+        "first_error_m": 0.0017227716600697323,
+        "lever_error_m": 0.00283831663447342
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.002695631249755443,
+        "first_error_m": 0.028939732987355898,
+        "lever_error_m": 0.00283831663447342
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029848087394489967,
+        "first_error_m": 0.028939733917689548,
+        "lever_error_m": 0.00283831663447342
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029848087394489967,
+        "first_error_m": 0.028939733917689548,
+        "lever_error_m": 0.00283831663447342
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.002135349861197865,
+        "first_error_m": 0.001242515826241261,
+        "lever_error_m": 0.002032275522979755
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.002135349861197865,
+        "first_error_m": 0.028963325338866593,
+        "lever_error_m": 0.002032275522979755
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030059038636991366,
+        "first_error_m": 0.028963325338866593,
+        "lever_error_m": 0.002032275522979755
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030059038636991366,
+        "first_error_m": 0.028963325338866593,
+        "lever_error_m": 0.002032275522979755
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001039082113645112,
+        "first_error_m": 0.0005267154702910862,
+        "lever_error_m": 0.0012908842419195926
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.001039082113645112,
+        "first_error_m": 0.029544410596632324,
+        "lever_error_m": 0.0012908842419195926
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030193787800423144,
+        "first_error_m": 0.029544410596632324,
+        "lever_error_m": 0.0012908842419195926
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030193787800423144,
+        "first_error_m": 0.029544410596632324,
+        "lever_error_m": 0.0012908842419195926
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008108713235824133,
+        "first_error_m": 0.0010178979825746085,
+        "lever_error_m": 0.0008236465321959993
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008108713235824133,
+        "first_error_m": 0.03031600450408204,
+        "lever_error_m": 0.0008236465321959993
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029468982873338097,
+        "first_error_m": 0.03031600543492524,
+        "lever_error_m": 0.0008236465321959993
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029468982873338097,
+        "first_error_m": 0.03031600543492524,
+        "lever_error_m": 0.0008236465321959993
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0006399826750860623,
+        "first_error_m": 0.0004800863933946949,
+        "lever_error_m": 0.0007079692699087081
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0006399826750860623,
+        "first_error_m": 0.030120369388780068,
+        "lever_error_m": 0.0007079692699087081
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03019568270574736,
+        "first_error_m": 0.030120369388780068,
+        "lever_error_m": 0.0007079692699087081
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03019568270574736,
+        "first_error_m": 0.030120369388780068,
+        "lever_error_m": 0.0007079692699087081
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004827395260137845,
+        "first_error_m": 0.0008192650694029554,
+        "lever_error_m": 0.005226874742395302
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.004827395260137845,
+        "first_error_m": 0.030019363199656066,
+        "lever_error_m": 0.005226874742395302
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030621486375191194,
+        "first_error_m": 0.030019363199656066,
+        "lever_error_m": 0.005226874742395302
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.030621486375191194,
+        "first_error_m": 0.030019363199656066,
+        "lever_error_m": 0.005226874742395302
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0015322064386966055,
+        "first_error_m": 0.0013672414343664774,
+        "lever_error_m": 0.0011187149077270292
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0015322064386966055,
+        "first_error_m": 0.028725873192490328,
+        "lever_error_m": 0.0011187149077270292
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028770759675943784,
+        "first_error_m": 0.028725874123680002,
+        "lever_error_m": 0.0011187149077270292
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028770759675943784,
+        "first_error_m": 0.028725874123680002,
+        "lever_error_m": 0.0011187149077270292
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.001262659296604689,
+        "first_error_m": 0.0014602042402118833,
+        "lever_error_m": 0.0012125563275593614
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.001262659296604689,
+        "first_error_m": 0.03142243120997333,
+        "lever_error_m": 0.0012125563275593614
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030754583447503814,
+        "first_error_m": 0.03142243120997333,
+        "lever_error_m": 0.0012125563275593614
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030754583447503814,
+        "first_error_m": 0.03142243120997333,
+        "lever_error_m": 0.0012125563275593614
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0025676894204302142,
+        "first_error_m": 0.0016315238899458112,
+        "lever_error_m": 0.002799953374759456
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0025676894204302142,
+        "first_error_m": 0.031249327659182084,
+        "lever_error_m": 0.002799953374759456
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03034662244358117,
+        "first_error_m": 0.031249327659182084,
+        "lever_error_m": 0.002799953374759456
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03034662244358117,
+        "first_error_m": 0.031249327659182084,
+        "lever_error_m": 0.002799953374759456
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.00030570608415702563,
+        "first_error_m": 0.0006097083006236259,
+        "lever_error_m": 0.0002445039639545979
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.00030570608415702563,
+        "first_error_m": 0.030449786397452022,
+        "lever_error_m": 0.0002445039639545979
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030240151447034836,
+        "first_error_m": 0.030449786397452022,
+        "lever_error_m": 0.0002445039639545979
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.030240151447034836,
+        "first_error_m": 0.030449786397452022,
+        "lever_error_m": 0.0002445039639545979
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0011872625502093025,
+        "first_error_m": 0.0008794704496062239,
+        "lever_error_m": 0.0013243327515154947
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0011872625502093025,
+        "first_error_m": 0.029382676735924325,
+        "lever_error_m": 0.0013243327515154947
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029411066928869176,
+        "first_error_m": 0.029382676735924325,
+        "lever_error_m": 0.0013243327515154947
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.029411066928869176,
+        "first_error_m": 0.029382676735924325,
+        "lever_error_m": 0.0013243327515154947
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.002482046381964598,
+        "first_error_m": 0.0017900000021835768,
+        "lever_error_m": 0.00228744692687096
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.002482046381964598,
+        "first_error_m": 0.031727870342145796,
+        "lever_error_m": 0.00228744692687096
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0306022032763653,
+        "first_error_m": 0.031727870342145796,
+        "lever_error_m": 0.00228744692687096
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0306022032763653,
+        "first_error_m": 0.031727870342145796,
+        "lever_error_m": 0.00228744692687096
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0020764978909594578,
+        "first_error_m": 0.0015747097256129626,
+        "lever_error_m": 0.0021572870341890877
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0020764978909594578,
+        "first_error_m": 0.028558452443781825,
+        "lever_error_m": 0.0021572870341890877
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02962434577744057,
+        "first_error_m": 0.028558452443781825,
+        "lever_error_m": 0.0021572870341890877
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.02962434577744057,
+        "first_error_m": 0.028558452443781825,
+        "lever_error_m": 0.0021572870341890877
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.0007834537441084397,
+        "first_error_m": 0.00028278112773497317,
+        "lever_error_m": 0.0006899456210113771
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent"
+        ],
+        "mark_error_m": 0.0007834537441084397,
+        "first_error_m": 0.030278662576748643,
+        "lever_error_m": 0.0006899456210113771
+      },
+      "common_translation": {
+        "all_inputs_passed": true,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03048570969640318,
+        "first_error_m": 0.030278662576748643,
+        "lever_error_m": 0.0006899456210113771
+      },
+      "shared_datum": {
+        "all_inputs_passed": true,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": true,
+        "rotation_alarm": false,
+        "passed": true,
+        "alerts": [],
+        "mark_error_m": 0.03048570969640318,
+        "first_error_m": 0.030278662576748643,
+        "lever_error_m": 0.0006899456210113771
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008925076787863723,
+        "first_error_m": 0.0008555197447742166,
+        "lever_error_m": 0.0006303149152554279
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008925076787863723,
+        "first_error_m": 0.02919797583169886,
+        "lever_error_m": 0.0006303149152554279
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029831586962719217,
+        "first_error_m": 0.02919797583169886,
+        "lever_error_m": 0.0006303149152554279
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.029831586962719217,
+        "first_error_m": 0.02919797583169886,
+        "lever_error_m": 0.0006303149152554279
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0007659006366399088,
+        "first_error_m": 0.0003192474485053222,
+        "lever_error_m": 0.001021832924145796
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0007659006366399088,
+        "first_error_m": 0.029869378149442828,
+        "lever_error_m": 0.001021832924145796
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02965828686770095,
+        "first_error_m": 0.029869379080721306,
+        "lever_error_m": 0.001021832924145796
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02965828686770095,
+        "first_error_m": 0.029869379080721306,
+        "lever_error_m": 0.001021832924145796
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0038632156773012317,
+        "first_error_m": 0.003423607774144405,
+        "lever_error_m": 0.003929864582475297
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0038632156773012317,
+        "first_error_m": 0.026730655569879063,
+        "lever_error_m": 0.003929864582475297
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028050251608401754,
+        "first_error_m": 0.026730655569879063,
+        "lever_error_m": 0.003929864582475297
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.028050251608401754,
+        "first_error_m": 0.026730655569879063,
+        "lever_error_m": 0.003929864582475297
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0018303495607650735,
+        "first_error_m": 0.0011896039410186992,
+        "lever_error_m": 0.0020265301934310614
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0018303495607650735,
+        "first_error_m": 0.030854127122409765,
+        "lever_error_m": 0.0020265301934310614
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03075530888608323,
+        "first_error_m": 0.030854127122409765,
+        "lever_error_m": 0.0020265301934310614
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03075530888608323,
+        "first_error_m": 0.030854127122409765,
+        "lever_error_m": 0.0020265301934310614
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008225933818816722,
+        "first_error_m": 0.000987014022153137,
+        "lever_error_m": 0.0010544718198734623
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0008225933818816722,
+        "first_error_m": 0.029954545156122784,
+        "lever_error_m": 0.0010544718198734623
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0299716376737046,
+        "first_error_m": 0.029954545156122784,
+        "lever_error_m": 0.0010544718198734623
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0299716376737046,
+        "first_error_m": 0.029954545156122784,
+        "lever_error_m": 0.0010544718198734623
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011935585516052306,
+        "first_error_m": 0.0010229434768988922,
+        "lever_error_m": 0.0013211488375279331
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0011935585516052306,
+        "first_error_m": 0.030734184242983666,
+        "lever_error_m": 0.0013211488375279331
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03050365789644799,
+        "first_error_m": 0.030734184242983666,
+        "lever_error_m": 0.0013211488375279331
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": true,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.03050365789644799,
+        "first_error_m": 0.030734184242983666,
+        "lever_error_m": 0.0013211488375279331
+      }
+    },
+    {
+      "correct": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0021382823608071134,
+        "first_error_m": 0.0011966347140431011,
+        "lever_error_m": 0.002422679642557392
+      },
+      "shared_wrong_ties": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": true,
+        "passed": false,
+        "alerts": [
+          "lever_inconsistent",
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.0021382823608071134,
+        "first_error_m": 0.02964953088577265,
+        "lever_error_m": 0.002422679642557392
+      },
+      "common_translation": {
+        "all_inputs_passed": false,
+        "range_alarm": true,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02979009518334001,
+        "first_error_m": 0.029649531816409884,
+        "lever_error_m": 0.002422679642557392
+      },
+      "shared_datum": {
+        "all_inputs_passed": false,
+        "range_alarm": false,
+        "weak_geometry": false,
+        "controlled_pass": false,
+        "rotation_alarm": false,
+        "passed": false,
+        "alerts": [
+          "input_position_alert"
+        ],
+        "mark_error_m": 0.02979009518334001,
+        "first_error_m": 0.029649531816409884,
+        "lever_error_m": 0.002422679642557392
+      }
+    }
+  ]
+}

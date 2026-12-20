@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.94] — 2026-12-20
+
+### Added
+
+- Estimate a common mark and antenna lever arm over independent rotations, then test the frozen position against a separate control-point range survey and audit shared-datum escapes.
+
 ## [0.1.93] — 2026-12-20
 
 ### Added
