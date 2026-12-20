@@ -1,0 +1,27 @@
+{
+  "ESA0MGNFIN_20250130000_01D_05M_ORB.SP3.gz": {
+    "url": "https://navigation-office.esa.int/products/gnss-products/2349/ESA0MGNFIN_20250130000_01D_05M_ORB.SP3.gz",
+    "bytes": 959807,
+    "sha256": "e29e3a8b8f3eb8a9a6cb2adfa210f6d110023265b886a9ee0b98bf75a7e42a57"
+  },
+  "ESA0MGNFIN_20250140000_01D_05M_ORB.SP3.gz": {
+    "url": "https://navigation-office.esa.int/products/gnss-products/2349/ESA0MGNFIN_20250140000_01D_05M_ORB.SP3.gz",
+    "bytes": 959748,
+    "sha256": "7daad446ea56b535811b8e566859ea8feb1f2ad6690296488e44621cfe90959c"
+  },
+  "ESA0MGNFIN_20250150000_01D_05M_ORB.SP3.gz": {
+    "url": "https://navigation-office.esa.int/products/gnss-products/2349/ESA0MGNFIN_20250150000_01D_05M_ORB.SP3.gz",
+    "bytes": 959748,
+    "sha256": "ff2ce3e6c332d3051dce7ec59ff2e42f33662238b0a690aa65c78ab2d1f2b710"
+  },
+  "ESA0MGNFIN_20250160000_01D_05M_ORB.SP3.gz": {
+    "url": "https://navigation-office.esa.int/products/gnss-products/2349/ESA0MGNFIN_20250160000_01D_05M_ORB.SP3.gz",
+    "bytes": 959668,
+    "sha256": "7d912e841dbe898ba3b193646bff33f1646481cf37ecfdf380f0f7630965f8e8"
+  },
+  "ESA0MGNFIN_20250170000_01D_05M_ORB.SP3.gz": {
+    "url": "https://navigation-office.esa.int/products/gnss-products/2349/ESA0MGNFIN_20250170000_01D_05M_ORB.SP3.gz",
+    "bytes": 959556,
+    "sha256": "25dfd0a11b38941c1c627451f109c1421166ffe99601e00d9d70d043472ceabb"
+  }
+}

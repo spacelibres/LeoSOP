@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.85] — 2026-12-20
+
+### Added
+
+- Jointly estimate radial position and satellite clock corrections using a second orbit product. Test matched, missing and erroneous radial signals.
+
 ## [0.1.84] — 2026-12-20
 
 ### Added
