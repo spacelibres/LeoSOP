@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.75] — 2026-12-20
+
+### Added
+
+- Estimated GPS orbit and relative clock corrections on 13 reference sites with held rapid-product knots. Reported the negative comparison against interpolation over three days.
+
 ## [0.1.74] — 2026-12-20
 
 ### Added

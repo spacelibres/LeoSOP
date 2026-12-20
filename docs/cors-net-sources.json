@@ -1,0 +1,312 @@
+{
+  "godn0090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/godn/godn0090.25o.gz",
+    "bytes": 4857164,
+    "sha256": "bcf2593899dd38d5a4bc872f0c98a3121759204fbca97453db96f680a2b584c7"
+  },
+  "godn_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/godn_20.coord.txt",
+    "bytes": 7865,
+    "sha256": "b72e6804ed1b4e7152997d6c946f3fef8918c3cb926de530e63443c6ff7637c0"
+  },
+  "gods0090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/gods/gods0090.25o.gz",
+    "bytes": 5187044,
+    "sha256": "24ab76fcd102a787fda48b1cb395ad46d496b39a0bd4017181cd385ed642b1df"
+  },
+  "gods_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/gods_20.coord.txt",
+    "bytes": 7918,
+    "sha256": "7bcfc67bfc092c1d3fee748f3d94fcf5c42ff0310673b507447567e1aaeb9415"
+  },
+  "gode0090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/gode/gode0090.25o.gz",
+    "bytes": 5637176,
+    "sha256": "e22206ecc5ef064e04e9266c276f7b1e46d5e0147ed276137a520c890473f0a0"
+  },
+  "pie10090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/pie1/pie10090.25o.gz",
+    "bytes": 4882818,
+    "sha256": "21aaa19b961be616c6d64515a420638fddd5c891427571eafba1a6459e730b9f"
+  },
+  "pie1_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/pie1_20.coord.txt",
+    "bytes": 8200,
+    "sha256": "3f6da97ffc1c2d7236bce2607b199ff693177f58149ffe532741d2e57b41dbc8"
+  },
+  "nlib0090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/nlib/nlib0090.25o.gz",
+    "bytes": 4985091,
+    "sha256": "568ae1444138a4a95baed676a60fc87dba49a93df6d5152cb8e312299eacd1ed"
+  },
+  "nlib_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/nlib_20.coord.txt",
+    "bytes": 8193,
+    "sha256": "35c0f401d0d626a514b17f246983f939d252693f22daacb12a10bbafdf6d1b29"
+  },
+  "mdo10090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/mdo1/mdo10090.25o.gz",
+    "bytes": 5975600,
+    "sha256": "270ff2e35e9049fd97ee8058f80ea87ead5fd991dd09b8713a9add79235abce6"
+  },
+  "mdo1_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/mdo1_20.coord.txt",
+    "bytes": 8188,
+    "sha256": "cc63c17b52bdaba905a6feed8cf5a58b2640a542e92d0702f365b6c9b573f7f4"
+  },
+  "p0380090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p038/p0380090.25o.gz",
+    "bytes": 4527961,
+    "sha256": "73ccdddd6e483b12da1faaa77d4f2368dcc95c4d889044c38be9e1071a1b0247"
+  },
+  "p038_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p038_20.coord.txt",
+    "bytes": 7973,
+    "sha256": "d729b199dd49a6905ff074f655c4c1d4d710ecfbcd6720b4aab49a385ed71a75"
+  },
+  "p0410090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p041/p0410090.25o.gz",
+    "bytes": 4613261,
+    "sha256": "44e1a30f4f219d361fff4cd2ceeebf268580d5a6d386e235743eb4cbb7a2f16d"
+  },
+  "p041_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p041_20.coord.txt",
+    "bytes": 7968,
+    "sha256": "67c39c744b210b438bab5b04bfd4ff829464350243a417551cfc05796c488530"
+  },
+  "p0470090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p047/p0470090.25o.gz",
+    "bytes": 3853795,
+    "sha256": "68074d951a8d0cc69d3e764bfd9e363af80e495085f4e6fe0ee59d6312f90225"
+  },
+  "p047_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p047_20.coord.txt",
+    "bytes": 7916,
+    "sha256": "c32ee3f76d22581cd9c764dd28bdbdc3ce47177862da2d2953ef9dfc7812b56c"
+  },
+  "p0110090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p011/p0110090.25o.gz",
+    "bytes": 4005405,
+    "sha256": "0f1f3a13b3cc5b62693ba9caa846fc8f43611d29d75e311183030c32ff84e15c"
+  },
+  "p011_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p011_20.coord.txt",
+    "bytes": 8022,
+    "sha256": "045c69d0cd4e93d3c169e62c4bdb33381fc00b87cb7f95727a08de052653abc4"
+  },
+  "p0150090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p015/p0150090.25o.gz",
+    "bytes": 4585642,
+    "sha256": "e20333f4f8cb42ac7efcfcd38397d5a3e8b72cb7b6208922ede67832ff4e8f18"
+  },
+  "p015_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p015_20.coord.txt",
+    "bytes": 8022,
+    "sha256": "3ba6c08ae9c108b2f49c9ce607636f2ff3c19aa622bb129e7e3f6d787bc6cf34"
+  },
+  "p0010090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p001/p0010090.25o.gz",
+    "bytes": 3853524,
+    "sha256": "f82fb8f9f4b261690b28ad395538d78d59c737d9c6357b65bede94e214e485eb"
+  },
+  "p001_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p001_20.coord.txt",
+    "bytes": 7969,
+    "sha256": "da55c991e573327915329043ccaf5b81c7235fd62c78e9a04dc6e42ba9a8051c"
+  },
+  "p6020090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p602/p6020090.25o.gz",
+    "bytes": 4130444,
+    "sha256": "f258f697cdce51c9a95fa78dc677145886bfffffd47bb34b453494ac2d3b97bb"
+  },
+  "p602_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p602_20.coord.txt",
+    "bytes": 7972,
+    "sha256": "aa735f42685dbb04e624975e0b462a813e086d525d393c2a848b0a188798f70f"
+  },
+  "p0420090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p042/p0420090.25o.gz",
+    "bytes": 4622285,
+    "sha256": "64c22d4a379dd237bbcf49f8adec172440f72be467278c6cc3d4c883561fa533"
+  },
+  "p042_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p042_20.coord.txt",
+    "bytes": 7969,
+    "sha256": "5c1435a97c5326c53a7399bfc095817daec9e5079a16038c7c442a547f3ad175"
+  },
+  "p3460090.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/p346/p3460090.25o.gz",
+    "bytes": 4200168,
+    "sha256": "df85d336c72606858627ac3c3cac929a9b3c29391ba9dc1c308125808d6f248c"
+  },
+  "p346_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/p346_20.coord.txt",
+    "bytes": 8025,
+    "sha256": "2265ec2a800f19a6a634b19b589d7af102d98172c41f33a9ed0c0a5f78a76e16"
+  },
+  "IGS0OPSRAP_20250090000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/IGS0OPSRAP_20250090000_01D_15M_ORB.SP3.gz",
+    "bytes": 98423,
+    "sha256": "fca2bfb63290e84c2d1e45838f28312f4473833de9da84b93f472afa07258c68"
+  },
+  "IGS0OPSFIN_20250090000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/009/IGS0OPSFIN_20250090000_01D_15M_ORB.SP3.gz",
+    "bytes": 97841,
+    "sha256": "ffc2bea8cde59e77b8502274de14dec5d394a9a63565525bd856a0472d18b701"
+  },
+  "nlib0100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/nlib/nlib0100.25o.gz",
+    "bytes": 4920153,
+    "sha256": "348337a1152efa5fbc90de13661fd43e0888e031e65611e454323ff564dc3c2e"
+  },
+  "mdo10100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/mdo1/mdo10100.25o.gz",
+    "bytes": 5526247,
+    "sha256": "4738122ed3bfc008a8b603ddc3950c009b84c5a84426bc6992977e0e685c58d7"
+  },
+  "pie10100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/pie1/pie10100.25o.gz",
+    "bytes": 4986900,
+    "sha256": "9b26f84e37183979de480ad6813747851b59829dc29cb8ef8f5bfba2cfc537aa"
+  },
+  "p0010100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p001/p0010100.25o.gz",
+    "bytes": 3919323,
+    "sha256": "8ca26c4e08c822664e010d5d0a2dfc3ffaef41cf57a818fef0c62072d7eccc10"
+  },
+  "p0110100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p011/p0110100.25o.gz",
+    "bytes": 4025003,
+    "sha256": "3543696b5c6473d10bd450868bc396ad74d9ac79159f3b21c410dd68bb2b10aa"
+  },
+  "p0150100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p015/p0150100.25o.gz",
+    "bytes": 4606031,
+    "sha256": "98b9a76557c2aeb7bdd6c8878f7e9268c9240abc0d8cd5b567f2071f104038a8"
+  },
+  "p0380100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p038/p0380100.25o.gz",
+    "bytes": 4550516,
+    "sha256": "8ce20f85a8d79121189f7d0a687ade0a9e412d6eab7fb9762852b1f3e830975a"
+  },
+  "p0410100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p041/p0410100.25o.gz",
+    "bytes": 4641080,
+    "sha256": "b834ecbc1562183fea99c3e127d1a599d9f6ac753982de106ca023698a9521b5"
+  },
+  "p0420100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p042/p0420100.25o.gz",
+    "bytes": 4716339,
+    "sha256": "663c8820bcc61c42efb503cfa2d117799238682ece217165267640c420a19035"
+  },
+  "p0470100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p047/p0470100.25o.gz",
+    "bytes": 3871025,
+    "sha256": "4bdccabb340aab9294e45dc2ac25095c20222117510b83076a449c974efcf75f"
+  },
+  "p3460100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p346/p3460100.25o.gz",
+    "bytes": 4243058,
+    "sha256": "b8fe8bc785cbd0d574527177f34b47daeccbb45d7088f87f1ada7ffc39efc8df"
+  },
+  "p6020100.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/p602/p6020100.25o.gz",
+    "bytes": 4189237,
+    "sha256": "56557dc43bc4fada8264b3545f9861a6f3f54192e4309470455dda06e719d0cd"
+  },
+  "IGS0OPSRAP_20250100000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/IGS0OPSRAP_20250100000_01D_15M_ORB.SP3.gz",
+    "bytes": 100033,
+    "sha256": "5a27645549f6e8e7cf06f5c44c7d71d941dc46f2ef07317ef8d0ca771ebab505"
+  },
+  "IGS0OPSFIN_20250100000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/010/IGS0OPSFIN_20250100000_01D_15M_ORB.SP3.gz",
+    "bytes": 99824,
+    "sha256": "9a6e6c109666957719ad2d21f572c922b6c2044a9fa2d95d0b7770eb9a50266b"
+  },
+  "godn0110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/godn/godn0110.25o.gz",
+    "bytes": 4691818,
+    "sha256": "a9962004b492f99615ae1df5a149534fe3ac4f485a8e52e6bc5f6534c6586858"
+  },
+  "gods0110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/gods/gods0110.25o.gz",
+    "bytes": 5013409,
+    "sha256": "3bed8fd0a2f3e558641403efa1b6cd50019669b6932ac43bf775f89d524c64cc"
+  },
+  "gode0110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/gode/gode0110.25o.gz",
+    "bytes": 5465652,
+    "sha256": "b8d9a62ad252bc62f2ede770df15dbbf7662501c4e05e17fc132049311991d3f"
+  },
+  "nlib0110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/nlib/nlib0110.25o.gz",
+    "bytes": 4819773,
+    "sha256": "6293b86a009838a3f16d317c36140b8acaa5dea0c1df3c7079d1421c28584856"
+  },
+  "mdo10110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/mdo1/mdo10110.25o.gz",
+    "bytes": 5931676,
+    "sha256": "fb8bdf1ed2539a55ccdf2c9a547342852ed2d658892821816b43ba2ca5b8a702"
+  },
+  "pie10110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/pie1/pie10110.25o.gz",
+    "bytes": 4883439,
+    "sha256": "fd13346ac7f324aae0cd822046eca991f820e4d17387b3c7d0b595ee446061ac"
+  },
+  "p0010110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p001/p0010110.25o.gz",
+    "bytes": 3849371,
+    "sha256": "362e194ae5bf148daa8e64fcadf461f16f5b458e14054b60df8434c1db80f663"
+  },
+  "p0110110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p011/p0110110.25o.gz",
+    "bytes": 3998220,
+    "sha256": "6070aca83b2adaccfc8bffcf4c1a6f581aff54e72cdb2b3e747f70b799eb99dc"
+  },
+  "p0150110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p015/p0150110.25o.gz",
+    "bytes": 4611297,
+    "sha256": "764cc86a847650c3448756d015ee7719fc6e43c23052d522fd84b4d12f7df718"
+  },
+  "p0380110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p038/p0380110.25o.gz",
+    "bytes": 4643868,
+    "sha256": "416339517037c5db10abd30fcadf5172a30c7cfe7d1e203aac740682c63fb5bb"
+  },
+  "p0410110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p041/p0410110.25o.gz",
+    "bytes": 4627896,
+    "sha256": "7de04a7a06bd143bd8c853b36988890c2111a14a135476778dea7e7f1cb0c60f"
+  },
+  "p0420110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p042/p0420110.25o.gz",
+    "bytes": 4605543,
+    "sha256": "fd719602c62626d5d9b391532b7885865b86ea275a0146db8f817898e007abf0"
+  },
+  "p0470110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p047/p0470110.25o.gz",
+    "bytes": 3815767,
+    "sha256": "a236556d15fb9bd7bf4afe4759139688bdd0bedea718af03f2c8f11897ec123d"
+  },
+  "p3460110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p346/p3460110.25o.gz",
+    "bytes": 4244396,
+    "sha256": "7cbf0ebe54b62984d64288df58924506f08b1399783456950500a3493d346d4b"
+  },
+  "p6020110.25o.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/p602/p6020110.25o.gz",
+    "bytes": 4112022,
+    "sha256": "907a406385b30e56d32135b5cb2d1f84f5e3df1ba779eb5df965920b49c22e2c"
+  },
+  "IGS0OPSRAP_20250110000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/IGS0OPSRAP_20250110000_01D_15M_ORB.SP3.gz",
+    "bytes": 99619,
+    "sha256": "9e3c27259625d6ed5b2097f34e49e13dab92f4ca486d1354c6383329c8cfda01"
+  },
+  "IGS0OPSFIN_20250110000_01D_15M_ORB.SP3.gz": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/011/IGS0OPSFIN_20250110000_01D_15M_ORB.SP3.gz",
+    "bytes": 99203,
+    "sha256": "716e44e345eb51c4ef26ea3bd2e059ce99fb5c6ff426ab01487b3af0229451a5"
+  }
+}
