@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.83] — 2026-12-20
+
+### Added
+
+- Freeze all 105 GPS solutions across three new baselines before acquiring target L1 coordinates. Parse RINEX 2.11 splice comments and lock bits explicitly.
+
 ## [0.1.82] — 2026-12-20
 
 ### Added

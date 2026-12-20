@@ -20,13 +20,22 @@ def seconds(fields, year, day=1):
     return int(t)
 
 
-def read_site(path, station, *, day=1, allow_gaps=False):
+def break_arc(lli):
+    """RINEX 2.11 bit 2 alone marks anti-spoofing, not a cycle slip."""
+    if lli not in tuple(" 01234567"):
+        raise ValueError("Malformed RINEX lock indicator")
+    return lli not in " 04"
+
+
+def read_site(path, station, *, day=1, allow_gaps=False, rinex211=False):
     """Read only GPS C1, L1, optional L2 and lock flags. Ignore header coordinates."""
     types, data, offsets = [], {}, {}
     name = antenna = system = None
     with gzip.open(path, "rt", encoding="ascii") as f:
         for line in f:
             tag = line[60:].strip()
+            if tag == "RINEX VERSION / TYPE" and rinex211 and line[:9].strip() != "2.11":
+                raise ValueError("Require RINEX 2.11")
             if tag == "MARKER NAME":
                 name = line[:60].strip()
             elif tag == "ANT # / TYPE":
@@ -42,7 +51,11 @@ def read_site(path, station, *, day=1, allow_gaps=False):
         if name != station or system != "GPS" or not antenna:
             raise ValueError("Site, antenna or GPS time mismatch")
         code, phase, second = (16*types.index(k) for k in ("C1", "L1", "L2"))
+        split = False
         for line in f:
+            if rinex211 and line[28:29] == "4":
+                split = splice(f, line, day)
+                continue
             t = seconds(line[:26].split(), 25, day)
             flag, n = int(line[28]), int(line[29:32])
             if flag not in (0, 1) or t in data:
@@ -63,11 +76,28 @@ def read_site(path, station, *, day=1, allow_gaps=False):
                     continue
                 if sv in rows or not 1e7 < float(a) < 4e7:
                     raise ValueError("Repeated GPS observation or implausible range")
-                lock = flag or any(fields[j+14] not in " 0" for j in (phase, second))
+                marks = [fields[j+14] for j in (phase, second)]
+                interrupted = any(map(break_arc, marks)) if rinex211 else any(c not in " 0" for c in marks)
+                lock = split or flag or interrupted
                 rows[sv] = (float(a), float(b)*L1, float(c)*L2 if c else None, bool(lock))
+            split = False
+        if split:
+            raise ValueError("Splice without following observation")
     if not data or (not allow_gaps and sorted(data) != list(range(0, 86400, 30))):
         raise ValueError("Incomplete day of station epochs")
     return antenna, data, offsets
+
+
+def splice(stream, line, day):
+    """Only known NOAA concatenation comments may precede a fresh ambiguity arc."""
+    if line[:26].strip():
+        seconds(line[:26].split(), 25, day)
+    comment = next(stream, "")
+    if (line[28:].strip() != "4  1" or comment[60:].strip() != "COMMENT"
+            or comment[:60].strip() not in ("other post-header comments skipped",
+                                            "RINEX FILE SPLICE; other post-header comments skipped")):
+        raise ValueError("Unexpected mid-file RINEX metadata")
+    return True
 
 
 def l1_reference(path, *, day=1):

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.82" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.83" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -113,6 +113,8 @@ can remain invisible. Field integer integrity has not been established.
 [Cross-station waveform audit](docs/field-waveform.md) checks sample counters, burst assignments and measured delays. Only same-array controls and simulated station inputs are available.
 
 [PPS measurements and ephemeris coverage](docs/pps.md) include hardware counter checks on simulated inputs. None of 81 historical StarLoc track queries returned operator data.
+
+[Blind GPS protocol](docs/cors-blind.md) freezes 105 three-hour windows and antenna eligibility rules before reference scoring.
 
 ## Evidence and scope
 
@@ -551,7 +553,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.82**.
+Current version: **0.1.83**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

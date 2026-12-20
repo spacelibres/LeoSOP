@@ -66,3 +66,4 @@ jobs:
           python3 scripts/test-cors-clock.py
           python3 scripts/test-waveform.py
           python3 scripts/test-pps-evidence.py
+          python3 scripts/test-cors-blind.py

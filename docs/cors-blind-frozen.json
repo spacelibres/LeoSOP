@@ -1,0 +1,2025 @@
+{
+  "gps_only": true,
+  "primary": "antenna_match_both_ends",
+  "records": [
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 1,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.822711494,
+        -1453585.1499971957,
+        5756964.952099758
+      ],
+      "residual_rms_m": 0.0039578339028012565,
+      "epochs": 360,
+      "rows": 3195,
+      "cuts": 0,
+      "arcs": 17
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 4,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8194444473,
+        -1453585.1563881338,
+        5756964.95131838
+      ],
+      "residual_rms_m": 0.003231109765058173,
+      "epochs": 360,
+      "rows": 2945,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 7,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8227101355,
+        -1453585.1526282374,
+        5756964.952337275
+      ],
+      "residual_rms_m": 0.003239926565387337,
+      "epochs": 360,
+      "rows": 3105,
+      "cuts": 0,
+      "arcs": 18
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 10,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.822873438,
+        -1453585.1484785308,
+        5756964.951665493
+      ],
+      "residual_rms_m": 0.004189268691706419,
+      "epochs": 360,
+      "rows": 3422,
+      "cuts": 0,
+      "arcs": 40
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 13,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.821240915,
+        -1453585.1521759217,
+        5756964.950323166
+      ],
+      "residual_rms_m": 0.0033511061306456895,
+      "epochs": 360,
+      "rows": 3088,
+      "cuts": 1,
+      "arcs": 25
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 16,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8227211814,
+        -1453585.1522341238,
+        5756964.951231976
+      ],
+      "residual_rms_m": 0.00377703540751533,
+      "epochs": 360,
+      "rows": 3125,
+      "cuts": 1,
+      "arcs": 22
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 19,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.821936707,
+        -1453585.1530690445,
+        5756964.951692501
+      ],
+      "residual_rms_m": 0.0034661200779348466,
+      "epochs": 360,
+      "rows": 3580,
+      "cuts": 0,
+      "arcs": 26
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 1,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.216132556,
+        -2404326.8640002436,
+        2242128.110017253
+      ],
+      "residual_rms_m": 0.0035077806227562388,
+      "epochs": 360,
+      "rows": 2664,
+      "cuts": 0,
+      "arcs": 30
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 4,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.227871858,
+        -2404326.8622524817,
+        2242128.1124730217
+      ],
+      "residual_rms_m": 0.0033912748838826243,
+      "epochs": 360,
+      "rows": 2865,
+      "cuts": 1,
+      "arcs": 56
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 7,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.231050977,
+        -2404326.866762567,
+        2242128.1105927546
+      ],
+      "residual_rms_m": 0.003333198352588169,
+      "epochs": 360,
+      "rows": 2631,
+      "cuts": 1,
+      "arcs": 31
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 10,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.229222736,
+        -2404326.866418831,
+        2242128.108610282
+      ],
+      "residual_rms_m": 0.0037071260929920926,
+      "epochs": 360,
+      "rows": 2979,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 13,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.220706823,
+        -2404326.865455073,
+        2242128.1112113665
+      ],
+      "residual_rms_m": 0.0043415038752156404,
+      "epochs": 360,
+      "rows": 2567,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 16,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.226922993,
+        -2404326.8822476887,
+        2242128.1134771556
+      ],
+      "residual_rms_m": 0.0035878573053768274,
+      "epochs": 360,
+      "rows": 2757,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 19,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.237362061,
+        -2404326.8562838193,
+        2242128.1169545557
+      ],
+      "residual_rms_m": 0.00350800870987285,
+      "epochs": 360,
+      "rows": 2753,
+      "cuts": 0,
+      "arcs": 35
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 1,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.515061723,
+        -4655600.498105797,
+        4136254.8224710817
+      ],
+      "residual_rms_m": 0.004408024041169685,
+      "epochs": 360,
+      "rows": 2814,
+      "cuts": 0,
+      "arcs": 31
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 4,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5140834895,
+        -4655600.501852089,
+        4136254.821117541
+      ],
+      "residual_rms_m": 0.004409228626056344,
+      "epochs": 360,
+      "rows": 2498,
+      "cuts": 0,
+      "arcs": 24
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 7,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5483378663,
+        -4655600.489434501,
+        4136254.828993603
+      ],
+      "residual_rms_m": 0.00684927606985857,
+      "epochs": 360,
+      "rows": 2138,
+      "cuts": 1,
+      "arcs": 32
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 10,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5347066445,
+        -4655600.48744852,
+        4136254.8235678235
+      ],
+      "residual_rms_m": 0.0043672724558091024,
+      "epochs": 360,
+      "rows": 2497,
+      "cuts": 0,
+      "arcs": 37
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 13,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5085644545,
+        -4655600.495450671,
+        4136254.8231440363
+      ],
+      "residual_rms_m": 0.004944557927573211,
+      "epochs": 360,
+      "rows": 2726,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 16,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5065124524,
+        -4655600.508258556,
+        4136254.825106591
+      ],
+      "residual_rms_m": 0.007177453740478276,
+      "epochs": 360,
+      "rows": 2552,
+      "cuts": 0,
+      "arcs": 40
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 19,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5637977275,
+        -4655600.471871684,
+        4136254.824491021
+      ],
+      "residual_rms_m": 0.0060305605844132625,
+      "epochs": 360,
+      "rows": 2454,
+      "cuts": 4,
+      "arcs": 32
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 1,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -2281621.8230909887,
+        -1453585.1488759671,
+        5756964.952861675
+      ],
+      "residual_rms_m": 0.0036719691764775073,
+      "epochs": 360,
+      "rows": 3096,
+      "cuts": 0,
+      "arcs": 16
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 4,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.820044606,
+        -1453585.1554912645,
+        5756964.952122005
+      ],
+      "residual_rms_m": 0.0033439673231427996,
+      "epochs": 360,
+      "rows": 2951,
+      "cuts": 0,
+      "arcs": 17
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 7,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8234302453,
+        -1453585.1518576627,
+        5756964.9523130525
+      ],
+      "residual_rms_m": 0.0033029130458263256,
+      "epochs": 360,
+      "rows": 3122,
+      "cuts": 0,
+      "arcs": 18
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 10,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -2281621.8192364634,
+        -1453585.1493697627,
+        5756964.951396776
+      ],
+      "residual_rms_m": 0.00394028387842406,
+      "epochs": 360,
+      "rows": 3397,
+      "cuts": 0,
+      "arcs": 50
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 13,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -2281621.8194542686,
+        -1453585.1558516016,
+        5756964.951231072
+      ],
+      "residual_rms_m": 0.0033170184882867545,
+      "epochs": 360,
+      "rows": 2727,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 16,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -2281621.8218935113,
+        -1453585.152588742,
+        5756964.949212042
+      ],
+      "residual_rms_m": 0.0038325857703066435,
+      "epochs": 360,
+      "rows": 2918,
+      "cuts": 0,
+      "arcs": 19
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 19,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8218106767,
+        -1453585.153575375,
+        5756964.951386437
+      ],
+      "residual_rms_m": 0.0035733994605109715,
+      "epochs": 360,
+      "rows": 3593,
+      "cuts": 0,
+      "arcs": 22
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 1,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.220567642,
+        -2404326.868825994,
+        2242128.109594853
+      ],
+      "residual_rms_m": 0.003712443312209142,
+      "epochs": 360,
+      "rows": 2681,
+      "cuts": 0,
+      "arcs": 26
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 4,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.232002141,
+        -2404326.8607236226,
+        2242128.114002513
+      ],
+      "residual_rms_m": 0.003285187670023122,
+      "epochs": 360,
+      "rows": 2867,
+      "cuts": 0,
+      "arcs": 32
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 7,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.232341028,
+        -2404326.8642750955,
+        2242128.1097029876
+      ],
+      "residual_rms_m": 0.0033344172890818645,
+      "epochs": 360,
+      "rows": 2643,
+      "cuts": 0,
+      "arcs": 32
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 10,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -5466069.222465725,
+        -2404326.8689781795,
+        2242128.1068977932
+      ],
+      "residual_rms_m": 0.003949909172774662,
+      "epochs": 360,
+      "rows": 2756,
+      "cuts": 0,
+      "arcs": 26
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 13,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -5466069.224713222,
+        -2404326.8635720373,
+        2242128.111356265
+      ],
+      "residual_rms_m": 0.004449817461189763,
+      "epochs": 360,
+      "rows": 2209,
+      "cuts": 0,
+      "arcs": 23
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 16,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -5466069.227959507,
+        -2404326.8804158634,
+        2242128.112922726
+      ],
+      "residual_rms_m": 0.003373410875601314,
+      "epochs": 360,
+      "rows": 2419,
+      "cuts": 0,
+      "arcs": 26
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 19,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        -5466069.23445821,
+        -2404326.8556304323,
+        2242128.1156503316
+      ],
+      "residual_rms_m": 0.004165604431133743,
+      "epochs": 360,
+      "rows": 2760,
+      "cuts": 0,
+      "arcs": 34
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 1,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        1334859.5091524688,
+        -4655600.493089344,
+        4136254.8254397553
+      ],
+      "residual_rms_m": 0.0035866575564611454,
+      "epochs": 360,
+      "rows": 2641,
+      "cuts": 0,
+      "arcs": 25
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 4,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5365470427,
+        -4655600.503784443,
+        4136254.823818493
+      ],
+      "residual_rms_m": 0.004359048657281499,
+      "epochs": 360,
+      "rows": 2499,
+      "cuts": 0,
+      "arcs": 24
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 7,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5563543467,
+        -4655600.481878497,
+        4136254.828881913
+      ],
+      "residual_rms_m": 0.007417433154378412,
+      "epochs": 360,
+      "rows": 2147,
+      "cuts": 1,
+      "arcs": 33
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 10,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5272287815,
+        -4655600.48441933,
+        4136254.825513292
+      ],
+      "residual_rms_m": 0.0046967341792554925,
+      "epochs": 360,
+      "rows": 2507,
+      "cuts": 0,
+      "arcs": 34
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 13,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        1334859.5150726393,
+        -4655600.494329491,
+        4136254.8281607274
+      ],
+      "residual_rms_m": 0.006070002788134442,
+      "epochs": 360,
+      "rows": 2555,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 16,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        1334859.5232605538,
+        -4655600.506334559,
+        4136254.8247464853
+      ],
+      "residual_rms_m": 0.006568285401941019,
+      "epochs": 360,
+      "rows": 2212,
+      "cuts": 2,
+      "arcs": 34
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 19,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [
+        "G09"
+      ],
+      "ecef_m": [
+        1334859.553975267,
+        -4655600.483697883,
+        4136254.8284858186
+      ],
+      "residual_rms_m": 0.005654078950117562,
+      "epochs": 360,
+      "rows": 2456,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 1,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.822226108,
+        -1453585.1497062766,
+        5756964.951527917
+      ],
+      "residual_rms_m": 0.004135605684404735,
+      "epochs": 360,
+      "rows": 3198,
+      "cuts": 1,
+      "arcs": 18
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 4,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8191767335,
+        -1453585.1560099912,
+        5756964.952015342
+      ],
+      "residual_rms_m": 0.003283852122341126,
+      "epochs": 360,
+      "rows": 2953,
+      "cuts": 0,
+      "arcs": 15
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 7,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.822138044,
+        -1453585.1528638056,
+        5756964.950963261
+      ],
+      "residual_rms_m": 0.0031810488954361568,
+      "epochs": 360,
+      "rows": 3135,
+      "cuts": 0,
+      "arcs": 17
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 10,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.822048343,
+        -1453585.148955648,
+        5756964.952109475
+      ],
+      "residual_rms_m": 0.003913746559546308,
+      "epochs": 360,
+      "rows": 3428,
+      "cuts": 2,
+      "arcs": 26
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 13,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8207185026,
+        -1453585.1527001844,
+        5756964.94982818
+      ],
+      "residual_rms_m": 0.0033096116282987542,
+      "epochs": 360,
+      "rows": 3077,
+      "cuts": 0,
+      "arcs": 17
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 16,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8216315364,
+        -1453585.1522709548,
+        5756964.948670962
+      ],
+      "residual_rms_m": 0.0037067330084825465,
+      "epochs": 360,
+      "rows": 3130,
+      "cuts": 1,
+      "arcs": 25
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 19,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8215816803,
+        -1453585.153168613,
+        5756964.950024734
+      ],
+      "residual_rms_m": 0.003836500473064591,
+      "epochs": 360,
+      "rows": 3602,
+      "cuts": 0,
+      "arcs": 23
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 1,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.224050049,
+        -2404326.8665649104,
+        2242128.1062622666
+      ],
+      "residual_rms_m": 0.0035892445486032905,
+      "epochs": 360,
+      "rows": 2692,
+      "cuts": 0,
+      "arcs": 26
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 4,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.235383462,
+        -2404326.8571878225,
+        2242128.1139103533
+      ],
+      "residual_rms_m": 0.0034405065237013196,
+      "epochs": 360,
+      "rows": 2860,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 7,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.2344075395,
+        -2404326.862869296,
+        2242128.1103291456
+      ],
+      "residual_rms_m": 0.003766458229013455,
+      "epochs": 360,
+      "rows": 2657,
+      "cuts": 0,
+      "arcs": 31
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 10,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.229568621,
+        -2404326.8677659156,
+        2242128.1098371623
+      ],
+      "residual_rms_m": 0.0037164939673013726,
+      "epochs": 360,
+      "rows": 2971,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 13,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.220955817,
+        -2404326.8578668237,
+        2242128.109919188
+      ],
+      "residual_rms_m": 0.005940862995119938,
+      "epochs": 360,
+      "rows": 2582,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 16,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.2301770905,
+        -2404326.871398954,
+        2242128.111591283
+      ],
+      "residual_rms_m": 0.0037317072123227235,
+      "epochs": 360,
+      "rows": 2723,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 19,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.2307719905,
+        -2404326.858270518,
+        2242128.113475541
+      ],
+      "residual_rms_m": 0.003237312889032794,
+      "epochs": 360,
+      "rows": 2758,
+      "cuts": 0,
+      "arcs": 35
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 1,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5137738676,
+        -4655600.494318657,
+        4136254.823480272
+      ],
+      "residual_rms_m": 0.0037586095327603038,
+      "epochs": 360,
+      "rows": 2796,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 4,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.51935784,
+        -4655600.502723947,
+        4136254.8212660896
+      ],
+      "residual_rms_m": 0.0043310486668001885,
+      "epochs": 360,
+      "rows": 2500,
+      "cuts": 0,
+      "arcs": 23
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 7,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5496781513,
+        -4655600.476943423,
+        4136254.8240993554
+      ],
+      "residual_rms_m": 0.0058032429639440644,
+      "epochs": 360,
+      "rows": 2152,
+      "cuts": 0,
+      "arcs": 35
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 10,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5177187002,
+        -4655600.487378225,
+        4136254.8219406446
+      ],
+      "residual_rms_m": 0.005129183678232289,
+      "epochs": 360,
+      "rows": 2518,
+      "cuts": 0,
+      "arcs": 36
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 13,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5117360186,
+        -4655600.489872643,
+        4136254.8299226677
+      ],
+      "residual_rms_m": 0.006208842481680178,
+      "epochs": 360,
+      "rows": 2712,
+      "cuts": 0,
+      "arcs": 34
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 16,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5157206594,
+        -4655600.503281009,
+        4136254.8234804315
+      ],
+      "residual_rms_m": 0.00589583756318066,
+      "epochs": 360,
+      "rows": 2538,
+      "cuts": 2,
+      "arcs": 39
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 19,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5481224763,
+        -4655600.479612753,
+        4136254.824308418
+      ],
+      "residual_rms_m": 0.0055392998155243366,
+      "epochs": 360,
+      "rows": 2464,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 1,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8210456152,
+        -1453585.1517235276,
+        5756964.951952325
+      ],
+      "residual_rms_m": 0.004115662607091267,
+      "epochs": 360,
+      "rows": 3192,
+      "cuts": 1,
+      "arcs": 29
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 4,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8188276226,
+        -1453585.156880127,
+        5756964.951953039
+      ],
+      "residual_rms_m": 0.0034585584967894486,
+      "epochs": 360,
+      "rows": 2963,
+      "cuts": 1,
+      "arcs": 18
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 7,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8223803868,
+        -1453585.1530157505,
+        5756964.951012573
+      ],
+      "residual_rms_m": 0.0034535816179123327,
+      "epochs": 360,
+      "rows": 3155,
+      "cuts": 0,
+      "arcs": 18
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 10,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8214761284,
+        -1453585.1495381205,
+        5756964.951826214
+      ],
+      "residual_rms_m": 0.003963206399672147,
+      "epochs": 360,
+      "rows": 3410,
+      "cuts": 3,
+      "arcs": 23
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 13,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8201498515,
+        -1453585.1533310835,
+        5756964.949101764
+      ],
+      "residual_rms_m": 0.003388827588224373,
+      "epochs": 360,
+      "rows": 3084,
+      "cuts": 1,
+      "arcs": 22
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 16,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8208050258,
+        -1453585.152305644,
+        5756964.949231073
+      ],
+      "residual_rms_m": 0.0039180888691780795,
+      "epochs": 360,
+      "rows": 3128,
+      "cuts": 0,
+      "arcs": 22
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 19,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8217404406,
+        -1453585.155047147,
+        5756964.951330548
+      ],
+      "residual_rms_m": 0.0035695634669136327,
+      "epochs": 360,
+      "rows": 3602,
+      "cuts": 0,
+      "arcs": 21
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 1,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.2282518605,
+        -2404326.8671551174,
+        2242128.108991772
+      ],
+      "residual_rms_m": 0.003468171849706135,
+      "epochs": 360,
+      "rows": 2689,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 4,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.232712907,
+        -2404326.861505495,
+        2242128.114395956
+      ],
+      "residual_rms_m": 0.0034190899309001115,
+      "epochs": 360,
+      "rows": 2858,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 7,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.240494703,
+        -2404326.855916992,
+        2242128.1121935234
+      ],
+      "residual_rms_m": 0.0032154247815348452,
+      "epochs": 360,
+      "rows": 2674,
+      "cuts": 0,
+      "arcs": 32
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 10,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.229359392,
+        -2404326.86321968,
+        2242128.109055524
+      ],
+      "residual_rms_m": 0.00395831015109894,
+      "epochs": 360,
+      "rows": 2964,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 13,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.221521047,
+        -2404326.860575653,
+        2242128.1081365217
+      ],
+      "residual_rms_m": 0.005066986154041916,
+      "epochs": 360,
+      "rows": 2587,
+      "cuts": 0,
+      "arcs": 27
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 16,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.232468422,
+        -2404326.8586540273,
+        2242128.110945759
+      ],
+      "residual_rms_m": 0.0034784552277345817,
+      "epochs": 360,
+      "rows": 2707,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 19,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.225939628,
+        -2404326.8643237175,
+        2242128.1114772367
+      ],
+      "residual_rms_m": 0.0032721965811741333,
+      "epochs": 360,
+      "rows": 2766,
+      "cuts": 0,
+      "arcs": 32
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 1,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5173463325,
+        -4655600.495728004,
+        4136254.825123399
+      ],
+      "residual_rms_m": 0.003935926283882078,
+      "epochs": 360,
+      "rows": 2790,
+      "cuts": 0,
+      "arcs": 30
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 4,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5248353744,
+        -4655600.505368782,
+        4136254.823832788
+      ],
+      "residual_rms_m": 0.004914202060592223,
+      "epochs": 360,
+      "rows": 2499,
+      "cuts": 0,
+      "arcs": 24
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 7,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5495642116,
+        -4655600.476277341,
+        4136254.8288784376
+      ],
+      "residual_rms_m": 0.005719926889409063,
+      "epochs": 360,
+      "rows": 2158,
+      "cuts": 2,
+      "arcs": 35
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 10,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5145982164,
+        -4655600.497690356,
+        4136254.8242799635
+      ],
+      "residual_rms_m": 0.0050604555088593585,
+      "epochs": 360,
+      "rows": 2526,
+      "cuts": 0,
+      "arcs": 36
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 13,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5005684288,
+        -4655600.482165843,
+        4136254.8203763254
+      ],
+      "residual_rms_m": 0.00647195894338231,
+      "epochs": 360,
+      "rows": 2706,
+      "cuts": 0,
+      "arcs": 33
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 16,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5550653085,
+        -4655600.488198049,
+        4136254.820741866
+      ],
+      "residual_rms_m": 0.00787856246538571,
+      "epochs": 360,
+      "rows": 2538,
+      "cuts": 1,
+      "arcs": 38
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 19,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5534215248,
+        -4655600.47419795,
+        4136254.8255123175
+      ],
+      "residual_rms_m": 0.005888421377550214,
+      "epochs": 360,
+      "rows": 2472,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 1,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.821569847,
+        -1453585.15147096,
+        5756964.951670872
+      ],
+      "residual_rms_m": 0.0040894203610907605,
+      "epochs": 360,
+      "rows": 3191,
+      "cuts": 0,
+      "arcs": 24
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 4,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8187057683,
+        -1453585.1562932502,
+        5756964.951012829
+      ],
+      "residual_rms_m": 0.003422387904564417,
+      "epochs": 360,
+      "rows": 2975,
+      "cuts": 0,
+      "arcs": 15
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 7,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8222308042,
+        -1453585.1535696306,
+        5756964.95075978
+      ],
+      "residual_rms_m": 0.003537420915192807,
+      "epochs": 360,
+      "rows": 3155,
+      "cuts": 1,
+      "arcs": 21
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 10,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8214953607,
+        -1453585.1498315122,
+        5756964.951715196
+      ],
+      "residual_rms_m": 0.003863085145243504,
+      "epochs": 360,
+      "rows": 3401,
+      "cuts": 0,
+      "arcs": 25
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 13,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8199262545,
+        -1453585.1538814069,
+        5756964.950062671
+      ],
+      "residual_rms_m": 0.0032517575326346695,
+      "epochs": 360,
+      "rows": 3095,
+      "cuts": 0,
+      "arcs": 20
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 16,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.8205307503,
+        -1453585.153288099,
+        5756964.948069006
+      ],
+      "residual_rms_m": 0.004062910602300562,
+      "epochs": 360,
+      "rows": 3123,
+      "cuts": 0,
+      "arcs": 21
+    },
+    {
+      "reference": "FAIR",
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 19,
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "reference_match": false,
+      "missing_orbit": [],
+      "ecef_m": [
+        -2281621.821010419,
+        -1453585.1540617023,
+        5756964.949549552
+      ],
+      "residual_rms_m": 0.0038258359908595924,
+      "epochs": 360,
+      "rows": 3606,
+      "cuts": 0,
+      "arcs": 21
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 1,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.231953286,
+        -2404326.86711046,
+        2242128.1089177635
+      ],
+      "residual_rms_m": 0.003496464291918735,
+      "epochs": 360,
+      "rows": 2700,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 4,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.231640902,
+        -2404326.8659956055,
+        2242128.11481768
+      ],
+      "residual_rms_m": 0.003837381751355105,
+      "epochs": 360,
+      "rows": 2852,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 7,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.233156913,
+        -2404326.8655163418,
+        2242128.1159935696
+      ],
+      "residual_rms_m": 0.004261211004414489,
+      "epochs": 360,
+      "rows": 2857,
+      "cuts": 0,
+      "arcs": 31
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 10,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.225794298,
+        -2404326.8640421126,
+        2242128.112689366
+      ],
+      "residual_rms_m": 0.0037551162275624044,
+      "epochs": 360,
+      "rows": 3316,
+      "cuts": 0,
+      "arcs": 31
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 13,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.218329799,
+        -2404326.8506202395,
+        2242128.1080223015
+      ],
+      "residual_rms_m": 0.004929945316092431,
+      "epochs": 360,
+      "rows": 2797,
+      "cuts": 0,
+      "arcs": 29
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 16,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.230459874,
+        -2404326.8530898658,
+        2242128.110663666
+      ],
+      "residual_rms_m": 0.0035245640420523087,
+      "epochs": 360,
+      "rows": 3012,
+      "cuts": 0,
+      "arcs": 33
+    },
+    {
+      "reference": "HAL1",
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 19,
+      "target_antenna": "ASH700936D_M    SNOW",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        -5466069.223570925,
+        -2404326.873263395,
+        2242128.111563569
+      ],
+      "residual_rms_m": 0.0034728912203885742,
+      "epochs": 360,
+      "rows": 3116,
+      "cuts": 0,
+      "arcs": 34
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 1,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.509509725,
+        -4655600.49296729,
+        4136254.822882424
+      ],
+      "residual_rms_m": 0.004168193399287422,
+      "epochs": 360,
+      "rows": 2783,
+      "cuts": 0,
+      "arcs": 28
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 4,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5168798876,
+        -4655600.501791253,
+        4136254.821747243
+      ],
+      "residual_rms_m": 0.0048319835946864405,
+      "epochs": 360,
+      "rows": 2502,
+      "cuts": 0,
+      "arcs": 25
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 7,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5569040098,
+        -4655600.484578618,
+        4136254.8240216128
+      ],
+      "residual_rms_m": 0.0054659330956958975,
+      "epochs": 360,
+      "rows": 2148,
+      "cuts": 0,
+      "arcs": 33
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 10,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5115715635,
+        -4655600.490661225,
+        4136254.823479224
+      ],
+      "residual_rms_m": 0.005027514671883664,
+      "epochs": 360,
+      "rows": 2690,
+      "cuts": 0,
+      "arcs": 38
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 13,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5116281947,
+        -4655600.494210649,
+        4136254.8240269762
+      ],
+      "residual_rms_m": 0.006128802983992653,
+      "epochs": 360,
+      "rows": 2692,
+      "cuts": 0,
+      "arcs": 31
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 16,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5634845735,
+        -4655600.497068108,
+        4136254.830427947
+      ],
+      "residual_rms_m": 0.006899073761441202,
+      "epochs": 360,
+      "rows": 2614,
+      "cuts": 1,
+      "arcs": 39
+    },
+    {
+      "reference": "NYBP",
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 19,
+      "target_antenna": "LEIAR10         NONE",
+      "reference_match": true,
+      "missing_orbit": [],
+      "ecef_m": [
+        1334859.5555933658,
+        -4655600.457502455,
+        4136254.818866952
+      ],
+      "residual_rms_m": 0.008588070803362323,
+      "epochs": 360,
+      "rows": 3164,
+      "cuts": 4,
+      "arcs": 45
+    }
+  ]
+}

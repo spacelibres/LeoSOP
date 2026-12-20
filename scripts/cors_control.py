@@ -16,9 +16,9 @@ WINDOWS = tuple(range(1, 22, 3))
 PANELS = ("equal_epoch", "code_timed")
 
 
-def common(data):
+def common(data, *, reference=BASE):
     """Use all three sites on an identical, complete 30 s grid in both panels."""
-    times = sorted(data[BASE])
+    times = sorted(data[reference])
     if any(sorted(d) != times for d in data.values()):
         raise ValueError("Missing or misaligned station epoch")
     return {t: sorted(set.intersection(*(set(d[t]) for d in data.values()))) for t in times}
@@ -37,10 +37,10 @@ def satellites(grid, data, orbits):
     return positions
 
 
-def paired_rows(base, target, data, positions, start, *, include_code=False):
-    ids = [k for k in positions[BASE] if start <= k[0] < start+10800]
+def paired_rows(base, target, data, positions, start, *, include_code=False, reference=BASE):
+    ids = [k for k in positions[reference] if start <= k[0] < start+10800]
     ids.sort()
-    s0 = np.array([positions[BASE][k] for k in ids])
+    s0 = np.array([positions[reference][k] for k in ids])
     distance, unit = light_geometry(s0, base)
     mask = unit @ (base/np.linalg.norm(base)) >= np.sin(np.deg2rad(15.))
     times = np.array([k[0] for k in ids])
@@ -52,7 +52,7 @@ def paired_rows(base, target, data, positions, start, *, include_code=False):
     previous, arcs, phase = {}, [], []
     n = 0
     for t, sv in selected:
-        a, b = data[BASE][t][sv], data[target][t][sv]
+        a, b = data[reference][t][sv], data[target][t][sv]
         gf = None if a[2] is None or b[2] is None else (b[1]-a[1])-(b[2]-a[2])
         prior, last, label = previous.get(sv, (-1, None, None))
         if (t-prior != 30 or a[3] or b[3]
@@ -67,9 +67,9 @@ def paired_rows(base, target, data, positions, start, *, include_code=False):
         return rows
     l2 = []
     for t, sv in selected:
-        a, b = data[BASE][t][sv][2], data[target][t][sv][2]
+        a, b = data[reference][t][sv][2], data[target][t][sv][2]
         l2.append(np.nan if a is None or b is None else b-a)
-    return (*rows, np.array([data[target][t][sv][0]-data[BASE][t][sv][0] for t, sv in selected]),
+    return (*rows, np.array([data[target][t][sv][0]-data[reference][t][sv][0] for t, sv in selected]),
             np.array([sv for _, sv in selected]), np.array(l2))
 
 
