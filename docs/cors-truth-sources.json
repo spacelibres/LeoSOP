@@ -1,0 +1,17 @@
+{
+  "gcgo_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/gcgo_20.coord.txt",
+    "bytes": 7969,
+    "sha256": "8edd14d9ae47a6125dadd24c8ba811dfeee6590e03ace2bf89aac584e544f06f"
+  },
+  "maui_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/maui_20.coord.txt",
+    "bytes": 6171,
+    "sha256": "d1c28f5b510b846e7798f14ccacc5d7a267bb69aee6baa3fbff8bd97135f8f27"
+  },
+  "nybr_20.coord.txt": {
+    "url": "https://noaa-cors-pds.s3.amazonaws.com/coord/coord_20/nybr_20.coord.txt",
+    "bytes": 6153,
+    "sha256": "1181c5283871e688de469a1b924a136824582c9facf0822a23239f8af1c3e3af"
+  }
+}

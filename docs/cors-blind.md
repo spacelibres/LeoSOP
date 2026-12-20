@@ -1,5 +1,23 @@
 # GPS 新站点坐标盲测方案
 
+## 开封评分
+
+[预测提交 ef02695](https://github.com/spacelibres/LeoSOP/commit/ef02695) 推送并核实远程标签后，下载[三个目标站坐标文件](cors-truth-sources.json)。[评分程序](../scripts/cors_truth.py)先验证冻结文件摘要与全部尝试，再读坐标。六站坐标文件注明的观测截止 GPS 周为 2190、2237 或 2295，均在试验周 2350 之前。公开参考来自历史测量与速度外推，其绝对不确定度未独立标定。[逐窗结果](cors-truth-study.json)保留三维差向量。
+
+| 站对 | 基线 m | 三维 RMS mm | P95 mm | 最大 mm | ≤10 mm |
+|---|---:|---:|---:|---:|---:|
+| HAL1–MAUI | 118.07 | 10.28 | 17.38 | 18.88 | 22/35 |
+| NYBP–NYBR | 1764.93 | 24.09 | 37.45 | 48.69 | 2/35 |
+| 主评分合计 | | 18.52 | 33.83 | 48.69 | 24/70 |
+| FAIR–GCGO，天线罩不匹配，仅诊断 | 11.32 | 4.69 | 6.50 | 7.23 | 35/35 |
+
+NYBP–NYBR 的平均偏差向量长度为 8.21 mm，围绕自身均值的三维散布 RMS 为 22.65 mm。单一常量校正无法解释全部误差。基线长度、场地和硬件同时变化，无法据此单独确定误差来源。未按评分重新选择模型或测站。
+
+```sh
+python scripts/cors_truth.py --fetch --out target/cors-truth.json
+python scripts/test-cors-truth.py
+```
+
 [38 份解算输入](cors-blind-sources.json) · [解算程序](../scripts/cors_blind.py) · [评分前冻结的全部解](cors-blind-frozen.json)
 
 ## 冻结时的约定

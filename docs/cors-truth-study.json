@@ -1,0 +1,1546 @@
+{
+  "gps_only": true,
+  "predictions_sha256": "28f726a02c9041684aff6d3b2ebae34cab3973da8cd14fac15af4b8b8cd25e79",
+  "survey_last_gps_week": {
+    "FAIR": 2295,
+    "GCGO": 2190,
+    "HAL1": 2190,
+    "MAUI": 2295,
+    "NYBP": 2237,
+    "NYBR": 2237
+  },
+  "observation_gps_week": 2350,
+  "primary": {
+    "attempts": 70,
+    "solved": 70,
+    "within_cm": 24,
+    "rms_m": 0.018524086717662647,
+    "p95_m": 0.0338289756145219,
+    "max_m": 0.04868983455569701
+  },
+  "baselines": {
+    "FAIR-GCGO": {
+      "primary": false,
+      "baseline_m": 11.318364325446892,
+      "attempts": 35,
+      "solved": 35,
+      "within_cm": 35,
+      "rms_m": 0.004692931961764638,
+      "p95_m": 0.006495779116833883,
+      "max_m": 0.0072335378000318055,
+      "mean_ecef_m": [
+        -0.0036013869169567313,
+        3.810761762516839e-05,
+        0.0009603756879057203
+      ],
+      "mean_norm_m": 0.0037274336181974538,
+      "scatter_rms_m": 0.0028512890101993404
+    },
+    "HAL1-MAUI": {
+      "primary": true,
+      "baseline_m": 118.07226316544443,
+      "attempts": 35,
+      "solved": 35,
+      "within_cm": 22,
+      "rms_m": 0.01028253599430247,
+      "p95_m": 0.017383678301234915,
+      "max_m": 0.01888323540693105,
+      "mean_ecef_m": [
+        -0.0032144648155995777,
+        0.0031328352567340646,
+        -0.0024204816137041365
+      ],
+      "mean_norm_m": 0.005099624695881394,
+      "scatter_rms_m": 0.008928850678294633
+    },
+    "NYBP-NYBR": {
+      "primary": true,
+      "baseline_m": 1764.934889953959,
+      "attempts": 35,
+      "solved": 35,
+      "within_cm": 2,
+      "rms_m": 0.024094668102566705,
+      "p95_m": 0.03744836396561818,
+      "max_m": 0.04868983455569701,
+      "mean_ecef_m": [
+        -0.00022971668014568942,
+        0.007873811679227011,
+        0.00231086030336363
+      ],
+      "mean_norm_m": 0.008209126351490193,
+      "scatter_rms_m": 0.022653107414174218
+    }
+  },
+  "windows": [
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 1,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.005170945543795824,
+        0.0026655439287424088,
+        0.0019992096349596977
+      ],
+      "error_3d_m": 0.00615147473517311
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 4,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0019038990139961243,
+        -0.0037253941409289837,
+        0.0012178318575024605
+      ],
+      "error_3d_m": 0.004357350960607982
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 7,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.005169587209820747,
+        3.4502241760492325e-05,
+        0.0022367266938090324
+      ],
+      "error_3d_m": 0.005632829540064802
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 10,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.005332889501005411,
+        0.004184208810329437,
+        0.0015649441629648209
+      ],
+      "error_3d_m": 0.006956749530604785
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 13,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003700366709381342,
+        0.00048681790940463543,
+        0.0002226177603006363
+      ],
+      "error_3d_m": 0.0037388854125281873
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 16,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.005180633161216974,
+        0.0004286158364266157,
+        0.0011314274743199348
+      ],
+      "error_3d_m": 0.005320037557760533
+    },
+    {
+      "target": "GCGO",
+      "day": 19,
+      "gps_hour": 19,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0043961587361991405,
+        -0.00040630483999848366,
+        0.0015919525176286697
+      ],
+      "error_3d_m": 0.004693144795896508
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 1,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0054926322773098946,
+        0.003795813536271453,
+        0.0027833180502057076
+      ],
+      "error_3d_m": 0.0072335378000318055
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 4,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.002446249593049288,
+        -0.0028194838669151068,
+        0.0020436476916074753
+      ],
+      "error_3d_m": 0.004255598927847986
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 7,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.005831888876855373,
+        0.0008141179569065571,
+        0.002234695479273796
+      ],
+      "error_3d_m": 0.0062982203680749275
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 10,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0016381070017814636,
+        0.0033020179253071547,
+        0.0013184193521738052
+      ],
+      "error_3d_m": 0.003914708995126154
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 13,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0018559121526777744,
+        -0.003179820952937007,
+        0.0011527147144079208
+      ],
+      "error_3d_m": 0.0038580334918202563
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 16,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004295154940336943,
+        8.30385833978653e-05,
+        -0.0008663153275847435
+      ],
+      "error_3d_m": 0.004382436949305926
+    },
+    {
+      "target": "GCGO",
+      "day": 20,
+      "gps_hour": 19,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004212320316582918,
+        -0.0009035943076014519,
+        0.0013080798089504242
+      ],
+      "error_3d_m": 0.004502354707129453
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 1,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004569943528622389,
+        0.0029745453502982855,
+        0.0014717523008584976
+      ],
+      "error_3d_m": 0.005647863200437939
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 4,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0015205689705908298,
+        -0.003329169237986207,
+        0.001959177665412426
+      ],
+      "error_3d_m": 0.004151370247777016
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 7,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004481879528611898,
+        -0.00018298369832336903,
+        0.0009070960804820061
+      ],
+      "error_3d_m": 0.004576412398600931
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 10,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004392178263515234,
+        0.003725173883140087,
+        0.002053310163319111
+      ],
+      "error_3d_m": 0.006114264713349778
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 13,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003062338102608919,
+        -1.9362429156899452e-05,
+        -0.0002279849722981453
+      ],
+      "error_3d_m": 0.0030708739319527654
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 16,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003975371830165386,
+        0.00040986714884638786,
+        -0.001385202631354332
+      ],
+      "error_3d_m": 0.004229699587167737
+    },
+    {
+      "target": "GCGO",
+      "day": 21,
+      "gps_hour": 19,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003925515804439783,
+        -0.0004877911414951086,
+        -3.143027424812317e-05
+      ],
+      "error_3d_m": 0.003955831441146972
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 1,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003331642597913742,
+        0.0009663354139775038,
+        0.0019183522090315819
+      ],
+      "error_3d_m": 0.003964053699237291
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 4,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0011136499233543873,
+        -0.0041902640368789434,
+        0.0019190656021237373
+      ],
+      "error_3d_m": 0.004741449318067504
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 7,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004666414111852646,
+        -0.0003258874639868736,
+        0.0009786002337932587
+      ],
+      "error_3d_m": 0.004779046109848861
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 10,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003762155771255493,
+        0.003151742508634925,
+        0.0017922408878803253
+      ],
+      "error_3d_m": 0.00522488509807799
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 13,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.002435878850519657,
+        -0.0006412204820662737,
+        -0.0009322091937065125
+      ],
+      "error_3d_m": 0.0026858301252799324
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 16,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003091053105890751,
+        0.0003842189908027649,
+        -0.0008028997108340263
+      ],
+      "error_3d_m": 0.0032166568797414056
+    },
+    {
+      "target": "GCGO",
+      "day": 22,
+      "gps_hour": 19,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.00402646791189909,
+        -0.0023572840727865696,
+        0.0012965751811861992
+      ],
+      "error_3d_m": 0.004842555032814215
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 1,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003798066172748804,
+        0.0012279441580176353,
+        0.001659090630710125
+      ],
+      "error_3d_m": 0.004322699992909351
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 4,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0009339875541627407,
+        -0.003594346111640334,
+        0.0010010479018092155
+      ],
+      "error_3d_m": 0.003846264892504353
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 7,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.004459023475646973,
+        -0.0008707265369594097,
+        0.0007479982450604439
+      ],
+      "error_3d_m": 0.00460440619767084
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 10,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0037235799245536327,
+        0.002867391798645258,
+        0.0017034141346812248
+      ],
+      "error_3d_m": 0.004998860159647268
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 13,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0021544736810028553,
+        -0.0011825028341263533,
+        5.088932812213898e-05
+      ],
+      "error_3d_m": 0.002458182157320237
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 16,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.0027589695528149605,
+        -0.0005891949404031038,
+        -0.0019427752122282982
+      ],
+      "error_3d_m": 0.0034254108069551757
+    },
+    {
+      "target": "GCGO",
+      "day": 23,
+      "gps_hour": 19,
+      "reference_match": false,
+      "target_match": true,
+      "baseline_m": 11.318364325446892,
+      "delta_ecef_m": [
+        -0.003238638397306204,
+        -0.0013627982698380947,
+        -0.0004622293636202812
+      ],
+      "error_3d_m": 0.0035439601828142217
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.009003608487546444,
+        0.00343729043379426,
+        -0.0035608289763331413
+      ],
+      "error_3d_m": 0.010274212102247335
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.002735693007707596,
+        0.005185052286833525,
+        -0.0011050603352487087
+      ],
+      "error_3d_m": 0.005965730616961999
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.005914811976253986,
+        0.0006749671883881092,
+        -0.0029853275045752525
+      ],
+      "error_3d_m": 0.006659786913213638
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.004086571745574474,
+        0.0010187029838562012,
+        -0.004967799875885248
+      ],
+      "error_3d_m": 0.006512822737330613
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.004429341293871403,
+        0.0019824611954391003,
+        -0.0023667155764997005
+      ],
+      "error_3d_m": 0.005399125791187174
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0017868280410766602,
+        -0.014810154680162668,
+        -0.00010092649608850479
+      ],
+      "error_3d_m": 0.014917896039868851
+    },
+    {
+      "target": "MAUI",
+      "day": 19,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.012225896120071411,
+        0.01115371473133564,
+        0.0033764736726880074
+      ],
+      "error_3d_m": 0.01689018835623647
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.004603865556418896,
+        -0.001558596733957529,
+        -0.00407090038061142
+      ],
+      "error_3d_m": 0.006340112912996546
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.006830633617937565,
+        0.006543774623423815,
+        0.0003367592580616474
+      ],
+      "error_3d_m": 0.0094653023587498
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.007169520482420921,
+        0.0029923017136752605,
+        -0.003962765913456678
+      ],
+      "error_3d_m": 0.008721204456860943
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.002705782651901245,
+        -0.0017107822932302952,
+        -0.006767960265278816
+      ],
+      "error_3d_m": 0.007486876649615175
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.00045828521251678467,
+        0.003695359919220209,
+        -0.0023094885982573032
+      ],
+      "error_3d_m": 0.004381717454842476
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0027879998087882996,
+        -0.013148466125130653,
+        -0.0007430273108184338
+      ],
+      "error_3d_m": 0.0134613221476248
+    },
+    {
+      "target": "MAUI",
+      "day": 20,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.009286702610552311,
+        0.011636964976787567,
+        0.0019845780916512012
+      ],
+      "error_3d_m": 0.015019998317232977
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.001156800426542759,
+        0.0005323495715856552,
+        -0.007491157855838537
+      ],
+      "error_3d_m": 0.007598620224376816
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.010176612995564938,
+        0.009909437503665686,
+        0.00015692878514528275
+      ],
+      "error_3d_m": 0.014205105784335587
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.009200690314173698,
+        0.004227963741868734,
+        -0.003424278926104307
+      ],
+      "error_3d_m": 0.010688969352732211
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0043617719784379005,
+        -0.0006686556152999401,
+        -0.003916262183338404
+      ],
+      "error_3d_m": 0.0058999376786881995
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.0042510321363806725,
+        0.00923043629154563,
+        -0.0038342364132404327
+      ],
+      "error_3d_m": 0.01086156513719099
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.004970241338014603,
+        -0.004301694221794605,
+        -0.0021621412597596645
+      ],
+      "error_3d_m": 0.006919734602070038
+    },
+    {
+      "target": "MAUI",
+      "day": 21,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.005565141327679157,
+        0.008826741948723793,
+        -0.0002778833732008934
+      ],
+      "error_3d_m": 0.010438361489980329
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0030096685513854027,
+        -0.00022799428552389145,
+        -0.004849324002861977
+      ],
+      "error_3d_m": 0.005711919945881871
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.00747071485966444,
+        0.0054216282442212105,
+        0.0005548601038753986
+      ],
+      "error_3d_m": 0.009247351137910838
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.015252511017024517,
+        0.01101013133302331,
+        -0.001647572498768568
+      ],
+      "error_3d_m": 0.01888323540693105
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.004117200151085854,
+        0.0037074433639645576,
+        -0.004785571713000536
+      ],
+      "error_3d_m": 0.0073210771066406
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.0037211449816823006,
+        0.00635147001594305,
+        -0.005704574286937714
+      ],
+      "error_3d_m": 0.009312908199553665
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.007226229645311832,
+        0.008273095823824406,
+        -0.00289533706381917
+      ],
+      "error_3d_m": 0.011359818929458754
+    },
+    {
+      "target": "MAUI",
+      "day": 22,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0006974358111619949,
+        0.0026034056209027767,
+        -0.002363859210163355
+      ],
+      "error_3d_m": 0.0035849641425143267
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.006675750948488712,
+        -0.0003534737043082714,
+        -0.00501100393012166
+      ],
+      "error_3d_m": 0.008354684600484932
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.006363367661833763,
+        0.000761380884796381,
+        0.0008889124728739262
+      ],
+      "error_3d_m": 0.006470109290872593
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.007879378274083138,
+        0.0012406446039676666,
+        0.0020648022182285786
+      ],
+      "error_3d_m": 0.00823936946737122
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0005167629569768906,
+        0.002714873757213354,
+        -0.001239401288330555
+      ],
+      "error_3d_m": 0.0030288114871719393
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.006947735324501991,
+        0.01613674685359001,
+        -0.00590646592900157
+      ],
+      "error_3d_m": 0.018535154839564635
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        -0.0051823388785123825,
+        0.013667120598256588,
+        -0.0032651014626026154
+      ],
+      "error_3d_m": 0.014976905864033474
+    },
+    {
+      "target": "MAUI",
+      "day": 23,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 118.07226316544443,
+      "delta_ecef_m": [
+        0.0017066095024347305,
+        -0.00650640856474638,
+        -0.002365198452025652
+      ],
+      "error_3d_m": 0.007130219640562982
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        -0.014673893339931965,
+        0.0004089977592229843,
+        0.0003231363371014595
+      ],
+      "error_3d_m": 0.014683148232279904
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        -0.01565212686546147,
+        -0.003337293863296509,
+        -0.0010304045863449574
+      ],
+      "error_3d_m": 0.016037092609137667
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        0.01860224991105497,
+        0.009080293588340282,
+        0.006845657713711262
+      ],
+      "error_3d_m": 0.021802716870543744
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        0.004971028072759509,
+        0.011066274717450142,
+        0.0014198780991137028
+      ],
+      "error_3d_m": 0.012214319876218327
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        -0.02117116190493107,
+        0.0030641239136457443,
+        0.0009960909374058247
+      ],
+      "error_3d_m": 0.021414928179159562
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        -0.023223164025694132,
+        -0.009743761271238327,
+        0.0029586455784738064
+      ],
+      "error_3d_m": 0.025357638193140162
+    },
+    {
+      "target": "NYBR",
+      "day": 19,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.934889953959,
+      "delta_ecef_m": [
+        0.03406211105175316,
+        0.026643110439181328,
+        0.002343075815588236
+      ],
+      "error_3d_m": 0.04330788320218355
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        -0.020540681900456548,
+        0.005426272749900818,
+        0.0032835910096764565
+      ],
+      "error_3d_m": 0.02149758169680691
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        0.0068538920022547245,
+        -0.005268826149404049,
+        0.001662328839302063
+      ],
+      "error_3d_m": 0.008803391490851156
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        0.02666119602508843,
+        0.01663712039589882,
+        0.006725748535245657
+      ],
+      "error_3d_m": 0.032137965740151986
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        -0.002464369172230363,
+        0.014096287079155445,
+        0.0033571277745068073
+      ],
+      "error_3d_m": 0.014698596250301222
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        -0.014620511326938868,
+        0.0041861264035105705,
+        0.006004563067108393
+      ],
+      "error_3d_m": 0.01635046737418225
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        -0.006432596826925874,
+        -0.007818941958248615,
+        0.0025903210043907166
+      ],
+      "error_3d_m": 0.010451024743537126
+    },
+    {
+      "target": "NYBR",
+      "day": 20,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348904909327,
+      "delta_ecef_m": [
+        0.024282116442918777,
+        0.014817734248936176,
+        0.00632965425029397
+      ],
+      "error_3d_m": 0.029141910543885537
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        -0.015876817284151912,
+        0.004197781905531883,
+        0.0013158884830772877
+      ],
+      "error_3d_m": 0.01647501934750461
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        -0.010292844846844673,
+        -0.004207508638501167,
+        -0.0008982941508293152
+      ],
+      "error_3d_m": 0.011155837770678322
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        0.020027466351166368,
+        0.021573015488684177,
+        0.001934971660375595
+      ],
+      "error_3d_m": 0.029499805440859523
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        -0.011931984685361385,
+        0.01113821379840374,
+        -0.00022373907268047333
+      ],
+      "error_3d_m": 0.01632428020842861
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        -0.017914666328579187,
+        0.008643795736134052,
+        0.0077582839876413345
+      ],
+      "error_3d_m": 0.021350443668112146
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        -0.01393002551048994,
+        -0.004764570854604244,
+        0.001316047739237547
+      ],
+      "error_3d_m": 0.014781025938797246
+    },
+    {
+      "target": "NYBR",
+      "day": 21,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348910273366,
+      "delta_ecef_m": [
+        0.01847179140895605,
+        0.018903685733675957,
+        0.0021440344862639904
+      ],
+      "error_3d_m": 0.02651703784459825
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        -0.012261886615306139,
+        0.0027892570942640305,
+        0.002950796391814947
+      ],
+      "error_3d_m": 0.012916695314610241
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        -0.004772844724357128,
+        -0.006851521320641041,
+        0.0016601854003965855
+      ],
+      "error_3d_m": 0.008513495564908246
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        0.01995599246583879,
+        0.022239919751882553,
+        0.006705834995955229
+      ],
+      "error_3d_m": 0.030623910410980636
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        -0.015010002767667174,
+        0.0008269045501947403,
+        0.002107360865920782
+      ],
+      "error_3d_m": 0.015179753754251858
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        -0.029039790388196707,
+        0.016351417638361454,
+        -0.0017962772399187088
+      ],
+      "error_3d_m": 0.03337521380451622
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        0.02545708930119872,
+        0.010319211520254612,
+        -0.001430736854672432
+      ],
+      "error_3d_m": 0.027506299824518018
+    },
+    {
+      "target": "NYBR",
+      "day": 22,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348915643104,
+      "delta_ecef_m": [
+        0.023813305655494332,
+        0.024319310672581196,
+        0.0033397148363292217
+      ],
+      "error_3d_m": 0.03420023527725383
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 1,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        -0.02005602838471532,
+        0.005550792440772057,
+        0.0007016020826995373
+      ],
+      "error_3d_m": 0.02082181108288823
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 4,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        -0.012685865862295032,
+        -0.003273170441389084,
+        -0.00043357908725738525
+      ],
+      "error_3d_m": 0.013108502135615367
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 7,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        0.027338256360962987,
+        0.013939464464783669,
+        0.0018407907336950302
+      ],
+      "error_3d_m": 0.030742111849187546
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 10,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        -0.01799418986774981,
+        0.007856857031583786,
+        0.0012984019704163074
+      ],
+      "error_3d_m": 0.019677574014297556
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 13,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        -0.017937558703124523,
+        0.004307433031499386,
+        0.0018461542204022408
+      ],
+      "error_3d_m": 0.018539640691081348
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 16,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        0.03391882008872926,
+        0.0014499742537736893,
+        0.008247124962508678
+      ],
+      "error_3d_m": 0.03493714143566162
+    },
+    {
+      "target": "NYBR",
+      "day": 23,
+      "gps_hour": 19,
+      "reference_match": true,
+      "target_match": true,
+      "baseline_m": 1764.9348921005417,
+      "delta_ecef_m": [
+        0.026027612388134003,
+        0.04101562686264515,
+        -0.003313870169222355
+      ],
+      "error_3d_m": 0.04868983455569701
+    }
+  ]
+}

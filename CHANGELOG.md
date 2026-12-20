@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.84] — 2026-12-20
+
+### Added
+
+- Score frozen GPS windows against later-acquired NOAA coordinates. Check survey cutoffs and separate antenna mismatches.
+
 ## [0.1.83] — 2026-12-20
 
 ### Added
