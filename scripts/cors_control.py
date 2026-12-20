@@ -37,7 +37,7 @@ def satellites(grid, data, orbits):
     return positions
 
 
-def paired_rows(base, target, data, positions, start):
+def paired_rows(base, target, data, positions, start, *, include_code=False):
     ids = [k for k in positions[BASE] if start <= k[0] < start+10800]
     ids.sort()
     s0 = np.array([positions[BASE][k] for k in ids])
@@ -61,8 +61,16 @@ def paired_rows(base, target, data, positions, start):
         previous[sv] = t, gf, label
         arcs.append(label)
         phase.append(b[1]-a[1])
-    return (times[mask], np.array(arcs), np.array(phase), distance[mask],
+    rows = (times[mask], np.array(arcs), np.array(phase), distance[mask],
             s0[mask], np.array([positions[target][k] for k in selected]))
+    if not include_code:
+        return rows
+    l2 = []
+    for t, sv in selected:
+        a, b = data[BASE][t][sv][2], data[target][t][sv][2]
+        l2.append(np.nan if a is None or b is None else b-a)
+    return (*rows, np.array([data[target][t][sv][0]-data[BASE][t][sv][0] for t, sv in selected]),
+            np.array([sv for _, sv in selected]), np.array(l2))
 
 
 def projector(times, labels):

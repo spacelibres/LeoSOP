@@ -1,0 +1,5856 @@
+{
+  "starlink": false,
+  "integer_fixing": false,
+  "frame": "ITRF2020 GPS L1 PC",
+  "target": "GODS",
+  "base": "GODN",
+  "diagnostic_station": "GODE",
+  "threshold_cycles": 0.5,
+  "attempted": 49,
+  "solved": 48,
+  "correct_injected_site": {
+    "GODS": 48,
+    "GODN": 48,
+    "GODE": 48
+  },
+  "original_events": 15,
+  "panels": {
+    "original": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 46,
+      "rms_m": 0.023546830835118434,
+      "p95_m": 0.007617436313619723,
+      "maximum_m": 0.12773766505966094
+    },
+    "guarded": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 48,
+      "rms_m": 0.005707166346463046,
+      "p95_m": 0.007082835410761689,
+      "maximum_m": 0.007570822165844709
+    },
+    "constant": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 48,
+      "rms_m": 0.005707166346463046,
+      "p95_m": 0.007082835410761689,
+      "maximum_m": 0.007570822165844709
+    },
+    "step": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 0,
+      "rms_m": 0.1563942315855863,
+      "p95_m": 0.2423430149223818,
+      "maximum_m": 0.26594455722570065
+    },
+    "guarded_step": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 48,
+      "rms_m": 0.005916521633923919,
+      "p95_m": 0.007415793093576698,
+      "maximum_m": 0.008895403863276164
+    },
+    "base_step": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 48,
+      "rms_m": 0.005916521633923919,
+      "p95_m": 0.007415793093576698,
+      "maximum_m": 0.008895403863276164
+    },
+    "check_step": {
+      "attempted": 49,
+      "solved": 48,
+      "within_1cm": 48,
+      "rms_m": 0.005707166346463046,
+      "p95_m": 0.007082835410761689,
+      "maximum_m": 0.007570822165844709
+    }
+  },
+  "windows": [
+    {
+      "day": 2,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2973,
+      "arcs": 14,
+      "original_flags": [
+        {
+          "gps_s": 8520,
+          "satellite": "G22",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            4.054280941976713,
+            4.028456979828053,
+            0.027541264533974607
+          ],
+          "l2_centered_cycles": [
+            2.989015490557827,
+            2.990410356645181,
+            0.0012329249414291307
+          ],
+          "geometry_free_steps_m": [
+            0.041392043232917786,
+            0.036219220608472824
+          ]
+        }
+      ],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.195482128,
+            -4831349.229670979,
+            3994099.0465457006
+          ],
+          "residual_rms_m": 0.04141495401624036,
+          "error_3d_m": 0.09361391398147476
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1254054208,
+            -4831349.174329702,
+            3994099.0212450274
+          ],
+          "residual_rms_m": 0.0030750816971651163,
+          "error_3d_m": 0.004446914549416718
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1254054208,
+            -4831349.174329702,
+            3994099.0212450274
+          ],
+          "residual_rms_m": 0.0030750816971651072,
+          "error_3d_m": 0.004446914549416718
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1239370203,
+            -4831349.30560464,
+            3994099.066156355
+          ],
+          "residual_rms_m": 0.04829155372850793,
+          "error_3d_m": 0.1398024992576434
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1261721968,
+            -4831349.17350423,
+            3994099.0210308526
+          ],
+          "residual_rms_m": 0.0030630697867536417,
+          "error_3d_m": 0.004420382125161833
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1261721968,
+            -4831349.17350423,
+            3994099.0210308526
+          ],
+          "residual_rms_m": 0.0030630697867536417,
+          "error_3d_m": 0.004420382125161833
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1254054208,
+            -4831349.174329702,
+            3994099.0212450274
+          ],
+          "residual_rms_m": 0.0030750816971651163,
+          "error_3d_m": 0.004446914549416718
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2601,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1204050626,
+            -4831349.173303043,
+            3994099.0199018926
+          ],
+          "residual_rms_m": 0.003202682273083076,
+          "error_3d_m": 0.006963046817938613
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1204050626,
+            -4831349.173303043,
+            3994099.0199018926
+          ],
+          "residual_rms_m": 0.003202682273083076,
+          "error_3d_m": 0.006963046817938613
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1204050626,
+            -4831349.173303043,
+            3994099.0199018926
+          ],
+          "residual_rms_m": 0.003202682273083093,
+          "error_3d_m": 0.006963046817938613
+        },
+        "step": {
+          "ecef_m": [
+            1130751.8931944754,
+            -4831349.179831295,
+            3994098.968891704
+          ],
+          "residual_rms_m": 0.024904595996122554,
+          "error_3d_m": 0.23858887537141427
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1189239062,
+            -4831349.173345599,
+            3994099.019569365
+          ],
+          "residual_rms_m": 0.003198579306499225,
+          "error_3d_m": 0.00823310370660745
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1189239062,
+            -4831349.173345599,
+            3994099.019569365
+          ],
+          "residual_rms_m": 0.003198579306499225,
+          "error_3d_m": 0.00823310370660745
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1204050626,
+            -4831349.173303043,
+            3994099.0199018926
+          ],
+          "residual_rms_m": 0.003202682273083076,
+          "error_3d_m": 0.006963046817938613
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2315,
+      "arcs": 11,
+      "original_flags": [],
+      "challenge_satellite": "G15",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.125973947,
+            -4831349.176324958,
+            3994099.0215025265
+          ],
+          "residual_rms_m": 0.002674547414623438,
+          "error_3d_m": 0.005658263021445282
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.125973947,
+            -4831349.176324958,
+            3994099.0215025265
+          ],
+          "residual_rms_m": 0.002674547414623438,
+          "error_3d_m": 0.005658263021445282
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.125973947,
+            -4831349.176324958,
+            3994099.0215025265
+          ],
+          "residual_rms_m": 0.002674547414623437,
+          "error_3d_m": 0.005658263021445282
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0372811132,
+            -4831349.336542507,
+            3994099.0610503117
+          ],
+          "residual_rms_m": 0.022870543206288806,
+          "error_3d_m": 0.18989709317398965
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1265797387,
+            -4831349.175230639,
+            3994099.0212324057
+          ],
+          "residual_rms_m": 0.0026701049398297986,
+          "error_3d_m": 0.00522586530040161
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1265797387,
+            -4831349.175230639,
+            3994099.0212324057
+          ],
+          "residual_rms_m": 0.0026701049398297986,
+          "error_3d_m": 0.00522586530040161
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.125973947,
+            -4831349.176324958,
+            3994099.0215025265
+          ],
+          "residual_rms_m": 0.002674547414623438,
+          "error_3d_m": 0.005658263021445282
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2770,
+      "arcs": 40,
+      "original_flags": [
+        {
+          "gps_s": 46320,
+          "satellite": "G21",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -8.91802976925585,
+            -8.902107940333913,
+            -0.006856122629180402
+          ],
+          "l2_centered_cycles": [
+            -6.894507829138692,
+            -6.909808727564139,
+            0.018200538847741147
+          ],
+          "geometry_free_steps_m": [
+            -0.01382482796907425,
+            -0.005363106727600098
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.125477952,
+            -4831349.175814278,
+            3994099.0211346396
+          ],
+          "residual_rms_m": 0.03557773432586743,
+          "error_3d_m": 0.00545990101658629
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1257621972,
+            -4831349.17554263,
+            3994099.0212677973
+          ],
+          "residual_rms_m": 0.0033249316855121797,
+          "error_3d_m": 0.005212929340373728
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1257621972,
+            -4831349.17554263,
+            3994099.0212677973
+          ],
+          "residual_rms_m": 0.0033249316855121732,
+          "error_3d_m": 0.005212929340373728
+        },
+        "step": {
+          "ecef_m": [
+            1130752.128416669,
+            -4831349.029754833,
+            3994099.048812521
+          ],
+          "residual_rms_m": 0.04230196992218758,
+          "error_3d_m": 0.14426448210440757
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1257593883,
+            -4831349.175682165,
+            3994099.021241356
+          ],
+          "residual_rms_m": 0.003324860150956048,
+          "error_3d_m": 0.005326985142180204
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1257593883,
+            -4831349.175682165,
+            3994099.021241356
+          ],
+          "residual_rms_m": 0.003324860150956048,
+          "error_3d_m": 0.005326985142180204
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1257621972,
+            -4831349.17554263,
+            3994099.0212677973
+          ],
+          "residual_rms_m": 0.0033249316855121797,
+          "error_3d_m": 0.005212929340373728
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2705,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G26",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1266227083,
+            -4831349.176006932,
+            3994099.0222562496
+          ],
+          "residual_rms_m": 0.0028652066900811232,
+          "error_3d_m": 0.0051372400847530435
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1266227083,
+            -4831349.176006932,
+            3994099.0222562496
+          ],
+          "residual_rms_m": 0.0028652066900811232,
+          "error_3d_m": 0.0051372400847530435
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1266227083,
+            -4831349.176006932,
+            3994099.0222562496
+          ],
+          "residual_rms_m": 0.0028652066900811107,
+          "error_3d_m": 0.0051372400847530435
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1894081314,
+            -4831349.186284129,
+            3994098.9488363513
+          ],
+          "residual_rms_m": 0.02457370010600886,
+          "error_3d_m": 0.10079506467537484
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1269691929,
+            -4831349.176063645,
+            3994099.021851079
+          ],
+          "residual_rms_m": 0.0028620039371179875,
+          "error_3d_m": 0.005524022140633416
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1269691929,
+            -4831349.176063645,
+            3994099.021851079
+          ],
+          "residual_rms_m": 0.0028620039371179875,
+          "error_3d_m": 0.005524022140633416
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1266227083,
+            -4831349.176006932,
+            3994099.0222562496
+          ],
+          "residual_rms_m": 0.0028652066900811232,
+          "error_3d_m": 0.0051372400847530435
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2684,
+      "arcs": 14,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1204440978,
+            -4831349.175406972,
+            3994099.021804536
+          ],
+          "residual_rms_m": 0.002855274878519503,
+          "error_3d_m": 0.006499173966569733
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1204440978,
+            -4831349.175406972,
+            3994099.021804536
+          ],
+          "residual_rms_m": 0.002855274878519503,
+          "error_3d_m": 0.006499173966569733
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1204440978,
+            -4831349.175406972,
+            3994099.021804536
+          ],
+          "residual_rms_m": 0.0028552748785194916,
+          "error_3d_m": 0.006499173966569733
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2002795897,
+            -4831349.1627508085,
+            3994099.0798617457
+          ],
+          "residual_rms_m": 0.027100670747970696,
+          "error_3d_m": 0.0936374683365049
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1206100008,
+            -4831349.175380671,
+            3994099.0219251844
+          ],
+          "residual_rms_m": 0.002854723348739776,
+          "error_3d_m": 0.006311293703638781
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1206100008,
+            -4831349.175380671,
+            3994099.0219251844
+          ],
+          "residual_rms_m": 0.002854723348739776,
+          "error_3d_m": 0.006311293703638781
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1204440978,
+            -4831349.175406972,
+            3994099.021804536
+          ],
+          "residual_rms_m": 0.002855274878519503,
+          "error_3d_m": 0.006499173966569733
+        }
+      }
+    },
+    {
+      "day": 2,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3164,
+      "arcs": 32,
+      "original_flags": [
+        {
+          "gps_s": 76140,
+          "satellite": "G13",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -1.0332198032924989,
+            -1.0015284802374338,
+            -0.029799995082766394
+          ],
+          "l2_centered_cycles": [
+            -0.9321139238198002,
+            -0.9555583064327381,
+            0.023738915360254527
+          ],
+          "geometry_free_steps_m": [
+            0.03159508854150772,
+            0.043285466730594635
+          ]
+        }
+      ],
+      "challenge_satellite": "G07",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1225104043,
+            -4831349.17698225,
+            3994099.021404215
+          ],
+          "residual_rms_m": 0.003707288634762132,
+          "error_3d_m": 0.00661768767069021
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.122533662,
+            -4831349.176976917,
+            3994099.0214079414
+          ],
+          "residual_rms_m": 0.0028772942353927767,
+          "error_3d_m": 0.006603068953371374
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.122533662,
+            -4831349.176976917,
+            3994099.0214079414
+          ],
+          "residual_rms_m": 0.0028772942353927906,
+          "error_3d_m": 0.006603068953371374
+        },
+        "step": {
+          "ecef_m": [
+            1130752.217706517,
+            -4831349.154911552,
+            3994099.0990664894
+          ],
+          "residual_rms_m": 0.02305164736439719,
+          "error_3d_m": 0.1199131758516845
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1226595915,
+            -4831349.176947722,
+            3994099.0215106783
+          ],
+          "residual_rms_m": 0.002877136431507536,
+          "error_3d_m": 0.006479749681234685
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1226595915,
+            -4831349.176947722,
+            3994099.0215106783
+          ],
+          "residual_rms_m": 0.002877136431507536,
+          "error_3d_m": 0.006479749681234685
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.122533662,
+            -4831349.176976917,
+            3994099.0214079414
+          ],
+          "residual_rms_m": 0.0028772942353927767,
+          "error_3d_m": 0.006603068953371374
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2973,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1261088438,
+            -4831349.175506612,
+            3994099.0215386366
+          ],
+          "residual_rms_m": 0.003018077101668307,
+          "error_3d_m": 0.0050783687453453885
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1261088438,
+            -4831349.175506612,
+            3994099.0215386366
+          ],
+          "residual_rms_m": 0.003018077101668307,
+          "error_3d_m": 0.0050783687453453885
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1261088438,
+            -4831349.175506612,
+            3994099.0215386366
+          ],
+          "residual_rms_m": 0.0030180771016683258,
+          "error_3d_m": 0.0050783687453453885
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0536812064,
+            -4831349.251194266,
+            3994099.043747627
+          ],
+          "residual_rms_m": 0.025553996762733226,
+          "error_3d_m": 0.10815463124147498
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.12682468,
+            -4831349.174758558,
+            3994099.0213191337
+          ],
+          "residual_rms_m": 0.003007841534813766,
+          "error_3d_m": 0.004989358559620959
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.12682468,
+            -4831349.174758558,
+            3994099.0213191337
+          ],
+          "residual_rms_m": 0.003007841534813766,
+          "error_3d_m": 0.004989358559620959
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1261088438,
+            -4831349.175506612,
+            3994099.0215386366
+          ],
+          "residual_rms_m": 0.003018077101668307,
+          "error_3d_m": 0.0050783687453453885
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2598,
+      "arcs": 13,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.122350035,
+            -4831349.17467511,
+            3994099.0207293085
+          ],
+          "residual_rms_m": 0.0031071329779184197,
+          "error_3d_m": 0.005664964833268571
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.122350035,
+            -4831349.17467511,
+            3994099.0207293085
+          ],
+          "residual_rms_m": 0.0031071329779184197,
+          "error_3d_m": 0.005664964833268571
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.122350035,
+            -4831349.17467511,
+            3994099.0207293085
+          ],
+          "residual_rms_m": 0.0031071329779184076,
+          "error_3d_m": 0.005664964833268571
+        },
+        "step": {
+          "ecef_m": [
+            1130751.8849901233,
+            -4831349.18089715,
+            3994098.9728628676
+          ],
+          "residual_rms_m": 0.024662756356733234,
+          "error_3d_m": 0.24568981380564484
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.121820048,
+            -4831349.174689004,
+            3994099.0206224313
+          ],
+          "residual_rms_m": 0.003106650586118757,
+          "error_3d_m": 0.006007891834613956
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.121820048,
+            -4831349.174689004,
+            3994099.0206224313
+          ],
+          "residual_rms_m": 0.003106650586118757,
+          "error_3d_m": 0.006007891834613956
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.122350035,
+            -4831349.17467511,
+            3994099.0207293085
+          ],
+          "residual_rms_m": 0.0031071329779184197,
+          "error_3d_m": 0.005664964833268571
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2303,
+      "arcs": 12,
+      "original_flags": [],
+      "challenge_satellite": "G15",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1259599128,
+            -4831349.177131577,
+            3994099.021720866
+          ],
+          "residual_rms_m": 0.002600629081521872,
+          "error_3d_m": 0.006185832674333996
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1259599128,
+            -4831349.177131577,
+            3994099.021720866
+          ],
+          "residual_rms_m": 0.002600629081521872,
+          "error_3d_m": 0.006185832674333996
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1259599128,
+            -4831349.177131577,
+            3994099.021720866
+          ],
+          "residual_rms_m": 0.002600629081521865,
+          "error_3d_m": 0.006185832674333996
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0458368673,
+            -4831349.346788736,
+            3994099.066243074
+          ],
+          "residual_rms_m": 0.02155611201549365,
+          "error_3d_m": 0.1962271748995058
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1260838548,
+            -4831349.176869137,
+            3994099.0216519968
+          ],
+          "residual_rms_m": 0.0026004190567486293,
+          "error_3d_m": 0.006030869205057
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1260838548,
+            -4831349.176869137,
+            3994099.0216519968
+          ],
+          "residual_rms_m": 0.0026004190567486293,
+          "error_3d_m": 0.006030869205057
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1259599128,
+            -4831349.177131577,
+            3994099.021720866
+          ],
+          "residual_rms_m": 0.002600629081521872,
+          "error_3d_m": 0.006185832674333996
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2783,
+      "arcs": 39,
+      "original_flags": [
+        {
+          "gps_s": 46020,
+          "satellite": "G02",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            1.0137867176863458,
+            1.0257413035373368,
+            5.56267175225271e-05
+          ],
+          "l2_centered_cycles": [
+            0.9793661871208681,
+            0.9986856392178154,
+            -0.018357812134712173
+          ],
+          "geometry_free_steps_m": [
+            -0.04509326070547104,
+            -0.04887058958411217
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1273781345,
+            -4831349.174412824,
+            3994099.021120178
+          ],
+          "residual_rms_m": 0.005486885151676133,
+          "error_3d_m": 0.005199261062050704
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1272980769,
+            -4831349.174541808,
+            3994099.021125224
+          ],
+          "residual_rms_m": 0.0033500728803487778,
+          "error_3d_m": 0.005219646673681614
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1272980769,
+            -4831349.174541808,
+            3994099.021125224
+          ],
+          "residual_rms_m": 0.0033500728803487886,
+          "error_3d_m": 0.005219646673681614
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1367964253,
+            -4831349.028400965,
+            3994099.0528217014
+          ],
+          "residual_rms_m": 0.023175018327426584,
+          "error_3d_m": 0.14674764774030077
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1273022708,
+            -4831349.174476794,
+            3994099.0211393395
+          ],
+          "residual_rms_m": 0.0033500578502725156,
+          "error_3d_m": 0.005179647912121676
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1273022708,
+            -4831349.174476794,
+            3994099.0211393395
+          ],
+          "residual_rms_m": 0.0033500578502725156,
+          "error_3d_m": 0.005179647912121676
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1272980769,
+            -4831349.174541808,
+            3994099.021125224
+          ],
+          "residual_rms_m": 0.0033500728803487778,
+          "error_3d_m": 0.005219646673681614
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2712,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G26",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1253938153,
+            -4831349.1746904515,
+            3994099.021750746
+          ],
+          "residual_rms_m": 0.0028298258490135897,
+          "error_3d_m": 0.0042553721119521605
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1253938153,
+            -4831349.1746904515,
+            3994099.021750746
+          ],
+          "residual_rms_m": 0.0028298258490135897,
+          "error_3d_m": 0.0042553721119521605
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1253938153,
+            -4831349.1746904515,
+            3994099.021750746
+          ],
+          "residual_rms_m": 0.002829825849013607,
+          "error_3d_m": 0.0042553721119521605
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1904958554,
+            -4831349.195632669,
+            3994098.953283777
+          ],
+          "residual_rms_m": 0.024836172926648057,
+          "error_3d_m": 0.10002062147873102
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1258865867,
+            -4831349.174848966,
+            3994099.0212325053
+          ],
+          "residual_rms_m": 0.002823560979513022,
+          "error_3d_m": 0.004832029217775442
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1258865867,
+            -4831349.174848966,
+            3994099.0212325053
+          ],
+          "residual_rms_m": 0.002823560979513022,
+          "error_3d_m": 0.004832029217775442
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1253938153,
+            -4831349.1746904515,
+            3994099.021750746
+          ],
+          "residual_rms_m": 0.0028298258490135897,
+          "error_3d_m": 0.0042553721119521605
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2684,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.120263014,
+            -4831349.175570052,
+            3994099.0216054483
+          ],
+          "residual_rms_m": 0.0027385340335309375,
+          "error_3d_m": 0.006783433845839808
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.120263014,
+            -4831349.175570052,
+            3994099.0216054483
+          ],
+          "residual_rms_m": 0.0027385340335309375,
+          "error_3d_m": 0.006783433845839808
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.120263014,
+            -4831349.175570052,
+            3994099.0216054483
+          ],
+          "residual_rms_m": 0.0027385340335309267,
+          "error_3d_m": 0.006783433845839808
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2097814665,
+            -4831349.167478304,
+            3994099.0817414015
+          ],
+          "residual_rms_m": 0.026957259906904164,
+          "error_3d_m": 0.10217965104794721
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1204160478,
+            -4831349.175556219,
+            3994099.0217082547
+          ],
+          "residual_rms_m": 0.002738148885490123,
+          "error_3d_m": 0.006620088218983673
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1204160478,
+            -4831349.175556219,
+            3994099.0217082547
+          ],
+          "residual_rms_m": 0.002738148885490123,
+          "error_3d_m": 0.006620088218983673
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.120263014,
+            -4831349.175570052,
+            3994099.0216054483
+          ],
+          "residual_rms_m": 0.0027385340335309375,
+          "error_3d_m": 0.006783433845839808
+        }
+      }
+    },
+    {
+      "day": 3,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3164,
+      "arcs": 25,
+      "original_flags": [],
+      "challenge_satellite": "G07",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1210024948,
+            -4831349.175874512,
+            3994099.021034413
+          ],
+          "residual_rms_m": 0.0027940671089721745,
+          "error_3d_m": 0.006794340890439388
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1210024948,
+            -4831349.175874512,
+            3994099.021034413
+          ],
+          "residual_rms_m": 0.0027940671089721745,
+          "error_3d_m": 0.006794340890439388
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1210024948,
+            -4831349.175874512,
+            3994099.021034413
+          ],
+          "residual_rms_m": 0.0027940671089721515,
+          "error_3d_m": 0.006794340890439388
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2140013888,
+            -4831349.1563150985,
+            3994099.097183504
+          ],
+          "residual_rms_m": 0.023050921969164723,
+          "error_3d_m": 0.11571853532325316
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1208548865,
+            -4831349.175905557,
+            3994099.0209135446
+          ],
+          "residual_rms_m": 0.0027938318427600437,
+          "error_3d_m": 0.006968368234062217
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1208548865,
+            -4831349.175905557,
+            3994099.0209135446
+          ],
+          "residual_rms_m": 0.0027938318427600437,
+          "error_3d_m": 0.006968368234062217
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1210024948,
+            -4831349.175874512,
+            3994099.021034413
+          ],
+          "residual_rms_m": 0.0027940671089721745,
+          "error_3d_m": 0.006794340890439388
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2966,
+      "arcs": 13,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1250670166,
+            -4831349.173909846,
+            3994099.020534189
+          ],
+          "residual_rms_m": 0.0029394551895251544,
+          "error_3d_m": 0.004878107447887483
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1250670166,
+            -4831349.173909846,
+            3994099.020534189
+          ],
+          "residual_rms_m": 0.0029394551895251544,
+          "error_3d_m": 0.004878107447887483
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1250670166,
+            -4831349.173909846,
+            3994099.020534189
+          ],
+          "residual_rms_m": 0.0029394551895251834,
+          "error_3d_m": 0.004878107447887483
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0533027402,
+            -4831349.249487994,
+            3994099.0448839394
+          ],
+          "residual_rms_m": 0.025510358396632925,
+          "error_3d_m": 0.10734008766589102
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.125592175,
+            -4831349.173356782,
+            3994099.020356002
+          ],
+          "residual_rms_m": 0.002933684831070048,
+          "error_3d_m": 0.004908620244180836
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.125592175,
+            -4831349.173356782,
+            3994099.020356002
+          ],
+          "residual_rms_m": 0.002933684831070048,
+          "error_3d_m": 0.004908620244180836
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1250670166,
+            -4831349.173909846,
+            3994099.020534189
+          ],
+          "residual_rms_m": 0.0029394551895251544,
+          "error_3d_m": 0.004878107447887483
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2597,
+      "arcs": 14,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1237191549,
+            -4831349.174413379,
+            3994099.0201786943
+          ],
+          "residual_rms_m": 0.0031143938218262278,
+          "error_3d_m": 0.005530655015921422
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1237191549,
+            -4831349.174413379,
+            3994099.0201786943
+          ],
+          "residual_rms_m": 0.0031143938218262278,
+          "error_3d_m": 0.005530655015921422
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1237191549,
+            -4831349.174413379,
+            3994099.0201786943
+          ],
+          "residual_rms_m": 0.003114393821826208,
+          "error_3d_m": 0.005530655015921422
+        },
+        "step": {
+          "ecef_m": [
+            1130751.8873213877,
+            -4831349.183463326,
+            3994098.9759255867
+          ],
+          "residual_rms_m": 0.02445363573399758,
+          "error_3d_m": 0.24284412669915245
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1230911172,
+            -4831349.174437422,
+            3994099.0200611274
+          ],
+          "residual_rms_m": 0.0031137235928760934,
+          "error_3d_m": 0.005805421874101557
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1230911172,
+            -4831349.174437422,
+            3994099.0200611274
+          ],
+          "residual_rms_m": 0.0031137235928760934,
+          "error_3d_m": 0.005805421874101557
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1237191549,
+            -4831349.174413379,
+            3994099.0201786943
+          ],
+          "residual_rms_m": 0.0031143938218262278,
+          "error_3d_m": 0.005530655015921422
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2296,
+      "arcs": 10,
+      "original_flags": [],
+      "challenge_satellite": "G15",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1250433573,
+            -4831349.176831228,
+            3994099.0206763125
+          ],
+          "residual_rms_m": 0.002562363310607079,
+          "error_3d_m": 0.006498917456002853
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1250433573,
+            -4831349.176831228,
+            3994099.0206763125
+          ],
+          "residual_rms_m": 0.002562363310607079,
+          "error_3d_m": 0.006498917456002853
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1250433573,
+            -4831349.176831228,
+            3994099.0206763125
+          ],
+          "residual_rms_m": 0.002562363310607086,
+          "error_3d_m": 0.006498917456002853
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0431192569,
+            -4831349.3464001175,
+            3994099.064937008
+          ],
+          "residual_rms_m": 0.021785912207988062,
+          "error_3d_m": 0.19670665377130642
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1253389728,
+            -4831349.1762193525,
+            3994099.0205166023
+          ],
+          "residual_rms_m": 0.002561182298222165,
+          "error_3d_m": 0.0061883224063385995
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1253389728,
+            -4831349.1762193525,
+            3994099.0205166023
+          ],
+          "residual_rms_m": 0.002561182298222165,
+          "error_3d_m": 0.0061883224063385995
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1250433573,
+            -4831349.176831228,
+            3994099.0206763125
+          ],
+          "residual_rms_m": 0.002562363310607079,
+          "error_3d_m": 0.006498917456002853
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2812,
+      "arcs": 36,
+      "original_flags": [],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.127213656,
+            -4831349.176142929,
+            3994099.020779885
+          ],
+          "residual_rms_m": 0.0033534764617027943,
+          "error_3d_m": 0.00637250256442637
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.127213656,
+            -4831349.176142929,
+            3994099.020779885
+          ],
+          "residual_rms_m": 0.0033534764617027943,
+          "error_3d_m": 0.00637250256442637
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.127213656,
+            -4831349.176142929,
+            3994099.020779885
+          ],
+          "residual_rms_m": 0.0033534764617027877,
+          "error_3d_m": 0.00637250256442637
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1226492664,
+            -4831349.058774713,
+            3994099.0562464464
+          ],
+          "residual_rms_m": 0.023632749872262517,
+          "error_3d_m": 0.11747237243035201
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1272124546,
+            -4831349.176112051,
+            3994099.0207892163
+          ],
+          "residual_rms_m": 0.003353470711631767,
+          "error_3d_m": 0.0063457988446271475
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1272124546,
+            -4831349.176112051,
+            3994099.0207892163
+          ],
+          "residual_rms_m": 0.003353470711631767,
+          "error_3d_m": 0.0063457988446271475
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.127213656,
+            -4831349.176142929,
+            3994099.020779885
+          ],
+          "residual_rms_m": 0.0033534764617027943,
+          "error_3d_m": 0.00637250256442637
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2733,
+      "arcs": 13,
+      "original_flags": [],
+      "challenge_satellite": "G26",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1267591184,
+            -4831349.175535852,
+            3994099.021600043
+          ],
+          "residual_rms_m": 0.00289426697248332,
+          "error_3d_m": 0.005267495666745694
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1267591184,
+            -4831349.175535852,
+            3994099.021600043
+          ],
+          "residual_rms_m": 0.00289426697248332,
+          "error_3d_m": 0.005267495666745694
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1267591184,
+            -4831349.175535852,
+            3994099.021600043
+          ],
+          "residual_rms_m": 0.002894266972483322,
+          "error_3d_m": 0.005267495666745694
+        },
+        "step": {
+          "ecef_m": [
+            1130752.193748499,
+            -4831349.203856218,
+            3994098.956928277
+          ],
+          "residual_rms_m": 0.024979477630321642,
+          "error_3d_m": 0.10195437371230075
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1271718799,
+            -4831349.175710348,
+            3994099.0212015645
+          ],
+          "residual_rms_m": 0.002890176198920589,
+          "error_3d_m": 0.005798278456333517
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1271718799,
+            -4831349.175710348,
+            3994099.0212015645
+          ],
+          "residual_rms_m": 0.002890176198920589,
+          "error_3d_m": 0.005798278456333517
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1267591184,
+            -4831349.175535852,
+            3994099.021600043
+          ],
+          "residual_rms_m": 0.00289426697248332,
+          "error_3d_m": 0.005267495666745694
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2680,
+      "arcs": 16,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1216385865,
+            -4831349.175636442,
+            3994099.0208981284
+          ],
+          "residual_rms_m": 0.0028199814096026956,
+          "error_3d_m": 0.006378440406420042
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1216385865,
+            -4831349.175636442,
+            3994099.0208981284
+          ],
+          "residual_rms_m": 0.0028199814096026956,
+          "error_3d_m": 0.006378440406420042
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1216385865,
+            -4831349.175636442,
+            3994099.0208981284
+          ],
+          "residual_rms_m": 0.0028199814096026682,
+          "error_3d_m": 0.006378440406420042
+        },
+        "step": {
+          "ecef_m": [
+            1130752.21874305,
+            -4831349.171605127,
+            3994099.082707002
+          ],
+          "residual_rms_m": 0.026753890852118743,
+          "error_3d_m": 0.11017878228138807
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.122050576,
+            -4831349.175619339,
+            3994099.0211603665
+          ],
+          "residual_rms_m": 0.0028177021019815084,
+          "error_3d_m": 0.005997602763705225
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.122050576,
+            -4831349.175619339,
+            3994099.0211603665
+          ],
+          "residual_rms_m": 0.0028177021019815084,
+          "error_3d_m": 0.005997602763705225
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1216385865,
+            -4831349.175636442,
+            3994099.0208981284
+          ],
+          "residual_rms_m": 0.0028199814096026956,
+          "error_3d_m": 0.006378440406420042
+        }
+      }
+    },
+    {
+      "day": 4,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3204,
+      "arcs": 35,
+      "original_flags": [],
+      "challenge_satellite": "G07",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1243833087,
+            -4831349.176565711,
+            3994099.0217456277
+          ],
+          "residual_rms_m": 0.0027893781433374044,
+          "error_3d_m": 0.0056401698051594664
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1243833087,
+            -4831349.176565711,
+            3994099.0217456277
+          ],
+          "residual_rms_m": 0.0027893781433374044,
+          "error_3d_m": 0.0056401698051594664
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1243833087,
+            -4831349.176565711,
+            3994099.0217456277
+          ],
+          "residual_rms_m": 0.002789378143337444,
+          "error_3d_m": 0.0056401698051594664
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2114885517,
+            -4831349.15960923,
+            3994099.0960757267
+          ],
+          "residual_rms_m": 0.022996501803190832,
+          "error_3d_m": 0.11271457225188287
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1242709057,
+            -4831349.176587595,
+            3994099.02164971
+          ],
+          "residual_rms_m": 0.002789223027786767,
+          "error_3d_m": 0.005724687802752236
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1242709057,
+            -4831349.176587595,
+            3994099.02164971
+          ],
+          "residual_rms_m": 0.002789223027786767,
+          "error_3d_m": 0.005724687802752236
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1243833087,
+            -4831349.176565711,
+            3994099.0217456277
+          ],
+          "residual_rms_m": 0.0027893781433374044,
+          "error_3d_m": 0.0056401698051594664
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2958,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1269269811,
+            -4831349.1756581245,
+            3994099.0216533304
+          ],
+          "residual_rms_m": 0.0030896946854540586,
+          "error_3d_m": 0.0053984295400335445
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1269269811,
+            -4831349.1756581245,
+            3994099.0216533304
+          ],
+          "residual_rms_m": 0.0030896946854540586,
+          "error_3d_m": 0.0053984295400335445
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1269269811,
+            -4831349.1756581245,
+            3994099.0216533304
+          ],
+          "residual_rms_m": 0.0030896946854540464,
+          "error_3d_m": 0.0053984295400335445
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0565473742,
+            -4831349.252497086,
+            3994099.0491451495
+          ],
+          "residual_rms_m": 0.025590671736738735,
+          "error_3d_m": 0.10828177553428238
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1275863012,
+            -4831349.17493829,
+            3994099.0213957857
+          ],
+          "residual_rms_m": 0.0030806848988351424,
+          "error_3d_m": 0.005421207866635275
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1275863012,
+            -4831349.17493829,
+            3994099.0213957857
+          ],
+          "residual_rms_m": 0.0030806848988351424,
+          "error_3d_m": 0.005421207866635275
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1269269811,
+            -4831349.1756581245,
+            3994099.0216533304
+          ],
+          "residual_rms_m": 0.0030896946854540586,
+          "error_3d_m": 0.0053984295400335445
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2595,
+      "arcs": 13,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.121390747,
+            -4831349.174709284,
+            3994099.020859296
+          ],
+          "residual_rms_m": 0.0031683820607990693,
+          "error_3d_m": 0.006045642857988958
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.121390747,
+            -4831349.174709284,
+            3994099.020859296
+          ],
+          "residual_rms_m": 0.0031683820607990693,
+          "error_3d_m": 0.006045642857988958
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.121390747,
+            -4831349.174709284,
+            3994099.020859296
+          ],
+          "residual_rms_m": 0.0031683820607990507,
+          "error_3d_m": 0.006045642857988958
+        },
+        "step": {
+          "ecef_m": [
+            1130751.8878859477,
+            -4831349.188706819,
+            3994098.9819353777
+          ],
+          "residual_rms_m": 0.024309689863912853,
+          "error_3d_m": 0.24141237876552205
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1208589864,
+            -4831349.17474116,
+            3994099.020770656
+          ],
+          "residual_rms_m": 0.0031679044389024648,
+          "error_3d_m": 0.006435371190898678
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1208589864,
+            -4831349.17474116,
+            3994099.020770656
+          ],
+          "residual_rms_m": 0.0031679044389024648,
+          "error_3d_m": 0.006435371190898678
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.121390747,
+            -4831349.174709284,
+            3994099.020859296
+          ],
+          "residual_rms_m": 0.0031683820607990693,
+          "error_3d_m": 0.006045642857988958
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2294,
+      "arcs": 9,
+      "original_flags": [],
+      "challenge_satellite": "G15",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1261670035,
+            -4831349.176423748,
+            3994099.021472835
+          ],
+          "residual_rms_m": 0.002621796600611375,
+          "error_3d_m": 0.005829144125298022
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1261670035,
+            -4831349.176423748,
+            3994099.021472835
+          ],
+          "residual_rms_m": 0.002621796600611375,
+          "error_3d_m": 0.005829144125298022
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1261670035,
+            -4831349.176423748,
+            3994099.021472835
+          ],
+          "residual_rms_m": 0.0026217966006113706,
+          "error_3d_m": 0.005829144125298022
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0425902347,
+            -4831349.348908151,
+            3994099.0666183587
+          ],
+          "residual_rms_m": 0.021773692399000632,
+          "error_3d_m": 0.1994775497643688
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.126771212,
+            -4831349.175176794,
+            3994099.021146461
+          ],
+          "residual_rms_m": 0.002617202067549104,
+          "error_3d_m": 0.005375604522595657
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.126771212,
+            -4831349.175176794,
+            3994099.021146461
+          ],
+          "residual_rms_m": 0.002617202067549104,
+          "error_3d_m": 0.005375604522595657
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1261670035,
+            -4831349.176423748,
+            3994099.021472835
+          ],
+          "residual_rms_m": 0.002621796600611375,
+          "error_3d_m": 0.005829144125298022
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2823,
+      "arcs": 39,
+      "original_flags": [
+        {
+          "gps_s": 45360,
+          "satellite": "G21",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -4.947052562801298,
+            -4.95279076753355,
+            0.0037841535493453454
+          ],
+          "l2_centered_cycles": [
+            -3.951621661460297,
+            -3.9506875939002146,
+            0.000636575451206026
+          ],
+          "geometry_free_steps_m": [
+            0.023402944207191467,
+            0.02159198373556137
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.125863882,
+            -4831349.1773563335,
+            3994099.0221264637
+          ],
+          "residual_rms_m": 0.014015683710980645,
+          "error_3d_m": 0.006178347667203357
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.126094885,
+            -4831349.177035368,
+            3994099.0221583876
+          ],
+          "residual_rms_m": 0.003453202927140364,
+          "error_3d_m": 0.005931327602097844
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.126094885,
+            -4831349.177035368,
+            3994099.0221583876
+          ],
+          "residual_rms_m": 0.003453202927140369,
+          "error_3d_m": 0.005931327602097844
+        },
+        "step": {
+          "ecef_m": [
+            1130752.139113007,
+            -4831349.040134686,
+            3994099.060405868
+          ],
+          "residual_rms_m": 0.026491699350767943,
+          "error_3d_m": 0.13727220575993107
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1260753456,
+            -4831349.177237731,
+            3994099.0221019373
+          ],
+          "residual_rms_m": 0.003453044601251971,
+          "error_3d_m": 0.00612684636754897
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1260753456,
+            -4831349.177237731,
+            3994099.0221019373
+          ],
+          "residual_rms_m": 0.003453044601251971,
+          "error_3d_m": 0.00612684636754897
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.126094885,
+            -4831349.177035368,
+            3994099.0221583876
+          ],
+          "residual_rms_m": 0.003453202927140364,
+          "error_3d_m": 0.005931327602097844
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2741,
+      "arcs": 16,
+      "original_flags": [],
+      "challenge_satellite": "G26",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.124860644,
+            -4831349.175289419,
+            3994099.0217940304
+          ],
+          "residual_rms_m": 0.0028863523469289483,
+          "error_3d_m": 0.004611815927100948
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.124860644,
+            -4831349.175289419,
+            3994099.0217940304
+          ],
+          "residual_rms_m": 0.0028863523469289483,
+          "error_3d_m": 0.004611815927100948
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.124860644,
+            -4831349.175289419,
+            3994099.0217940304
+          ],
+          "residual_rms_m": 0.002886352346928938,
+          "error_3d_m": 0.004611815927100948
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1919782367,
+            -4831349.206840639,
+            3994098.9575394895
+          ],
+          "residual_rms_m": 0.024836837735471618,
+          "error_3d_m": 0.10137367776237337
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1254425882,
+            -4831349.175562984,
+            3994099.0212369105
+          ],
+          "residual_rms_m": 0.002878276216469415,
+          "error_3d_m": 0.005236834248873128
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1254425882,
+            -4831349.175562984,
+            3994099.0212369105
+          ],
+          "residual_rms_m": 0.002878276216469415,
+          "error_3d_m": 0.005236834248873128
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.124860644,
+            -4831349.175289419,
+            3994099.0217940304
+          ],
+          "residual_rms_m": 0.0028863523469289483,
+          "error_3d_m": 0.004611815927100948
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2686,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1213397852,
+            -4831349.1753094625,
+            3994099.021683946
+          ],
+          "residual_rms_m": 0.0027740737777113616,
+          "error_3d_m": 0.005859117662951561
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1213397852,
+            -4831349.1753094625,
+            3994099.021683946
+          ],
+          "residual_rms_m": 0.0027740737777113616,
+          "error_3d_m": 0.005859117662951561
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1213397852,
+            -4831349.1753094625,
+            3994099.021683946
+          ],
+          "residual_rms_m": 0.0027740737777113503,
+          "error_3d_m": 0.005859117662951561
+        },
+        "step": {
+          "ecef_m": [
+            1130752.223380104,
+            -4831349.174526772,
+            3994099.0844433797
+          ],
+          "residual_rms_m": 0.026644548270557924,
+          "error_3d_m": 0.11510209960982518
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1215096966,
+            -4831349.17530816,
+            3994099.0217884458
+          ],
+          "residual_rms_m": 0.0027737216780678387,
+          "error_3d_m": 0.005698693658322058
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1215096966,
+            -4831349.17530816,
+            3994099.0217884458
+          ],
+          "residual_rms_m": 0.0027737216780678387,
+          "error_3d_m": 0.005698693658322058
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1213397852,
+            -4831349.1753094625,
+            3994099.021683946
+          ],
+          "residual_rms_m": 0.0027740737777113616,
+          "error_3d_m": 0.005859117662951561
+        }
+      }
+    },
+    {
+      "day": 5,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3218,
+      "arcs": 33,
+      "original_flags": [
+        {
+          "gps_s": 75780,
+          "satellite": "G13",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            8.02679403508852,
+            8.008887948393799,
+            0.017106463642135392
+          ],
+          "l2_centered_cycles": [
+            6.073247646042616,
+            6.057165941426068,
+            0.021511362727873656
+          ],
+          "geometry_free_steps_m": [
+            0.0440339520573616,
+            0.045870281755924225
+          ]
+        }
+      ],
+      "challenge_satellite": "G07",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1242028896,
+            -4831349.1759017315,
+            3994099.0215385533
+          ],
+          "residual_rms_m": 0.01828866154329636,
+          "error_3d_m": 0.005271364945969517
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1240620695,
+            -4831349.1759482,
+            3994099.021520653
+          ],
+          "residual_rms_m": 0.0028223380427911415,
+          "error_3d_m": 0.005336177135526083
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1240620695,
+            -4831349.1759482,
+            3994099.021520653
+          ],
+          "residual_rms_m": 0.0028223380427911775,
+          "error_3d_m": 0.005336177135526083
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2067066268,
+            -4831349.161608761,
+            3994099.094384684
+          ],
+          "residual_rms_m": 0.029240293481369247,
+          "error_3d_m": 0.1078055790710837
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1240988644,
+            -4831349.175941825,
+            3994099.021553139
+          ],
+          "residual_rms_m": 0.0028223196993321324,
+          "error_3d_m": 0.005304948285965005
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1240988644,
+            -4831349.175941825,
+            3994099.021553139
+          ],
+          "residual_rms_m": 0.0028223196993321324,
+          "error_3d_m": 0.005304948285965005
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1240620695,
+            -4831349.1759482,
+            3994099.021520653
+          ],
+          "residual_rms_m": 0.0028223380427911415,
+          "error_3d_m": 0.005336177135526083
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2945,
+      "arcs": 13,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1259024318,
+            -4831349.17477903,
+            3994099.0212816033
+          ],
+          "residual_rms_m": 0.003102556250004183,
+          "error_3d_m": 0.0047982592176228
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1259024318,
+            -4831349.17477903,
+            3994099.0212816033
+          ],
+          "residual_rms_m": 0.003102556250004183,
+          "error_3d_m": 0.0047982592176228
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1259024318,
+            -4831349.17477903,
+            3994099.0212816033
+          ],
+          "residual_rms_m": 0.003102556250004211,
+          "error_3d_m": 0.0047982592176228
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0579566788,
+            -4831349.253424167,
+            3994099.0520220147
+          ],
+          "residual_rms_m": 0.025622322658105573,
+          "error_3d_m": 0.10874664775232237
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1265433806,
+            -4831349.17403715,
+            3994099.0209916206
+          ],
+          "residual_rms_m": 0.003093437842120998,
+          "error_3d_m": 0.004851687063774002
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1265433806,
+            -4831349.17403715,
+            3994099.0209916206
+          ],
+          "residual_rms_m": 0.003093437842120998,
+          "error_3d_m": 0.004851687063774002
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1259024318,
+            -4831349.17477903,
+            3994099.0212816033
+          ],
+          "residual_rms_m": 0.003102556250004183,
+          "error_3d_m": 0.0047982592176228
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2594,
+      "arcs": 14,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1232477627,
+            -4831349.1747593675,
+            3994099.020933274
+          ],
+          "residual_rms_m": 0.0032543978179856653,
+          "error_3d_m": 0.005176631441148614
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1232477627,
+            -4831349.1747593675,
+            3994099.020933274
+          ],
+          "residual_rms_m": 0.0032543978179856653,
+          "error_3d_m": 0.005176631441148614
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1232477627,
+            -4831349.1747593675,
+            3994099.020933274
+          ],
+          "residual_rms_m": 0.00325439781798568,
+          "error_3d_m": 0.005176631441148614
+        },
+        "step": {
+          "ecef_m": [
+            1130751.8947797846,
+            -4831349.194255982,
+            3994098.9871975146
+          ],
+          "residual_rms_m": 0.024070443414997724,
+          "error_3d_m": 0.23416292693141327
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1222726912,
+            -4831349.174842577,
+            3994099.0207892945
+          ],
+          "residual_rms_m": 0.0032527919924611277,
+          "error_3d_m": 0.0056944171648406405
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1222726912,
+            -4831349.174842577,
+            3994099.0207892945
+          ],
+          "residual_rms_m": 0.0032527919924611277,
+          "error_3d_m": 0.0056944171648406405
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1232477627,
+            -4831349.1747593675,
+            3994099.020933274
+          ],
+          "residual_rms_m": 0.0032543978179856653,
+          "error_3d_m": 0.005176631441148614
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2282,
+      "arcs": 11,
+      "original_flags": [],
+      "challenge_satellite": "G15",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1260036745,
+            -4831349.176176375,
+            3994099.0219345307
+          ],
+          "residual_rms_m": 0.002537560356691046,
+          "error_3d_m": 0.005340080792947198
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1260036745,
+            -4831349.176176375,
+            3994099.0219345307
+          ],
+          "residual_rms_m": 0.002537560356691046,
+          "error_3d_m": 0.005340080792947198
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1260036745,
+            -4831349.176176375,
+            3994099.0219345307
+          ],
+          "residual_rms_m": 0.002537560356691045,
+          "error_3d_m": 0.005340080792947198
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0423701243,
+            -4831349.357343291,
+            3994099.0709885005
+          ],
+          "residual_rms_m": 0.020939143530257817,
+          "error_3d_m": 0.20798714310245467
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1264301925,
+            -4831349.175252454,
+            3994099.021684364
+          ],
+          "residual_rms_m": 0.0025353678458536347,
+          "error_3d_m": 0.004947209217525063
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1264301925,
+            -4831349.175252454,
+            3994099.021684364
+          ],
+          "residual_rms_m": 0.0025353678458536347,
+          "error_3d_m": 0.004947209217525063
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1260036745,
+            -4831349.176176375,
+            3994099.0219345307
+          ],
+          "residual_rms_m": 0.002537560356691046,
+          "error_3d_m": 0.005340080792947198
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2795,
+      "arcs": 43,
+      "original_flags": [
+        {
+          "gps_s": 39330,
+          "satellite": "G21",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -3.9378183971473084,
+            -3.9693894321975107,
+            0.03108110295585878
+          ],
+          "l2_centered_cycles": [
+            -3.005807975853948,
+            -3.0192873491037835,
+            0.00906547785750181
+          ],
+          "geometry_free_steps_m": [
+            -0.013142954558134079,
+            -0.017881270498037338
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1275390703,
+            -4831349.176280545,
+            3994099.021416411
+          ],
+          "residual_rms_m": 0.01135369910996733,
+          "error_3d_m": 0.006241245539303692
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1276133107,
+            -4831349.17613494,
+            3994099.021401295
+          ],
+          "residual_rms_m": 0.00334653345072369,
+          "error_3d_m": 0.006184652086430533
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1276133107,
+            -4831349.17613494,
+            3994099.021401295
+          ],
+          "residual_rms_m": 0.0033465334507236824,
+          "error_3d_m": 0.006184652086430533
+        },
+        "step": {
+          "ecef_m": [
+            1130752.15431591,
+            -4831349.026325209,
+            3994099.0625772565
+          ],
+          "residual_rms_m": 0.024756011540884512,
+          "error_3d_m": 0.15330299052032384
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.127496973,
+            -4831349.176786453,
+            3994099.021222464
+          ],
+          "residual_rms_m": 0.003345180882528326,
+          "error_3d_m": 0.00668975420828249
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.127496973,
+            -4831349.176786453,
+            3994099.021222464
+          ],
+          "residual_rms_m": 0.003345180882528326,
+          "error_3d_m": 0.00668975420828249
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1276133107,
+            -4831349.17613494,
+            3994099.021401295
+          ],
+          "residual_rms_m": 0.00334653345072369,
+          "error_3d_m": 0.006184652086430533
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2733,
+      "arcs": 18,
+      "original_flags": [],
+      "challenge_satellite": "G03",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1241300306,
+            -4831349.175510683,
+            3994099.0227113534
+          ],
+          "residual_rms_m": 0.003271584080940999,
+          "error_3d_m": 0.0042613155942662784
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1241300306,
+            -4831349.175510683,
+            3994099.0227113534
+          ],
+          "residual_rms_m": 0.003271584080940999,
+          "error_3d_m": 0.0042613155942662784
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1241300306,
+            -4831349.175510683,
+            3994099.0227113534
+          ],
+          "residual_rms_m": 0.0032715840809409763,
+          "error_3d_m": 0.0042613155942662784
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1621341417,
+            -4831349.064050105,
+            3994099.0489449487
+          ],
+          "residual_rms_m": 0.020554930114760676,
+          "error_3d_m": 0.11670029301244228
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1239830945,
+            -4831349.175941627,
+            3994099.022609926
+          ],
+          "residual_rms_m": 0.0032706504345922337,
+          "error_3d_m": 0.0046978102116653885
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1239830945,
+            -4831349.175941627,
+            3994099.022609926
+          ],
+          "residual_rms_m": 0.0032706504345922337,
+          "error_3d_m": 0.0046978102116653885
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1241300306,
+            -4831349.175510683,
+            3994099.0227113534
+          ],
+          "residual_rms_m": 0.003271584080940999,
+          "error_3d_m": 0.0042613155942662784
+        }
+      }
+    },
+    {
+      "day": 6,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 27,
+        "GODS": 28,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "failure": "Incomplete three-station window"
+    },
+    {
+      "day": 6,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3183,
+      "arcs": 30,
+      "original_flags": [
+        {
+          "gps_s": 74280,
+          "satellite": "G13",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -12.995387195118315,
+            -12.998345091742403,
+            0.0005791032005600487
+          ],
+          "l2_centered_cycles": [
+            -10.02607067863308,
+            -10.041175176130327,
+            0.010890572572314645
+          ],
+          "geometry_free_steps_m": [
+            -0.024995077401399612,
+            -0.022324617952108383
+          ]
+        }
+      ],
+      "challenge_satellite": "G07",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1228250805,
+            -4831349.179213464,
+            3994099.022680172
+          ],
+          "residual_rms_m": 0.03412988661237717,
+          "error_3d_m": 0.00783988799681002
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1232713733,
+            -4831349.179046794,
+            3994099.0227258396
+          ],
+          "residual_rms_m": 0.003112632441889196,
+          "error_3d_m": 0.007570822165844709
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1232713733,
+            -4831349.179046794,
+            3994099.0227258396
+          ],
+          "residual_rms_m": 0.0031126324418891886,
+          "error_3d_m": 0.007570822165844709
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2013489478,
+            -4831349.168132383,
+            3994099.094802952
+          ],
+          "residual_rms_m": 0.04113948396066974,
+          "error_3d_m": 0.10365414995785394
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1234524008,
+            -4831349.179021249,
+            3994099.022892108
+          ],
+          "residual_rms_m": 0.00311218044807266,
+          "error_3d_m": 0.007463344926691628
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1234524008,
+            -4831349.179021249,
+            3994099.022892108
+          ],
+          "residual_rms_m": 0.00311218044807266,
+          "error_3d_m": 0.007463344926691628
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1232713733,
+            -4831349.179046794,
+            3994099.0227258396
+          ],
+          "residual_rms_m": 0.003112632441889196,
+          "error_3d_m": 0.007570822165844709
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2934,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1249832264,
+            -4831349.173737014,
+            3994099.021960037
+          ],
+          "residual_rms_m": 0.003349897517573219,
+          "error_3d_m": 0.003541968410334845
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1249832264,
+            -4831349.173737014,
+            3994099.021960037
+          ],
+          "residual_rms_m": 0.003349897517573219,
+          "error_3d_m": 0.003541968410334845
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1249832264,
+            -4831349.173737014,
+            3994099.021960037
+          ],
+          "residual_rms_m": 0.0033498975175732634,
+          "error_3d_m": 0.003541968410334845
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0584154283,
+            -4831349.253848581,
+            3994099.055792721
+          ],
+          "residual_rms_m": 0.025889048860622932,
+          "error_3d_m": 0.10975421457034151
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.126124053,
+            -4831349.172364075,
+            3994099.0213802177
+          ],
+          "residual_rms_m": 0.0033218473786655964,
+          "error_3d_m": 0.0039228239332963965
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.126124053,
+            -4831349.172364075,
+            3994099.0213802177
+          ],
+          "residual_rms_m": 0.0033218473786655964,
+          "error_3d_m": 0.0039228239332963965
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1249832264,
+            -4831349.173737014,
+            3994099.021960037
+          ],
+          "residual_rms_m": 0.003349897517573219,
+          "error_3d_m": 0.003541968410334845
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2582,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1201463637,
+            -4831349.174292107,
+            3994099.0207430366
+          ],
+          "residual_rms_m": 0.0036357199599740945,
+          "error_3d_m": 0.006700336547883755
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1201463637,
+            -4831349.174292107,
+            3994099.0207430366
+          ],
+          "residual_rms_m": 0.0036357199599740945,
+          "error_3d_m": 0.006700336547883755
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1201463637,
+            -4831349.174292107,
+            3994099.0207430366
+          ],
+          "residual_rms_m": 0.0036357199599741244,
+          "error_3d_m": 0.006700336547883755
+        },
+        "step": {
+          "ecef_m": [
+            1130751.901461598,
+            -4831349.205457279,
+            3994098.9963995963
+          ],
+          "residual_rms_m": 0.023634232035802505,
+          "error_3d_m": 0.22759049663242786
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1176004861,
+            -4831349.174654922,
+            3994099.0204596347
+          ],
+          "residual_rms_m": 0.003625297860485252,
+          "error_3d_m": 0.008895403863276164
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1176004861,
+            -4831349.174654922,
+            3994099.0204596347
+          ],
+          "residual_rms_m": 0.003625297860485252,
+          "error_3d_m": 0.008895403863276164
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1201463637,
+            -4831349.174292107,
+            3994099.0207430366
+          ],
+          "residual_rms_m": 0.0036357199599740945,
+          "error_3d_m": 0.006700336547883755
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2262,
+      "arcs": 10,
+      "original_flags": [],
+      "challenge_satellite": "G18",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.125515011,
+            -4831349.177247786,
+            3994099.0214769435
+          ],
+          "residual_rms_m": 0.0029281806438555325,
+          "error_3d_m": 0.006389589763472873
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.125515011,
+            -4831349.177247786,
+            3994099.0214769435
+          ],
+          "residual_rms_m": 0.0029281806438555325,
+          "error_3d_m": 0.006389589763472873
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.125515011,
+            -4831349.177247786,
+            3994099.0214769435
+          ],
+          "residual_rms_m": 0.0029281806438555278,
+          "error_3d_m": 0.006389589763472873
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2741852826,
+            -4831349.077410243,
+            3994099.1016708673
+          ],
+          "residual_rms_m": 0.01794198216061052,
+          "error_3d_m": 0.19274423628268028
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1244671585,
+            -4831349.177951461,
+            3994099.020911722
+          ],
+          "residual_rms_m": 0.0029255585462374836,
+          "error_3d_m": 0.007249146664242181
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1244671585,
+            -4831349.177951461,
+            3994099.020911722
+          ],
+          "residual_rms_m": 0.0029255585462374836,
+          "error_3d_m": 0.007249146664242181
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.125515011,
+            -4831349.177247786,
+            3994099.0214769435
+          ],
+          "residual_rms_m": 0.0029281806438555325,
+          "error_3d_m": 0.006389589763472873
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2833,
+      "arcs": 47,
+      "original_flags": [
+        {
+          "gps_s": 39270,
+          "satellite": "G21",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            5.016949662316284,
+            4.97316097196935,
+            0.04164322961604943
+          ],
+          "l2_centered_cycles": [
+            3.9493338309042034,
+            3.8982964907787476,
+            0.05080785994189167
+          ],
+          "geometry_free_steps_m": [
+            -0.010922852903604507,
+            -0.006882283836603165
+          ]
+        },
+        {
+          "gps_s": 44370,
+          "satellite": "G02",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -4.9183746064755836,
+            -4.934491495968836,
+            0.013548370103555021
+          ],
+          "l2_centered_cycles": [
+            -3.9582919022424465,
+            -3.9441517371162775,
+            -0.014140165126169384
+          ],
+          "geometry_free_steps_m": [
+            0.031452376395463943,
+            0.022806700319051743
+          ]
+        },
+        {
+          "gps_s": 44400,
+          "satellite": "G02",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -3.987953476366304,
+            -4.026836111442568,
+            0.041290548592108914
+          ],
+          "l2_centered_cycles": [
+            -2.9530286777172687,
+            -2.9686515287477753,
+            0.015999071309513273
+          ],
+          "geometry_free_steps_m": [
+            -0.03809362277388573,
+            -0.04148401692509651
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 3,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 3,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": null
+        },
+        "step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 4,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 4,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1276139643,
+            -4831349.173146877,
+            3994099.020460799
+          ],
+          "residual_rms_m": 0.03179850707051471,
+          "error_3d_m": 0.00551890908503295
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1275981946,
+            -4831349.173250745,
+            3994099.020511615
+          ],
+          "residual_rms_m": 0.0036649460464107724,
+          "error_3d_m": 0.0054914094879441495
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1275981946,
+            -4831349.173250745,
+            3994099.020511615
+          ],
+          "residual_rms_m": 0.003664946046410798,
+          "error_3d_m": 0.0054914094879441495
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1534584996,
+            -4831349.035362027,
+            3994099.0640391363
+          ],
+          "residual_rms_m": 0.03880673771786702,
+          "error_3d_m": 0.14496357928778184
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1274568273,
+            -4831349.1740044,
+            3994099.020273256
+          ],
+          "residual_rms_m": 0.0036629481352831593,
+          "error_3d_m": 0.005834576166030347
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1274568273,
+            -4831349.1740044,
+            3994099.020273256
+          ],
+          "residual_rms_m": 0.0036629481352831593,
+          "error_3d_m": 0.005834576166030347
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1275981946,
+            -4831349.173250745,
+            3994099.020511615
+          ],
+          "residual_rms_m": 0.0036649460464107724,
+          "error_3d_m": 0.0054914094879441495
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2743,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G03",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1252953636,
+            -4831349.174159136,
+            3994099.0226454404
+          ],
+          "residual_rms_m": 0.0035339376071165593,
+          "error_3d_m": 0.0032693894350599335
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1252953636,
+            -4831349.174159136,
+            3994099.0226454404
+          ],
+          "residual_rms_m": 0.0035339376071165593,
+          "error_3d_m": 0.0032693894350599335
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1252953636,
+            -4831349.174159136,
+            3994099.0226454404
+          ],
+          "residual_rms_m": 0.0035339376071165892,
+          "error_3d_m": 0.0032693894350599335
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1707054842,
+            -4831349.069152805,
+            3994099.0525957844
+          ],
+          "residual_rms_m": 0.02090540814875442,
+          "error_3d_m": 0.11596678809620999
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.124869406,
+            -4831349.175144118,
+            3994099.0223645
+          ],
+          "residual_rms_m": 0.0035287459851683863,
+          "error_3d_m": 0.004130154790390182
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.124869406,
+            -4831349.175144118,
+            3994099.0223645
+          ],
+          "residual_rms_m": 0.0035287459851683863,
+          "error_3d_m": 0.004130154790390182
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1252953636,
+            -4831349.174159136,
+            3994099.0226454404
+          ],
+          "residual_rms_m": 0.0035339376071165593,
+          "error_3d_m": 0.0032693894350599335
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2681,
+      "arcs": 19,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1255752442,
+            -4831349.1790831145,
+            3994099.024034059
+          ],
+          "residual_rms_m": 0.0033780284774025506,
+          "error_3d_m": 0.007204311759123459
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1255752442,
+            -4831349.1790831145,
+            3994099.024034059
+          ],
+          "residual_rms_m": 0.0033780284774025506,
+          "error_3d_m": 0.007204311759123459
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1255752442,
+            -4831349.1790831145,
+            3994099.024034059
+          ],
+          "residual_rms_m": 0.003378028477402472,
+          "error_3d_m": 0.007204311759123459
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2335776049,
+            -4831349.183685492,
+            3994099.087881755
+          ],
+          "residual_rms_m": 0.02647875274336023,
+          "error_3d_m": 0.12621257305984912
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.125518286,
+            -4831349.179080687,
+            3994099.024000386
+          ],
+          "residual_rms_m": 0.0033780001546085603,
+          "error_3d_m": 0.0072003881352472425
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.125518286,
+            -4831349.179080687,
+            3994099.024000386
+          ],
+          "residual_rms_m": 0.0033780001546085603,
+          "error_3d_m": 0.0072003881352472425
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1255752442,
+            -4831349.1790831145,
+            3994099.024034059
+          ],
+          "residual_rms_m": 0.0033780284774025506,
+          "error_3d_m": 0.007204311759123459
+        }
+      }
+    },
+    {
+      "day": 7,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3195,
+      "arcs": 28,
+      "original_flags": [
+        {
+          "gps_s": 74160,
+          "satellite": "G13",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            -12.944802374426505,
+            -12.932892736294477,
+            -0.011413774348292546
+          ],
+          "l2_centered_cycles": [
+            -9.988180248842534,
+            -9.97098496240392,
+            -0.01627898267510654
+          ],
+          "geometry_free_steps_m": [
+            -0.02372962236404419,
+            -0.02777019888162613
+          ]
+        }
+      ],
+      "challenge_satellite": "G02",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": null
+        },
+        "step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 2,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 2,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1258474875,
+            -4831349.177152222,
+            3994099.0275868466
+          ],
+          "residual_rms_m": 0.02942218848557351,
+          "error_3d_m": 0.005855718046292397
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1260580153,
+            -4831349.1770643,
+            3994099.0276049925
+          ],
+          "residual_rms_m": 0.0032319083101960133,
+          "error_3d_m": 0.00583008232438464
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1260580153,
+            -4831349.1770643,
+            3994099.0276049925
+          ],
+          "residual_rms_m": 0.0032319083101960246,
+          "error_3d_m": 0.00583008232438464
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1915675767,
+            -4831349.16114454,
+            3994098.993082377
+          ],
+          "residual_rms_m": 0.03974066759420321,
+          "error_3d_m": 0.07485575768629854
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1264894356,
+            -4831349.176959218,
+            3994099.0273784865
+          ],
+          "residual_rms_m": 0.003227084147136967,
+          "error_3d_m": 0.005756569761062195
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1264894356,
+            -4831349.176959218,
+            3994099.0273784865
+          ],
+          "residual_rms_m": 0.003227084147136967,
+          "error_3d_m": 0.005756569761062195
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1260580153,
+            -4831349.1770643,
+            3994099.0276049925
+          ],
+          "residual_rms_m": 0.0032319083101960133,
+          "error_3d_m": 0.00583008232438464
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 1,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2928,
+      "arcs": 17,
+      "original_flags": [],
+      "challenge_satellite": "G06",
+      "challenge_gps_s": 9000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1252693057,
+            -4831349.174545844,
+            3994099.0215704464
+          ],
+          "residual_rms_m": 0.0031115784882894256,
+          "error_3d_m": 0.004343775835620724
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1252693057,
+            -4831349.174545844,
+            3994099.0215704464
+          ],
+          "residual_rms_m": 0.0031115784882894256,
+          "error_3d_m": 0.004343775835620724
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1252693057,
+            -4831349.174545844,
+            3994099.0215704464
+          ],
+          "residual_rms_m": 0.0031115784882894673,
+          "error_3d_m": 0.004343775835620724
+        },
+        "step": {
+          "ecef_m": [
+            1130752.0621479973,
+            -4831349.257979349,
+            3994099.0594874327
+          ],
+          "residual_rms_m": 0.02560169986368527,
+          "error_3d_m": 0.11177387089141495
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1257466446,
+            -4831349.173914897,
+            3994099.0212837094
+          ],
+          "residual_rms_m": 0.003105727116779317,
+          "error_3d_m": 0.004345742754856438
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1257466446,
+            -4831349.173914897,
+            3994099.0212837094
+          ],
+          "residual_rms_m": 0.003105727116779317,
+          "error_3d_m": 0.004345742754856438
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1252693057,
+            -4831349.174545844,
+            3994099.0215704464
+          ],
+          "residual_rms_m": 0.0031115784882894256,
+          "error_3d_m": 0.004343775835620724
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 4,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2583,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G05",
+      "challenge_gps_s": 19800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1204606819,
+            -4831349.174244473,
+            3994099.0208391957
+          ],
+          "residual_rms_m": 0.00340783724686586,
+          "error_3d_m": 0.006384666143030047
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1204606819,
+            -4831349.174244473,
+            3994099.0208391957
+          ],
+          "residual_rms_m": 0.00340783724686586,
+          "error_3d_m": 0.006384666143030047
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1204606819,
+            -4831349.174244473,
+            3994099.0208391957
+          ],
+          "residual_rms_m": 0.003407837246865842,
+          "error_3d_m": 0.006384666143030047
+        },
+        "step": {
+          "ecef_m": [
+            1130751.9083906822,
+            -4831349.209977174,
+            3994099.000508409
+          ],
+          "residual_rms_m": 0.023821934851815614,
+          "error_3d_m": 0.22099289314194093
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.120134621,
+            -4831349.174299412,
+            3994099.0208079363
+          ],
+          "residual_rms_m": 0.003407643786691141,
+          "error_3d_m": 0.006644860569490737
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.120134621,
+            -4831349.174299412,
+            3994099.0208079363
+          ],
+          "residual_rms_m": 0.003407643786691141,
+          "error_3d_m": 0.006644860569490737
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1204606819,
+            -4831349.174244473,
+            3994099.0208391957
+          ],
+          "residual_rms_m": 0.00340783724686586,
+          "error_3d_m": 0.006384666143030047
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 7,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2254,
+      "arcs": 11,
+      "original_flags": [],
+      "challenge_satellite": "G18",
+      "challenge_gps_s": 30600,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1267485875,
+            -4831349.175541066,
+            3994099.0215119026
+          ],
+          "residual_rms_m": 0.002673449864573057,
+          "error_3d_m": 0.005402892391620317
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1267485875,
+            -4831349.175541066,
+            3994099.0215119026
+          ],
+          "residual_rms_m": 0.002673449864573057,
+          "error_3d_m": 0.005402892391620317
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1267485875,
+            -4831349.175541066,
+            3994099.0215119026
+          ],
+          "residual_rms_m": 0.0026734498645730373,
+          "error_3d_m": 0.005402892391620317
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2816824608,
+            -4831349.074407639,
+            3994099.101579545
+          ],
+          "residual_rms_m": 0.017871201812090436,
+          "error_3d_m": 0.2000557758776862
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.125412088,
+            -4831349.176413469,
+            3994099.020821218
+          ],
+          "residual_rms_m": 0.002669174860002534,
+          "error_3d_m": 0.006150141373742065
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.125412088,
+            -4831349.176413469,
+            3994099.020821218
+          ],
+          "residual_rms_m": 0.002669174860002534,
+          "error_3d_m": 0.006150141373742065
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1267485875,
+            -4831349.175541066,
+            3994099.0215119026
+          ],
+          "residual_rms_m": 0.002673449864573057,
+          "error_3d_m": 0.005402892391620317
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 10,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2870,
+      "arcs": 39,
+      "original_flags": [
+        {
+          "gps_s": 36900,
+          "satellite": "G28",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            5.044344269255917,
+            5.023645453143067,
+            0.019440965160544183
+          ],
+          "l2_centered_cycles": [
+            4.028577227408646,
+            4.0327230641360625,
+            -0.0037931235420290564
+          ],
+          "geometry_free_steps_m": [
+            -0.02298113703727722,
+            -0.02765601873397827
+          ]
+        },
+        {
+          "gps_s": 43560,
+          "satellite": "G02",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            4.016751329166228,
+            3.997437229725516,
+            0.013550738864006087
+          ],
+          "l2_centered_cycles": [
+            3.0239727506647056,
+            3.001387864276897,
+            0.02513047886112669
+          ],
+          "geometry_free_steps_m": [
+            0.02472865581512451,
+            0.02763698250055313
+          ]
+        },
+        {
+          "gps_s": 43590,
+          "satellite": "G02",
+          "suspected_station": "GODN",
+          "centered_cycles": [
+            1.0180140545700684,
+            1.0430661238246397,
+            -0.023929668331665568
+          ],
+          "l2_centered_cycles": [
+            0.9886777267393289,
+            1.0104835078062109,
+            -0.02326061236190624
+          ],
+          "geometry_free_steps_m": [
+            -0.04784934222698212,
+            -0.04883570596575737
+          ]
+        }
+      ],
+      "challenge_satellite": "G10",
+      "challenge_gps_s": 41400,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 3,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 3,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": null
+        },
+        "step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 4,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 4,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 4,
+          "unsupported": 0,
+          "cuts": 3,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.158375737,
+            -4831349.058312654,
+            3994098.9775081305
+          ],
+          "residual_rms_m": 0.051435219065106993,
+          "error_3d_m": 0.12773766505966094
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1264450399,
+            -4831349.174418629,
+            3994099.0215957565
+          ],
+          "residual_rms_m": 0.003588408555872474,
+          "error_3d_m": 0.004556516440239389
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1264450399,
+            -4831349.174418629,
+            3994099.0215957565
+          ],
+          "residual_rms_m": 0.0035884085558724682,
+          "error_3d_m": 0.004556516440239389
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1950169383,
+            -4831348.915513902,
+            3994099.0247615473
+          ],
+          "residual_rms_m": 0.05510310477601634,
+          "error_3d_m": 0.26594455722570065
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1261635267,
+            -4831349.175514908,
+            3994099.0212431126
+          ],
+          "residual_rms_m": 0.003584763925753966,
+          "error_3d_m": 0.005378817058664103
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1261635267,
+            -4831349.175514908,
+            3994099.0212431126
+          ],
+          "residual_rms_m": 0.003584763925753966,
+          "error_3d_m": 0.005378817058664103
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1264450399,
+            -4831349.174418629,
+            3994099.0215957565
+          ],
+          "residual_rms_m": 0.003588408555872474,
+          "error_3d_m": 0.004556516440239389
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 13,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2751,
+      "arcs": 14,
+      "original_flags": [],
+      "challenge_satellite": "G03",
+      "challenge_gps_s": 52200,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1242345232,
+            -4831349.175146237,
+            3994099.021527349
+          ],
+          "residual_rms_m": 0.0028907546289808498,
+          "error_3d_m": 0.004743597703641424
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1242345232,
+            -4831349.175146237,
+            3994099.021527349
+          ],
+          "residual_rms_m": 0.0028907546289808498,
+          "error_3d_m": 0.004743597703641424
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1242345232,
+            -4831349.175146237,
+            3994099.021527349
+          ],
+          "residual_rms_m": 0.0028907546289808476,
+          "error_3d_m": 0.004743597703641424
+        },
+        "step": {
+          "ecef_m": [
+            1130752.175154598,
+            -4831349.076327381,
+            3994099.0522177466
+          ],
+          "residual_rms_m": 0.021181120841763743,
+          "error_3d_m": 0.11151608221592504
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.124524018,
+            -4831349.174584426,
+            3994099.021701832
+          ],
+          "residual_rms_m": 0.0028882638293560013,
+          "error_3d_m": 0.0042297906618437185
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.124524018,
+            -4831349.174584426,
+            3994099.021701832
+          ],
+          "residual_rms_m": 0.0028882638293560013,
+          "error_3d_m": 0.0042297906618437185
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1242345232,
+            -4831349.175146237,
+            3994099.021527349
+          ],
+          "residual_rms_m": 0.0028907546289808498,
+          "error_3d_m": 0.004743597703641424
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 16,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 2702,
+      "arcs": 15,
+      "original_flags": [],
+      "challenge_satellite": "G04",
+      "challenge_gps_s": 63000,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1201468261,
+            -4831349.176307986,
+            3994099.0216240305
+          ],
+          "residual_rms_m": 0.0028982261973968626,
+          "error_3d_m": 0.007147336960743347
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.1201468261,
+            -4831349.176307986,
+            3994099.0216240305
+          ],
+          "residual_rms_m": 0.0028982261973968626,
+          "error_3d_m": 0.007147336960743347
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.1201468261,
+            -4831349.176307986,
+            3994099.0216240305
+          ],
+          "residual_rms_m": 0.0028982261973968825,
+          "error_3d_m": 0.007147336960743347
+        },
+        "step": {
+          "ecef_m": [
+            1130752.2289766239,
+            -4831349.181906966,
+            3994099.084831122
+          ],
+          "residual_rms_m": 0.026276013705648287,
+          "error_3d_m": 0.12060175477434616
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.119945012,
+            -4831349.176297603,
+            3994099.021506816
+          ],
+          "residual_rms_m": 0.002897823027729066,
+          "error_3d_m": 0.007327482546363257
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.119945012,
+            -4831349.176297603,
+            3994099.021506816
+          ],
+          "residual_rms_m": 0.002897823027729066,
+          "error_3d_m": 0.007327482546363257
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.1201468261,
+            -4831349.176307986,
+            3994099.0216240305
+          ],
+          "residual_rms_m": 0.0028982261973968626,
+          "error_3d_m": 0.007147336960743347
+        }
+      }
+    },
+    {
+      "day": 8,
+      "hour": 19,
+      "missing_epochs": {
+        "GODN": 0,
+        "GODS": 0,
+        "GODE": 0
+      },
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "epochs": 360,
+      "common_rows": 3200,
+      "arcs": 30,
+      "original_flags": [],
+      "challenge_satellite": "G02",
+      "challenge_gps_s": 73800,
+      "challenge_arc_epochs": 360,
+      "detections": {
+        "original": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "constant": {
+          "events": 0,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": null
+        },
+        "step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODS"
+        },
+        "base_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 1,
+          "at_injection": "GODN"
+        },
+        "check_step": {
+          "events": 1,
+          "unsupported": 0,
+          "cuts": 0,
+          "at_injection": "GODE"
+        }
+      },
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.12396352,
+            -4831349.176531448,
+            3994099.02153115
+          ],
+          "residual_rms_m": 0.002742917424103717,
+          "error_3d_m": 0.005783700213759497
+        },
+        "guarded": {
+          "ecef_m": [
+            1130752.12396352,
+            -4831349.176531448,
+            3994099.02153115
+          ],
+          "residual_rms_m": 0.002742917424103717,
+          "error_3d_m": 0.005783700213759497
+        },
+        "constant": {
+          "ecef_m": [
+            1130752.12396352,
+            -4831349.176531448,
+            3994099.02153115
+          ],
+          "residual_rms_m": 0.0027429174241037366,
+          "error_3d_m": 0.005783700213759497
+        },
+        "step": {
+          "ecef_m": [
+            1130752.1895909575,
+            -4831349.163246579,
+            3994098.9886907265
+          ],
+          "residual_rms_m": 0.027078767593854667,
+          "error_3d_m": 0.0748847012383001
+        },
+        "guarded_step": {
+          "ecef_m": [
+            1130752.1240697925,
+            -4831349.1765099345,
+            3994099.0214779708
+          ],
+          "residual_rms_m": 0.0027425693414779274,
+          "error_3d_m": 0.005786684973445357
+        },
+        "base_step": {
+          "ecef_m": [
+            1130752.1240697925,
+            -4831349.1765099345,
+            3994099.0214779708
+          ],
+          "residual_rms_m": 0.0027425693414779274,
+          "error_3d_m": 0.005786684973445357
+        },
+        "check_step": {
+          "ecef_m": [
+            1130752.12396352,
+            -4831349.176531448,
+            3994099.02153115
+          ],
+          "residual_rms_m": 0.002742917424103717,
+          "error_3d_m": 0.005783700213759497
+        }
+      }
+    }
+  ]
+}

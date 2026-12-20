@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.72] — 2026-12-20
+
+### Added
+
+- Added three-site phase discontinuity isolation, seven days of held NOAA GPS observations and 49 scheduled short-baseline windows. Fifteen additional anomalies were flagged, with no Starlink accuracy claim.
+
 ## [0.1.71] — 2026-12-20
 
 ### Added

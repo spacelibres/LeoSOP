@@ -1,4 +1,4 @@
-"""Restricted readers for the pinned 2025-001 GPS short-baseline experiment."""
+"""Restricted readers for the pinned January 2025 GPS short-baseline experiments."""
 import gzip
 import re
 
@@ -10,8 +10,8 @@ L2 = C/1227600000.
 OMEGA = 7.292115e-5
 
 
-def seconds(fields, year):
-    if list(map(int, fields[:3])) != [year, 1, 1]:
+def seconds(fields, year, day=1):
+    if type(day) is not int or not 1 <= day <= 31 or list(map(int, fields[:3])) != [year, 1, day]:
         raise ValueError("Unexpected observation day")
     h, m, s = map(float, fields[3:6])
     t = 3600*h + 60*m + s
@@ -20,7 +20,7 @@ def seconds(fields, year):
     return int(t)
 
 
-def read_site(path, station):
+def read_site(path, station, *, day=1, allow_gaps=False):
     """Read only GPS C1, L1, optional L2 and lock flags. Ignore header coordinates."""
     types, data, offsets = [], {}, {}
     name = antenna = system = None
@@ -43,7 +43,7 @@ def read_site(path, station):
             raise ValueError("Site, antenna or GPS time mismatch")
         code, phase, second = (16*types.index(k) for k in ("C1", "L1", "L2"))
         for line in f:
-            t = seconds(line[:26].split(), 25)
+            t = seconds(line[:26].split(), 25, day)
             flag, n = int(line[28]), int(line[29:32])
             if flag not in (0, 1) or t in data:
                 raise ValueError("Unsupported RINEX event or duplicate epoch")
@@ -65,12 +65,12 @@ def read_site(path, station):
                     raise ValueError("Repeated GPS observation or implausible range")
                 lock = flag or any(fields[j+14] not in " 0" for j in (phase, second))
                 rows[sv] = (float(a), float(b)*L1, float(c)*L2 if c else None, bool(lock))
-    if sorted(data) != list(range(0, 86400, 30)):
+    if not data or (not allow_gaps and sorted(data) != list(range(0, 86400, 30))):
         raise ValueError("Incomplete day of station epochs")
     return antenna, data, offsets
 
 
-def l1_reference(path):
+def l1_reference(path, *, day=1):
     """Read ITRF2020 GPS L1 phase center, advancing at the published ARP velocity."""
     text = path.read_text(encoding="ascii")
     if "***ITRF2020***" not in text:
@@ -82,10 +82,10 @@ def l1_reference(path):
     def xyz(section, prefix):
         return np.array([float(re.search(r"\|\s+"+prefix+k+r"\s*=\s*([-0-9.]+)", section).group(1))
                          for k in "XYZ"])
-    return antenna, xyz(p, "") + 5*xyz(v, "V")
+    return antenna, xyz(p, "") + (5+(day-1)/365.)*xyz(v, "V")
 
 
-def read_sp3(path):
+def read_sp3(path, *, day=1):
     """Fixed 15-minute GPS orbit grid. No SP3 clock estimates are assumed."""
     grid = {}
     stamps = []
@@ -95,7 +95,7 @@ def read_sp3(path):
             if line.startswith("%c G "):
                 system = "GPS" in line.split()
             if line.startswith("* "):
-                stamps.append(seconds(line[1:].split(), 2025))
+                stamps.append(seconds(line[1:].split(), 2025, day))
             elif line.startswith("PG"):
                 xyz = np.array(line.split()[1:4], dtype=float)*1000
                 if not 2e7 < np.linalg.norm(xyz) < 3e7:
