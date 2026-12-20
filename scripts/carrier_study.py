@@ -40,6 +40,8 @@ def case(seed, sigma, fault="none"):
                         if r["station"] == "test" and r["satellite"] == "1")
         h = next(r for r in doc["carrier"]["output_history"]
                  if r["station"] == "test" and r["satellite"] == "1")
+        from split_study import bias_counter
+        bias_counter(doc["carrier"], "test", "1", .90)
         for m in h["samples"]:
             m["cycles"] += .90
         for row in evidence["measurements"]:

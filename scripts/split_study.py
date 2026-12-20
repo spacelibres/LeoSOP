@@ -1,9 +1,26 @@
 """Synthetic ABBA split-reference trials. The monitor has no access to truth."""
 import argparse
 import json
+from hashlib import sha256
+from math import atan2, cos, sin, tau
 from pathlib import Path
 
 import numpy as np
+
+
+def latch(cycles):
+    """Synthetic signed whole cycles and a unit-magnitude fractional phasor."""
+    whole = int(round(cycles))
+    angle = tau*(cycles-whole)
+    return dict(turns=whole, i=cos(angle), q=sin(angle), locked=True)
+
+
+def bias_counter(cfg, station, satellite, amount):
+    record = next(r for r in cfg["startup_counters"]
+                  if r["station"] == station and r["satellite"] == satellite)
+    for sample in record["samples"]:
+        raw = sample["dut"]
+        sample["dut"] = latch(raw["turns"]+atan2(raw["q"], raw["i"])/tau+amount)
 
 
 def reference(item, wavelength, times, bias=0., slope=0., splitter=0., noise=0., seed=0):
@@ -47,14 +64,20 @@ def inject(document, mode, seed):
     cfg["evidence"][i] = r
     h = next(hist for hist in cfg["output_history"]
              if hist["station"] == "test" and hist["satellite"] == "1")
+    # The calibrated delay reaches both paths. A fault downstream from
+    # the tap changes only the exported history and the live observations.
+    fault = {"preexisting": .90, "preexisting_full": 1., "shared_fractional": .90,
+             "shared_whole": 1.}.get(mode, 0.)
+    bias_counter(cfg, "test", "1", .90+(fault if mode.startswith("shared_") else 0.))
+    if mode == "missing_counter":
+        del cfg["startup_counters"]
     for m in h["samples"]:
-        m["cycles"] += .90 + (.90 if mode == "preexisting" else 0.)
+        m["cycles"] += .90+fault
     for j, e in enumerate(document["epochs"]):
         row = next(r for r in e["observations"] if r["station"] == "test" and r["satellite"] == "1")
         row["phase"]["cycles"] += .90+.04*(-5.+10.*j/(len(times)-1))
         m = r["measurements"][16+j]
-        if mode in ("pilot_bypass", "downstream", "preexisting"):
-            row["phase"]["cycles"] += .9
+        row["phase"]["cycles"] += .90 if mode in ("pilot_bypass", "downstream") else fault
         if mode == "pilot_bypass":
             m["observed_cycles"] -= r["split_reference"]["pilot_cycles"][j]
         elif mode == "out_of_range":
@@ -111,6 +134,13 @@ def sample(directory):
     plan, _, data = packets_for_plan(doc, truth)
     directory.mkdir(exist_ok=False, parents=True)
     plan["captures"] = {}
+    plan["counter_files"] = {}
+    counters = plan["carrier"].pop("startup_counters")
+    for site in (plan["carrier"]["base"], plan["test_station"]):
+        path = directory/(site+".counters.json")
+        records = [row for row in counters if row["station"] == site]
+        path.write_text(json.dumps(records, indent=2)+"\n", encoding="utf8")
+        plan["counter_files"][site] = dict(path=path.name, sha256=sha256(path.read_bytes()).hexdigest())
     for site, packets in data.items():
         source = directory/(site+".input.ndjson")
         source.write_text("".join(json.dumps(p)+"\n" for p in packets), encoding="utf8")
@@ -127,9 +157,10 @@ def study(trials):
     from arc_study import fixture
     from network_arc import Network, position, score
     modes = ("calibrated", "no_swap", "legacy", "out_of_range", "sensor_shift",
-             "post_shift", "detected", "pilot_bypass", "downstream", "preexisting")
+             "post_shift", "detected", "pilot_bypass", "downstream", "preexisting",
+             "preexisting_full", "shared_fractional", "shared_whole", "missing_counter")
     panels = {m: dict(attempts=trials, fixed=0, false_fixes=0, float_only=0, code_only=0,
-                      failed=0, within_1cm=0) for m in modes}
+                      failed=0, startup_veto=0, within_1cm=0) for m in modes}
     for seed in range(trials):
         doc, truth = fixture(seed, .01, phase_sigma=.002)
         calibration = Network(doc).calibrate()
@@ -144,11 +175,13 @@ def study(trials):
             check = score(result, truth)
             status = result["carrier"]["status"]
             counter["float_only" if status == "float" else status] += 1
+            issue = result["carrier"].get("calibration_issue") or ""
+            counter["startup_veto"] += int(issue.startswith("startup check:"))
             counter["false_fixes"] += int(check.get("wrong_integer_arcs", 0) > 0)
             counter["within_1cm"] += int(check["error_3d_m"] <= .01)
     return dict(synthetic_only=True, seed_start=0, phase_sigma_m=.002, bias_cycles=.90,
                 slope_cycles_per_c=.04, fixture_asymmetry_cycles=.23,
-                monitor_sigma_cycles=.001, panels=panels)
+                monitor_sigma_cycles=.001, counter_sigma_m=.0002, panels=panels)
 
 
 if __name__ == "__main__":

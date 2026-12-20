@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.67] — 2026-12-20
+
+### Added
+
+- Added independent startup counter readback, fractional double-difference tests and 1,400 synthetic trials. A whole-cycle error shared with the counter remains invisible.
+
 ## [0.1.66] — 2026-12-20
 
 ### Added

@@ -75,15 +75,15 @@ class WitnessTests(unittest.TestCase):
         self.assertNotEqual(changed["carrier"]["output_checks"], clean["carrier"]["output_checks"])
 
     def test_fault_before_and_after_history_freeze(self):
-        for mode in ("downstream", "preexisting"):
+        for mode in ("downstream", "preexisting", "shared_whole"):
             d = copy.deepcopy(self.doc)
             inject(d, mode, 0)
             result = self.obtain(d)
-            if mode == "downstream":
+            if mode != "shared_whole":
                 self.assertEqual(result["carrier"]["status"], "float")
             else:
-                # Explicit negative control. A constant phase shift present
-                # from acquisition is absorbed into the empirical offset.
+                # Explicit negative control. A full turn shared by the
+                # counter and output cannot be detected from their difference.
                 self.assertGreater(score(result, self.truth)["wrong_integer_arcs"], 0)
 
 

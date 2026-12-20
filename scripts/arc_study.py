@@ -135,24 +135,34 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                                     references=refs.copy(), observations=rows))
         truth["products"].append(dict(gps_ns=time, orbits=orbits, beams=beams))
     if phase_sigma is not None:
-        from split_study import reference
+        from split_study import reference, latch
         data["carrier"]["evidence"] = [
             reference(item, wavelength, [e["gps_ns"] for e in data["epochs"]])
             for item in data["carrier"]["calibration"]]
-        histories = []
+        histories, counters = [], []
+        # Raw tap samples use a separate noise realization from the same
+        # oscillator state. Neither solved ambiguity nor scoring truth enters them.
+        taps = np.random.default_rng([seed, 7031])
         for side, site in enumerate(("R0", "test")):
             common = witness_rng.uniform(-.5, .5, (2, 30))
             for i in range(len(pos)):
-                samples = []
+                samples, reads = [], []
                 for j in range(30):
                     sky = witness_rng.uniform(1e7, 3e7)
                     x = sky+ambiguity[side, i]+common[0, j]+witness_rng.normal(0., phase_sigma/wavelength)
                     y = sky+witness_integer[side, i]+common[1, j]+witness_rng.normal(0., .0002/wavelength)
-                    samples.append(dict(gps_ns=start-(30-j)*10000000, temperature_c=25.,
+                    stamp = start-(30-j)*10000000
+                    first = sky+ambiguity[side, i]+common[0, j]+taps.normal(0., .0002/wavelength)
+                    second = sky+witness_integer[side, i]+common[1, j]+taps.normal(0., .0002/wavelength)
+                    reads.append(dict(gps_ns=stamp, dut=latch(first), witness=latch(second)))
+                    samples.append(dict(gps_ns=stamp, temperature_c=25.,
                                         cycles=float(x), reference_cycles=float(y)))
                 histories.append(dict(station=site, satellite=str(i), beam="0", chain=site+"-rx",
                                       reference_chain=site+"-reference", arc="lock1", reference_arc="ref1",
                                       wavelength_m=wavelength, samples=samples))
+                counters.append(dict(histories[-1], recorder_id=site+"-tap", continuous_from_lock=True,
+                                     samples=reads))
+        data["carrier"]["startup_counters"] = counters
         data["carrier"]["output_history"] = histories
     return data, truth
 

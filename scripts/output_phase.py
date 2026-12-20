@@ -102,4 +102,4 @@ def validate_output(cfg, corrections, times, paired):
                            max_abs_cycles=peak, mean_limit_cycles=limit, passed=passed))
     if not report:
         raise ValueError("No independent output comparisons")
-    return report
+    return report, history, tuple(checks)

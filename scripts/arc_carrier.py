@@ -5,6 +5,7 @@ from scipy.stats import chi2
 from phase_lambda import candidates
 from phase_reference import checked_calibration
 from output_phase import validate_output
+from startup_phase import validate_startup
 
 
 def check_phase(row, wavelength):
@@ -95,15 +96,25 @@ class Carrier:
         if not differences:
             raise ValueError("No usable double differences")
         self.output_checks = []
+        self.startup_checks = []
         if self.calibrated:
             try:
                 paired = base_rows+[net.held[i] for i in pairs]
-                self.output_checks = validate_output(config, self.corrections, net.times, paired)
+                self.output_checks, history, channels = validate_output(
+                    config, self.corrections, net.times, paired)
                 if not all(r["passed"] for r in self.output_checks):
                     raise ValueError("Final receiver output disagrees with independent witness")
             except (KeyError, ValueError, TypeError, OverflowError) as exc:
                 self.calibrated = False
                 self.issue = "output check: "+str(exc)
+        if self.calibrated:
+            try:
+                self.startup_checks = validate_startup(config, self.corrections, history, channels)
+                if not all(r["passed"] for r in self.startup_checks):
+                    raise ValueError("Independent cycle counter or integer grid mismatch")
+            except (KeyError, ValueError, TypeError, OverflowError) as exc:
+                self.calibrated = False
+                self.issue = "startup check: "+str(exc)
         self.pairs = np.array(pairs)
         self.dd = np.zeros((len(differences), len(pairs)))
         self.design = np.zeros((len(differences), len(self.labels)))

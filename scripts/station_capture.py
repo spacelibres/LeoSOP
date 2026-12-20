@@ -73,6 +73,30 @@ def read_station(path, station, limit):
     return dict(zip(stamps, packets)), digest
 
 
+def load_plan(path):
+    """Read station-specific counter files, pinned before the arc is assembled."""
+    plan = json.loads(path.read_bytes())
+    cfg = plan.get("carrier", {})
+    if "startup_counters" in cfg:
+        raise ValueError("Use separate counter_files for station capture")
+    if "counter_files" not in plan:
+        return plan
+    files = plan["counter_files"]
+    if files.keys() != {plan["test_station"], cfg["base"]}:
+        raise ValueError("Missing or unexpected counter station")
+    counters = []
+    for station, item in files.items():
+        raw = (path.parent/item["path"]).read_bytes()
+        if sha256(raw).hexdigest() != item["sha256"]:
+            raise ValueError("Startup counter file differs from plan")
+        rows = json.loads(raw)
+        if not isinstance(rows, list) or not rows or any(r["station"] != station for r in rows):
+            raise ValueError("Startup counters belong to a different station")
+        counters.extend(rows)
+    cfg["startup_counters"] = counters
+    return plan
+
+
 def assemble(plan, captures):
     # The predeclared schedule prevents a missing station or an entire missing
     # epoch being hidden by a set intersection.
@@ -95,6 +119,8 @@ def assemble(plan, captures):
         raise ValueError("Duplicate receiver chain")
     arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
+    if "counter_files" in plan:
+        arc["counter_sha256"] = {site: value["sha256"] for site, value in plan["counter_files"].items()}
     evidence = arc.get("carrier", {}).get("evidence", [])
     channels = {(c["station"], c["satellite"], c["beam"]): c for c in evidence}
     if any(schedule[0] <= m["gps_ns"] <= schedule[-1] for c in evidence for m in c["measurements"]):
@@ -134,7 +160,7 @@ if __name__ == "__main__":
             parser.error("Set a time uncertainty limit")
         print(record(sys.stdin, args.out, args.station, args.max_time_bound_ns))
     else:
-        plan = json.loads(args.plan.read_bytes())
+        plan = load_plan(args.plan)
         paths = {k: args.plan.parent/v for k, v in plan["captures"].items()}
         result = assemble(plan, paths)
         with args.out.open("x", encoding="utf8") as stream:
