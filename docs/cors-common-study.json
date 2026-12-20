@@ -1,0 +1,3423 @@
+{
+  "gps_only": true,
+  "integer_fixing": false,
+  "absolute_origin_observable": false,
+  "days": [
+    9,
+    11,
+    12
+  ],
+  "sites": [
+    "GODN",
+    "GODS",
+    "GODE"
+  ],
+  "remote_sites": [
+    "NLIB",
+    "MDO1",
+    "PIE1",
+    "P001",
+    "P011",
+    "P015",
+    "P038",
+    "P041",
+    "P042",
+    "P047",
+    "P346",
+    "P602"
+  ],
+  "threshold_cycles": 0.5,
+  "summary": {
+    "attempted": 21,
+    "solved": 21,
+    "supported": 21,
+    "local_events": 139,
+    "remote_at_boundary": 21,
+    "remote_rows": 45889,
+    "events": 27,
+    "common_rows": 57191,
+    "panels": {
+      "original": {
+        "rms_m": 0.00546562230433227,
+        "maximum_m": 0.006682175168038194,
+        "within_cm": 21
+      },
+      "original_uncut": {
+        "rms_m": 0.006907499370876754,
+        "maximum_m": 0.020000086762194166,
+        "within_cm": 20
+      },
+      "original_prior": {
+        "rms_m": 0.005470723156252518,
+        "maximum_m": 0.006658354634558382,
+        "within_cm": 21
+      },
+      "pair": {
+        "rms_m": 0.0056516097156033805,
+        "maximum_m": 0.007137655375041102,
+        "within_cm": 21,
+        "local_at_boundary_matches": 18,
+        "detected_at_boundary_matches": 21
+      },
+      "pair_uncut": {
+        "rms_m": 0.1556349228629728,
+        "maximum_m": 0.22095213155858034,
+        "within_cm": 0
+      },
+      "pair_prior": {
+        "rms_m": 0.00564149136800144,
+        "maximum_m": 0.007209210148144598,
+        "within_cm": 21
+      },
+      "negative_pair": {
+        "rms_m": 0.0056516097156033805,
+        "maximum_m": 0.007137655375041102,
+        "within_cm": 21,
+        "local_at_boundary_matches": 18,
+        "detected_at_boundary_matches": 21
+      },
+      "all": {
+        "rms_m": 0.0056516097156033805,
+        "maximum_m": 0.007137655375041102,
+        "within_cm": 21,
+        "local_at_boundary_matches": 18,
+        "detected_at_boundary_matches": 21
+      },
+      "constant_pair": {
+        "rms_m": 0.00546562230433227,
+        "maximum_m": 0.006682175168038194,
+        "within_cm": 21,
+        "local_at_boundary_matches": 0,
+        "detected_at_boundary_matches": 0
+      }
+    }
+  },
+  "windows": [
+    {
+      "day": 9,
+      "hour": 1,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2921,
+      "remote_rows": 2234,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 9000,
+      "challenge_satellite": "G06",
+      "supported": true,
+      "eligible_boundaries": 2873,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.12601976,
+            -4831349.174854502,
+            3994099.0213822187
+          ],
+          "residual_rms_m": 0.003181177661381464,
+          "prior_at_boundary": null,
+          "local_events": 8,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 3,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.126275943,
+              -4831349.175087406,
+              3994099.0215141005
+            ],
+            "residual_rms_m": 0.003185136418010714,
+            "error_3d_m": 0.004963702380736527
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.126275943,
+              -4831349.175087406,
+              3994099.0215141005
+            ],
+            "residual_rms_m": 0.003185136418010714,
+            "error_3d_m": 0.004963702380736527
+          },
+          "candidates": [
+            {
+              "gps_s": 6510,
+              "satellite": "G22",
+              "cycles": {
+                "GODN": 0.547734216106619,
+                "GODS": 0.6497133140510414,
+                "GODE": 0.6395053930650647
+              }
+            },
+            {
+              "gps_s": 8160,
+              "satellite": "G17",
+              "cycles": {
+                "GODS": -0.6404621713954839,
+                "GODE": -0.6339186959667131
+              }
+            },
+            {
+              "gps_s": 9090,
+              "satellite": "G17",
+              "cycles": {
+                "GODN": -0.5978733269439545,
+                "GODS": -0.6184923391847406,
+                "GODE": -0.6323764174594544
+              }
+            }
+          ],
+          "error_3d_m": 0.004841813065182207
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.126480008,
+            -4831349.1741044475,
+            3994099.021019834
+          ],
+          "residual_rms_m": 0.003174316202630075,
+          "prior_at_boundary": "GODN",
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODS": 1.0034917291704915,
+            "GODE": 0.9776546017728833
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0070596133882646,
+            "GODE": 0.9907641272056935
+          },
+          "events": 4,
+          "cuts": 4,
+          "uncut": {
+            "ecef_m": [
+              1130752.0648636636,
+              -4831349.261282232,
+              3994099.062909832
+            ],
+            "residual_rms_m": 0.02590199757286535,
+            "error_3d_m": 0.11393867818852556
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1267437015,
+              -4831349.174430887,
+              3994099.021198803
+            ],
+            "residual_rms_m": 0.003179203529666727,
+            "error_3d_m": 0.005006182475145285
+          },
+          "error_3d_m": 0.004895160782260998
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.126480008,
+            -4831349.1741044475,
+            3994099.021019834
+          ],
+          "residual_rms_m": 0.003174316202630075,
+          "prior_at_boundary": "GODS",
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODN": -0.9818198124994524,
+            "GODE": -0.9925279997059988
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9999106649047462,
+            "GODE": -0.997170591415852
+          },
+          "events": 4,
+          "cuts": 4,
+          "error_3d_m": 0.004895160782260998
+        },
+        "all": {
+          "ecef_m": [
+            1130752.126480008,
+            -4831349.1741044475,
+            3994099.021019834
+          ],
+          "residual_rms_m": 0.0031743162026300737,
+          "prior_at_boundary": null,
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODN": 1.0004142101388425,
+            "GODS": 1.0034917291704915,
+            "GODE": 0.9776546017728833
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9958492466066673,
+            "GODS": 1.0070596133882646,
+            "GODE": 0.9907641272056935
+          },
+          "events": 4,
+          "cuts": 4,
+          "error_3d_m": 0.004895160782260998
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.12601976,
+            -4831349.174854502,
+            3994099.0213822187
+          ],
+          "residual_rms_m": 0.0031811776613814733,
+          "prior_at_boundary": null,
+          "local_events": 8,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.004841813065182207
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 4,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2574,
+      "remote_rows": 2127,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 19800,
+      "challenge_satellite": "G05",
+      "supported": true,
+      "eligible_boundaries": 2534,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1224597218,
+            -4831349.174378174,
+            3994099.0203931145
+          ],
+          "residual_rms_m": 0.0033676500346706177,
+          "prior_at_boundary": null,
+          "local_events": 23,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1224723055,
+              -4831349.174241396,
+              3994099.020303769
+            ],
+            "residual_rms_m": 0.003368166999152838,
+            "error_3d_m": 0.005689407027256579
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1224723055,
+              -4831349.174241396,
+              3994099.020303769
+            ],
+            "residual_rms_m": 0.003368166999152838,
+            "error_3d_m": 0.005689407027256579
+          },
+          "candidates": [
+            {
+              "gps_s": 20970,
+              "satellite": "G20",
+              "cycles": {
+                "GODN": -0.582886235883052,
+                "GODS": -0.6434748922765721,
+                "GODE": -0.6177862186204948
+              }
+            }
+          ],
+          "error_3d_m": 0.0056760895004287085
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1223240842,
+            -4831349.174422124,
+            3994099.0203940435
+          ],
+          "residual_rms_m": 0.003367622100306897,
+          "prior_at_boundary": "GODN",
+          "local_events": 23,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODS": 0.9691962059614525,
+            "GODE": 0.9816735829981553
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130751.9150116977,
+              -4831349.21768107,
+              3994099.0057297857
+            ],
+            "residual_rms_m": 0.02395592244136852,
+            "error_3d_m": 0.21544290440099412
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1225952182,
+              -4831349.1742156595,
+              3994099.0203124047
+            ],
+            "residual_rms_m": 0.0033681376778947293,
+            "error_3d_m": 0.005625671831888123
+          },
+          "error_3d_m": 0.005747855149644113
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1223240842,
+            -4831349.174422124,
+            3994099.0203940435
+          ],
+          "residual_rms_m": 0.003367622100306897,
+          "prior_at_boundary": "GODS",
+          "local_events": 23,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODN": -0.9616859408997698,
+            "GODE": -1.0134036554954946
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005747855149644113
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1223240842,
+            -4831349.174422124,
+            3994099.0203940435
+          ],
+          "residual_rms_m": 0.0033676221003069123,
+          "prior_at_boundary": null,
+          "local_events": 22,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODN": 1.0249421443977553,
+            "GODS": 0.9691962059614525,
+            "GODE": 0.9816735829981553
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005747855149644113
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1224597218,
+            -4831349.174378174,
+            3994099.0203931145
+          ],
+          "residual_rms_m": 0.0033676500346706125,
+          "prior_at_boundary": null,
+          "local_events": 23,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.0056760895004287085
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 7,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 1981,
+      "remote_rows": 1584,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 30600,
+      "challenge_satellite": "G18",
+      "supported": true,
+      "eligible_boundaries": 1954,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1254995272,
+            -4831349.177196978,
+            3994099.021532744
+          ],
+          "residual_rms_m": 0.0025668943806910934,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.1254854873,
+              -4831349.177172413,
+              3994099.021484976
+            ],
+            "residual_rms_m": 0.002569535875088586,
+            "error_3d_m": 0.006337672413583479
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1254854873,
+              -4831349.177172413,
+              3994099.021484976
+            ],
+            "residual_rms_m": 0.002569535875088586,
+            "error_3d_m": 0.006337672413583479
+          },
+          "candidates": [
+            {
+              "gps_s": 25410,
+              "satellite": "G05",
+              "cycles": {
+                "GODN": -0.7961822568468051,
+                "GODS": -0.7591911798226647,
+                "GODE": -0.7669799821305787
+              }
+            },
+            {
+              "gps_s": 26430,
+              "satellite": "G05",
+              "cycles": {
+                "GODN": -0.5755650703367792
+              }
+            }
+          ],
+          "error_3d_m": 0.006332935708682276
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1244175502,
+            -4831349.177870136,
+            3994099.0210017394
+          ],
+          "residual_rms_m": 0.002564208572939341,
+          "prior_at_boundary": "GODN",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODS": 0.9756198415070685,
+            "GODE": 0.9779066446935758
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9793048509800428,
+            "GODE": 0.9851996751553997
+          },
+          "events": 3,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.2907540924,
+              -4831349.073074603,
+              3994099.1011930765
+            ],
+            "residual_rms_m": 0.018564209693388293,
+            "error_3d_m": 0.20777001345488225
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1243286636,
+              -4831349.177901062,
+              3994099.020927048
+            ],
+            "residual_rms_m": 0.002566355836854514,
+            "error_3d_m": 0.007209210148144598
+          },
+          "error_3d_m": 0.007137655375041102
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1244175502,
+            -4831349.177870136,
+            3994099.0210017394
+          ],
+          "residual_rms_m": 0.002564208572939341,
+          "prior_at_boundary": "GODS",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": -0.9151609603286488,
+            "GODE": -0.9331899876124226
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9815806229034933,
+            "GODE": -1.0058257510677322
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.007137655375041102
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1244175502,
+            -4831349.177870136,
+            3994099.0210017394
+          ],
+          "residual_rms_m": 0.0025642085729393454,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": 1.004868306692515,
+            "GODS": 0.9756198415070685,
+            "GODE": 0.9779066446935758
+          },
+          "detected_at_boundary": {
+            "GODN": 1.006563118088252,
+            "GODS": 0.9793048509800428,
+            "GODE": 0.9851996751553997
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.007137655375041102
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1254995272,
+            -4831349.177196978,
+            3994099.021532744
+          ],
+          "residual_rms_m": 0.0025668943806910942,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.006332935708682276
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 10,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2519,
+      "remote_rows": 1905,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 41400,
+      "challenge_satellite": "G32",
+      "supported": true,
+      "eligible_boundaries": 2418,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1263843325,
+            -4831349.176707667,
+            3994099.020632532
+          ],
+          "residual_rms_m": 0.0036426848256193843,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1263639447,
+              -4831349.176672806,
+              3994099.0206235778
+            ],
+            "residual_rms_m": 0.0036426924406802656,
+            "error_3d_m": 0.006658354634558382
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1263639447,
+              -4831349.176672806,
+              3994099.0206235778
+            ],
+            "residual_rms_m": 0.0036426924406802656,
+            "error_3d_m": 0.006658354634558382
+          },
+          "candidates": [
+            {
+              "gps_s": 43860,
+              "satellite": "G12",
+              "cycles": {
+                "GODN": 0.6262316888141868,
+                "GODS": 0.6684488730661542,
+                "GODE": 0.6332347703782943
+              }
+            }
+          ],
+          "error_3d_m": 0.006682175168038194
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.128070781,
+            -4831349.1761603765,
+            3994099.020543105
+          ],
+          "residual_rms_m": 0.003639791643949638,
+          "prior_at_boundary": "GODN",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODS": 1.0060361009818735,
+            "GODE": 0.9810766776645323
+          },
+          "detected_at_boundary": {
+            "GODS": 1.019694638060173,
+            "GODE": 0.9969549830566393
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130751.9275319825,
+              -4831349.265212521,
+              3994099.036977257
+            ],
+            "residual_rms_m": 0.019127279075371997,
+            "error_3d_m": 0.21838921414411733
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1278516748,
+              -4831349.1760103265,
+              3994099.0205012136
+            ],
+            "residual_rms_m": 0.0036400219899709284,
+            "error_3d_m": 0.006851005013590498
+          },
+          "error_3d_m": 0.0070162690640978385
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.128070781,
+            -4831349.1761603765,
+            3994099.020543105
+          ],
+          "residual_rms_m": 0.003639791643949638,
+          "prior_at_boundary": "GODS",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": -0.9850970708648674,
+            "GODE": -1.016068926837761
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9731915535958251,
+            "GODE": -0.9938888915494317
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.0070162690640978385
+        },
+        "all": {
+          "ecef_m": [
+            1130752.128070781,
+            -4831349.1761603765,
+            3994099.020543105
+          ],
+          "residual_rms_m": 0.0036397916439496296,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": 0.9891972581099253,
+            "GODS": 1.0060361009818735,
+            "GODE": 0.9810766776645323
+          },
+          "detected_at_boundary": {
+            "GODN": 1.0131822058028774,
+            "GODS": 1.019694638060173,
+            "GODE": 0.9969549830566393
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.0070162690640978385
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1263843325,
+            -4831349.176707667,
+            3994099.020632532
+          ],
+          "residual_rms_m": 0.0036426848256193804,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.006682175168038194
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 13,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2692,
+      "remote_rows": 2172,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 52200,
+      "challenge_satellite": "G03",
+      "supported": true,
+      "eligible_boundaries": 2652,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1240732083,
+            -4831349.174408164,
+            3994099.0215612086
+          ],
+          "residual_rms_m": 0.0028534960821524893,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "uncut": {
+            "ecef_m": [
+              1130752.1240732083,
+              -4831349.174408164,
+              3994099.0215612086
+            ],
+            "residual_rms_m": 0.0028534960821524893,
+            "error_3d_m": 0.004281592733175648
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1240732083,
+              -4831349.174408164,
+              3994099.0215612086
+            ],
+            "residual_rms_m": 0.0028534960821524893,
+            "error_3d_m": 0.004281592733175648
+          },
+          "candidates": [],
+          "error_3d_m": 0.004281592733175648
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1242699935,
+            -4831349.1741121765,
+            3994099.0216727667
+          ],
+          "residual_rms_m": 0.002852635997534796,
+          "prior_at_boundary": "GODN",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODS": 1.0266881142306374,
+            "GODE": 1.0288828735865536
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9958797589833921,
+            "GODE": 1.0039287677327593
+          },
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.185134964,
+              -4831349.082564526,
+              3994099.056177466
+            ],
+            "residual_rms_m": 0.021855013506015254,
+            "error_3d_m": 0.11235365081428224
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1242699935,
+              -4831349.1741121765,
+              3994099.0216727667
+            ],
+            "residual_rms_m": 0.002852635997534796,
+            "error_3d_m": 0.004003873134974118
+          },
+          "error_3d_m": 0.004003873134974118
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1242699935,
+            -4831349.1741121765,
+            3994099.0216727667
+          ],
+          "residual_rms_m": 0.002852635997534796,
+          "prior_at_boundary": "GODS",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": -0.9142500199668575,
+            "GODE": -0.9374721681524534
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9569492358859861,
+            "GODE": -0.9875812338095784
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.004003873134974118
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1242699935,
+            -4831349.1741121765,
+            3994099.0216727667
+          ],
+          "residual_rms_m": 0.0028526359975348083,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": 1.0616326901945285,
+            "GODS": 1.0266881142306374,
+            "GODE": 1.0288828735865536
+          },
+          "detected_at_boundary": {
+            "GODN": 1.0254146524866883,
+            "GODS": 0.9958797589833921,
+            "GODE": 1.0039287677327593
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.004003873134974118
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1240732083,
+            -4831349.174408164,
+            3994099.0215612086
+          ],
+          "residual_rms_m": 0.0028534960821524928,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "error_3d_m": 0.004281592733175648
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 16,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2698,
+      "remote_rows": 2176,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 63000,
+      "challenge_satellite": "G04",
+      "supported": true,
+      "eligible_boundaries": 2654,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1232942624,
+            -4831349.17529971,
+            3994099.0212895325
+          ],
+          "residual_rms_m": 0.002799314785206686,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.1233156973,
+              -4831349.175317214,
+              3994099.02130665
+            ],
+            "residual_rms_m": 0.002801081432065604,
+            "error_3d_m": 0.005182466739040134
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1233156973,
+              -4831349.175317214,
+              3994099.02130665
+            ],
+            "residual_rms_m": 0.002801081432065604,
+            "error_3d_m": 0.005182466739040134
+          },
+          "candidates": [
+            {
+              "gps_s": 67440,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": 0.5685627744865087,
+                "GODS": 0.5764753250919057
+              }
+            },
+            {
+              "gps_s": 67470,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": -0.5728038124775594,
+                "GODS": -0.5889401023409846,
+                "GODE": -0.5480448822104336
+              }
+            }
+          ],
+          "error_3d_m": 0.005189291925080788
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1234373695,
+            -4831349.175309308,
+            3994099.0213729925
+          ],
+          "residual_rms_m": 0.0027991025205301497,
+          "prior_at_boundary": "GODN",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODS": 0.9732334179971076,
+            "GODE": 1.001607145240996
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9670297323718842,
+            "GODE": 1.0010732272303358
+          },
+          "events": 3,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.232102815,
+              -4831349.1825176235,
+              3994099.084724137
+            ],
+            "residual_rms_m": 0.026361204787059847,
+            "error_3d_m": 0.12334672507660369
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1234677667,
+              -4831349.175327281,
+              3994099.0213952977
+            ],
+            "residual_rms_m": 0.002800841093486708,
+            "error_3d_m": 0.005087398033142066
+          },
+          "error_3d_m": 0.005098966674118628
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1234373695,
+            -4831349.175309308,
+            3994099.0213729925
+          ],
+          "residual_rms_m": 0.0027991025205301497,
+          "prior_at_boundary": "GODS",
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": -0.9563085267436691,
+            "GODE": -0.9770735507408972
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9673520744636335,
+            "GODE": -0.9868205887742079
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.005098966674118628
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1234373695,
+            -4831349.175309308,
+            3994099.0213729925
+          ],
+          "residual_rms_m": 0.002799102520530153,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {
+            "GODN": 1.0343590758857317,
+            "GODS": 0.9732334179971076,
+            "GODE": 1.001607145240996
+          },
+          "detected_at_boundary": {
+            "GODN": 1.0258872384883944,
+            "GODS": 0.9670297323718842,
+            "GODE": 1.0010732272303358
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.005098966674118628
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1232942624,
+            -4831349.17529971,
+            3994099.0212895325
+          ],
+          "residual_rms_m": 0.0027993147852066816,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005189291925080788
+        }
+      }
+    },
+    {
+      "day": 9,
+      "hour": 19,
+      "excluded_orbits": [
+        "G10"
+      ],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 3215,
+      "remote_rows": 2705,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 73800,
+      "challenge_satellite": "G02",
+      "supported": true,
+      "eligible_boundaries": 3144,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1243926627,
+            -4831349.17697667,
+            3994099.0214856286
+          ],
+          "residual_rms_m": 0.0027495598559399343,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1244829334,
+              -4831349.176969075,
+              3994099.021454809
+            ],
+            "residual_rms_m": 0.0027502590225705298,
+            "error_3d_m": 0.0061385428872090045
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1244829334,
+              -4831349.176969075,
+              3994099.021454809
+            ],
+            "residual_rms_m": 0.0027502590225705298,
+            "error_3d_m": 0.0061385428872090045
+          },
+          "candidates": [
+            {
+              "gps_s": 69030,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": -0.5340523170152665
+              }
+            }
+          ],
+          "error_3d_m": 0.006130099462924102
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.124624176,
+            -4831349.176941895,
+            3994099.02137647
+          ],
+          "residual_rms_m": 0.002748150693914343,
+          "prior_at_boundary": "GODN",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODS": 0.928441146039404,
+            "GODE": 0.9080362426757347
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0110166885096987,
+            "GODE": 0.9984978998872975
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.1895332506,
+              -4831349.16680418,
+              3994098.9900084864
+            ],
+            "residual_rms_m": 0.027348611658758442,
+            "error_3d_m": 0.07390794224824379
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.124712397,
+              -4831349.176933218,
+              3994099.0213438817
+            ],
+            "residual_rms_m": 0.0027485718098108603,
+            "error_3d_m": 0.0061728515753648695
+          },
+          "error_3d_m": 0.006160294800363396
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.124624176,
+            -4831349.176941895,
+            3994099.02137647
+          ],
+          "residual_rms_m": 0.002748150693914343,
+          "prior_at_boundary": "GODS",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": -1.1063872962986352,
+            "GODE": -1.0864202998491237
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0045954344022903,
+            "GODE": -0.9948129823933414
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.006160294800363396
+        },
+        "all": {
+          "ecef_m": [
+            1130752.124624176,
+            -4831349.176941895,
+            3994099.02137647
+          ],
+          "residual_rms_m": 0.002748150693914324,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": 0.8749224888015306,
+            "GODS": 0.928441146039404,
+            "GODE": 0.9080362426757347
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9793530371171073,
+            "GODS": 1.0110166885096987,
+            "GODE": 0.9984978998872975
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.006160294800363396
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1243926627,
+            -4831349.17697667,
+            3994099.0214856286
+          ],
+          "residual_rms_m": 0.002749559855939882,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.006130099462924102
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 1,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2907,
+      "remote_rows": 2202,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 9000,
+      "challenge_satellite": "G06",
+      "supported": true,
+      "eligible_boundaries": 2864,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1257738965,
+            -4831349.175245332,
+            3994099.021584303
+          ],
+          "residual_rms_m": 0.002964464494085124,
+          "prior_at_boundary": null,
+          "local_events": 7,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1260093725,
+              -4831349.175454794,
+              3994099.0217031594
+            ],
+            "residual_rms_m": 0.002967234570287742,
+            "error_3d_m": 0.005027588262426603
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1260093725,
+              -4831349.175454794,
+              3994099.0217031594
+            ],
+            "residual_rms_m": 0.002967234570287742,
+            "error_3d_m": 0.005027588262426603
+          },
+          "candidates": [
+            {
+              "gps_s": 4980,
+              "satellite": "G17",
+              "cycles": {
+                "GODS": -0.5594383141869912,
+                "GODE": -0.5752054838449112
+              }
+            }
+          ],
+          "error_3d_m": 0.00490581662155543
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1261521876,
+            -4831349.174592652,
+            3994099.021241116
+          ],
+          "residual_rms_m": 0.0029588901845048945,
+          "prior_at_boundary": "GODN",
+          "local_events": 8,
+          "local_at_boundary": {
+            "GODS": 1.035872983004083,
+            "GODE": 1.0142249595564863
+          },
+          "detected_at_boundary": {
+            "GODS": 1.029720581624133,
+            "GODE": 1.0016462774192405
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.070491231,
+              -4831349.265442458,
+              3994099.0689378157
+            ],
+            "residual_rms_m": 0.025975796006731083,
+            "error_3d_m": 0.11654928474326794
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1263894516,
+              -4831349.174838738,
+              3994099.02137979
+            ],
+            "residual_rms_m": 0.002962041731831769,
+            "error_3d_m": 0.004989666046867594
+          },
+          "error_3d_m": 0.004878200451311187
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1261521876,
+            -4831349.174592652,
+            3994099.021241116
+          ],
+          "residual_rms_m": 0.0029588901845048945,
+          "prior_at_boundary": "GODS",
+          "local_events": 8,
+          "local_at_boundary": {
+            "GODN": -0.9546873792714905,
+            "GODE": -0.9534070055624397
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9795969644765137,
+            "GODE": -0.9875166973824889
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.004878200451311187
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1261521876,
+            -4831349.174592652,
+            3994099.021241116
+          ],
+          "residual_rms_m": 0.002958890184504902,
+          "prior_at_boundary": null,
+          "local_events": 8,
+          "local_at_boundary": {
+            "GODN": 1.0185282828315394,
+            "GODS": 1.035872983004083,
+            "GODE": 1.0142249595564863
+          },
+          "detected_at_boundary": {
+            "GODN": 1.00733112773014,
+            "GODS": 1.029720581624133,
+            "GODE": 1.0016462774192405
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.004878200451311187
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1257738965,
+            -4831349.175245332,
+            3994099.021584303
+          ],
+          "residual_rms_m": 0.002964464494085094,
+          "prior_at_boundary": null,
+          "local_events": 7,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.00490581662155543
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 4,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2558,
+      "remote_rows": 2104,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 19800,
+      "challenge_satellite": "G05",
+      "supported": true,
+      "eligible_boundaries": 2515,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.123585543,
+            -4831349.175853268,
+            3994099.0214758976
+          ],
+          "residual_rms_m": 0.0030909179844776057,
+          "prior_at_boundary": null,
+          "local_events": 38,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.1235488523,
+              -4831349.17581484,
+              3994099.021433893
+            ],
+            "residual_rms_m": 0.01250525233481611,
+            "error_3d_m": 0.005368062439490675
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1236148942,
+              -4831349.175842002,
+              3994099.0214707893
+            ],
+            "residual_rms_m": 0.0030909746749352117,
+            "error_3d_m": 0.005350310493904482
+          },
+          "candidates": [
+            {
+              "gps_s": 24900,
+              "satellite": "G05",
+              "cycles": {
+                "GODN": -0.6445844363270226,
+                "GODS": -0.7205195477727102,
+                "GODE": -0.7052951817313442
+              }
+            }
+          ],
+          "error_3d_m": 0.005360384401681379
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1243728597,
+            -4831349.175640643,
+            3994099.0214976775
+          ],
+          "residual_rms_m": 0.0030895431040249472,
+          "prior_at_boundary": "GODN",
+          "local_events": 38,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODS": 1.027187687868718,
+            "GODE": 1.0156123800115893
+          },
+          "events": 2,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130751.9229591656,
+              -4831349.230134221,
+              3994099.016146572
+            ],
+            "residual_rms_m": 0.026564700132250676,
+            "error_3d_m": 0.21002874974267835
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1244006397,
+              -4831349.175629224,
+              3994099.0214915015
+            ],
+            "residual_rms_m": 0.003089621295970756,
+            "error_3d_m": 0.005097122444843719
+          },
+          "error_3d_m": 0.005102027792497752
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1243728597,
+            -4831349.175640643,
+            3994099.0214976775
+          ],
+          "residual_rms_m": 0.0030895431040249472,
+          "prior_at_boundary": "GODS",
+          "local_events": 39,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODN": -0.9731846088325256,
+            "GODE": -0.9779054898317554
+          },
+          "events": 2,
+          "cuts": 3,
+          "error_3d_m": 0.005102027792497752
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1243728597,
+            -4831349.175640643,
+            3994099.0214976775
+          ],
+          "residual_rms_m": 0.003089543104024967,
+          "prior_at_boundary": null,
+          "local_events": 37,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODN": 1.0135905819479376,
+            "GODS": 1.027187687868718,
+            "GODE": 1.0156123800115893
+          },
+          "events": 2,
+          "cuts": 3,
+          "error_3d_m": 0.005102027792497752
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.123585543,
+            -4831349.175853268,
+            3994099.0214758976
+          ],
+          "residual_rms_m": 0.0030909179844776065,
+          "prior_at_boundary": null,
+          "local_events": 38,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 2,
+          "error_3d_m": 0.005360384401681379
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 7,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2227,
+      "remote_rows": 1843,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 30600,
+      "challenge_satellite": "G18",
+      "supported": true,
+      "eligible_boundaries": 2195,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.125378997,
+            -4831349.176313685,
+            3994099.021730617
+          ],
+          "residual_rms_m": 0.0025545103372546897,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.125393941,
+              -4831349.17645855,
+              3994099.021778158
+            ],
+            "residual_rms_m": 0.002557832803024622,
+            "error_3d_m": 0.005599691850076335
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.125393941,
+              -4831349.17645855,
+              3994099.021778158
+            ],
+            "residual_rms_m": 0.002557832803024622,
+            "error_3d_m": 0.005599691850076335
+          },
+          "candidates": [
+            {
+              "gps_s": 28350,
+              "satellite": "G13",
+              "cycles": {
+                "GODN": -0.6171418985541095,
+                "GODS": -0.6332879962355946,
+                "GODE": -0.6467877944005522
+              }
+            }
+          ],
+          "error_3d_m": 0.0055113072857827005
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1240236664,
+            -4831349.177115815,
+            3994099.0211056746
+          ],
+          "residual_rms_m": 0.002550847408579227,
+          "prior_at_boundary": "GODN",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODS": 0.9958199795837572,
+            "GODE": 0.984079619840486
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0029017622773608,
+            "GODE": 0.9884385990881128
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.3009362356,
+              -4831349.071950238,
+              3994099.1025574394
+            ],
+            "residual_rms_m": 0.01804017224774397,
+            "error_3d_m": 0.21705974969712089
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1240783264,
+              -4831349.177241796,
+              3994099.0211727507
+            ],
+            "residual_rms_m": 0.0025543806798133516,
+            "error_3d_m": 0.006549960765774639
+          },
+          "error_3d_m": 0.006494611903291717
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1240236664,
+            -4831349.177115815,
+            3994099.0211056746
+          ],
+          "residual_rms_m": 0.002550847408579227,
+          "prior_at_boundary": "GODS",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": -1.0085176468128338,
+            "GODE": -1.0078181868011598
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0046030558760322,
+            "GODE": -1.0088994194184124
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.006494611903291717
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1240236664,
+            -4831349.177115815,
+            3994099.0211056746
+          ],
+          "residual_rms_m": 0.002550847408579223,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": 0.9825795090400788,
+            "GODS": 0.9958199795837572,
+            "GODE": 0.984079619840486
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9864229904778767,
+            "GODS": 1.0029017622773608,
+            "GODE": 0.9884385990881128
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.006494611903291717
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.125378997,
+            -4831349.176313685,
+            3994099.021730617
+          ],
+          "residual_rms_m": 0.0025545103372546845,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.0055113072857827005
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 10,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2905,
+      "remote_rows": 2297,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 41400,
+      "challenge_satellite": "G10",
+      "supported": true,
+      "eligible_boundaries": 2787,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.127760824,
+            -4831349.173964647,
+            3994099.021201467
+          ],
+          "residual_rms_m": 0.003341167379611563,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 4,
+          "uncut": {
+            "ecef_m": [
+              1130752.127330087,
+              -4831349.174950891,
+              3994099.0212435857
+            ],
+            "residual_rms_m": 0.05040002763334206,
+            "error_3d_m": 0.005554334527677748
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.127794113,
+              -4831349.174021673,
+              3994099.021214272
+            ],
+            "residual_rms_m": 0.003341188806119143,
+            "error_3d_m": 0.005404508949474594
+          },
+          "candidates": [
+            {
+              "gps_s": 42870,
+              "satellite": "G12",
+              "cycles": {
+                "GODN": 0.681209987586044,
+                "GODS": 0.6813317952473881,
+                "GODE": 0.6605071339581627
+              }
+            },
+            {
+              "gps_s": 43650,
+              "satellite": "G02",
+              "cycles": {
+                "GODN": 1.015650002136681
+              }
+            }
+          ],
+          "error_3d_m": 0.005372781378772151
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1274463788,
+            -4831349.174664644,
+            3994099.020865343
+          ],
+          "residual_rms_m": 0.003338928857578459,
+          "prior_at_boundary": "GODN",
+          "local_events": 6,
+          "local_at_boundary": {
+            "GODS": 0.9916960164810007,
+            "GODE": 0.9823761482402915
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9767277581777307,
+            "GODE": 0.979958321659069
+          },
+          "events": 3,
+          "cuts": 5,
+          "uncut": {
+            "ecef_m": [
+              1130752.1783735498,
+              -4831349.048601486,
+              3994099.078018694
+            ],
+            "residual_rms_m": 0.05472178333097681,
+            "error_3d_m": 0.1446506078770202
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1275008451,
+              -4831349.174747599,
+              3994099.02088809
+            ],
+            "residual_rms_m": 0.0033389808388953534,
+            "error_3d_m": 0.005787667781448409
+          },
+          "error_3d_m": 0.005737832319806168
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1274463788,
+            -4831349.174664644,
+            3994099.020865343
+          ],
+          "residual_rms_m": 0.003338928857578459,
+          "prior_at_boundary": "GODS",
+          "local_events": 6,
+          "local_at_boundary": {
+            "GODN": -0.988334588939324,
+            "GODE": -0.9961585361306788
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0013192405967857,
+            "GODE": -1.013704250610317
+          },
+          "events": 3,
+          "cuts": 5,
+          "error_3d_m": 0.005737832319806168
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1274463788,
+            -4831349.174664644,
+            3994099.020865343
+          ],
+          "residual_rms_m": 0.003338928857578477,
+          "prior_at_boundary": null,
+          "local_events": 6,
+          "local_at_boundary": {
+            "GODN": 0.9963929746882059,
+            "GODS": 0.9916960164810007,
+            "GODE": 0.9823761482402915
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9904551655272371,
+            "GODS": 0.9767277581777307,
+            "GODE": 0.979958321659069
+          },
+          "events": 3,
+          "cuts": 5,
+          "error_3d_m": 0.005737832319806168
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.127760824,
+            -4831349.173964647,
+            3994099.021201467
+          ],
+          "residual_rms_m": 0.0033411673796115383,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 4,
+          "error_3d_m": 0.005372781378772151
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 13,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2740,
+      "remote_rows": 2177,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 52200,
+      "challenge_satellite": "G03",
+      "supported": true,
+      "eligible_boundaries": 2694,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1230103509,
+            -4831349.175348436,
+            3994099.0215466768
+          ],
+          "residual_rms_m": 0.0028696807403205764,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "uncut": {
+            "ecef_m": [
+              1130752.1230103509,
+              -4831349.175348436,
+              3994099.0215466768
+            ],
+            "residual_rms_m": 0.0028696807403205764,
+            "error_3d_m": 0.005105791034992386
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1230103509,
+              -4831349.175348436,
+              3994099.0215466768
+            ],
+            "residual_rms_m": 0.0028696807403205764,
+            "error_3d_m": 0.005105791034992386
+          },
+          "candidates": [],
+          "error_3d_m": 0.005105791034992386
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1235309567,
+            -4831349.174933752,
+            3994099.021820018
+          ],
+          "residual_rms_m": 0.0028669134338560006,
+          "prior_at_boundary": "GODN",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODS": 1.0160566572740208,
+            "GODE": 1.004689715206041
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0092725579615944,
+            "GODE": 0.996282404476915
+          },
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.2111397262,
+              -4831349.10515012,
+              3994099.0678182547
+            ],
+            "residual_rms_m": 0.021395757112578268,
+            "error_3d_m": 0.11742396918136545
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1235309567,
+              -4831349.174933752,
+              3994099.021820018
+            ],
+            "residual_rms_m": 0.0028669134338560006,
+            "error_3d_m": 0.00449959007595401
+          },
+          "error_3d_m": 0.00449959007595401
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1235309567,
+            -4831349.174933752,
+            3994099.021820018
+          ],
+          "residual_rms_m": 0.0028669134338560006,
+          "prior_at_boundary": "GODS",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": -1.0076346861605998,
+            "GODE": -0.9833818923470972
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0139957561041228,
+            "GODE": -0.9998401988832484
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.00449959007595401
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1235309567,
+            -4831349.174933752,
+            3994099.021820018
+          ],
+          "residual_rms_m": 0.002866913433856014,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": 0.9711973314842908,
+            "GODS": 1.0160566572740208,
+            "GODE": 1.004689715206041
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9785424576366495,
+            "GODS": 1.0092725579615944,
+            "GODE": 0.996282404476915
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.00449959007595401
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1230103509,
+            -4831349.175348436,
+            3994099.0215466768
+          ],
+          "residual_rms_m": 0.002869680740320581,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "error_3d_m": 0.005105791034992386
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 16,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2701,
+      "remote_rows": 2149,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 63000,
+      "challenge_satellite": "G09",
+      "supported": true,
+      "eligible_boundaries": 2658,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1228538128,
+            -4831349.175659241,
+            3994099.021795461
+          ],
+          "residual_rms_m": 0.0027827893163053954,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1227325934,
+              -4831349.175714353,
+              3994099.02181523
+            ],
+            "residual_rms_m": 0.002782824716145775,
+            "error_3d_m": 0.005271957797685695
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1227325934,
+              -4831349.175714353,
+              3994099.02181523
+            ],
+            "residual_rms_m": 0.002782824716145775,
+            "error_3d_m": 0.005271957797685695
+          },
+          "candidates": [
+            {
+              "gps_s": 64290,
+              "satellite": "G16",
+              "cycles": {
+                "GODN": 0.6164686407828412,
+                "GODS": 0.5816642110867178,
+                "GODE": 0.6071555544667717
+              }
+            }
+          ],
+          "error_3d_m": 0.00520396046663289
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.122723675,
+            -4831349.175740762,
+            3994099.021771824
+          ],
+          "residual_rms_m": 0.0027826907120115543,
+          "prior_at_boundary": "GODN",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODS": 0.9672016044605698,
+            "GODE": 0.9870657065184787
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9742319215174575,
+            "GODE": 0.9795501631133448
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.2308936971,
+              -4831349.1028081905,
+              3994099.0517976647
+            ],
+            "residual_rms_m": 0.025289901816659226,
+            "error_3d_m": 0.12962824303978557
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1226242916,
+              -4831349.175787357,
+              3994099.0217852076
+            ],
+            "residual_rms_m": 0.0027827111024487533,
+            "error_3d_m": 0.005380557318152506
+          },
+          "error_3d_m": 0.005320469517315107
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.122723675,
+            -4831349.175740762,
+            3994099.021771824
+          ],
+          "residual_rms_m": 0.0027826907120115543,
+          "prior_at_boundary": "GODS",
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": -0.9962400430522393,
+            "GODE": -1.009081171854632
+          },
+          "detected_at_boundary": {
+            "GODN": -1.001448009966225,
+            "GODE": -1.0094318902329178
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005320469517315107
+        },
+        "all": {
+          "ecef_m": [
+            1130752.122723675,
+            -4831349.175740762,
+            3994099.021771824
+          ],
+          "residual_rms_m": 0.002782690712011537,
+          "prior_at_boundary": null,
+          "local_events": 2,
+          "local_at_boundary": {
+            "GODN": 0.9859078330046032,
+            "GODS": 0.9672016044605698,
+            "GODE": 0.9870657065184787
+          },
+          "detected_at_boundary": {
+            "GODN": 0.993105901369745,
+            "GODS": 0.9742319215174575,
+            "GODE": 0.9795501631133448
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005320469517315107
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1228538128,
+            -4831349.175659241,
+            3994099.021795461
+          ],
+          "residual_rms_m": 0.0027827893163054353,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.00520396046663289
+        }
+      }
+    },
+    {
+      "day": 11,
+      "hour": 19,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 3252,
+      "remote_rows": 2715,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 73800,
+      "challenge_satellite": "G02",
+      "supported": true,
+      "eligible_boundaries": 3193,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.124138843,
+            -4831349.176067655,
+            3994099.021295971
+          ],
+          "residual_rms_m": 0.0027393142106414566,
+          "prior_at_boundary": null,
+          "local_events": 8,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.1245270704,
+              -4831349.176480875,
+              3994099.0213879673
+            ],
+            "residual_rms_m": 0.002748246697049305,
+            "error_3d_m": 0.005797965034508701
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1245270704,
+              -4831349.176480875,
+              3994099.0213879673
+            ],
+            "residual_rms_m": 0.002748246697049305,
+            "error_3d_m": 0.005797965034508701
+          },
+          "candidates": [
+            {
+              "gps_s": 77520,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": -0.7773847231437685,
+                "GODS": -0.774057838403678,
+                "GODE": -0.7347808192425873
+              }
+            },
+            {
+              "gps_s": 77610,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": -0.7699469083818258,
+                "GODS": -0.7740413695382813,
+                "GODE": -0.8076316456208588
+              }
+            }
+          ],
+          "error_3d_m": 0.0055640065710388245
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1243788335,
+            -4831349.176091161,
+            3994099.0212076376
+          ],
+          "residual_rms_m": 0.0027377614347716852,
+          "prior_at_boundary": "GODN",
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODS": 1.0184267929871567,
+            "GODE": 1.0176980370597448
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0088045355696522,
+            "GODE": 0.9955445671257621
+          },
+          "events": 3,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.185689955,
+              -4831349.173932389,
+              3994098.9935162347
+            ],
+            "residual_rms_m": 0.02735970285437858,
+            "error_3d_m": 0.06879515293258708
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1248189735,
+              -4831349.176468713,
+              3994099.0212549474
+            ],
+            "residual_rms_m": 0.0027451447237000063,
+            "error_3d_m": 0.005878292307714479
+          },
+          "error_3d_m": 0.005627359263042904
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1243788335,
+            -4831349.176091161,
+            3994099.0212076376
+          ],
+          "residual_rms_m": 0.0027377614347716852,
+          "prior_at_boundary": "GODS",
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODN": -0.9755346689780708,
+            "GODE": -0.9783296005625743
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0091440222859092,
+            "GODE": -0.9960881633451208
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.005627359263042904
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1243788335,
+            -4831349.176091161,
+            3994099.0212076376
+          ],
+          "residual_rms_m": 0.002737761434771705,
+          "prior_at_boundary": null,
+          "local_events": 9,
+          "local_at_boundary": {
+            "GODN": 1.0215753552038223,
+            "GODS": 1.0184267929871567,
+            "GODE": 1.0176980370597448
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9794539834256284,
+            "GODS": 1.0088045355696522,
+            "GODE": 0.9955445671257621
+          },
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.005627359263042904
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.124138843,
+            -4831349.176067655,
+            3994099.021295971
+          ],
+          "residual_rms_m": 0.0027393142106414783,
+          "prior_at_boundary": null,
+          "local_events": 8,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.0055640065710388245
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 1,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2909,
+      "remote_rows": 2200,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 9000,
+      "challenge_satellite": "G06",
+      "supported": true,
+      "eligible_boundaries": 2869,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1244784298,
+            -4831349.174485684,
+            3994099.0213972405
+          ],
+          "residual_rms_m": 0.002984883376206692,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1248875398,
+              -4831349.174857864,
+              3994099.0216105976
+            ],
+            "residual_rms_m": 0.002993676497412786,
+            "error_3d_m": 0.004501468231136461
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1248875398,
+              -4831349.174857864,
+              3994099.0216105976
+            ],
+            "residual_rms_m": 0.002993676497412786,
+            "error_3d_m": 0.004501468231136461
+          },
+          "candidates": [
+            {
+              "gps_s": 7260,
+              "satellite": "G17",
+              "cycles": {
+                "GODN": -0.9539680674206465,
+                "GODS": -1.0071883591081132,
+                "GODE": -0.9719330746811465
+              }
+            }
+          ],
+          "error_3d_m": 0.0044356132046204115
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.124710901,
+            -4831349.17406827,
+            3994099.0211696415
+          ],
+          "residual_rms_m": 0.002982610512291085,
+          "prior_at_boundary": "GODN",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODS": 1.0035380080807954,
+            "GODE": 1.011233954112214
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9796631981535029,
+            "GODE": 0.9922047594648404
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.0713734895,
+              -4831349.26497308,
+              3994099.0706908265
+            ],
+            "residual_rms_m": 0.02601088053603053,
+            "error_3d_m": 0.1164199012439992
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1251065263,
+              -4831349.174489104,
+              3994099.021409755
+            ],
+            "residual_rms_m": 0.002991823942602602,
+            "error_3d_m": 0.004462599412260196
+          },
+          "error_3d_m": 0.004417603697657511
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.124710901,
+            -4831349.17406827,
+            3994099.0211696415
+          ],
+          "residual_rms_m": 0.002982610512291085,
+          "prior_at_boundary": "GODS",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": -0.948523140483303,
+            "GODE": -0.9703488159245524
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9806981799101777,
+            "GODE": -1.0039724723189636
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.004417603697657511
+        },
+        "all": {
+          "ecef_m": [
+            1130752.124710901,
+            -4831349.17406827,
+            3994099.0211696415
+          ],
+          "residual_rms_m": 0.0029826105122910925,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": 1.0048599818401271,
+            "GODS": 1.0035380080807954,
+            "GODE": 1.011233954112214
+          },
+          "detected_at_boundary": {
+            "GODN": 0.99407561402586,
+            "GODS": 0.9796631981535029,
+            "GODE": 0.9922047594648404
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.004417603697657511
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1244784298,
+            -4831349.174485684,
+            3994099.0213972405
+          ],
+          "residual_rms_m": 0.002984883376206691,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.0044356132046204115
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 4,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2551,
+      "remote_rows": 2095,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 19800,
+      "challenge_satellite": "G05",
+      "supported": true,
+      "eligible_boundaries": 2511,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.123977199,
+            -4831349.175509702,
+            3994099.0213067103
+          ],
+          "residual_rms_m": 0.0028657699803429715,
+          "prior_at_boundary": null,
+          "local_events": 20,
+          "local_at_boundary": {
+            "GODN": -0.717201660736464,
+            "GODS": -0.7059038481093012,
+            "GODE": -0.702936456858879
+          },
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "uncut": {
+            "ecef_m": [
+              1130752.123977199,
+              -4831349.175509702,
+              3994099.0213067103
+            ],
+            "residual_rms_m": 0.0028657699803429715,
+            "error_3d_m": 0.005178202980596539
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.123977199,
+              -4831349.175509702,
+              3994099.0213067103
+            ],
+            "residual_rms_m": 0.0028657699803429715,
+            "error_3d_m": 0.005178202980596539
+          },
+          "candidates": [],
+          "error_3d_m": 0.005178202980596539
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1244660174,
+            -4831349.175358416,
+            3994099.0213077376
+          ],
+          "residual_rms_m": 0.0028651833568169535,
+          "prior_at_boundary": "GODN",
+          "local_events": 20,
+          "local_at_boundary": {
+            "GODN": -0.717201660736464
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0042918366852973,
+            "GODE": 0.9962310526025249
+          },
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130751.9279206283,
+              -4831349.236188062,
+              3994099.02089476
+            ],
+            "residual_rms_m": 0.023487681449403212,
+            "error_3d_m": 0.20687729256469733
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1244660174,
+              -4831349.175358416,
+              3994099.0213077376
+            ],
+            "residual_rms_m": 0.0028651833568169535,
+            "error_3d_m": 0.005045001219708555
+          },
+          "error_3d_m": 0.005045001219708555
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1244660174,
+            -4831349.175358416,
+            3994099.0213077376
+          ],
+          "residual_rms_m": 0.0028651833568169535,
+          "prior_at_boundary": "GODS",
+          "local_events": 20,
+          "local_at_boundary": {
+            "GODN": -1.717201660736464,
+            "GODS": -0.7059038481093012,
+            "GODE": -1.702936456858879
+          },
+          "detected_at_boundary": {
+            "GODN": -0.998851376305538,
+            "GODE": -0.997036014956393
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005045001219708555
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1244660174,
+            -4831349.175358416,
+            3994099.0213077376
+          ],
+          "residual_rms_m": 0.002865183356816965,
+          "prior_at_boundary": null,
+          "local_events": 19,
+          "local_at_boundary": {},
+          "detected_at_boundary": {
+            "GODN": 0.9815463283593999,
+            "GODS": 1.0042918366852973,
+            "GODE": 0.9962310526025249
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005045001219708555
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.123977199,
+            -4831349.175509702,
+            3994099.0213067103
+          ],
+          "residual_rms_m": 0.0028657699803429594,
+          "prior_at_boundary": null,
+          "local_events": 20,
+          "local_at_boundary": {
+            "GODN": -0.717201660736464,
+            "GODS": -0.7059038481093012,
+            "GODE": -0.702936456858879
+          },
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "error_3d_m": 0.005178202980596539
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 7,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2230,
+      "remote_rows": 1845,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 30600,
+      "challenge_satellite": "G18",
+      "supported": true,
+      "eligible_boundaries": 2194,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1253822795,
+            -4831349.176745735,
+            3994099.020870289
+          ],
+          "residual_rms_m": 0.0026089746173501315,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 3,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.1254058806,
+              -4831349.176724637,
+              3994099.020879208
+            ],
+            "residual_rms_m": 0.002610162384696502,
+            "error_3d_m": 0.006376312775546934
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1254058806,
+              -4831349.176724637,
+              3994099.020879208
+            ],
+            "residual_rms_m": 0.002610162384696502,
+            "error_3d_m": 0.006376312775546934
+          },
+          "candidates": [
+            {
+              "gps_s": 25740,
+              "satellite": "G05",
+              "cycles": {
+                "GODN": -0.9054360884765629,
+                "GODS": -0.9487818426568992,
+                "GODE": -0.9710851929285127
+              }
+            },
+            {
+              "gps_s": 25860,
+              "satellite": "G13",
+              "cycles": {
+                "GODN": -0.8296948678835179,
+                "GODS": -0.8538233798781221,
+                "GODE": -0.8396939832655335
+              }
+            },
+            {
+              "gps_s": 27510,
+              "satellite": "G05",
+              "cycles": {
+                "GODN": -0.7934322765004254,
+                "GODS": -0.8145468295847422,
+                "GODE": -0.7872188635992643
+              }
+            }
+          ],
+          "error_3d_m": 0.0063946832478926595
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.124411576,
+            -4831349.177303785,
+            3994099.0204301453
+          ],
+          "residual_rms_m": 0.0026072991906000635,
+          "prior_at_boundary": "GODN",
+          "local_events": 4,
+          "local_at_boundary": {
+            "GODS": 0.9954716053489392,
+            "GODE": 1.0025391743620276
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9985204705735669,
+            "GODE": 1.0080031167672132
+          },
+          "events": 4,
+          "cuts": 4,
+          "uncut": {
+            "ecef_m": [
+              1130752.306158284,
+              -4831349.072591566,
+              3994099.1022317167
+            ],
+            "residual_rms_m": 0.018079748173404568,
+            "error_3d_m": 0.22095213155858034
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1245533794,
+              -4831349.177215768,
+              3994099.02049552
+            ],
+            "residual_rms_m": 0.002608810980068963,
+            "error_3d_m": 0.006939691541844304
+          },
+          "error_3d_m": 0.007050180260321496
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.124411576,
+            -4831349.177303785,
+            3994099.0204301453
+          ],
+          "residual_rms_m": 0.0026072991906000635,
+          "prior_at_boundary": "GODS",
+          "local_events": 4,
+          "local_at_boundary": {
+            "GODN": -1.0068478123575915,
+            "GODE": -0.9818298942409456
+          },
+          "detected_at_boundary": {
+            "GODN": -1.0083645555023395,
+            "GODE": -0.987811601597059
+          },
+          "events": 4,
+          "cuts": 4,
+          "error_3d_m": 0.007050180260321496
+        },
+        "all": {
+          "ecef_m": [
+            1130752.124411576,
+            -4831349.177303785,
+            3994099.0204301453
+          ],
+          "residual_rms_m": 0.002607299190600054,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {
+            "GODN": 0.9763854698685464,
+            "GODS": 0.9954716053489392,
+            "GODE": 1.0025391743620276
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9887641030654777,
+            "GODS": 0.9985204705735669,
+            "GODE": 1.0080031167672132
+          },
+          "events": 4,
+          "cuts": 4,
+          "error_3d_m": 0.007050180260321496
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1253822795,
+            -4831349.176745735,
+            3994099.020870289
+          ],
+          "residual_rms_m": 0.0026089746173501398,
+          "prior_at_boundary": null,
+          "local_events": 3,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 3,
+          "cuts": 3,
+          "error_3d_m": 0.0063946832478926595
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 10,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2905,
+      "remote_rows": 2302,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 41400,
+      "challenge_satellite": "G10",
+      "supported": true,
+      "eligible_boundaries": 2800,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1268761263,
+            -4831349.175855742,
+            3994099.0213174154
+          ],
+          "residual_rms_m": 0.0033747700139941422,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 4,
+          "cuts": 3,
+          "uncut": {
+            "ecef_m": [
+              1130752.1189493116,
+              -4831349.191020327,
+              3994099.0224732175
+            ],
+            "residual_rms_m": 0.026191231458181984,
+            "error_3d_m": 0.020000086762194166
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1263896052,
+              -4831349.175066191,
+              3994099.021128823
+            ],
+            "residual_rms_m": 0.003381595890951488,
+            "error_3d_m": 0.005325054712993349
+          },
+          "candidates": [
+            {
+              "gps_s": 36570,
+              "satellite": "G12",
+              "cycles": {
+                "GODE": 0.7122808960348266
+              }
+            },
+            {
+              "gps_s": 38400,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": 3.9576402017155488
+              }
+            },
+            {
+              "gps_s": 42240,
+              "satellite": "G02",
+              "cycles": {
+                "GODN": -4.998399998428795
+              }
+            },
+            {
+              "gps_s": 43320,
+              "satellite": "G12",
+              "cycles": {
+                "GODN": 0.5841037661994051
+              }
+            }
+          ],
+          "error_3d_m": 0.0058665096717121735
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1264712182,
+            -4831349.176629274,
+            3994099.0208749697
+          ],
+          "residual_rms_m": 0.00337125922564877,
+          "prior_at_boundary": "GODN",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODS": 0.9998026684042998,
+            "GODE": 1.0054651316459058
+          },
+          "detected_at_boundary": {
+            "GODS": 0.994752985163359,
+            "GODE": 0.9995745970372809
+          },
+          "events": 5,
+          "cuts": 4,
+          "uncut": {
+            "ecef_m": [
+              1130752.170905043,
+              -4831349.079485978,
+              3994099.082249985
+            ],
+            "residual_rms_m": 0.03441211766483682,
+            "error_3d_m": 0.1182253871973402
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1259737266,
+              -4831349.175958971,
+              3994099.020654777
+            ],
+            "residual_rms_m": 0.0033773660577154615,
+            "error_3d_m": 0.00610187105171388
+          },
+          "error_3d_m": 0.0065402966564477765
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1264712182,
+            -4831349.176629274,
+            3994099.0208749697
+          ],
+          "residual_rms_m": 0.00337125922564877,
+          "prior_at_boundary": "GODS",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": -0.9734667114971671,
+            "GODE": -0.9923370109027019
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9808634694327338,
+            "GODE": -0.9972689170226658
+          },
+          "events": 5,
+          "cuts": 4,
+          "error_3d_m": 0.0065402966564477765
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1264712182,
+            -4831349.176629274,
+            3994099.0208749697
+          ],
+          "residual_rms_m": 0.0033712592256487832,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": 0.999704932764871,
+            "GODS": 0.9998026684042998,
+            "GODE": 1.0054651316459058
+          },
+          "detected_at_boundary": {
+            "GODN": 1.014753990850295,
+            "GODS": 0.994752985163359,
+            "GODE": 0.9995745970372809
+          },
+          "events": 5,
+          "cuts": 4,
+          "error_3d_m": 0.0065402966564477765
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1268761263,
+            -4831349.175855742,
+            3994099.0213174154
+          ],
+          "residual_rms_m": 0.0033747700139941353,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 4,
+          "cuts": 3,
+          "error_3d_m": 0.0058665096717121735
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 13,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2736,
+      "remote_rows": 2158,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 52200,
+      "challenge_satellite": "G03",
+      "supported": true,
+      "eligible_boundaries": 2698,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.12440277,
+            -4831349.175780232,
+            3994099.0214739055
+          ],
+          "residual_rms_m": 0.0027444647694677723,
+          "prior_at_boundary": null,
+          "local_events": 0,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "uncut": {
+            "ecef_m": [
+              1130752.12440277,
+              -4831349.175780232,
+              3994099.0214739055
+            ],
+            "residual_rms_m": 0.0027444647694677723,
+            "error_3d_m": 0.005221152031702072
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.12440277,
+              -4831349.175780232,
+              3994099.0214739055
+            ],
+            "residual_rms_m": 0.0027444647694677723,
+            "error_3d_m": 0.005221152031702072
+          },
+          "candidates": [],
+          "error_3d_m": 0.005221152031702072
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1241870732,
+            -4831349.17592031,
+            3994099.021364822
+          ],
+          "residual_rms_m": 0.0027440536479082516,
+          "prior_at_boundary": "GODN",
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODS": 0.9929165302601177,
+            "GODE": 0.9940107066795463
+          },
+          "detected_at_boundary": {
+            "GODS": 0.9938018594184541,
+            "GODE": 0.991951442683785
+          },
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.221509023,
+              -4831349.112717146,
+              3994099.0705835884
+            ],
+            "residual_rms_m": 0.02160819447660999,
+            "error_3d_m": 0.12242624379567249
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1241870732,
+              -4831349.17592031,
+              3994099.021364822
+            ],
+            "residual_rms_m": 0.0027440536479082516,
+            "error_3d_m": 0.005407678829004542
+          },
+          "error_3d_m": 0.005407678829004542
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1241870732,
+            -4831349.17592031,
+            3994099.021364822
+          ],
+          "residual_rms_m": 0.0027440536479082516,
+          "prior_at_boundary": "GODS",
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODN": -0.9515340257057687,
+            "GODE": -0.9867028408734768
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9907205362687819,
+            "GODE": -1.004917753407426
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005407678829004542
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1241870732,
+            -4831349.17592031,
+            3994099.021364822
+          ],
+          "residual_rms_m": 0.002744053647908248,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODN": 1.00836183699721,
+            "GODS": 0.9929165302601177,
+            "GODE": 0.9940107066795463
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9931167895974795,
+            "GODS": 0.9938018594184541,
+            "GODE": 0.991951442683785
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005407678829004542
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.12440277,
+            -4831349.175780232,
+            3994099.0214739055
+          ],
+          "residual_rms_m": 0.002744464769467777,
+          "prior_at_boundary": null,
+          "local_events": 0,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "error_3d_m": 0.005221152031702072
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 16,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 2703,
+      "remote_rows": 2134,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 63000,
+      "challenge_satellite": "G09",
+      "supported": true,
+      "eligible_boundaries": 2652,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1227782369,
+            -4831349.175847527,
+            3994099.021635594
+          ],
+          "residual_rms_m": 0.0027300935946695326,
+          "prior_at_boundary": null,
+          "local_events": 0,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "uncut": {
+            "ecef_m": [
+              1130752.1227782369,
+              -4831349.175847527,
+              3994099.021635594
+            ],
+            "residual_rms_m": 0.0027300935946695326,
+            "error_3d_m": 0.005452540738675362
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1227782369,
+              -4831349.175847527,
+              3994099.021635594
+            ],
+            "residual_rms_m": 0.0027300935946695326,
+            "error_3d_m": 0.005452540738675362
+          },
+          "candidates": [],
+          "error_3d_m": 0.005452540738675362
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1224931616,
+            -4831349.176020736,
+            3994099.021557281
+          ],
+          "residual_rms_m": 0.0027294415382674297,
+          "prior_at_boundary": "GODN",
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODS": 1.009453517395741,
+            "GODE": 0.9865476820268668
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0202446993034755,
+            "GODE": 1.003465361966846
+          },
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.24144697,
+              -4831349.103746525,
+              3994099.0542347804
+            ],
+            "residual_rms_m": 0.025046777072504002,
+            "error_3d_m": 0.13847492763647018
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1224931616,
+              -4831349.176020736,
+              3994099.021557281
+            ],
+            "residual_rms_m": 0.0027294415382674297,
+            "error_3d_m": 0.005720615956681579
+          },
+          "error_3d_m": 0.005720615956681579
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1224931616,
+            -4831349.176020736,
+            3994099.021557281
+          ],
+          "residual_rms_m": 0.0027294415382674297,
+          "prior_at_boundary": "GODS",
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODN": -1.0205707366403658,
+            "GODE": -0.9927103258160059
+          },
+          "detected_at_boundary": {
+            "GODN": -1.003469519506325,
+            "GODE": -0.9892655852499956
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005720615956681579
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1224931616,
+            -4831349.176020736,
+            3994099.021557281
+          ],
+          "residual_rms_m": 0.0027294415382673846,
+          "prior_at_boundary": null,
+          "local_events": 1,
+          "local_at_boundary": {
+            "GODN": 0.9613788975984789,
+            "GODS": 1.009453517395741,
+            "GODE": 0.9865476820268668
+          },
+          "detected_at_boundary": {
+            "GODN": 0.9876804929590435,
+            "GODS": 1.0202446993034755,
+            "GODE": 1.003465361966846
+          },
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.005720615956681579
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1227782369,
+            -4831349.175847527,
+            3994099.021635594
+          ],
+          "residual_rms_m": 0.0027300935946695266,
+          "prior_at_boundary": null,
+          "local_events": 0,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 0,
+          "cuts": 0,
+          "error_3d_m": 0.005452540738675362
+        }
+      }
+    },
+    {
+      "day": 12,
+      "hour": 19,
+      "excluded_orbits": [],
+      "target_antenna": "JAVRINGANT_DM   SCIS",
+      "common_rows": 3267,
+      "remote_rows": 2765,
+      "remote_at_boundary": true,
+      "challenge_gps_s": 73800,
+      "challenge_satellite": "G01",
+      "supported": true,
+      "eligible_boundaries": 3201,
+      "panels": {
+        "original": {
+          "ecef_m": [
+            1130752.1243715174,
+            -4831349.175932565,
+            3994099.0213789004
+          ],
+          "residual_rms_m": 0.0028484830964037,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "uncut": {
+            "ecef_m": [
+              1130752.1243523795,
+              -4831349.175930447,
+              3994099.021383077
+            ],
+            "residual_rms_m": 0.0028485219485810537,
+            "error_3d_m": 0.005394246500574423
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1243523795,
+              -4831349.175930447,
+              3994099.021383077
+            ],
+            "residual_rms_m": 0.0028485219485810537,
+            "error_3d_m": 0.005394246500574423
+          },
+          "candidates": [
+            {
+              "gps_s": 68970,
+              "satellite": "G21",
+              "cycles": {
+                "GODN": -0.6384101472940529,
+                "GODE": -0.5941536290174554
+              }
+            }
+          ],
+          "error_3d_m": 0.0053980059637340405
+        },
+        "pair": {
+          "ecef_m": [
+            1130752.1245762839,
+            -4831349.175829976,
+            3994099.0212825434
+          ],
+          "residual_rms_m": 0.00284781582724384,
+          "prior_at_boundary": "GODN",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODS": 1.002892481861636,
+            "GODE": 1.0088047413591994
+          },
+          "detected_at_boundary": {
+            "GODS": 1.0141070943973318,
+            "GODE": 1.0197228624929267
+          },
+          "events": 2,
+          "cuts": 2,
+          "uncut": {
+            "ecef_m": [
+              1130752.208783898,
+              -4831349.131187507,
+              3994098.9806441707
+            ],
+            "residual_rms_m": 0.02689490458684547,
+            "error_3d_m": 0.10361083246683675
+          },
+          "prior": {
+            "ecef_m": [
+              1130752.1245398407,
+              -4831349.1758311065,
+              3994099.021292626
+            ],
+            "residual_rms_m": 0.002847900309176185,
+            "error_3d_m": 0.00538184216226352
+          },
+          "error_3d_m": 0.005388220870301384
+        },
+        "negative_pair": {
+          "ecef_m": [
+            1130752.1245762839,
+            -4831349.175829976,
+            3994099.0212825434
+          ],
+          "residual_rms_m": 0.00284781582724384,
+          "prior_at_boundary": "GODS",
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": -0.9805145765130874,
+            "GODE": -0.9879705925413873
+          },
+          "detected_at_boundary": {
+            "GODN": -0.9768525365116147,
+            "GODE": -0.9785144665620464
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005388220870301384
+        },
+        "all": {
+          "ecef_m": [
+            1130752.1245762839,
+            -4831349.175829976,
+            3994099.0212825434
+          ],
+          "residual_rms_m": 0.0028478158272438317,
+          "prior_at_boundary": null,
+          "local_events": 5,
+          "local_at_boundary": {
+            "GODN": 0.9919693245610688,
+            "GODS": 1.002892481861636,
+            "GODE": 1.0088047413591994
+          },
+          "detected_at_boundary": {
+            "GODN": 1.01503464254165,
+            "GODS": 1.0141070943973318,
+            "GODE": 1.0197228624929267
+          },
+          "events": 2,
+          "cuts": 2,
+          "error_3d_m": 0.005388220870301384
+        },
+        "constant_pair": {
+          "ecef_m": [
+            1130752.1243715174,
+            -4831349.175932565,
+            3994099.0213789004
+          ],
+          "residual_rms_m": 0.002848483096403677,
+          "prior_at_boundary": null,
+          "local_events": 4,
+          "local_at_boundary": {},
+          "detected_at_boundary": {},
+          "events": 1,
+          "cuts": 1,
+          "error_3d_m": 0.0053980059637340405
+        }
+      }
+    }
+  ]
+}

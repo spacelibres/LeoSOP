@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.76] — 2026-12-20
+
+### Added
+
+- Compared pre-difference carrier steps at three GPS receivers with twelve remote sites. Scored 21 held baseline windows, paired faults and constant-bias negative controls.
+
 ## [0.1.75] — 2026-12-20
 
 ### Added
