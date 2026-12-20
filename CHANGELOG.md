@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.71] — 2026-12-20
+
+### Added
+
+- Tested cross-channel phase averaging on consecutive StarLoc windows with fixed boundaries, matched off-frequency controls and 24 complete recordings.
+
 ## [0.1.70] — 2026-12-20
 
 ### Added

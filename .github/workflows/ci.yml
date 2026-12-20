@@ -54,3 +54,4 @@ jobs:
           python3 scripts/test-startup-grid.py
           python3 scripts/test-starloc-common.py
           python3 scripts/test-phase-origin.py
+          python3 scripts/test-starloc-coherence.py
