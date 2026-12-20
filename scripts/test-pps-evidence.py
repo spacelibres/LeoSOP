@@ -1,5 +1,6 @@
 """Pulse continuity, timing integrity and actual archive inventory."""
 from copy import deepcopy
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -68,6 +69,26 @@ class PulseTests(unittest.TestCase):
                 del logs["R0"]
             with self.assertRaises(ValueError, msg=case):
                 check(plan, data)
+
+    def test_local_survey_tie(self):
+        source = json.loads(self.file.read_bytes())
+        path = self.file.parent/"survey.json"
+        tie = dict(source_id="survey-tool", station="test", gps_ns=source["schedule_gps_ns"][0],
+                   antenna_minus_mark_ecef_m=[.03, 0., 0.], bound_3d_m=.001)
+        raw = json.dumps(tie).encode()
+        path.write_bytes(raw)
+        source["antenna_tie_files"] = [dict(path=path.name, sha256=sha256(raw).hexdigest())]
+        plan = path.parent/"with-survey.json"
+        plan.write_text(json.dumps(source))
+        loaded = load_plan(plan)
+        arc = assemble(loaded, self.paths, require_pps=True, require_waveform=True)
+        self.assertEqual(arc["antenna_tie"], [tie])
+        loaded["antenna_tie"][0]["source_id"] = loaded["pps_evidence"]["test"]["monitor_id"]
+        with self.assertRaisesRegex(ValueError, "antenna tie"):
+            assemble(loaded, self.paths)
+        path.write_bytes(raw+b" ")
+        with self.assertRaisesRegex(ValueError, "differs"):
+            load_plan(plan)
 
     def test_file_substitution(self):
         plan = json.loads(self.file.read_bytes())

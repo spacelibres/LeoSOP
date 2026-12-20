@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.89] — 2026-12-20
+
+### Added
+
+- Project persistent receiver, external radius and integer faults into static position error with full correlated weights. Check separate antenna ties and score residual escapes and integer labels independently.
+
 ## [0.1.88] — 2026-12-20
 
 ### Added

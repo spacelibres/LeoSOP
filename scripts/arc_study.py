@@ -50,7 +50,7 @@ def code(path, t, rx, bias, drift):
 
 
 def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, phase_sigma=None,
-            model="j2"):
+            model="j2", antenna_offset_m=None, pre_latch_cycles=0.):
     rng = np.random.default_rng(seed)
     start = 1400000000000000000
     names = [f"R{i}" for i in range(14)] + ["test"]
@@ -73,6 +73,10 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
     data = dict(orbit_gps_ns=start, orbit0=orbit, epochs=[], gravity_model=model)
     truth = dict(station="test", gps_ns=start+round(epochs[0]*1e9), ecef_m=sites[-1].tolist(),
                  anchor="R0", products=[])
+    # Keep the monument fixed. Move the physical antenna before generating
+    # any code, Doppler, reset register or carrier sample.
+    if antenna_offset_m is not None:
+        sites[-1] += antenna_offset_m
     if phase_sigma is not None:
         phase_rng = np.random.default_rng([seed, 991])
         witness_rng = np.random.default_rng([seed, 1781])
@@ -102,6 +106,9 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
             for j, tick in enumerate(start_times):
                 rho = code(path, tick, sites[[0, -1]], bias[i, 0], drift[i, 0])
                 lock_phase[:, i, j] = rho/wavelength + tx_phase[i]
+        # Satellite 1 phase-only delay upstream of both receiver branches.
+        # The actual witness still starts with a zero integer register.
+        lock_phase[1, 1] += pre_latch_cycles
         witness_integer = -np.rint(lock_phase[:, :, 0]+local[:, 1, :1]+reset_noise).astype(np.int64)
         ambiguity = witness_integer - receiver_origins[:, :1] + commanded
         single = ambiguity[1]-ambiguity[0]
@@ -145,6 +152,9 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                     # Separate receiver with independent noise, phase and ambiguities.
                     ref = (p[j]+rx_clock[j]+witness_rng.normal(0., .0002))/wavelength
                     ref += witness_integer[side, i]+witness_phase[side]+tx_phase[i]
+                    if side and i == 1:
+                        cycles += pre_latch_cycles
+                        ref += pre_latch_cycles
                     witness = dict(chain=name+"-reference", gps_ns=time, arc="ref1",
                                    wavelength_m=wavelength, cycles=float(ref), sigma_m=.0002)
                     row["phase"] = dict(witness=witness, wavelength_m=wavelength, sigma_m=phase_sigma or .0002,

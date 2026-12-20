@@ -80,6 +80,15 @@ def read_station(path, station, limit):
 def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
+    if "antenna_tie" in plan:
+        raise ValueError("Use a separate pinned antenna tie")
+    if "antenna_tie_files" in plan:
+        plan["antenna_tie"] = []
+        for item in plan["antenna_tie_files"]:
+            raw = (path.parent/item["path"]).read_bytes()
+            if sha256(raw).hexdigest() != item["sha256"]:
+                raise ValueError("Antenna tie differs from plan")
+            plan["antenna_tie"].append(json.loads(raw))
     if "radial_observations" in plan:
         raise ValueError("Use a separate pinned radius file")
     if "radial_file" in plan:
@@ -138,6 +147,19 @@ def assemble(plan, captures, *, require_waveform=False, require_pps=False):
         raise ValueError("Duplicate receiver chain")
     arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
+    if "antenna_tie_files" in plan:
+        from position_integrity import check_ties
+        devices = stations | {s[schedule[0]]["chain"] for s in series.values()}
+        for item in plan.get("pps_evidence", {}).values():
+            devices.update([item["oscillator_id"], item["monitor_id"]])
+        for field, label in (("startup_counters", "recorder_id"), ("origin_receipts", "controller_id")):
+            devices.update(r[label] for r in plan.get("carrier", {}).get(field, []))
+        for channel in plan.get("carrier", {}).get("evidence", []):
+            for sample in channel["measurements"]:
+                devices.update(sample[k] for k in ("reference_chain", "source_id", "sensor_id") if k in sample)
+        check_ties(plan["antenna_tie"], plan["test_station"], schedule[0], devices)
+        arc["antenna_tie"] = deepcopy(plan["antenna_tie"])
+        arc["antenna_tie_sha256"] = [item["sha256"] for item in plan["antenna_tie_files"]]
     if "radial_file" in plan:
         arc["radial_observations"] = deepcopy(plan["radial_observations"])
         arc["radial_sha256"] = plan["radial_file"]["sha256"]

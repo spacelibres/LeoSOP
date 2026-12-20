@@ -249,7 +249,11 @@ class User:
         raise ValueError("User covariance iteration did not converge")
 
 
-def position(net, calibration, carrier=None, *, ouca=True, fix=False):
+def position(net, calibration, carrier=None, *, ouca=True, fix=False, integrity=False, antenna_tie=None):
+    if integrity and not ouca:
+        raise ValueError("Integrity requires full covariance")
+    if antenna_tie is not None and not integrity:
+        raise ValueError("Antenna tie requires integrity mode")
     if fix and (carrier is None or not ouca):
         raise ValueError("Integer fixing requires carrier configuration and full covariance")
     user = User(net, calibration, carrier)
@@ -282,9 +286,18 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
         elif fix:
             estimate = attempt_fix(user, estimate, report)
     x, cov, info = estimate
-    return dict(station=net.test, anchor=net.anchor, ouca=ouca, carrier=report,
+    extra = {}
+    point = x[:3]
+    if integrity:
+        from position_integrity import monitor
+        active = User(net, calibration) if report["status"] == "code_only" and user.carrier else user
+        valid = consistent(user.info) and consistent(info)
+        diag = monitor(active, estimate, report, valid, antenna_tie)
+        extra["integrity"] = diag
+        point = point-diag["offset_m"]
+    return dict(station=net.test, anchor=net.anchor, ouca=ouca, carrier=report, **extra,
                 gravity_model=net.gravity_model,
-                test_ecef_m=x[:3].tolist(), covariance_m2=cov[:3, :3].tolist(),
+                test_ecef_m=point.tolist(), covariance_m2=cov[:3, :3].tolist(),
                 formal_3d_rms_m=float(np.sqrt(np.trace(cov[:3, :3]))),
                 clock_m=[float(x[user.clock[t]]) for t in net.times],
                 drift_mps=[float(x[user.drift[t]]) if t in user.drift else None for t in net.times],
@@ -292,11 +305,12 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
                 products=net.products(user.state, user.cov, user.paths))
 
 
-def solve(document, *, ouca=True, fix=False):
+def solve(document, *, ouca=True, fix=False, integrity=False):
     net = Network(document)
     if document.get("carrier") is None and any("phase" in r for r in net.held):
         raise ValueError("Phase observations require a carrier configuration")
-    return position(net, net.calibrate(), document.get("carrier"), ouca=ouca, fix=fix)
+    return position(net, net.calibrate(), document.get("carrier"), ouca=ouca, fix=fix,
+                    integrity=integrity, antenna_tie=document.get("antenna_tie"))
 
 
 def score(result, truth):
@@ -366,6 +380,10 @@ def batch(documents, truth_path=None, **options):
         raise ValueError("No observation arcs")
     summary = dict(attempts=len(results), solved=sum("failure" not in r for r in results.values()))
     summary["fixed"] = sum(r.get("carrier", {}).get("status") == "fixed" for r in results.values())
+    if options.get("integrity"):
+        screened = [r for r in results.values() if "integrity" in r]
+        for field in ("residual_passed", "conditional_pass", "position_screen_passed", "fixed_screen_passed"):
+            summary[field] = sum(r["integrity"][field] for r in screened)
     if truth_path is not None:
         # All solutions and all failure flags have been frozen at this point.
         truth = json.loads(truth_path.read_bytes())
@@ -385,6 +403,14 @@ def batch(documents, truth_path=None, **options):
         hits = sum(e <= .01 for e in errors)
         summary.update(within_1cm=hits, fraction_all=hits/len(results), rms_3d_m=rms(errors),
                        p95_3d_m=float(np.percentile(errors, 95)) if errors else None)
+        if options.get("integrity"):
+            for field in ("residual_passed", "conditional_pass", "position_screen_passed"):
+                summary[field+"_over_cm"] = sum(r["integrity"][field] and r["score"]["error_3d_m"] > .01
+                                                for r in screened)
+            accepted = [r["score"]["wrong_integer_arcs"] for r in screened
+                        if r["integrity"]["fixed_screen_passed"] and "wrong_integer_arcs" in r["score"]]
+            summary.update(screened_fixed_checked=len(accepted),
+                           screened_false_fixes=sum(n > 0 for n in accepted) if accepted else None)
     return dict(summary=summary, arcs=list(results.values()))
 
 
@@ -394,9 +420,10 @@ if __name__ == "__main__":
     cli.add_argument("--truth", type=Path)
     cli.add_argument("--instrument-only", action="store_true", help="omit OUCA for comparison")
     cli.add_argument("--fix", action="store_true", help="attempt validated carrier integer fixing")
+    cli.add_argument("--integrity", action="store_true", help="profile persistent faults and antenna tie")
     args = cli.parse_args()
-    if args.fix and args.instrument_only:
-        cli.error("--fix requires full covariance")
+    if (args.fix or args.integrity) and args.instrument_only:
+        cli.error("--fix and --integrity require full covariance")
     output = batch(json.loads(args.observations.read_bytes()), args.truth,
-                   ouca=not args.instrument_only, fix=args.fix)
+                   ouca=not args.instrument_only, fix=args.fix, integrity=args.integrity)
     print(json.dumps(output, allow_nan=False, indent=2))

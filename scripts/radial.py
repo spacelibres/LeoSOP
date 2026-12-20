@@ -55,13 +55,18 @@ class Radial:
         white = solve_triangular(self.root, a, lower=True)
         return white[:, 0], white[:, 1:]
 
-    def report(self, paths, cov, net):
-        residual, design = self.linearize(paths)
+    def response(self, paths, cov):
+        _, design = self.linearize(paths)
         sats = sorted({r[0] for r in self.rows})
         # Each column perturbs every external radius for one satellite by
         # one metre. Keep correlations across satellites and observation times.
         selector = np.array([[r[0] == s for s in sats] for r in self.rows], dtype=float)
         gains = cov @ design.T @ solve_triangular(self.root, selector, lower=True)
+        return sats, gains
+
+    def report(self, paths, cov, net):
+        residual, _ = self.linearize(paths)
+        sats, gains = self.response(paths, cov)
         response = []
         for (sv, beam), sl in net.beams.items():
             for t in net.times:
