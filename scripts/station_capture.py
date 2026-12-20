@@ -11,6 +11,7 @@ import sys
 
 from network_arc import Network
 import pps_evidence
+import radial
 from waveform import audit, capture_clips, load_schedule
 
 NS = 1_000_000_000
@@ -79,6 +80,10 @@ def read_station(path, station, limit):
 def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
+    if "radial_observations" in plan:
+        raise ValueError("Use a separate pinned radius file")
+    if "radial_file" in plan:
+        plan["radial_observations"] = radial.read(path.parent, plan["radial_file"])
     if "pps_evidence" in plan:
         raise ValueError("Supply separate PPS logs")
     if "pps_files" in plan:
@@ -133,6 +138,9 @@ def assemble(plan, captures, *, require_waveform=False, require_pps=False):
         raise ValueError("Duplicate receiver chain")
     arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
+    if "radial_file" in plan:
+        arc["radial_observations"] = deepcopy(plan["radial_observations"])
+        arc["radial_sha256"] = plan["radial_file"]["sha256"]
     for kind in ("counter", "origin"):
         name = kind+"_files"
         if name in plan:

@@ -10,6 +10,7 @@ from arc_carrier import Carrier, attempt_fix, consistent, witness_checks
 
 from arc_orbit import C, MODELS, ecef_state, geometry, propagate
 from network_pnt import check_epoch, fit, validate, vector
+from radial import Radial
 
 
 def beam(row):
@@ -26,7 +27,7 @@ def blocks(keys, start, width):
 
 
 class Network:
-    """Only reference code observations enter the orbit and clock estimates."""
+    """Only reference code and optional external radii calibrate orbit and clocks."""
 
     def __init__(self, document):
         self.gravity_model = document.get("gravity_model", "j2")
@@ -81,6 +82,7 @@ class Network:
         self.clocks = {(t, s): offset+i for i, (t, s) in enumerate(
             (t, s) for t in self.times for s in sorted(set(self.refs)-{self.anchor}))}
         self.size = offset+len(self.clocks)
+        self.radial = Radial(document["radial_observations"], self) if "radial_observations" in document else None
 
     def paths(self, x):
         return {k: propagate(self.initial[k]+x[v], self.end, self.gravity_model) for k, v in self.orbits.items()}
@@ -118,18 +120,29 @@ class Network:
         sites = np.array([self.refs[r["station"]] for r in self.cal])
         measurements = np.array([r["corrected_range_m"] for r in self.cal])
         sigma = np.array([r["sigma_m"] for r in self.cal])
+        if self.radial:
+            sigma = np.r_[sigma, np.ones(len(self.radial.rows))]
 
         def model(x):
-            p, _, hp, _ = self.predict(self.cal, sites, x, self.paths(x))
+            paths = self.paths(x)
+            p, _, hp, _ = self.predict(self.cal, sites, x, paths)
             for i, r in enumerate(self.cal):
                 if r["station"] != self.anchor:
                     idx = self.clocks[r["gps_ns"], r["station"]]
                     p[i] += x[idx]
                     hp[i, idx] = 1.
+            if self.radial:
+                y, h = self.radial.linearize(paths)
+                return np.r_[measurements-p, y], np.vstack([hp[:, :self.size], h])
             return measurements-p, hp[:, :self.size]
 
         x, cov, info = fit(np.zeros(self.size), model, sigma)
-        return x, cov, info, self.paths(x)
+        paths = self.paths(x)
+        if self.radial:
+            info["radial"] = self.radial.report(paths, cov, self)
+            if not consistent(info):
+                raise ValueError("Inconsistent reference and external radius adjustment")
+        return x, cov, info, paths
 
     def products(self, x, cov, paths):
         records = []

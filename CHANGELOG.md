@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.87] — 2026-12-20
+
+### Added
+
+- Add optional correlated geocentric radius observations to LEO reference calibration and test common external orbit biases.
+
 ## [0.1.86] — 2026-12-20
 
 ### Added
