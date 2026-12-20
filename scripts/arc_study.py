@@ -76,7 +76,7 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
     if phase_sigma is not None:
         phase_rng = np.random.default_rng([seed, 991])
         witness_rng = np.random.default_rng([seed, 1781])
-        witness_integer = witness_rng.integers(-50000, 50000, (2, len(pos)))
+        receiver_origins = witness_rng.integers(-50000, 50000, (2, len(pos)))
         wavelength = C/11.325e9
         data["carrier"] = dict(base="R0", pivot="0", wavelength_m=wavelength,
                                integer_calibrated=True,
@@ -84,6 +84,11 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                                                  bias_cycles=0., sigma_cycles=0.)
                                             for name in ("R0", "test") for i in range(len(pos))])
         ambiguity = phase_rng.integers(-50000, 50000, (2, len(pos)))
+        # Paired initialisation of co-located trackers on the same wavefront.
+        # The unknown satellite-dependent path is common to the two replicas.
+        # Only the prescribed local offsets are visible to the solver.
+        commanded = np.where(np.arange(len(pos)) % 2 == 0, 1, -1)
+        witness_integer = ambiguity + receiver_origins[:, :1] - commanded
         single = ambiguity[1]-ambiguity[0]
         truth["phase_dd"] = dict(base="R0", pivot="0", epochs=[])
         # Common transmitter offsets cancel on the baseline. Common receiver
@@ -139,7 +144,7 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
         data["carrier"]["evidence"] = [
             reference(item, wavelength, [e["gps_ns"] for e in data["epochs"]])
             for item in data["carrier"]["calibration"]]
-        histories, counters = [], []
+        histories, counters, origins = [], [], []
         # Raw tap samples use a separate noise realization from the same
         # oscillator state. Neither solved ambiguity nor scoring truth enters them.
         taps = np.random.default_rng([seed, 7031])
@@ -162,6 +167,12 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                                       wavelength_m=wavelength, samples=samples))
                 counters.append(dict(histories[-1], recorder_id=site+"-tap", continuous_from_lock=True,
                                      samples=reads))
+                origins.append(dict(station=site, satellite=str(i), beam="0", chain=site+"-rx",
+                                    reference_chain=site+"-reference", arc="lock1", reference_arc="ref1",
+                                    controller_id=site+"-controller", paired_reset=True,
+                                    command_gps_ns=start-500000000, gps_ns=start-300000000,
+                                    wavelength_m=wavelength, relative_turns=int(commanded[i])))
+        data["carrier"]["origin_receipts"] = origins
         data["carrier"]["startup_counters"] = counters
         data["carrier"]["output_history"] = histories
     return data, truth

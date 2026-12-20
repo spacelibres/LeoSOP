@@ -6,6 +6,7 @@ from phase_lambda import candidates
 from phase_reference import checked_calibration
 from output_phase import validate_output
 from startup_phase import validate_startup
+from phase_origin import check_origins
 
 
 def check_phase(row, wavelength):
@@ -97,6 +98,7 @@ class Carrier:
             raise ValueError("No usable double differences")
         self.output_checks = []
         self.startup_checks = []
+        self.origin_checks = []
         if self.calibrated:
             try:
                 paired = base_rows+[net.held[i] for i in pairs]
@@ -115,6 +117,14 @@ class Carrier:
             except (KeyError, ValueError, TypeError, OverflowError) as exc:
                 self.calibrated = False
                 self.issue = "startup check: "+str(exc)
+        if self.calibrated:
+            try:
+                self.origin_checks = check_origins(config, self.corrections, history, self.startup_checks)
+                if not self.origin_checks or not all(r["passed"] for r in self.origin_checks):
+                    raise ValueError("Signed receiver-pair origin mismatch")
+            except (KeyError, ValueError, TypeError, OverflowError) as exc:
+                self.calibrated = False
+                self.issue = "origin check: "+str(exc)
         self.pairs = np.array(pairs)
         self.dd = np.zeros((len(differences), len(pairs)))
         self.design = np.zeros((len(differences), len(self.labels)))

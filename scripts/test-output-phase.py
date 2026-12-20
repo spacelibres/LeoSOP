@@ -6,7 +6,7 @@ import copy
 import unittest
 
 from arc_study import fixture
-from network_arc import Network, position, score
+from network_arc import Network, position
 from split_study import inject
 
 
@@ -79,12 +79,12 @@ class WitnessTests(unittest.TestCase):
             d = copy.deepcopy(self.doc)
             inject(d, mode, 0)
             result = self.obtain(d)
-            if mode != "shared_whole":
-                self.assertEqual(result["carrier"]["status"], "float")
-            else:
-                # Explicit negative control. A full turn shared by the
-                # counter and output cannot be detected from their difference.
-                self.assertGreater(score(result, self.truth)["wrong_integer_arcs"], 0)
+            carrier = result["carrier"]
+            self.assertEqual(carrier["status"], "float")
+            if mode == "shared_whole":
+                self.assertTrue(all(x["passed"] for x in carrier["output_checks"]))
+                self.assertTrue(all(x["passed"] for x in carrier["startup_checks"]))
+                self.assertIn("origin check", carrier["reason"])
 
 
 if __name__ == "__main__":

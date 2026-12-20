@@ -67,15 +67,15 @@ class ReversalTests(unittest.TestCase):
         from network_arc import position
         cal = net.calibrate()
         for mode in ("calibrated", "no_swap", "legacy", "out_of_range", "sensor_shift",
-                     "post_shift", "detected", "pilot_bypass", "downstream", "preexisting", "shared_whole"):
+                     "post_shift", "detected", "pilot_bypass", "downstream", "preexisting", "shared_whole", "shared_pair"):
             d = copy.deepcopy(doc)
             inject(d, mode, 0)
             result = position(Network(d), cal, d["carrier"], fix=True)
             checked = score(result, truth)
             if mode == "calibrated":
                 self.assertEqual(checked["wrong_integer_arcs"], 0)
-            elif mode == "shared_whole":
-                # A whole cycle shared by the counter and export is still dangerous.
+            elif mode == "shared_pair":
+                # A common shift upstream of both receivers is invisible.
                 self.assertGreater(checked["wrong_integer_arcs"], 0)
             else:
                 self.assertNotEqual(result["carrier"]["status"], "fixed", mode)

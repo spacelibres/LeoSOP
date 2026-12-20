@@ -83,6 +83,7 @@ def validate_startup(cfg, corrections, history, pairs):
         systematic = hypot(corrections[k]["sigma_cycles"], corrections[pivot]["sigma_cycles"])
         grid = grid_check(dd, systematic)
         reports.append(dict(station=k[0], satellite=k[1], beam=k[2], pivot=pivot[1],
+                            pivot_beam=pivot[2], mean_dd_cycles=mean(dd),
                             recorder_id=station_loggers[k[0]], samples=len(dd),
                             dut=primary, witness=witness, pivot_dut=pprimary, pivot_witness=pwitness,
                             grid=grid, passed=all(x["passed"] for x in

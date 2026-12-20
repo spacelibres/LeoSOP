@@ -77,24 +77,27 @@ def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
     cfg = plan.get("carrier", {})
-    if "startup_counters" in cfg:
-        raise ValueError("Use separate counter_files for station capture")
-    if "counter_files" not in plan:
-        return plan
-    files = plan["counter_files"]
-    if files.keys() != {plan["test_station"], cfg["base"]}:
-        raise ValueError("Missing or unexpected counter station")
+    for field, name in (("startup_counters", "counter_files"), ("origin_receipts", "origin_files")):
+        if field in cfg:
+            raise ValueError(f"Use separate {name} for station capture")
+        if name in plan:
+            cfg[field] = read_evidence(path.parent, plan[name], {plan["test_station"], cfg["base"]})
+    return plan
+
+
+def read_evidence(folder, files, stations):
+    if not isinstance(files, dict) or files.keys() != stations:
+        raise ValueError("Missing or unexpected evidence station")
     counters = []
     for station, item in files.items():
-        raw = (path.parent/item["path"]).read_bytes()
+        raw = (folder/item["path"]).read_bytes()
         if sha256(raw).hexdigest() != item["sha256"]:
-            raise ValueError("Startup counter file differs from plan")
+            raise ValueError("Receiver evidence file differs from plan")
         rows = json.loads(raw)
         if not isinstance(rows, list) or not rows or any(r["station"] != station for r in rows):
-            raise ValueError("Startup counters belong to a different station")
+            raise ValueError("Evidence belongs to a different station")
         counters.extend(rows)
-    cfg["startup_counters"] = counters
-    return plan
+    return counters
 
 
 def assemble(plan, captures):
@@ -119,8 +122,10 @@ def assemble(plan, captures):
         raise ValueError("Duplicate receiver chain")
     arc = {k: deepcopy(plan[k]) for k in ("orbit0", "orbit_gps_ns", "carrier", "gravity_model") if k in plan}
     arc.update(epochs=[], station_sha256=checks)
-    if "counter_files" in plan:
-        arc["counter_sha256"] = {site: value["sha256"] for site, value in plan["counter_files"].items()}
+    for kind in ("counter", "origin"):
+        name = kind+"_files"
+        if name in plan:
+            arc[kind+"_sha256"] = {site: v["sha256"] for site, v in plan[name].items()}
     evidence = arc.get("carrier", {}).get("evidence", [])
     channels = {(c["station"], c["satellite"], c["beam"]): c for c in evidence}
     if any(schedule[0] <= m["gps_ns"] <= schedule[-1] for c in evidence for m in c["measurements"]):

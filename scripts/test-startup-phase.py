@@ -85,7 +85,9 @@ class StartupTests(unittest.TestCase):
                 self.assertEqual(c["float_cycles"], changed["carrier"]["float_cycles"])
                 self.assertEqual(changed["carrier"]["status"], "float")
             elif fault == "shared_whole":
-                self.assertGreater(score(result, self.truth)["wrong_integer_arcs"], 0)
+                self.assertTrue(all(r["passed"] for r in c["startup_checks"]))
+                self.assertEqual(c["status"], "float")
+                self.assertIn("origin check", c["reason"])
             else:
                 self.assertEqual(c["status"], "float")
                 self.assertEqual(check["dut"]["passed"], fault == "shared_fractional")

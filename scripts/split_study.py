@@ -67,8 +67,20 @@ def inject(document, mode, seed):
     # The calibrated delay reaches both paths. A fault downstream from
     # the tap changes only the exported history and the live observations.
     fault = {"preexisting": .90, "preexisting_full": 1., "shared_fractional": .90,
-             "shared_whole": 1.}.get(mode, 0.)
+             "shared_whole": 1., "shared_negative": -1., "shared_near": .99,
+             "shared_near_negative": -.99, "shared_two": 2., "shared_pair": 1.}.get(mode, 0.)
     bias_counter(cfg, "test", "1", .90+(fault if mode.startswith("shared_") else 0.))
+    if mode == "missing_origin":
+        del cfg["origin_receipts"]
+    # Failure upstream of both co-located replicas on one satellite. This
+    # leaves their local difference unchanged even with a known reset.
+    if mode == "shared_pair":
+        tap = next(row for row in cfg["startup_counters"]
+                   if row["station"] == "test" and row["satellite"] == "1")
+        for reading in tap["samples"]:
+            reading["witness"]["turns"] += 1
+        for sample in h["samples"]:
+            sample["reference_cycles"] += 1.
     if mode == "missing_counter":
         del cfg["startup_counters"]
     for m in h["samples"]:
@@ -76,6 +88,8 @@ def inject(document, mode, seed):
     for j, e in enumerate(document["epochs"]):
         row = next(r for r in e["observations"] if r["station"] == "test" and r["satellite"] == "1")
         row["phase"]["cycles"] += .90+.04*(-5.+10.*j/(len(times)-1))
+        if mode == "shared_pair":
+            row["phase"]["witness"]["cycles"] += 1.
         m = r["measurements"][16+j]
         row["phase"]["cycles"] += .90 if mode in ("pilot_bypass", "downstream") else fault
         if mode == "pilot_bypass":
@@ -134,13 +148,14 @@ def sample(directory):
     plan, _, data = packets_for_plan(doc, truth)
     directory.mkdir(exist_ok=False, parents=True)
     plan["captures"] = {}
-    plan["counter_files"] = {}
-    counters = plan["carrier"].pop("startup_counters")
-    for site in (plan["carrier"]["base"], plan["test_station"]):
-        path = directory/(site+".counters.json")
-        records = [row for row in counters if row["station"] == site]
-        path.write_text(json.dumps(records, indent=2)+"\n", encoding="utf8")
-        plan["counter_files"][site] = dict(path=path.name, sha256=sha256(path.read_bytes()).hexdigest())
+    for kind, field in (("counter", "startup_counters"), ("origin", "origin_receipts")):
+        files = plan[kind+"_files"] = {}
+        evidence = plan["carrier"].pop(field)
+        for site in (plan["carrier"]["base"], plan["test_station"]):
+            path = directory/(site+"."+kind+"s.json")
+            records = [row for row in evidence if row["station"] == site]
+            path.write_text(json.dumps(records, indent=2)+"\n", encoding="utf8")
+            files[site] = dict(path=path.name, sha256=sha256(path.read_bytes()).hexdigest())
     for site, packets in data.items():
         source = directory/(site+".input.ndjson")
         source.write_text("".join(json.dumps(p)+"\n" for p in packets), encoding="utf8")
@@ -158,9 +173,11 @@ def study(trials):
     from network_arc import Network, position, score
     modes = ("calibrated", "no_swap", "legacy", "out_of_range", "sensor_shift",
              "post_shift", "detected", "pilot_bypass", "downstream", "preexisting",
-             "preexisting_full", "shared_fractional", "shared_whole", "missing_counter")
+             "preexisting_full", "shared_fractional", "shared_whole", "missing_counter",
+             "shared_negative", "shared_near", "shared_near_negative", "shared_two",
+             "missing_origin", "shared_pair")
     panels = {m: dict(attempts=trials, fixed=0, false_fixes=0, float_only=0, code_only=0,
-                      failed=0, startup_veto=0, within_1cm=0) for m in modes}
+                      failed=0, startup_veto=0, origin_veto=0, within_1cm=0, fixed_over_1cm=0) for m in modes}
     for seed in range(trials):
         doc, truth = fixture(seed, .01, phase_sigma=.002)
         calibration = Network(doc).calibrate()
@@ -177,6 +194,8 @@ def study(trials):
             counter["float_only" if status == "float" else status] += 1
             issue = result["carrier"].get("calibration_issue") or ""
             counter["startup_veto"] += int(issue.startswith("startup check:"))
+            counter["origin_veto"] += int(issue.startswith("origin check:"))
+            counter["fixed_over_1cm"] += int(status == "fixed" and check["error_3d_m"] > .01)
             counter["false_fixes"] += int(check.get("wrong_integer_arcs", 0) > 0)
             counter["within_1cm"] += int(check["error_3d_m"] <= .01)
     return dict(synthetic_only=True, seed_start=0, phase_sigma_m=.002, bias_cycles=.90,

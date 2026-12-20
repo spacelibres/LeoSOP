@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.70] — 2026-12-20
+
+### Added
+
+- Added an unwrapped receiver-pair origin check and station-specific controller receipts. The paired simulation distinguishes a fault shared with the export counter from one shared by both receivers.
+
 ## [0.1.69] — 2026-12-20
 
 ### Added
