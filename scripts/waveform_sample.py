@@ -33,21 +33,36 @@ def generate(folder):
     mapping.write_text(json.dumps(dict(source_id="synthetic-schedule", events=events)), encoding="utf8")
     plan["burst_file"] = dict(path=mapping.name, sha256=sha256(mapping.read_bytes()).hexdigest())
     plan["max_baseline_m"] = 600000.
+    plan["pps_files"] = {}
     for i, name in enumerate(stations):
         lines = []
+        rate = packets[name][0]["sample_rate_hz"]
+        start = plan["schedule_gps_ns"][0]//10**9-1
+        stop = plan["schedule_gps_ns"][-1]//10**9+1
+        pulses = [dict(gps_ns=s*10**9, counter=(s-start)*rate, locked=True,
+                       offset_ns=i-7, uncertainty_ns=10., wander_ns=5.)
+                  for s in range(start, stop+1)]
+        log = dict(station=name, chain=packets[name][0]["chain"], sample_rate_hz=rate,
+                   oscillator_id="sim-clock-"+name, monitor_id="sim-tic-"+name, pulses=pulses)
+        path = folder/(name+".pps.json")
+        with path.open("x", encoding="utf8") as stream:
+            json.dump(log, stream)
+        plan["pps_files"][name] = dict(path=path.name, sha256=sha256(path.read_bytes()).hexdigest())
         for t, p in zip(plan["schedule_gps_ns"], packets[name], strict=True):
             p["waveforms"] = []
-            rate = p["sample_rate_hz"]
+            p["sample_counter"] = (p["pps_gps_ns"]//10**9-start)*rate+p["sample_since_pps"]
             for r in p["observations"]:
                 n, x = signals[t, r["satellite"], r["beam"]]
                 f = 750.*i
                 carrier = np.exp(2j*np.pi*(f*np.arange(SIZE)/rate+.123*i))
                 y = x*carrier+.3*(rng.normal(size=SIZE)+1j*rng.normal(size=SIZE))
                 raw = y.astype("<c8").tobytes()
+                count = round(rate*r["corrected_range_m"]/C)
                 p["waveforms"].append(dict(satellite=r["satellite"], beam=r["beam"], burst_id=f"sim-{n}",
                                            center_hz=11325000000, frequency_offset_hz=f,
                                            start_pps_gps_ns=t, continuous_lock=True,
-                                           start_sample_since_pps=round(rate*r["corrected_range_m"]/C),
+                                           first_sample_counter=p["sample_counter"]+count,
+                                           start_sample_since_pps=count,
                                            samples_b64=b64encode(raw).decode("ascii")))
             lines.append(json.dumps(p))
         dest = folder/(name+".wave.ndjson")

@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 from network_arc import Network
+import pps_evidence
 from waveform import audit, capture_clips, load_schedule
 
 NS = 1_000_000_000
@@ -78,6 +79,10 @@ def read_station(path, station, limit):
 def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
+    if "pps_evidence" in plan:
+        raise ValueError("Supply separate PPS logs")
+    if "pps_files" in plan:
+        plan["pps_evidence"] = pps_evidence.load(path.parent, plan["pps_files"])
     if "burst_schedule" in plan:
         raise ValueError("Require a separate burst assignment file")
     if "burst_file" in plan:
@@ -106,7 +111,7 @@ def read_evidence(folder, files, stations):
     return counters
 
 
-def assemble(plan, captures, *, require_waveform=False):
+def assemble(plan, captures, *, require_waveform=False, require_pps=False):
     # The predeclared schedule prevents a missing station or an entire missing
     # epoch being hidden by a set intersection.
     schedule = plan["schedule_gps_ns"]
@@ -162,6 +167,13 @@ def assemble(plan, captures, *, require_waveform=False):
         raise ValueError("Missing independent burst schedule")
     else:
         arc["waveform_audit"] = dict(status="not_provided", physical_beam_verified=False)
+    if "pps_files" in plan:
+        arc["timing_audit"] = pps_evidence.check(plan, series)
+    elif require_pps or any("sample_counter" in p or any("first_sample_counter" in m
+                            for m in p.get("waveforms", [])) for d in series.values() for p in d.values()):
+        raise ValueError("Missing per-station PPS logs")
+    else:
+        arc["timing_audit"] = dict(status="not_provided", hardware_independence_verified=False)
     return arc
 
 
@@ -173,17 +185,20 @@ if __name__ == "__main__":
     parser.add_argument("--max-time-bound-ns", type=int)
     parser.add_argument("--require-common-waveform", action="store_true",
                         help="Reject assembly without pinned burst assignments and independent IQ")
+    parser.add_argument("--require-pps-log", action="store_true",
+                        help="Require measured per-second timing bounds and continuous sample counts")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     if args.station:
-        if args.require_common_waveform:
-            parser.error("--require-common-waveform requires --plan")
+        if args.require_common_waveform or args.require_pps_log:
+            parser.error("Evidence requirements apply to --plan")
         if args.max_time_bound_ns is None:
             parser.error("Set a time uncertainty limit")
         print(record(sys.stdin, args.out, args.station, args.max_time_bound_ns))
     else:
         plan = load_plan(args.plan)
         paths = {k: args.plan.parent/v for k, v in plan["captures"].items()}
-        result = assemble(plan, paths, require_waveform=args.require_common_waveform)
+        result = assemble(plan, paths, require_waveform=args.require_common_waveform,
+                          require_pps=args.require_pps_log)
         with args.out.open("x", encoding="utf8") as stream:
             json.dump([result], stream, allow_nan=False)

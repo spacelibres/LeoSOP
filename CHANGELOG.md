@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.82] — 2026-12-20
+
+### Added
+
+- Verify measured PPS bounds against continuous hardware counters and inventory operator ephemerides at StarLoc observation times.
+
 ## [0.1.81] — 2026-12-20
 
 ### Added

@@ -17,6 +17,8 @@
 
 ## 外场输入
 
+从 v0.1.82 开始，外场组合同时指定 `--require-pps-log` 和 `--require-common-waveform`。见[授时与外部星历核查](pps.md)。旧数据未提供逐秒记录时，不具备该项证据。
+
 1. 按[站点采集要求](station-capture.md)布置独立接收链，校准 PPS、采样时钟、链路群延迟和逐波束相位。另行保管待测坐标及其不确定度。每个历元使用同一 GPS 纳秒时标，片段允许按各站实际到达时间起采。
 2. 在计划文件中声明全网基线长度上界 `max_baseline_m` 和 `burst_file` 的相对路径 `path`、文件摘要 `sha256`。文件给出独立登记方 `source_id` 和 `events` 数组。每项包含 `gps_ns`、`satellite`、`beam`、唯一的 `burst_id`、整数 `center_hz` 和至少两个参加站的 `stations`。应从独立发射记录或可核查的独立解调获得分配信息。标识分离、文件散列都不能证明来源独立。
 3. 每个接收包在 `observations` 之外提供 `waveforms` 数组，每个星和波束组合恰好一段。除星、波束、事件 ID 和中心频率外，记录频偏 `frequency_offset_hz`、整秒脉冲 `start_pps_gps_ns`、其后的样本计数 `start_sample_since_pps` 和 `continuous_lock=true`。使用包内采样率，所有站同速，片段起点距该观测历元不超过 10 ms。必须从设备读取计数和连续锁定指示，主机收包时间不参与对齐。

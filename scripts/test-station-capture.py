@@ -29,6 +29,8 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(arc["waveform_audit"]["status"], "not_provided")
         with self.assertRaisesRegex(ValueError, "burst schedule"):
             assemble(self.plan, self.files, require_waveform=True)
+        with self.assertRaisesRegex(ValueError, "PPS logs"):
+            assemble(self.plan, self.files, require_pps=True)
         self.assertEqual(len(arc["station_sha256"]), 15)
         self.assertEqual(arc["worst_station_time_bound_ns"], 50)
         result = solve(arc, fix=True)
