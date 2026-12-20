@@ -14,6 +14,8 @@ import numpy as np
 from cors_control import fit, projector
 from cors_observations import C, L1, light_geometry, transmit_position
 from field_controls import products
+from startup_phase import grid_check
+from startup_grid import grid_summary
 
 DAY = date(2024, 3, 8)
 SERIALS = ("3069597", "4100503")
@@ -135,6 +137,11 @@ def phase_blocks(times, satellites, arcs, elevation, differences):
         row["satellites"] = [f"G{j:02d}" for j in satellites[pair]]
         window = (times >= start) & (times < start+300)
         left, right = [np.flatnonzero(window & (arcs == arc)) for arc in arcs[pair]]
+        # Freeze the startup decision before checking the remaining 270 s.
+        if all(np.array_equal(times[side[:30]], np.arange(start, start+30))
+               for side in (left, right)):
+            initial = differences[left[:30]]-differences[right[:30]]
+            row["startup"] = grid_check(initial.tolist(), 0.)
         if any(len(side) != 300 or not np.array_equal(times[side], np.arange(start, start+300))
                for side in (left, right)):
             row["excluded"] = "interruption or loss of shared view"
@@ -274,9 +281,14 @@ if __name__ == "__main__":
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--blocks", type=Path)
+    parser.add_argument("--grid-out", type=Path, help="Startup fractional sensitivity on GPS L1")
     args = parser.parse_args()
     report = study(products("splitter", args.fetch))
     details = [h.pop("phase_blocks") for h in report["hourly"]]
+    if args.grid_out:
+        grid = grid_summary([block for hour in details for block in hour])
+        grid.update(gps_date=report["gps_date"], reference=report["reference"], test=report["test"])
+        args.grid_out.write_text(json.dumps(grid, indent=2, allow_nan=False)+"\n", encoding="utf8")
     if args.blocks:
         args.blocks.write_text(json.dumps(details, indent=2, allow_nan=False)+"\n", encoding="utf8")
     if args.out:

@@ -30,9 +30,12 @@ def compare(errors):
 
 def grid_check(values, systematic):
     """Fractional check only. An integer shift shared with the tap is invisible."""
-    center = mean(values)
+    return grid_from_stats(mean(values), stdev(values)/sqrt(len(values)), systematic)
+
+
+def grid_from_stats(center, sampling_se, systematic):
     fraction = center-round(center)
-    uncertainty = hypot(stdev(values)/sqrt(len(values)), systematic)
+    uncertainty = hypot(sampling_se, systematic)
     return dict(offset_cycles=fraction, sigma_cycles=uncertainty,
                 passed=abs(fraction)+3*uncertainty <= GRID_LIMIT)
 

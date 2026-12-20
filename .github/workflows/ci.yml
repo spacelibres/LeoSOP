@@ -51,3 +51,4 @@ jobs:
           python3 scripts/test-splitter-control.py
           python3 scripts/test-output-phase.py
           python3 scripts/test-startup-phase.py
+          python3 scripts/test-startup-grid.py

@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.68] — 2026-12-20
+
+### Added
+
+- Tested the startup fractional check on 288 WUT zero-baseline blocks. Replayed 20 complete StarLoc channels and added 64 three-channel windows from obs_0.
+
 ## [0.1.67] — 2026-12-20
 
 ### Added

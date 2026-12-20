@@ -54,3 +54,14 @@ python scripts/starloc_iq.py --long --out current-long.json
 ```
 
 第一条只在固定中点之外增加一组历史扩展集未使用的场次。第二条随新长文件完成更新统计。三个通道位于同一阵列，不能把它们当作独立同步地面站或逐波束换线标定。
+
+## v0.1.68 新增录波复验
+
+[长录波快照](starloc-long68.json)含 20/33 路，完整三通道场次为 obs_0、obs_2、obs_5、obs_7 和 obs_8。相对 v0.1.66 增加 6 路。obs_0 的三路共用 [Zenodo](https://zenodo.org/records/19043854) 整包 MD5，按 ZIP 成员读取，不重复计入同内容的 Box 文件。余下 13 路未计入。在 1,458 个抽样窗口中，1,302 个目标频点强于错频对照。obs_0 对应 196/216 个。
+
+[obs_0 新增相位对照](starloc-phase68.json)沿用原 81 个中点及其集合摘要，只将 64 个非中点三通道时窗列为本次新增样本。192 个通道对的原频点变化绝对值中位数为 0.11043 周，错频对照为 0.25181 周。受第 1 路数字注入影响且原先稳定的 28 个通道对，恒定偏移 0.90 周后仍有 28 个通过，在中点切换后有 0 个通过，在最后四分之一开始时切换后有 15 个通过。三路为同站阵列，无法执行跨站整数固定。与[共天线双差实验](startup-grid.md)分开计数。
+
+```sh
+python scripts/starloc_phase.py --holdout obs_0 --fetch-probes --out obs0.json
+python scripts/starloc_iq.py --long --out current-long.json
+```

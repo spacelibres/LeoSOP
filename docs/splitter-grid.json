@@ -1,0 +1,417 @@
+{
+  "starlink": false,
+  "zero_baseline": true,
+  "receiver_counters": false,
+  "known_integers": false,
+  "integer_fixing": false,
+  "digital_injection": true,
+  "threshold_cycles": 0.075,
+  "initial_epochs": 30,
+  "attempted": 288,
+  "usable": 288,
+  "excluded": 0,
+  "abs_offset_median_cycles": 0.0001388494119360928,
+  "abs_offset_p95_cycles": 0.00045736902015882573,
+  "abs_offset_max_cycles": 0.0007046583496654879,
+  "panels": [
+    {
+      "systematic_floor_cycles": 0.0,
+      "initial_passes": 288,
+      "cases": [
+        {
+          "shift_cycles": 0.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.05,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.05,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.075,
+          "passed": 2,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 2
+        },
+        {
+          "shift_cycles": -0.075,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.95,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.95,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        }
+      ]
+    },
+    {
+      "systematic_floor_cycles": 0.01,
+      "initial_passes": 288,
+      "cases": [
+        {
+          "shift_cycles": 0.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.05,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.05,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.075,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.075,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.95,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.95,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        }
+      ]
+    },
+    {
+      "systematic_floor_cycles": 0.02,
+      "initial_passes": 288,
+      "cases": [
+        {
+          "shift_cycles": 0.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.01,
+          "passed": 288,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 0.05,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.05,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.075,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.075,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.1,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.25,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.5,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.9,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.95,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": -0.95,
+          "passed": 0,
+          "passed_with_changed_rounding": 0,
+          "passed_both": 0
+        },
+        {
+          "shift_cycles": 0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -0.99,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": 1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        },
+        {
+          "shift_cycles": -1.0,
+          "passed": 288,
+          "passed_with_changed_rounding": 288,
+          "passed_both": 288
+        }
+      ]
+    }
+  ],
+  "gps_date": "2024-03-08",
+  "reference": "WUT0",
+  "test": "WUT1"
+}
