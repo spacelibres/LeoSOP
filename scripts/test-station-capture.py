@@ -26,6 +26,9 @@ class CaptureTests(unittest.TestCase):
 
     def test_full_capture_without_manual_offsets(self):
         arc = assemble(self.plan, self.files)
+        self.assertEqual(arc["waveform_audit"]["status"], "not_provided")
+        with self.assertRaisesRegex(ValueError, "burst schedule"):
+            assemble(self.plan, self.files, require_waveform=True)
         self.assertEqual(len(arc["station_sha256"]), 15)
         self.assertEqual(arc["worst_station_time_bound_ns"], 50)
         result = solve(arc, fix=True)

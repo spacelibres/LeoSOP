@@ -1,0 +1,180 @@
+{
+  "same": {
+    "pairs": 2187,
+    "passed": 102,
+    "zero_lag_passes": 102,
+    "median_weaker_peak": 0.024201654921966412
+  },
+  "shifted": {
+    "pairs": 2187,
+    "passed": 0,
+    "zero_lag_passes": 0,
+    "median_weaker_peak": 0.022304408310822102
+  },
+  "sessions": {
+    "obs_0": {
+      "same": {
+        "pairs": 216,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.02336503127138393
+      },
+      "shifted": {
+        "pairs": 216,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022089902958599507
+      }
+    },
+    "obs_1": {
+      "same": {
+        "pairs": 189,
+        "passed": 8,
+        "zero_lag_passes": 8,
+        "median_weaker_peak": 0.024713514013058553
+      },
+      "shifted": {
+        "pairs": 189,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.02196770971266228
+      }
+    },
+    "obs_2": {
+      "same": {
+        "pairs": 189,
+        "passed": 24,
+        "zero_lag_passes": 24,
+        "median_weaker_peak": 0.02667861314511498
+      },
+      "shifted": {
+        "pairs": 189,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022801150284792283
+      }
+    },
+    "obs_3": {
+      "same": {
+        "pairs": 162,
+        "passed": 2,
+        "zero_lag_passes": 2,
+        "median_weaker_peak": 0.023961291761570046
+      },
+      "shifted": {
+        "pairs": 162,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022502466692560445
+      }
+    },
+    "obs_4": {
+      "same": {
+        "pairs": 189,
+        "passed": 10,
+        "zero_lag_passes": 10,
+        "median_weaker_peak": 0.023719378774268104
+      },
+      "shifted": {
+        "pairs": 189,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022202466119869004
+      }
+    },
+    "obs_5": {
+      "same": {
+        "pairs": 324,
+        "passed": 7,
+        "zero_lag_passes": 7,
+        "median_weaker_peak": 0.02387694223664565
+      },
+      "shifted": {
+        "pairs": 324,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022392360774714227
+      }
+    },
+    "obs_6": {
+      "same": {
+        "pairs": 108,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.023456237926395722
+      },
+      "shifted": {
+        "pairs": 108,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022707084939450867
+      }
+    },
+    "obs_7": {
+      "same": {
+        "pairs": 189,
+        "passed": 24,
+        "zero_lag_passes": 24,
+        "median_weaker_peak": 0.026493367845436773
+      },
+      "shifted": {
+        "pairs": 189,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022544616078191925
+      }
+    },
+    "obs_8": {
+      "same": {
+        "pairs": 216,
+        "passed": 6,
+        "zero_lag_passes": 6,
+        "median_weaker_peak": 0.02475017277957885
+      },
+      "shifted": {
+        "pairs": 216,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022094527584726017
+      }
+    },
+    "obs_9": {
+      "same": {
+        "pairs": 216,
+        "passed": 15,
+        "zero_lag_passes": 15,
+        "median_weaker_peak": 0.02414139976128353
+      },
+      "shifted": {
+        "pairs": 216,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.022204958368614525
+      }
+    },
+    "obs_10": {
+      "same": {
+        "pairs": 189,
+        "passed": 6,
+        "zero_lag_passes": 6,
+        "median_weaker_peak": 0.023687232056268697
+      },
+      "shifted": {
+        "pairs": 189,
+        "passed": 0,
+        "zero_lag_passes": 0,
+        "median_weaker_peak": 0.021800962528354496
+      }
+    }
+  },
+  "single_array": true,
+  "independent_sites": false,
+  "independent_beam_identity": false,
+  "sample_rate_hz": 2000000,
+  "snippet_samples": 16384,
+  "offset_samples": 28000,
+  "max_lag": 32,
+  "floor": 0.1,
+  "minimum_ratio": 2.0,
+  "ordered_input_sha256": "4a6a24d39f47bdc6a36b30535309684a82a64517a8f429c1b2a09a0fe28ed7d0"
+}

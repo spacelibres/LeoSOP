@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.81] — 2026-12-20
+
+### Added
+
+- Bound sampled IQ and hardware timestamps to independent burst schedules during station assembly. Tested same-array waveforms with displaced-time controls across all 11 StarLoc sessions.
+
 ## [0.1.80] — 2026-12-20
 
 ### Added

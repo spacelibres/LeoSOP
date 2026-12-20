@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 from network_arc import Network
+from waveform import audit, capture_clips, load_schedule
 
 NS = 1_000_000_000
 
@@ -48,6 +49,7 @@ def record(source, output, station, limit):
             if time <= previous or (chain and chain != packet["chain"]):
                 raise ValueError("Non-monotone series or receiver change")
             previous, chain = time, packet["chain"]
+            capture_clips(packet, output, count)
             body = (json.dumps(packet, sort_keys=True, allow_nan=False)+"\n").encode()
             digest.update(body)
             f.write(body)
@@ -76,6 +78,10 @@ def read_station(path, station, limit):
 def load_plan(path):
     """Read station-specific counter files, pinned before the arc is assembled."""
     plan = json.loads(path.read_bytes())
+    if "burst_schedule" in plan:
+        raise ValueError("Require a separate burst assignment file")
+    if "burst_file" in plan:
+        plan["burst_schedule"] = load_schedule(path.parent, plan["burst_file"])
     cfg = plan.get("carrier", {})
     for field, name in (("startup_counters", "counter_files"), ("origin_receipts", "origin_files")):
         if field in cfg:
@@ -100,7 +106,7 @@ def read_evidence(folder, files, stations):
     return counters
 
 
-def assemble(plan, captures):
+def assemble(plan, captures, *, require_waveform=False):
     # The predeclared schedule prevents a missing station or an entire missing
     # epoch being hidden by a set intersection.
     schedule = plan["schedule_gps_ns"]
@@ -149,6 +155,13 @@ def assemble(plan, captures):
         arc["epochs"].append(dict(e, gps_ns=t, observations=rows))
     arc["worst_station_time_bound_ns"] = max(bounds)
     Network(arc)  # structural and common-beam checks, no solution or truth access
+    supplied = any("waveforms" in p for d in series.values() for p in d.values())
+    if "burst_file" in plan:
+        arc["waveform_audit"] = audit(plan, series, captures)
+    elif require_waveform or supplied:
+        raise ValueError("Missing independent burst schedule")
+    else:
+        arc["waveform_audit"] = dict(status="not_provided", physical_beam_verified=False)
     return arc
 
 
@@ -158,15 +171,19 @@ if __name__ == "__main__":
     mode.add_argument("--station")
     mode.add_argument("--plan", type=Path)
     parser.add_argument("--max-time-bound-ns", type=int)
+    parser.add_argument("--require-common-waveform", action="store_true",
+                        help="Reject assembly without pinned burst assignments and independent IQ")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     if args.station:
+        if args.require_common_waveform:
+            parser.error("--require-common-waveform requires --plan")
         if args.max_time_bound_ns is None:
             parser.error("Set a time uncertainty limit")
         print(record(sys.stdin, args.out, args.station, args.max_time_bound_ns))
     else:
         plan = load_plan(args.plan)
         paths = {k: args.plan.parent/v for k, v in plan["captures"].items()}
-        result = assemble(plan, paths)
+        result = assemble(plan, paths, require_waveform=args.require_common_waveform)
         with args.out.open("x", encoding="utf8") as stream:
             json.dump([result], stream, allow_nan=False)

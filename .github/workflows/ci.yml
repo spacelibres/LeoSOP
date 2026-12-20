@@ -64,3 +64,4 @@ jobs:
           python3 scripts/test-beam-track.py
           python3 scripts/test-reset.py
           python3 scripts/test-cors-clock.py
+          python3 scripts/test-waveform.py

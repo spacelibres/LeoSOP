@@ -1,0 +1,62 @@
+"""Generate a synthetic, disk-backed capture exercise, never field evidence."""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+from base64 import b64encode
+import json
+from pathlib import Path
+
+import numpy as np
+
+from split_study import sample
+from station_capture import record
+from waveform import C, SIZE
+
+
+def generate(folder):
+    sample(folder)
+    plan = json.loads((folder/"plan.json").read_bytes())
+    stations = list(plan["captures"])
+    signals, members, packets = {}, defaultdict(list), {}
+    for name in stations:
+        packets[name] = [json.loads(line) for line in (folder/(name+".input.ndjson")).read_bytes().splitlines()]
+        for t, packet in zip(plan["schedule_gps_ns"], packets[name], strict=True):
+            for r in packet["observations"]:
+                members[t, r["satellite"], r["beam"]].append(name)
+    events = []
+    rng = np.random.default_rng(812)
+    for n, ((t, sv, beam), sites) in enumerate(sorted(members.items())):
+        events.append(dict(gps_ns=t, satellite=sv, beam=beam, burst_id=f"sim-{n}", center_hz=11325000000,
+                           stations=sites))
+        signals[t, sv, beam] = n, rng.normal(size=SIZE)+1j*rng.normal(size=SIZE)
+    mapping = folder/"assignments.json"
+    mapping.write_text(json.dumps(dict(source_id="synthetic-schedule", events=events)), encoding="utf8")
+    plan["burst_file"] = dict(path=mapping.name, sha256=sha256(mapping.read_bytes()).hexdigest())
+    plan["max_baseline_m"] = 600000.
+    for i, name in enumerate(stations):
+        lines = []
+        for t, p in zip(plan["schedule_gps_ns"], packets[name], strict=True):
+            p["waveforms"] = []
+            rate = p["sample_rate_hz"]
+            for r in p["observations"]:
+                n, x = signals[t, r["satellite"], r["beam"]]
+                f = 750.*i
+                carrier = np.exp(2j*np.pi*(f*np.arange(SIZE)/rate+.123*i))
+                y = x*carrier+.3*(rng.normal(size=SIZE)+1j*rng.normal(size=SIZE))
+                raw = y.astype("<c8").tobytes()
+                p["waveforms"].append(dict(satellite=r["satellite"], beam=r["beam"], burst_id=f"sim-{n}",
+                                           center_hz=11325000000, frequency_offset_hz=f,
+                                           start_pps_gps_ns=t, continuous_lock=True,
+                                           start_sample_since_pps=round(rate*r["corrected_range_m"]/C),
+                                           samples_b64=b64encode(raw).decode("ascii")))
+            lines.append(json.dumps(p))
+        dest = folder/(name+".wave.ndjson")
+        record(lines, dest, name, plan["max_time_bound_ns"])
+        plan["captures"][name] = dest.name
+    (folder/"wave-plan.json").write_text(json.dumps(plan, indent=2)+"\n", encoding="utf8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    generate(parser.parse_args().directory)
