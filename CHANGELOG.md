@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.92] — 2026-12-20
+
+### Added
+
+- Reject stale receiver slots, test lagged L5 millisecond corrections, and compare code, epoch jitter and carrier increments on matched STARLINK-30178 forecasts.
+
 ## [0.1.91] — 2026-12-20
 
 ### Added

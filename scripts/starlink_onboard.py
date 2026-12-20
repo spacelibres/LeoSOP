@@ -104,8 +104,10 @@ def gps_at(grid, ids, tx):
     return p, clk
 
 
-def measurements(grid, obs, receive, band):
-    data = [channels(row, band) for row in obs]
+def measurements(grid, obs, receive, band, *, selected=None):
+    data = [channels(row, band) for row in obs] if selected is None else selected
+    if len(data) != len(obs) or len(receive) != len(obs):
+        raise ValueError("Unmatched channel selection or time grid")
     indices, ids, code = map(np.array, zip(*[(j, k, v) for j, row in enumerate(data) for k, v in row.items()]))
     tx = receive[indices]-code/C
     _, clk = gps_at(grid, ids, tx)
