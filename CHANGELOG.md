@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.90] — 2026-12-20
+
+### Added
+
+- Check frozen laser corrections against ESA SP3 and solve station positions before opening SLRF2020. Compute residual escapes and geometry sensitivity on measured arcs.
+
 ## [0.1.89] — 2026-12-20
 
 ### Added

@@ -1,0 +1,22 @@
+{
+  "SW_OPER_SP3ACOM_2__20261005T235942_20261006T235942_0203.ZIP": {
+    "url": "https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FRD%2FSat_A%2FSW_OPER_SP3ACOM_2__20261005T235942_20261006T235942_0203.ZIP",
+    "bytes": 440026,
+    "sha256": "9763eef56760fff93b0a45790faa46402a4b048c3c296cf7b944a03c807ca406"
+  },
+  "SW_OPER_SP3ACOM_2__20261006T235942_20261007T235942_0203.ZIP": {
+    "url": "https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FRD%2FSat_A%2FSW_OPER_SP3ACOM_2__20261006T235942_20261007T235942_0203.ZIP",
+    "bytes": 440200,
+    "sha256": "082b6510f7a280ff55e4c6a9655ae709a4607e7cf4c6a47115d6a065215f8a9d"
+  },
+  "SW_OPER_SP3CCOM_2__20261005T235942_20261006T235942_0203.ZIP": {
+    "url": "https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FRD%2FSat_C%2FSW_OPER_SP3CCOM_2__20261005T235942_20261006T235942_0203.ZIP",
+    "bytes": 439794,
+    "sha256": "0e7fa0c48fcf4488831fa02f9e6122cc816da0a7202280851e84df39d0a3ffbf"
+  },
+  "SW_OPER_SP3CCOM_2__20261006T235942_20261007T235942_0203.ZIP": {
+    "url": "https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FRD%2FSat_C%2FSW_OPER_SP3CCOM_2__20261006T235942_20261007T235942_0203.ZIP",
+    "bytes": 440255,
+    "sha256": "b024c6379e22a654899d2fc63fc3c2f4e38ebdd2390dee5ff6181d7c475ec7f6"
+  }
+}

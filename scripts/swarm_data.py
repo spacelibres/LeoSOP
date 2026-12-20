@@ -40,7 +40,7 @@ def station(sinex, h2, date):
     return p, any(r[-1] == sod for r in matching)
 
 
-def normal_points(raw, sinex):
+def normal_points(raw, sinex=None):
     lines = [s.lower().split() for s in raw.splitlines() if s.strip()]
     def one(key):
         row, = [r for r in lines if r[0] == key]
@@ -53,7 +53,7 @@ def normal_points(raw, sinex):
             or h4[14:] != "0 0 0 0 1 0 2 0".split() or lines[-1][0] != "h9"):
         raise ValueError("Unexpected station time, satellite or range corrections")
     cfg = one("c0")
-    site, sod = station(sinex, h2, date)
+    site, sod = (None, None) if sinex is None else station(sinex, h2, date)
     met = np.array([[float(r[1]), float(r[2])] for r in lines if r[0] == "20"])
     data = []
     for r in lines:

@@ -73,3 +73,4 @@ jobs:
           python3 scripts/test-radial.py
           python3 scripts/test-swarm-slr.py
           python3 scripts/test-position-integrity.py
+          python3 scripts/test-swarm-orbit.py
