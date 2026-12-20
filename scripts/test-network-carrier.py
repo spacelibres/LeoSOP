@@ -98,7 +98,7 @@ class PhaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             arc.solve(d, fix=True, ouca=False)
         weak, _ = case(0, .005)
-        self.assertEqual(arc.solve(weak, fix=True)["carrier"]["reason"], "low bootstrap probability")
+        self.assertEqual(arc.solve(weak, fix=True)["carrier"]["status"], "float")
 
     def test_phase_rejection_and_new_lock(self):
         d, t = case(0, .0002, "slip")
@@ -110,7 +110,8 @@ class PhaseTests(unittest.TestCase):
             truth["cycles"]["1"] += 1
         recovered = arc.solve(d, fix=True)
         self.assertEqual(len(recovered["carrier"]["arcs"]), 7)
-        self.assertEqual(arc.score(recovered, t)["wrong_integer_arcs"], 0)
+        self.assertEqual(recovered["carrier"]["status"], "float")
+        self.assertIn("lock", recovered["carrier"]["calibration_issue"])
 
     def test_invalid_pairs_and_wavelength(self):
         clean, _ = case(0, .0002)

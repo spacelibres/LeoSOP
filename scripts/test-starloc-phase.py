@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from starloc_phase import FS, HALF, N, change, panels, split_phasors, summarize
+from starloc_phase import FS, HALF, N, change, cohort, panels, split_phasors, summarize
 
 
 class PhaseTests(unittest.TestCase):
@@ -38,6 +38,14 @@ class PhaseTests(unittest.TestCase):
         self.assertEqual(review["initially_within"], 2)
         self.assertEqual(review["still_within_constant"], 2)
         self.assertEqual(review["still_within_step"], 0)
+
+    def test_holdout_does_not_reuse_previous_extension(self):
+        ready = {("obs_2", i) for i in range(3)} | {("obs_9", 0)}
+        self.assertEqual(cohort(ready, True, None), {"obs_2"})
+        self.assertEqual(cohort(ready, False, "obs_8"), {"obs_8"})
+        for name in ("obs_2", "obs_11"):
+            with self.assertRaises(ValueError):
+                cohort(ready, False, name)
 
     def test_invalid_inputs(self):
         for data in (self.x[:2], np.zeros_like(self.x), self.x*np.nan):

@@ -67,13 +67,23 @@ def summarize(records):
                 still_within_late=int((base & selected("channel1_late")).sum()))
 
 
-def replay(root, *, online=False, extra=False):
+def cohort(ready, extra, holdout):
+    original = {name for name, _ in ready if all((name, i) in ready for i in range(3))}
+    if holdout is None:
+        return original if extra else set()
+    if extra or holdout in original or holdout not in {f"obs_{i}" for i in range(11)}:
+        raise ValueError("Holdout must be outside the original extended triplets")
+    return {holdout}
+
+
+def replay(root, *, online=False, extra=False, holdout=None):
     manifest = json.loads(fetch.MANIFEST.read_bytes())
     archive, = [r for r in manifest if r["group"] == "starloc-raw" and r["path"].endswith(".zip")]
     # The extended cohort is frozen at the complete triplets in the earlier
     # long-file snapshot. Never change the population based on phase quality.
     previous = json.loads((DOCS/"starloc-long.json").read_bytes())["raw_receipts"]
     ready = {(r["observation"], r["channel"]) for r in previous}
+    selected = cohort(ready, extra, holdout)
     verified, hashes, midpoints, records = set(), set(), [], []
     digest = sha256()
     for case, rows, _ in groups(manifest):
@@ -81,7 +91,7 @@ def replay(root, *, online=False, extra=False):
         mat, = [r for r in manifest if r["path"] == f"starloc/data/{session}/tracked_tones.mat"]
         fetch.verify(root/mat["path"], mat)
         data = tracks(root, session)
-        extend = extra and all((case, i) in ready for i in range(3))
+        extend = case in selected
         with ExitStack() as stack:
             channels = [stack.enter_context(source(root, row, archive, verified)) for row in rows]
             ordered = [[], [], []]
@@ -114,7 +124,9 @@ def replay(root, *, online=False, extra=False):
                   threshold_cycles=MAX_DISAGREEMENT, midpoint_window_set_sha256=check,
                   input_sha256=digest.hexdigest(), raw_windows=len(hashes),
                   midpoints=summarize([r for r in records if r["midpoint"]]))
-    if extra:
+    if holdout is not None:
+        report["holdout_non_midpoints"] = holdout
+    if selected:
         report["additional"] = summarize([r for r in records if not r["midpoint"]])
     return report, records
 
@@ -123,11 +135,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=Path("data/field"))
     cli.add_argument("--fetch-probes", action="store_true")
-    cli.add_argument("--extra", action="store_true")
+    select = cli.add_mutually_exclusive_group()
+    select.add_argument("--extra", action="store_true")
+    select.add_argument("--holdout", help="Non-midpoints of one new triplet such as obs_8")
     cli.add_argument("--windows", type=Path)
     cli.add_argument("--out", type=Path)
     args = cli.parse_args()
-    report, records = replay(args.root, online=args.fetch_probes, extra=args.extra)
+    report, records = replay(args.root, online=args.fetch_probes, extra=args.extra, holdout=args.holdout)
     for path, obj in ((args.out, report), (args.windows, records)):
         if path:
             path.write_text(json.dumps(obj, indent=2, allow_nan=False)+"\n", encoding="utf8")

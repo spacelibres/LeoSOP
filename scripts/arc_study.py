@@ -75,6 +75,8 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                  anchor="R0", products=[])
     if phase_sigma is not None:
         phase_rng = np.random.default_rng([seed, 991])
+        witness_rng = np.random.default_rng([seed, 1781])
+        witness_integer = witness_rng.integers(-50000, 50000, (2, len(pos)))
         wavelength = C/11.325e9
         data["carrier"] = dict(base="R0", pivot="0", wavelength_m=wavelength,
                                integer_calibrated=True,
@@ -94,6 +96,7 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
         test_drift = rng.normal()
         if phase_sigma is not None:
             receiver_phase = phase_rng.uniform(-.5, .5, 2)
+            witness_phase = witness_rng.uniform(-.5, .5, 2)
             truth["phase_dd"]["epochs"].append(dict(
                 gps_ns=time, cycles={str(j): int(single[j]-single[0]) for j in range(1, len(pos))}))
         rows, beams, orbits = [], [], {}
@@ -120,7 +123,12 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
                     side = int(name == "test")
                     continuous = p[j]+rx_clock[j]+phase_sigma*phase_rng.normal()
                     cycles = continuous/wavelength+ambiguity[side, i]+receiver_phase[side]+tx_phase[i]
-                    row["phase"] = dict(wavelength_m=wavelength, sigma_m=phase_sigma or .0002,
+                    # Separate receiver with independent noise, phase and ambiguities.
+                    ref = (p[j]+rx_clock[j]+witness_rng.normal(0., .0002))/wavelength
+                    ref += witness_integer[side, i]+witness_phase[side]+tx_phase[i]
+                    witness = dict(chain=name+"-reference", gps_ns=time, arc="ref1",
+                                   wavelength_m=wavelength, cycles=float(ref), sigma_m=.0002)
+                    row["phase"] = dict(witness=witness, wavelength_m=wavelength, sigma_m=phase_sigma or .0002,
                                         cycles=float(cycles), arc="lock1", chain=name+"-rx")
                 rows.append(row)
         data["epochs"].append(dict(gps_ns=time, anchor="R0", test_station="test",
@@ -131,6 +139,21 @@ def fixture(seed=0, noise=.001, *, epochs=(1., 6., 14., 23., 33.), rate=True, ph
         data["carrier"]["evidence"] = [
             reference(item, wavelength, [e["gps_ns"] for e in data["epochs"]])
             for item in data["carrier"]["calibration"]]
+        histories = []
+        for side, site in enumerate(("R0", "test")):
+            common = witness_rng.uniform(-.5, .5, (2, 30))
+            for i in range(len(pos)):
+                samples = []
+                for j in range(30):
+                    sky = witness_rng.uniform(1e7, 3e7)
+                    x = sky+ambiguity[side, i]+common[0, j]+witness_rng.normal(0., phase_sigma/wavelength)
+                    y = sky+witness_integer[side, i]+common[1, j]+witness_rng.normal(0., .0002/wavelength)
+                    samples.append(dict(gps_ns=start-(30-j)*10000000, temperature_c=25.,
+                                        cycles=float(x), reference_cycles=float(y)))
+                histories.append(dict(station=site, satellite=str(i), beam="0", chain=site+"-rx",
+                                      reference_chain=site+"-reference", arc="lock1", reference_arc="ref1",
+                                      wavelength_m=wavelength, samples=samples))
+        data["carrier"]["output_history"] = histories
     return data, truth
 
 

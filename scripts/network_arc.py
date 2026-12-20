@@ -247,6 +247,7 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
         report = dict(status="float", pivot=user.carrier.pivot, base=carrier["base"],
                       calibration_complete=user.carrier.calibrated,
                       calibration_issue=user.carrier.issue,
+                      output_checks=user.carrier.output_checks,
                       channel_biases=list(user.carrier.corrections.values()),
                       fix_requested=fix, wavelength_m=user.carrier.wavelength,
                       arcs=user.carrier.labels, float_cycles=x[user.free:].tolist(),

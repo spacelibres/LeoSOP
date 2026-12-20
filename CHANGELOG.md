@@ -7,6 +7,13 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.66] — 2026-12-20
+
+### Added
+
+- Vetoed carrier fixes when the final navigation phase disagrees with an independent, time-aligned receiver on the same antenna. Added explicit post-monitor and pre-existing bias controls and held out all witness data from estimation.
+- Verified four more StarLoc long channels. Replayed 1,062 spectral windows and tested phase fault sensitivity on 64 previously withheld three-channel windows from obs_8.
+
 ## [0.1.65] — 2026-12-20
 
 ### Added

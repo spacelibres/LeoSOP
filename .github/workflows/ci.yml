@@ -49,3 +49,4 @@ jobs:
           python3 scripts/test-starloc-phase.py
           python3 scripts/test-split-reference.py
           python3 scripts/test-splitter-control.py
+          python3 scripts/test-output-phase.py

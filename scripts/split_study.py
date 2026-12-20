@@ -45,11 +45,15 @@ def inject(document, mode, seed):
     r = reference(cfg["evidence"][i], cfg["wavelength_m"], times, bias=.9, slope=.04,
                   splitter=.23, noise=.001, seed=seed+125)
     cfg["evidence"][i] = r
+    h = next(hist for hist in cfg["output_history"]
+             if hist["station"] == "test" and hist["satellite"] == "1")
+    for m in h["samples"]:
+        m["cycles"] += .90 + (.90 if mode == "preexisting" else 0.)
     for j, e in enumerate(document["epochs"]):
         row = next(r for r in e["observations"] if r["station"] == "test" and r["satellite"] == "1")
         row["phase"]["cycles"] += .90+.04*(-5.+10.*j/(len(times)-1))
         m = r["measurements"][16+j]
-        if mode in ("pilot_bypass", "downstream"):
+        if mode in ("pilot_bypass", "downstream", "preexisting"):
             row["phase"]["cycles"] += .9
         if mode == "pilot_bypass":
             m["observed_cycles"] -= r["split_reference"]["pilot_cycles"][j]
@@ -123,7 +127,7 @@ def study(trials):
     from arc_study import fixture
     from network_arc import Network, position, score
     modes = ("calibrated", "no_swap", "legacy", "out_of_range", "sensor_shift",
-             "post_shift", "detected", "pilot_bypass", "downstream")
+             "post_shift", "detected", "pilot_bypass", "downstream", "preexisting")
     panels = {m: dict(attempts=trials, fixed=0, false_fixes=0, float_only=0, code_only=0,
                       failed=0, within_1cm=0) for m in modes}
     for seed in range(trials):

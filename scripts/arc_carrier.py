@@ -4,6 +4,7 @@ from scipy.stats import chi2
 
 from phase_lambda import candidates
 from phase_reference import checked_calibration
+from output_phase import validate_output
 
 
 def check_phase(row, wavelength):
@@ -93,6 +94,16 @@ class Carrier:
                 differences.append((index, pivot_index, column))
         if not differences:
             raise ValueError("No usable double differences")
+        self.output_checks = []
+        if self.calibrated:
+            try:
+                paired = base_rows+[net.held[i] for i in pairs]
+                self.output_checks = validate_output(config, self.corrections, net.times, paired)
+                if not all(r["passed"] for r in self.output_checks):
+                    raise ValueError("Final receiver output disagrees with independent witness")
+            except (KeyError, ValueError, TypeError, OverflowError) as exc:
+                self.calibrated = False
+                self.issue = "output check: "+str(exc)
         self.pairs = np.array(pairs)
         self.dd = np.zeros((len(differences), len(pairs)))
         self.design = np.zeros((len(differences), len(self.labels)))

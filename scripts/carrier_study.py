@@ -38,6 +38,10 @@ def case(seed, sigma, fault="none"):
     if fault in ("bias", "calibrated"):
         evidence = next(r for r in doc["carrier"]["evidence"]
                         if r["station"] == "test" and r["satellite"] == "1")
+        h = next(r for r in doc["carrier"]["output_history"]
+                 if r["station"] == "test" and r["satellite"] == "1")
+        for m in h["samples"]:
+            m["cycles"] += .90
         for row in evidence["measurements"]:
             row["observed_cycles"] += .90
     return doc, truth
