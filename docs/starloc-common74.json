@@ -1,0 +1,233 @@
+{
+  "single_station_per_session": true,
+  "independent_satellite_ids": false,
+  "beam_identified": false,
+  "hardware_sync_verified": false,
+  "receiver_fix": null,
+  "snapshot": "starloc-long74.json",
+  "window_samples": 28000,
+  "sample_rate_hz": 2000000,
+  "threshold_cycles": 0.05,
+  "raw_windows": 36582,
+  "window_set_sha256": "53d6cb79534faea631e53b285c34e619fa75f280bd42b4ec40dc107314c14b6d",
+  "all_epochs": {
+    "epochs": 12194,
+    "three_labels": 1,
+    "four_or_more": 0,
+    "all_above": 6430,
+    "phase_within": 311,
+    "control_phase_within": 107,
+    "both": 260,
+    "control_both": 52
+  },
+  "disjoint": {
+    "epochs": 7047,
+    "three_labels": 1,
+    "four_or_more": 0,
+    "all_above": 3622,
+    "phase_within": 173,
+    "control_phase_within": 62,
+    "both": 143,
+    "control_both": 30
+  },
+  "sessions": {
+    "obs_0": {
+      "all_epochs": {
+        "epochs": 1369,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 1219,
+        "phase_within": 99,
+        "control_phase_within": 12,
+        "both": 95,
+        "control_both": 10
+      },
+      "disjoint": {
+        "epochs": 789,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 677,
+        "phase_within": 51,
+        "control_phase_within": 9,
+        "both": 48,
+        "control_both": 9
+      }
+    },
+    "obs_1": {
+      "all_epochs": {
+        "epochs": 186,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 45,
+        "phase_within": 2,
+        "control_phase_within": 4,
+        "both": 0,
+        "control_both": 1
+      },
+      "disjoint": {
+        "epochs": 159,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 35,
+        "phase_within": 2,
+        "control_phase_within": 3,
+        "both": 0,
+        "control_both": 0
+      }
+    },
+    "obs_2": {
+      "all_epochs": {
+        "epochs": 2630,
+        "three_labels": 1,
+        "four_or_more": 0,
+        "all_above": 1299,
+        "phase_within": 37,
+        "control_phase_within": 23,
+        "both": 23,
+        "control_both": 12
+      },
+      "disjoint": {
+        "epochs": 1580,
+        "three_labels": 1,
+        "four_or_more": 0,
+        "all_above": 779,
+        "phase_within": 22,
+        "control_phase_within": 17,
+        "both": 13,
+        "control_both": 7
+      }
+    },
+    "obs_3": {
+      "all_epochs": {
+        "epochs": 2396,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 1694,
+        "phase_within": 99,
+        "control_phase_within": 27,
+        "both": 95,
+        "control_both": 16
+      },
+      "disjoint": {
+        "epochs": 1338,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 921,
+        "phase_within": 56,
+        "control_phase_within": 13,
+        "both": 53,
+        "control_both": 8
+      }
+    },
+    "obs_5": {
+      "all_epochs": {
+        "epochs": 3419,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 1246,
+        "phase_within": 44,
+        "control_phase_within": 23,
+        "both": 29,
+        "control_both": 9
+      },
+      "disjoint": {
+        "epochs": 1944,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 700,
+        "phase_within": 28,
+        "control_phase_within": 14,
+        "both": 20,
+        "control_both": 5
+      }
+    },
+    "obs_7": {
+      "all_epochs": {
+        "epochs": 2037,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 888,
+        "phase_within": 29,
+        "control_phase_within": 15,
+        "both": 18,
+        "control_both": 3
+      },
+      "disjoint": {
+        "epochs": 1082,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 471,
+        "phase_within": 13,
+        "control_phase_within": 3,
+        "both": 9,
+        "control_both": 0
+      }
+    },
+    "obs_8": {
+      "all_epochs": {
+        "epochs": 41,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 6,
+        "phase_within": 1,
+        "control_phase_within": 1,
+        "both": 0,
+        "control_both": 0
+      },
+      "disjoint": {
+        "epochs": 39,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 6,
+        "phase_within": 1,
+        "control_phase_within": 1,
+        "both": 0,
+        "control_both": 0
+      }
+    },
+    "obs_9": {
+      "all_epochs": {
+        "epochs": 0,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 0,
+        "phase_within": 0,
+        "control_phase_within": 0,
+        "both": 0,
+        "control_both": 0
+      },
+      "disjoint": {
+        "epochs": 0,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 0,
+        "phase_within": 0,
+        "control_phase_within": 0,
+        "both": 0,
+        "control_both": 0
+      }
+    },
+    "obs_10": {
+      "all_epochs": {
+        "epochs": 116,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 33,
+        "phase_within": 0,
+        "control_phase_within": 2,
+        "both": 0,
+        "control_both": 1
+      },
+      "disjoint": {
+        "epochs": 116,
+        "three_labels": 0,
+        "four_or_more": 0,
+        "all_above": 33,
+        "phase_within": 0,
+        "control_phase_within": 2,
+        "both": 0,
+        "control_both": 1
+      }
+    }
+  }
+}

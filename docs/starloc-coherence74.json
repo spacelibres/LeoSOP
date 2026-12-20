@@ -1,0 +1,1022 @@
+{
+  "snapshot": "starloc-long74.json",
+  "single_array": true,
+  "hardware_lock_verified": false,
+  "receiver_fix": null,
+  "threshold_cycles": 0.05,
+  "min_coherence": 0.5,
+  "block_windows": 60,
+  "block_count": 19,
+  "raw_windows": 3420,
+  "window_set_sha256": "7a0b7815b99f4914b2806203ffd270b1e1cfc02d4ee2e69a73de6ad32a6e34d3",
+  "sessions": {
+    "obs_0": {
+      "disjoint": 789,
+      "segments": 259,
+      "longest": 34,
+      "blocks": 0,
+      "unused": 789
+    },
+    "obs_1": {
+      "disjoint": 159,
+      "segments": 140,
+      "longest": 2,
+      "blocks": 0,
+      "unused": 159
+    },
+    "obs_2": {
+      "disjoint": 1580,
+      "segments": 711,
+      "longest": 42,
+      "blocks": 0,
+      "unused": 1580
+    },
+    "obs_3": {
+      "disjoint": 1338,
+      "segments": 385,
+      "longest": 131,
+      "blocks": 3,
+      "unused": 1158
+    },
+    "obs_5": {
+      "disjoint": 1944,
+      "segments": 606,
+      "longest": 226,
+      "blocks": 6,
+      "unused": 1584
+    },
+    "obs_7": {
+      "disjoint": 1082,
+      "segments": 210,
+      "longest": 346,
+      "blocks": 10,
+      "unused": 482
+    },
+    "obs_8": {
+      "disjoint": 39,
+      "segments": 37,
+      "longest": 2,
+      "blocks": 0,
+      "unused": 39
+    },
+    "obs_9": {
+      "disjoint": 0,
+      "segments": 0,
+      "longest": 0,
+      "blocks": 0,
+      "unused": 0
+    },
+    "obs_10": {
+      "disjoint": 116,
+      "segments": 109,
+      "longest": 2,
+      "blocks": 0,
+      "unused": 116
+    }
+  },
+  "summary": {
+    "1": {
+      "samples_per_side": 1,
+      "epochs": 19,
+      "duration_per_side_ms": 14.0,
+      "median_max_abs_cycles": 0.3653324280921457,
+      "median_control_max_abs_cycles": 0.3971494137035567,
+      "all_above": 2,
+      "within": 0,
+      "control_within": 0,
+      "both": 0,
+      "coherent_both": null
+    },
+    "4": {
+      "samples_per_side": 4,
+      "epochs": 19,
+      "duration_per_side_ms": 56.0,
+      "median_max_abs_cycles": 0.31418609615096393,
+      "median_control_max_abs_cycles": 0.40578050951166,
+      "all_above": 3,
+      "within": 1,
+      "control_within": 0,
+      "both": 1,
+      "coherent_both": 1
+    },
+    "10": {
+      "samples_per_side": 10,
+      "epochs": 19,
+      "duration_per_side_ms": 140.0,
+      "median_max_abs_cycles": 0.3778578872254711,
+      "median_control_max_abs_cycles": 0.41895935193182526,
+      "all_above": 5,
+      "within": 0,
+      "control_within": 0,
+      "both": 0,
+      "coherent_both": 0
+    },
+    "30": {
+      "samples_per_side": 30,
+      "epochs": 19,
+      "duration_per_side_ms": 420.0,
+      "median_max_abs_cycles": 0.3446177282145367,
+      "median_control_max_abs_cycles": 0.4353534885794753,
+      "all_above": 5,
+      "within": 1,
+      "control_within": 0,
+      "both": 1,
+      "coherent_both": 1
+    }
+  },
+  "blocks": [
+    {
+      "observation": "obs_3",
+      "labels": [
+        "STARLINK-1455",
+        "STARLINK-5781"
+      ],
+      "first_tick": 725480001,
+      "last_tick": 727132001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3645524392732428,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.3617890372710347,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.04742727006393275,
+          "min_coherence": 0.8248462324296,
+          "control_max_abs_cycles": 0.46622408388982256,
+          "control_min_coherence": 0.24603485465395164,
+          "all_above": true,
+          "within": true,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.059661294916141534,
+          "min_coherence": 0.49770145867507964,
+          "control_max_abs_cycles": 0.4676043246329259,
+          "control_min_coherence": 0.0433795984413111,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.06966031355153954,
+          "min_coherence": 0.3584536422732771,
+          "control_max_abs_cycles": 0.43515130259665125,
+          "control_min_coherence": 0.01642544145405393,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_3",
+      "labels": [
+        "STARLINK-1455",
+        "STARLINK-5781"
+      ],
+      "first_tick": 736302001,
+      "last_tick": 737954001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.18056905787600186,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.49566309536029307,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.09026675335444392,
+          "min_coherence": 0.5070878242554979,
+          "control_max_abs_cycles": 0.4814969242926867,
+          "control_min_coherence": 0.12453078642487372,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.06611015067981324,
+          "min_coherence": 0.5603549011642496,
+          "control_max_abs_cycles": 0.34980117978334524,
+          "control_min_coherence": 0.07821216972331814,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.06269202560484151,
+          "min_coherence": 0.4783396723923694,
+          "control_max_abs_cycles": 0.4353534885794753,
+          "control_min_coherence": 0.033415612928806765,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_3",
+      "labels": [
+        "STARLINK-1455",
+        "STARLINK-5781"
+      ],
+      "first_tick": 737982001,
+      "last_tick": 739634001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3653324280921457,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.48564574707125674,
+          "control_min_coherence": 0.9999999999999998,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.24789587709052416,
+          "min_coherence": 0.4696987942737597,
+          "control_max_abs_cycles": 0.3918916050405461,
+          "control_min_coherence": 0.3002986392801051,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.10623464215740543,
+          "min_coherence": 0.2962767581171163,
+          "control_max_abs_cycles": 0.442719960105037,
+          "control_min_coherence": 0.18902272659447797,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.11113828966740809,
+          "min_coherence": 0.4237074244908928,
+          "control_max_abs_cycles": 0.17534494150521268,
+          "control_min_coherence": 0.044494265675899626,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-2009",
+        "STARLINK-4485"
+      ],
+      "first_tick": 416724001,
+      "last_tick": 418376001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.44939313729114305,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.15410244902488482,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.35373890828967985,
+          "min_coherence": 0.23117972215790578,
+          "control_max_abs_cycles": 0.22194866203191793,
+          "control_min_coherence": 0.14762334815123312,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.4579339952580293,
+          "min_coherence": 0.12585005468580304,
+          "control_max_abs_cycles": 0.4567937467784205,
+          "control_min_coherence": 0.04726333992227437,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.39731842077226903,
+          "min_coherence": 0.013801465155861812,
+          "control_max_abs_cycles": 0.3521345026977667,
+          "control_min_coherence": 0.03141584402444502,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-5033",
+        "STARLINK-5855"
+      ],
+      "first_tick": 488488001,
+      "last_tick": 490140001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.4397828908444694,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.38821386718000456,
+          "control_min_coherence": 0.9999999999999998,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.3861459482870948,
+          "min_coherence": 0.3508266297661818,
+          "control_max_abs_cycles": 0.43841573475782186,
+          "control_min_coherence": 0.13265379590425747,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.3778578872254711,
+          "min_coherence": 0.01739481137888847,
+          "control_max_abs_cycles": 0.41895935193182526,
+          "control_min_coherence": 0.06127394427427408,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.4580323233907307,
+          "min_coherence": 0.06589593929929054,
+          "control_max_abs_cycles": 0.46236807313848566,
+          "control_min_coherence": 0.04576392710711253,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-5033",
+        "STARLINK-5855"
+      ],
+      "first_tick": 491652001,
+      "last_tick": 493304001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.4699838665493329,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.48352748381341554,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.31418609615096393,
+          "min_coherence": 0.11737255954516117,
+          "control_max_abs_cycles": 0.44495809264522085,
+          "control_min_coherence": 0.08756634605681413,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.3336061667892389,
+          "min_coherence": 0.14072594510430236,
+          "control_max_abs_cycles": 0.1440821914197065,
+          "control_min_coherence": 0.10270345962039598,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.11802354882841033,
+          "min_coherence": 0.11674130095934897,
+          "control_max_abs_cycles": 0.24719629158798928,
+          "control_min_coherence": 0.034782650671087746,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-5033",
+        "STARLINK-5855"
+      ],
+      "first_tick": 493332001,
+      "last_tick": 494984001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.27500450769080875,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.17089459138508875,
+          "control_min_coherence": 0.9999999999999998,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.25306566083841536,
+          "min_coherence": 0.17137580639683325,
+          "control_max_abs_cycles": 0.47779688234078693,
+          "control_min_coherence": 0.20229689123348174,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.30825705257438735,
+          "min_coherence": 0.13988474609607868,
+          "control_max_abs_cycles": 0.4398769418136047,
+          "control_min_coherence": 0.0697431753241243,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.3446177282145367,
+          "min_coherence": 0.15344907216174447,
+          "control_max_abs_cycles": 0.40286588334863255,
+          "control_min_coherence": 0.04334503117032064,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-5033",
+        "STARLINK-5855"
+      ],
+      "first_tick": 495012001,
+      "last_tick": 496664001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3989028145894056,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.4355572805017889,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.159875342171393,
+          "min_coherence": 0.1858767341897049,
+          "control_max_abs_cycles": 0.36225814884294927,
+          "control_min_coherence": 0.18678602126675592,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.4579459870226366,
+          "min_coherence": 0.1289061069902312,
+          "control_max_abs_cycles": 0.4831591052819706,
+          "control_min_coherence": 0.059994163550092336,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.3756250689327871,
+          "min_coherence": 0.10396203474468838,
+          "control_max_abs_cycles": 0.48970619168412216,
+          "control_min_coherence": 0.016533857091802134,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_5",
+      "labels": [
+        "STARLINK-5033",
+        "STARLINK-5855"
+      ],
+      "first_tick": 503706001,
+      "last_tick": 505358001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.4016194845454326,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.15017194703679793,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.4774647159813292,
+          "min_coherence": 0.2100464891420872,
+          "control_max_abs_cycles": 0.40578050951166,
+          "control_min_coherence": 0.09152061577391916,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.437362051929045,
+          "min_coherence": 0.10079507382552244,
+          "control_max_abs_cycles": 0.43454900628369225,
+          "control_min_coherence": 0.18328949846085427,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.3646332229937461,
+          "min_coherence": 0.02080321733524462,
+          "control_max_abs_cycles": 0.4696029227191091,
+          "control_min_coherence": 0.050432457844132375,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 708722001,
+      "last_tick": 710374001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3992387959120037,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.2527317631815021,
+          "control_min_coherence": 0.9999999999999998,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.10358003979906001,
+          "min_coherence": 0.38432951657646636,
+          "control_max_abs_cycles": 0.486919172703248,
+          "control_min_coherence": 0.18613130321430205,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.15466129915966717,
+          "min_coherence": 0.44579446825564983,
+          "control_max_abs_cycles": 0.4272814594684225,
+          "control_min_coherence": 0.07768807287813562,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.12378969858254081,
+          "min_coherence": 0.4115715314189198,
+          "control_max_abs_cycles": 0.4987281699788438,
+          "control_min_coherence": 0.03255029484607356,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 710402001,
+      "last_tick": 712054001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.48183996135780405,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.2576301045467347,
+          "control_min_coherence": 0.9999999999999999,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.4577049171757421,
+          "min_coherence": 0.0214069801797564,
+          "control_max_abs_cycles": 0.25717770868200945,
+          "control_min_coherence": 0.03381079254924967,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.4826160537086312,
+          "min_coherence": 0.10165277349401305,
+          "control_max_abs_cycles": 0.4344290969125843,
+          "control_min_coherence": 0.11480310238404272,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.4062486320803154,
+          "min_coherence": 0.030469709417004342,
+          "control_max_abs_cycles": 0.47883313035621416,
+          "control_min_coherence": 0.04546367074302766,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 712082001,
+      "last_tick": 713734001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.32363999004803656,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.42555859363394954,
+          "control_min_coherence": 0.9999999999999999,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.4405595512763424,
+          "min_coherence": 0.24429796489036337,
+          "control_max_abs_cycles": 0.25166134281470787,
+          "control_min_coherence": 0.13477854637060235,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.2795288560949053,
+          "min_coherence": 0.16428386226803424,
+          "control_max_abs_cycles": 0.3887846665455763,
+          "control_min_coherence": 0.22717459964171413,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.4577049235420014,
+          "min_coherence": 0.04144217555580144,
+          "control_max_abs_cycles": 0.4057145935427852,
+          "control_min_coherence": 0.035190710267070435,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 713762001,
+      "last_tick": 715414001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.23144489281218283,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.43075908415661174,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.3496433145311108,
+          "min_coherence": 0.1689010753481542,
+          "control_max_abs_cycles": 0.359899579649698,
+          "control_min_coherence": 0.2241664291444307,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.39240477207376767,
+          "min_coherence": 0.09091506680535605,
+          "control_max_abs_cycles": 0.2929007049567099,
+          "control_min_coherence": 0.12820461425466897,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.09833014901389486,
+          "min_coherence": 0.19279310601340074,
+          "control_max_abs_cycles": 0.2622434738324027,
+          "control_min_coherence": 0.052957030282025044,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 715442001,
+      "last_tick": 717094001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3567882918772191,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.27245009522067204,
+          "control_min_coherence": 0.9999999999999996,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.07993638192296311,
+          "min_coherence": 0.6073125680590273,
+          "control_max_abs_cycles": 0.45008190966958417,
+          "control_min_coherence": 0.09319579619397293,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.09698112057200547,
+          "min_coherence": 0.617663834621574,
+          "control_max_abs_cycles": 0.3877760474477683,
+          "control_min_coherence": 0.13015067467182148,
+          "all_above": true,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.046198352324038315,
+          "min_coherence": 0.5936688163599709,
+          "control_max_abs_cycles": 0.4808447536158714,
+          "control_min_coherence": 0.017782982400113376,
+          "all_above": true,
+          "within": true,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 719544001,
+      "last_tick": 721196001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.07247097165974697,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.4193761829001246,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.4593101882052644,
+          "min_coherence": 0.20422147245341474,
+          "control_max_abs_cycles": 0.43129298495981466,
+          "control_min_coherence": 0.10177088405450166,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.3941788923337069,
+          "min_coherence": 0.21720026039957113,
+          "control_max_abs_cycles": 0.3483798737248887,
+          "control_min_coherence": 0.07497402162865159,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.12554022168507975,
+          "min_coherence": 0.18235158982847455,
+          "control_max_abs_cycles": 0.44287364022333336,
+          "control_min_coherence": 0.02686719938717317,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 721224001,
+      "last_tick": 722876001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.44351168661270723,
+          "min_coherence": 0.9999999999999997,
+          "control_max_abs_cycles": 0.3971494137035567,
+          "control_min_coherence": 0.9999999999999998,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.2809635623948773,
+          "min_coherence": 0.30362744262870733,
+          "control_max_abs_cycles": 0.4406658509534444,
+          "control_min_coherence": 0.13652816436726362,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.494461523415062,
+          "min_coherence": 0.16478231777040311,
+          "control_max_abs_cycles": 0.24347111494231166,
+          "control_min_coherence": 0.051225218606541265,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.48122482555068613,
+          "min_coherence": 0.07284573110467775,
+          "control_max_abs_cycles": 0.4524723678061621,
+          "control_min_coherence": 0.0240758256269053,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 722904001,
+      "last_tick": 724556001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3584482546812652,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.39759962536096444,
+          "control_min_coherence": 0.9999999999999996,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.3265414861513978,
+          "min_coherence": 0.21934826391447965,
+          "control_max_abs_cycles": 0.2198404812768082,
+          "control_min_coherence": 0.07828001543962577,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.3352143244067214,
+          "min_coherence": 0.15953484585508845,
+          "control_max_abs_cycles": 0.3219828952536521,
+          "control_min_coherence": 0.0781536838386654,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.2879045434214826,
+          "min_coherence": 0.09986341105712673,
+          "control_max_abs_cycles": 0.3879387957143206,
+          "control_min_coherence": 0.04979883466143889,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 724584001,
+      "last_tick": 726236001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.46524458904760424,
+          "min_coherence": 0.9999999999999998,
+          "control_max_abs_cycles": 0.45009362961224736,
+          "control_min_coherence": 1.0,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.49020628501616925,
+          "min_coherence": 0.20092907644134247,
+          "control_max_abs_cycles": 0.3956013664864366,
+          "control_min_coherence": 0.18018737410728083,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.49060550747186843,
+          "min_coherence": 0.08726636551884978,
+          "control_max_abs_cycles": 0.40623871946619783,
+          "control_min_coherence": 0.10987271653665527,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.4540467414542784,
+          "min_coherence": 0.039322653550132,
+          "control_max_abs_cycles": 0.190715586597981,
+          "control_min_coherence": 0.053104617731710504,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    },
+    {
+      "observation": "obs_7",
+      "labels": [
+        "STARLINK-1375",
+        "STARLINK-3781"
+      ],
+      "first_tick": 726264001,
+      "last_tick": 727916001,
+      "panels": {
+        "1": {
+          "max_abs_cycles": 0.3215196754700814,
+          "min_coherence": 0.9999999999999999,
+          "control_max_abs_cycles": 0.18271874411389397,
+          "control_min_coherence": 0.9999999999999997,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "4": {
+          "max_abs_cycles": 0.3046886225718697,
+          "min_coherence": 0.3623383406397086,
+          "control_max_abs_cycles": 0.2747357814386655,
+          "control_min_coherence": 0.14526197584784492,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "10": {
+          "max_abs_cycles": 0.4325431095436435,
+          "min_coherence": 0.12016551787508802,
+          "control_max_abs_cycles": 0.4223475519493631,
+          "control_min_coherence": 0.04632208948646243,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        },
+        "30": {
+          "max_abs_cycles": 0.43691632788329543,
+          "min_coherence": 0.030160178345540464,
+          "control_max_abs_cycles": 0.4398388803288519,
+          "control_min_coherence": 0.04637158944307966,
+          "all_above": false,
+          "within": false,
+          "control_within": false
+        }
+      }
+    }
+  ]
+}

@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.74] — 2026-12-20
+
+### Added
+
+- Audited every multi-label sample time against all 11 StarLoc track tables. Added label-by-label coverage, continuity and matched phase-control counts.
+
 ## [0.1.73] — 2026-12-20
 
 ### Added
