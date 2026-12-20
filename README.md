@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.87" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.88" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -123,6 +123,8 @@ can remain invisible. Field integer integrity has not been established.
 [Second GPS block](docs/cors-orbit.md) shows a 0.053 mm clock RMS reduction but higher P95 and radial RMS. No change to the default estimator.
 
 [Clock-free radius observations](docs/radial.md) constrain the LEO reference adjustment through a joint covariance. The three-way LEO comparison is synthetic.
+
+[Swarm laser ranging](docs/swarm-slr.md) tests orbit geometry on 14 real stations. The held station range RMS remains 85.28 m.
 
 ## Evidence and scope
 
@@ -561,7 +563,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.87**.
+Current version: **0.1.88**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

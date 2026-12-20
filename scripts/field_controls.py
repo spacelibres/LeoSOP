@@ -32,9 +32,13 @@ def products(group, fetch=False, directory=None, *, include=None):
                 response.raise_for_status()
                 with TemporaryDirectory(dir=folder) as tmp:
                     part = Path(tmp)/name
-                    with part.open("wb") as f:
-                        for chunk in response.iter_content(chunk_size=262144):
-                            f.write(chunk)
+                    if metadata.get("format") == "EDC-CRDv2":
+                        from swarm_data import edc_block
+                        part.write_bytes(edc_block(response.text))
+                    else:
+                        with part.open("wb") as f:
+                            for chunk in response.iter_content(chunk_size=262144):
+                                f.write(chunk)
                     verify(part, metadata)
                     part.replace(path)
         verify(path, metadata)

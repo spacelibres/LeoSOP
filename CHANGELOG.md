@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.88] — 2026-12-20
+
+### Added
+
+- Fit Swarm orbits from two-way laser ranging with 451 real normal points and report future and leave-one-station-out residuals.
+
 ## [0.1.87] — 2026-12-20
 
 ### Added

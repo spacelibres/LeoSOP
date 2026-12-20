@@ -71,3 +71,4 @@ jobs:
           python3 scripts/test-cors-orbit.py
           python3 scripts/test-cors-replication.py
           python3 scripts/test-radial.py
+          python3 scripts/test-swarm-slr.py

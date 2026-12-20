@@ -1,0 +1,335 @@
+{
+  "1176460.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1176460/",
+    "bytes": 1386,
+    "sha256": "c047170f6291ff6751fad2d79ac6b2dfabc1b048f965a9ca768b59f8fea8e0b5",
+    "format": "EDC-CRDv2"
+  },
+  "1155957.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155957/",
+    "bytes": 1108,
+    "sha256": "67c10ed1d03777369bd91e319af9ed2543bad2a086eb661753488235d36a5f77",
+    "format": "EDC-CRDv2"
+  },
+  "1155734.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155734/",
+    "bytes": 2455,
+    "sha256": "e8feb964f00f568ef80cb0bf3c32a04eefd545a573b9f764a2e3f34108cf313c",
+    "format": "EDC-CRDv2"
+  },
+  "1155607.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155607/",
+    "bytes": 2496,
+    "sha256": "59728822f745367514e2cd4f57c4e58e24622b51716e1e6df63a167b0541bcab",
+    "format": "EDC-CRDv2"
+  },
+  "1155411.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155411/",
+    "bytes": 2349,
+    "sha256": "4c6b536a37b754d20a5152ac7a179951a01f71c65a1a9b0be44534cc744f431e",
+    "format": "EDC-CRDv2"
+  },
+  "1155648.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155648/",
+    "bytes": 2746,
+    "sha256": "f6b6fba8c33be1a35fa508de9957fc69362210e8b143ef9b9d4c5b86e16a7768",
+    "format": "EDC-CRDv2"
+  },
+  "1155289.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155289/",
+    "bytes": 2288,
+    "sha256": "335fc330ea09c86906c85e5d998f1bda3216cda925aa23f41f356118c27bc66a",
+    "format": "EDC-CRDv2"
+  },
+  "1155057.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155057/",
+    "bytes": 5136,
+    "sha256": "3325bd8eb3d46ea95cd8d1b798ec07a7c30f2d2ec7d8666778ffaef865f0dcc7",
+    "format": "EDC-CRDv2"
+  },
+  "1154281.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154281/",
+    "bytes": 2943,
+    "sha256": "e705691d7fb8701e0505aee1debd89bc5a1ccc41d21ee4a635b21365e231402e",
+    "format": "EDC-CRDv2"
+  },
+  "1154267.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154267/",
+    "bytes": 1659,
+    "sha256": "33888b8eb36aabc73a733ca5821a50b35190403468b13f28e791e71b7bdee591",
+    "format": "EDC-CRDv2"
+  },
+  "1154265.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154265/",
+    "bytes": 1323,
+    "sha256": "b4dd53eb91147682e310c1e1ae436e709941c47e26fd731081ac7b3fa5ed97cb",
+    "format": "EDC-CRDv2"
+  },
+  "1154263.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154263/",
+    "bytes": 1426,
+    "sha256": "cd5c34b8109dd059cde6d6be1e0b28195f2f6a5bce960e8359b66282d7508d2c",
+    "format": "EDC-CRDv2"
+  },
+  "1153941.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1153941/",
+    "bytes": 1956,
+    "sha256": "564d921a0051d866b43b038e54db000277066be47b3a51ea00589a1cae485270",
+    "format": "EDC-CRDv2"
+  },
+  "1155981.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155981/",
+    "bytes": 1023,
+    "sha256": "aa86c121b2a2158ec1ff8ccb18f6635433120c88720aad689d4d830ee37156c8",
+    "format": "EDC-CRDv2"
+  },
+  "1155608.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155608/",
+    "bytes": 1824,
+    "sha256": "980e6962ca547f243d3232662590eefd02ae30e1f69cef1c37c45c0da43216e5",
+    "format": "EDC-CRDv2"
+  },
+  "1155412.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155412/",
+    "bytes": 1204,
+    "sha256": "630dc69d27ac6ab5e55e5bd3eff1ddb2d125954e5efa8c737f7f89bc4fd43ac7",
+    "format": "EDC-CRDv2"
+  },
+  "1155650.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155650/",
+    "bytes": 2499,
+    "sha256": "a3515f88565552130d2de805810741df64be62ce536af92d700f2441653090fe",
+    "format": "EDC-CRDv2"
+  },
+  "1155290.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155290/",
+    "bytes": 1368,
+    "sha256": "ca08ec7dded8a63d57afe74b210513aada4b12f59779c3e89cb1dcbf1e04b114",
+    "format": "EDC-CRDv2"
+  },
+  "1155056.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1155056/",
+    "bytes": 3764,
+    "sha256": "758040b995e963c2d24fe15d9c66c6a342d874cb11b7343513a56695fe7f23ad",
+    "format": "EDC-CRDv2"
+  },
+  "1154965.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154965/",
+    "bytes": 1311,
+    "sha256": "6ade5a883422fbdd8d68d1333ed8749777de36500b85292eeda7827eedb8fcc4",
+    "format": "EDC-CRDv2"
+  },
+  "1154763.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154763/",
+    "bytes": 1733,
+    "sha256": "89b2bfb8a0bfdf5dfa8a0e252fd68f9f0169d3ff7afb4ca0520c73c57e1fb05a",
+    "format": "EDC-CRDv2"
+  },
+  "1154454.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1154454/",
+    "bytes": 1421,
+    "sha256": "d79bd9c37d5282f4253d107c228ad0101d993361a910df63da30c68389514749",
+    "format": "EDC-CRDv2"
+  },
+  "1167185.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1167185/",
+    "bytes": 2136,
+    "sha256": "90d8537a423e1b28d78cd61c0a3fa21b5eace0b641713c1fc9b57cf18553d413",
+    "format": "EDC-CRDv2"
+  },
+  "1167094.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1167094/",
+    "bytes": 1995,
+    "sha256": "6ba8f73ecc3f2a4aaa695b4d760ee4ee23af24081eaa0bd803d1ab8685c5e7cf",
+    "format": "EDC-CRDv2"
+  },
+  "1167205.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1167205/",
+    "bytes": 1969,
+    "sha256": "32373229135949d53049283bd8c96236fe872f3e41e747b7f1bc50dab594578d",
+    "format": "EDC-CRDv2"
+  },
+  "1167095.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1167095/",
+    "bytes": 2258,
+    "sha256": "889bea8e4e6f6b1949f5d54e57aff8e0944bfcb098b1048600171c452d9fe2ef",
+    "format": "EDC-CRDv2"
+  },
+  "1168694.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168694/",
+    "bytes": 1331,
+    "sha256": "6e3ab5b4ea9f9075dcaaa95f46923a16871a5e41473f29afb77746d948bcecb3",
+    "format": "EDC-CRDv2"
+  },
+  "1168612.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168612/",
+    "bytes": 1196,
+    "sha256": "a6bbcf04eeeccbbe6172dfa13e61009c78e1eeff80a254e0f4590afa7dfec940",
+    "format": "EDC-CRDv2"
+  },
+  "1168200.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168200/",
+    "bytes": 2195,
+    "sha256": "84e1968f095146f6944742788dd3df34f492ea776528c2455bb45fa45190de26",
+    "format": "EDC-CRDv2"
+  },
+  "1168201.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168201/",
+    "bytes": 1957,
+    "sha256": "db9b274e2bbc34b52a86182a6f9f84e3c871580d39e6549453339ea09655b293",
+    "format": "EDC-CRDv2"
+  },
+  "1168706.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168706/",
+    "bytes": 1032,
+    "sha256": "ec223e79f625ab8b0f558ce28f220083fc9a573a71eb12f5ca5ed010827e7829",
+    "format": "EDC-CRDv2"
+  },
+  "1168584.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168584/",
+    "bytes": 1620,
+    "sha256": "f3d4002c6dacfd60ac17d71141c6cfd608a020580d27cbd54d0aca6d5fce35e5",
+    "format": "EDC-CRDv2"
+  },
+  "1168075.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1168075/",
+    "bytes": 1797,
+    "sha256": "57b3fc4985add22747cb65adf2544c34249e3338a2103634f07e45c41190def1",
+    "format": "EDC-CRDv2"
+  },
+  "SLRF2020_POS+VEL_2026.02.05.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2026/SLRF2020_POS+VEL_2026.02.05.snx",
+    "bytes": 178600,
+    "sha256": "eabb7e3161ade8e8ae64698baa7617f020b9b9a3e507a5ef16abf7d02ed4a695"
+  },
+  "1191767.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1191767/",
+    "bytes": 1113,
+    "sha256": "2c607b6d0c8f782d6359000ade217abfe02ba8124d0cfd1d119709bd10b3dedf",
+    "format": "EDC-CRDv2"
+  },
+  "1191096.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1191096/",
+    "bytes": 2449,
+    "sha256": "813abdfcec3ce0a5e25c3c2cdb86183c79b53cc3f602d92910fa5fe6a092c602",
+    "format": "EDC-CRDv2"
+  },
+  "1191846.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1191846/",
+    "bytes": 2791,
+    "sha256": "46374687d06bc1f8fa0be8bc7bda3b13d7e63ce0247c7a754625976039f6bdc6",
+    "format": "EDC-CRDv2"
+  },
+  "1191772.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1191772/",
+    "bytes": 1541,
+    "sha256": "bd160cab28438619be09572eb70b9e24a9be938a0685463ad7066959914b8abc",
+    "format": "EDC-CRDv2"
+  },
+  "1191097.np2": {
+    "url": "https://edc.dgfi.tum.de/en/data/npt2/1191097/",
+    "bytes": 1432,
+    "sha256": "529ef741281683909cc247d2850d355ddb4525f677aad8704b4834c8b4bcd73c",
+    "format": "EDC-CRDv2"
+  },
+  "20261006-39452-0.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461319.528391204",
+    "bytes": 712,
+    "sha256": "30616696f2236981cfc9d1c50d8c767c9dc5f8a76b10d498bdfebd4b9f8f059c"
+  },
+  "20261006-39452-4.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461319.6841203705",
+    "bytes": 712,
+    "sha256": "2a7f34eef2af9b8b7eb5e6f8fa09e760f5640cd89ff75d75c8a61a53098ef168"
+  },
+  "20261006-39452-5.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461319.718541667",
+    "bytes": 712,
+    "sha256": "2a7f34eef2af9b8b7eb5e6f8fa09e760f5640cd89ff75d75c8a61a53098ef168"
+  },
+  "20261006-39453-16.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461320.169363426",
+    "bytes": 712,
+    "sha256": "c1d5e30b4b20ca841ba7fa88f24ad55ce3cf552c01c4b99deff3923f98abd5ef"
+  },
+  "20261007-39453-4.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461320.6777546294",
+    "bytes": 713,
+    "sha256": "256511131ee1a5e13744c36e7a4b561bc64288e9df4be94f7b5e14a5ce88dedb"
+  },
+  "20261007-39452-4.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461320.6869560187",
+    "bytes": 713,
+    "sha256": "3df7703b3dff97a58ab58404424c8b8bddb573ae3706878b3e43045143e8efc8"
+  },
+  "20261007-39452-15.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461321.1382291666",
+    "bytes": 711,
+    "sha256": "2da2ae37361a1018e9cd5b6f9155e95f654de08f8e09eed390c4c69a5421f06a"
+  },
+  "20261007-39453-15.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461321.1376041668",
+    "bytes": 711,
+    "sha256": "9b40305365e29fd4bc8a7107ad4e0550f0ac55383f3eaedfea82f63b4b845d99"
+  },
+  "20261007-39452-17.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461321.222152778",
+    "bytes": 711,
+    "sha256": "2da2ae37361a1018e9cd5b6f9155e95f654de08f8e09eed390c4c69a5421f06a"
+  },
+  "20261007-39453-17.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461321.2230555555",
+    "bytes": 711,
+    "sha256": "9b40305365e29fd4bc8a7107ad4e0550f0ac55383f3eaedfea82f63b4b845d99"
+  },
+  "20261007-39452-16.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461321.2008564817",
+    "bytes": 711,
+    "sha256": "2da2ae37361a1018e9cd5b6f9155e95f654de08f8e09eed390c4c69a5421f06a"
+  },
+  "20261007-39453-16.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461321.1992245372",
+    "bytes": 711,
+    "sha256": "9b40305365e29fd4bc8a7107ad4e0550f0ac55383f3eaedfea82f63b4b845d99"
+  },
+  "20261007-39452-23.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461321.463391204",
+    "bytes": 712,
+    "sha256": "eb29de5b69d16697a7160601727877619c523daa6ddb6772d4d755b8b663e805"
+  },
+  "20261007-39453-23.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461321.4629513887",
+    "bytes": 712,
+    "sha256": "c99ca411dc8a1ca075b24cca45abca8d66704fa04e4be94610a8950b32864d8e"
+  },
+  "20261026-39452-20.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461340.362372685",
+    "bytes": 713,
+    "sha256": "ee7e192a558f69ebeb58a16eb8aa0c3c7cbe03587ccd1143095b4cb2cc6a200b"
+  },
+  "20261026-39453-20.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461340.362071759",
+    "bytes": 713,
+    "sha256": "bd8150b85f554ad03208a63ef23200a7d24b6f4eada2cb10ed8b075c6c5cd3c2"
+  },
+  "20261027-39453-21.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461341.3947685184",
+    "bytes": 711,
+    "sha256": "c7e79234d7cc08062b0a36bf3c228f1034c6c6175c831cf7535bd9cf8be4da86"
+  },
+  "20261027-39452-21.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461341.3944675927",
+    "bytes": 711,
+    "sha256": "27a4d5453f8515bf7b4fdf8723efae257c882dae1cdec39b5922b78841e9cb85"
+  },
+  "20261212-39452-17.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39452&epoch=2461387.238576389",
+    "bytes": 713,
+    "sha256": "dbb8d44cf4aebb2250b44f5e45a34885a1d62a6a8d50041e8294011ef379e290"
+  },
+  "20261212-39453-17.json": {
+    "url": "https://satchecker.cps.iau.org/tools/get-adjacent-tles/?id_type=catalog&id=39453&epoch=2461387.2382986112",
+    "bytes": 713,
+    "sha256": "b52db54e22e7b0a773667f202a2418a3bd3c4fe509d173c3db4f7c52ec3ada12"
+  }
+}
