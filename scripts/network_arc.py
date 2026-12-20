@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import block_diag
 
-from arc_carrier import Carrier, attempt_fix, consistent
+from arc_carrier import Carrier, attempt_fix, consistent, witness_checks
 
 from arc_orbit import C, MODELS, ecef_state, geometry, propagate
 from network_pnt import check_epoch, fit, validate, vector
@@ -250,13 +250,20 @@ def position(net, calibration, carrier=None, *, ouca=True, fix=False):
                       output_checks=user.carrier.output_checks,
                       startup_checks=user.carrier.startup_checks,
                       origin_checks=user.carrier.origin_checks,
+                      continuity_checks=[], absolute_integer_origin_verified=False,
+                      integer_datum="receiver-reported double differences within each arc",
                       channel_biases=list(user.carrier.corrections.values()),
                       fix_requested=fix, wavelength_m=user.carrier.wavelength,
                       arcs=user.carrier.labels, float_cycles=x[user.free:].tolist(),
                       float_sigma_cycles=np.sqrt(np.diag(cov)[user.free:]).tolist(),
                       float_test_ecef_m=x[:3].tolist(), float_fit=info)
+        if user.carrier.calibrated:
+            report["continuity_checks"] = witness_checks(user, x[:3])
         if not consistent(user.info) or not consistent(info):
             report.update(status="code_only", reason="reference or float residual rejected")
+            estimate = User(net, calibration).estimate(ouca=ouca)
+        elif any(not c["passed"] for c in report["continuity_checks"]):
+            report.update(status="code_only", reason="witness continuity rejected")
             estimate = User(net, calibration).estimate(ouca=ouca)
         elif fix:
             estimate = attempt_fix(user, estimate, report)

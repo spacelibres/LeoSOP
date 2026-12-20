@@ -1,0 +1,75 @@
+{
+  "synthetic_only": true,
+  "first_seed": 0,
+  "phase_sigma_m": 0.002,
+  "code_sigma_m": 0.01,
+  "threshold_cycles": 0.5,
+  "scenarios": {
+    "clean": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 95,
+      "code_only": 1,
+      "float": 4,
+      "flagged": 1,
+      "matched_both_sites": 0,
+      "wrong_labels": 0,
+      "within_cm": 77
+    },
+    "both_sites": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 0,
+      "code_only": 98,
+      "float": 2,
+      "flagged": 98,
+      "matched_both_sites": 98,
+      "wrong_labels": 0,
+      "within_cm": 16
+    },
+    "pivot": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 0,
+      "code_only": 98,
+      "float": 2,
+      "flagged": 98,
+      "matched_both_sites": 98,
+      "wrong_labels": 0,
+      "within_cm": 16
+    },
+    "local_pair": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 0,
+      "code_only": 100,
+      "float": 0,
+      "flagged": 98,
+      "matched_both_sites": 0,
+      "wrong_labels": 0,
+      "within_cm": 16
+    },
+    "all_satellites": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 95,
+      "code_only": 1,
+      "float": 4,
+      "flagged": 1,
+      "matched_both_sites": 0,
+      "wrong_labels": 0,
+      "within_cm": 77
+    },
+    "from_start": {
+      "attempted": 100,
+      "solved": 100,
+      "fixed": 95,
+      "code_only": 1,
+      "float": 4,
+      "flagged": 1,
+      "matched_both_sites": 0,
+      "wrong_labels": 95,
+      "within_cm": 77
+    }
+  }
+}

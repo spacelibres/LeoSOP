@@ -137,6 +137,7 @@ class Carrier:
         shared = self.dd @ np.array(factors)
         self.noise += shared @ shared.T
         sites = np.broadcast_to(net.refs[base], (len(pairs), 3))
+        self.base_rows = base_rows
         self.base_p, _, self.base_h, _ = net.predict(base_rows, sites, state, paths)
 
     def linearize(self, x, p, hp):
@@ -144,6 +145,49 @@ class Carrier:
         geometry = self.dd @ hp[self.pairs, -3:]
         network = self.dd @ (hp[self.pairs, :-3]-self.base_h[:, :-3])
         return self.observed-prediction, geometry, network
+
+
+def continuity(rows, modeled, times, wavelength):
+    """Unwrapped witness increments before station or pivot differencing."""
+    epochs = {t: {} for t in times}
+    for r, prediction in zip(rows, modeled, strict=True):
+        phase = r["phase"]
+        w = phase["witness"]
+        key = r["satellite"], r["beam"], phase["arc"], w["arc"]
+        epoch = epochs[r["gps_ns"]]
+        if key in epoch:
+            raise ValueError("Duplicate continuity channel")
+        epoch[key] = w["cycles"]-prediction/wavelength
+    checks = []
+    for a, b in zip(times, times[1:]):
+        first, second = epochs[a], epochs[b]
+        keys = sorted(first.keys() & second.keys())
+        check = dict(station=rows[0]["station"], start_gps_ns=a, end_gps_ns=b,
+                     common=len(keys), passed=False, jumps=[])
+        checks.append(check)
+        if len({k[0] for k in keys}) < 4:
+            check["reason"] = "insufficient continuous satellites"
+            continue
+        change = np.array([second[k]-first[k] for k in keys])
+        if not np.isfinite(change).all():
+            raise ValueError("Nonfinite witness change")
+        change -= np.median(change)
+        check["max_abs_cycles"] = float(max(abs(change)))
+        for k, value in zip(keys, change, strict=True):
+            if abs(value) >= .5:
+                check["jumps"].append(dict(satellite=k[0], beam=k[1], delta_cycles=float(value)))
+        check["passed"] = not check["jumps"]
+    return checks
+
+
+def witness_checks(user, xyz):
+    """Use the float state and code-calibrated transmitter predictions only as a veto."""
+    phase = user.carrier
+    held = [user.rows[i] for i in phase.pairs]
+    sites = np.broadcast_to(xyz, (len(held), 3))
+    p, _, _, _ = user.net.predict(held, sites, user.state, user.paths)
+    return (continuity(phase.base_rows, phase.base_p, user.net.times, phase.wavelength)
+            + continuity(held, p, user.net.times, phase.wavelength))
 
 
 def consistent(info):

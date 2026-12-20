@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.77] — 2026-12-20
+
+### Added
+
+- Checked per-beam witness phase increments at each station before accepting fixed carrier solutions. Recorded common step vetoes, clean fallback and unresolved constant offsets.
+
 ## [0.1.76] — 2026-12-20
 
 ### Added

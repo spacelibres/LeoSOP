@@ -60,3 +60,4 @@ jobs:
           python3 scripts/test-starloc-complete.py
           python3 scripts/test-cors-net.py
           python3 scripts/test-cors-common.py
+          python3 scripts/test-witness-study.py
