@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.85" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.86" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -119,6 +119,8 @@ can remain invisible. Field integer integrity has not been established.
 [GPS results](docs/cors-blind.md) give 24 of 70 eligible three-hour windows within 1 cm. A third pair with a radome mismatch remains diagnostic.
 
 [External radial constraints](docs/cors-orbit.md) compare ESA and IGS positions with regional GPS phase data and separate three injection cases.
+
+[Second GPS block](docs/cors-orbit.md) shows a 0.053 mm clock RMS reduction but higher P95 and radial RMS. No change to the default estimator.
 
 ## Evidence and scope
 
@@ -557,7 +559,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.85**.
+Current version: **0.1.86**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

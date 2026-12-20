@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.86] — 2026-12-20
+
+### Added
+
+- Repeat the frozen ESA radial experiment over five additional days. Enforce dated SP3 frames and retain incomplete epochs.
+
 ## [0.1.85] — 2026-12-20
 
 ### Added

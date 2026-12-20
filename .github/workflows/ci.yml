@@ -69,3 +69,4 @@ jobs:
           python3 scripts/test-cors-blind.py
           python3 scripts/test-cors-truth.py
           python3 scripts/test-cors-orbit.py
+          python3 scripts/test-cors-replication.py

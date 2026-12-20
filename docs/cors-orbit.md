@@ -42,7 +42,23 @@ y = (u · e) Δr + Δ接收机钟 − Δ卫星钟 + 噪声
 
 在 1 月 24 至 28 日用相同站网、时刻、三个模型、10 mm 权重和评分方法复验，保留不可解时刻。不按复验误差选择权重。首批结果已有旧版基线，需单独报告复验结果。
 
+## 第二批结果
+
+[方法与日期冻结提交](https://github.com/spacelibres/LeoSOP/commit/ecb1c83) · [80 份新增输入](cors-replication-sources.json) · [全部尝试和结果](cors-replication-study.json)
+
+第二批 ESA 文件的框架标记在 26 日从 ITRF 变为 IGS20。读取器按日期检查这一变更，权重、模型和评分规则均未变。重新执行第一批得到相同的完整 JSON。第二批 220 个时刻中 9 个未形成共同站网，31 个缺少至少一颗对应卫星的外部位置。三组均只用剩下的 180 个时刻，共 9,963 条站星时间差、945 个径向和 931 个相对钟差样本。
+
+| 模型 | 径向 RMS，mm | 相对钟差 RMS，mm | 钟差绝对值 P95，mm |
+|---|---:|---:|---:|
+| 快速轨道插值 | 4.30 | 17.092 | 33.13 |
+| 两种轨道等权 | 6.17 | 17.039 | 34.12 |
+| 仅 ESA 径向 | 11.88 | 18.378 | 36.28 |
+
+等权组仅 27 和 28 日的相对钟差 RMS 更低，整体降低 0.053 mm，P95 和径向差异反而增大。等权组的 100 mm 扰动在只改接收观测、两处都改、只改外部位置时分别转移 −98.81、−49.41、+49.41 mm 到钟差。缺星可能影响可比样本的分布，五个日期和大量重复站星观测也不能支持普遍改善的声明。保留原基准模型。
+
 ```sh
 python scripts/cors_orbit.py --fetch --out target/cors-orbit.json
 python scripts/test-cors-orbit.py
+python scripts/cors_orbit.py --fetch --replication --out target/cors-replication.json
+python scripts/test-cors-replication.py
 ```

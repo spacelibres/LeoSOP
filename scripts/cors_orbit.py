@@ -13,13 +13,15 @@ from field_controls import products
 
 SIGMA = .01
 PANELS = ("rapid", "equal", "external")
+REPLICATION = tuple(range(24, 29))
 
 
 def read_esa(path, day):
     """Use only position columns, all 289 epochs from midnight to midnight."""
     epochs = []
     with gzip.open(path, "rt", encoding="ascii") as f:
-        if "289 ORBIT ITRF  BHN ESOC" not in next(f):
+        expected = "IGS20" if day >= 26 else "ITRF"
+        if next(f).split()[-5:] != ["289", "ORBIT", expected, "BHN", "ESOC"]:
             raise ValueError("Unexpected ESOC product")
         system = False
         for line in f:
@@ -172,12 +174,17 @@ def summarize(records):
                 observations=sum(r["rows"] for r in keep))
 
 
-def study(fetch):
-    files = products("cors-clock", fetch, include=lambda s: "OPSFIN" not in s)
-    files.update(products("cors-orbit", fetch))
-    runs = {d: day_predictions(files, d) for d in DAYS}
-    held = products("cors-clock", fetch, include=lambda s: "OPSFIN" in s)
-    for d in DAYS:
+def study(fetch, replication=False):
+    days = REPLICATION if replication else DAYS
+    group = "cors-replication" if replication else "cors-clock"
+    files = products(group, fetch, include=lambda s: "OPSFIN" not in s)
+    if replication:
+        files.update(products("cors-clock", fetch, include=lambda s: s.endswith(".coord.txt")))
+    else:
+        files.update(products("cors-orbit", fetch))
+    runs = {d: day_predictions(files, d) for d in days}
+    held = products(group, fetch, include=lambda s: "OPSFIN" in s)
+    for d in days:
         truth, _ = read_product(held[product_name(d, "FIN")], d)
         evaluate(runs[d], truth)
     records = sum(runs.values(), [])
@@ -188,8 +195,9 @@ def study(fetch):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--fetch", action="store_true")
+    cli.add_argument("--replication", action="store_true", help="Use the frozen second date block")
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
-    report = study(args.fetch)
+    report = study(args.fetch, args.replication)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf8")
     print(json.dumps(report["summary"], indent=2))
