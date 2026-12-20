@@ -56,3 +56,4 @@ jobs:
           python3 scripts/test-phase-origin.py
           python3 scripts/test-starloc-coherence.py
           python3 scripts/test-cors-week.py
+          python3 scripts/test-starloc-compare.py

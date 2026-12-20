@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.73] — 2026-12-20
+
+### Added
+
+- Verified retained StarLoc window hashes, disjoint selection and per-session statistics across expanding recording sets. Replayed a 25-channel snapshot with an additional 116 common epochs.
+
 ## [0.1.72] — 2026-12-20
 
 ### Added
