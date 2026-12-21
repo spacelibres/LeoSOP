@@ -6,19 +6,19 @@
   <meta name="description" content="LeoSOP 单站定位实验室。用可复现的合成观测比较定位误差、置信椭圆覆盖率和稳健估计。">
   <meta name="theme-color" content="#0D1721">
   <title>单站定位实验室 · LeoSOP / spacelibre</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.96" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.96">
+  <link rel="icon" href="assets/favicon.svg?v=0.1.97" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.97">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=0.1.96">
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.96">
-  <link rel="stylesheet" href="instrument.css?v=0.1.96">
-  <script src="theme.js?v=0.1.96" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.1.97">
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.97">
+  <link rel="stylesheet" href="instrument.css?v=0.1.97">
+  <script src="theme.js?v=0.1.97" defer></script>
 </head>
 <body class="instrument" id="technology">
   <header class="lab-header">
     <div class="wrap">
       <a class="lab-brand" href="#technology" aria-label="LeoSOP">
-        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.96" width="48" height="48" alt="">
+        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.97" width="48" height="48" alt="">
         LeoSOP
       </a>
       <nav aria-label="主导航">
@@ -83,17 +83,23 @@
           <label>起始种子<input name="seed" id="seed" type="number" value="42" min="0" max="4294967295" required></label>
         </div>
         <details id="site">
-          <summary>仿真站点 · WGS84</summary>
-          <label>纬度 °<input name="lat" id="rover-lat" type="number" value="59.92" min="-90" max="90" step="any" required></label>
-          <label>经度 °<input name="lon" id="rover-lon" type="number" value="10.79" min="-180" max="180" step="any" required></label>
-          <label>椭球高 m<input name="alt" id="rover-alt" type="number" value="50" min="-10000" max="100000" step="any" required></label>
+          <summary>仿真站点 <span id="site-origin">正在按 IP 定位…</span>
+            <span id="site-summary" aria-live="polite">获取经纬度和地形高度</span>
+          </summary>
+          <p id="site-note">可直接填写坐标，停止自动获取。</p>
+          <label>纬度 °<input name="lat" id="rover-lat" type="number" min="-90" max="90" step="any" required></label>
+          <label>经度 °<input name="lon" id="rover-lon" type="number" min="-180" max="180" step="any" required></label>
+          <label>椭球高 m<input name="alt" id="rover-alt" type="number" min="-10000" max="100000" step="any" required></label>
+          <p id="site-error" role="alert"></p>
+          <button id="site-refresh" class="link" type="button">按 IP 重新获取</button>
+          <p class="site-help">GeoJS 通过公网 IP 估算位置。本站用 NOAA 地形估算 WGS84 椭球高。代理或 VPN 可能改变定位结果。手填坐标仅在本地计算。</p>
         </details>
         <button id="btn-locate" type="submit">运行实验</button>
         <p id="status" role="status">正在载入计算模块…</p>
       </form>
 
       <section id="results" aria-label="实验结果">
-        <div id="empty">正在生成合成观测…</div>
+        <div id="empty">正在按 IP 估算仿真站点…</div>
         <div id="complete" hidden>
           <div class="measures">
             <div><span>水平误差 P95</span><b id="p95"></b><small id="median"></small></div>
@@ -199,6 +205,7 @@
           <button data-tab="atmo">大气/层析</button>
           <button data-tab="globe">3D 星座</button>
         </nav>
+        <p id="tool-site"></p>
         <div id="tool-inputs">
           <button type="button" id="copy-settings">带入当前试验参数</button>
           <span id="copy-note" role="status"></span>
@@ -207,7 +214,7 @@
         <section id="tab-tdoa" class="tab active">
           <p class="eyebrow">01 / TDOA · 双站仿真</p>
           <h2>TDOA 定位解算</h2>
-          <p class="hint">生成一组卫星几何与含噪 TDOA（纳秒级），调用 Rust 加权最小二乘求解。</p>
+          <p class="hint">使用实验站点和附近的模拟参考站，生成含噪 TDOA 并用加权最小二乘求解。</p>
           <div class="controls">
             <label>卫星数 <input id="tdoa-n" data-field="n_sats" type="number" value="12" min="4" max="64" /></label>
             <label>噪声 [ns] <input id="tdoa-noise" type="number" value="5" step="0.5" /></label>
@@ -251,9 +258,9 @@
           </label>
           <div class="controls">
             <label>卫星 <select id="doppler-select"></select></label>
-            <label>纬度 <input id="doppler-lat" data-field="lat" type="number" value="59.92" step="0.001" /></label>
-            <label>经度 <input id="doppler-lon" data-field="lon" type="number" value="10.79" step="0.001" /></label>
-            <label>椭球高 [m] <input id="doppler-alt" data-field="alt" type="number" value="50" /></label>
+            <label>纬度 <input id="doppler-lat" data-field="lat" type="number" min="-90" max="90" step="any" required /></label>
+            <label>经度 <input id="doppler-lon" data-field="lon" type="number" min="-180" max="180" step="any" required /></label>
+            <label>椭球高 [m] <input id="doppler-alt" data-field="alt" type="number" min="-10000" max="100000" step="any" required /></label>
             <label>时长 [s] <input id="doppler-dur" type="number" value="600" /></label>
             <label>步长 [s] <input id="doppler-step" type="number" value="1" step="0.1" /></label>
             <label>频率 [GHz] <input id="doppler-freq" type="number" value="11.7" step="0.01" /></label>
@@ -269,9 +276,9 @@
             <textarea id="orbit-tle" class="tle-input" rows="7"></textarea>
           </label>
           <div class="controls">
-            <label>纬度 <input id="orbit-lat" data-field="lat" type="number" value="59.92" step="0.001" /></label>
-            <label>经度 <input id="orbit-lon" data-field="lon" type="number" value="10.79" step="0.001" /></label>
-            <label>椭球高 [m] <input id="orbit-alt" data-field="alt" type="number" value="50" /></label>
+            <label>纬度 <input id="orbit-lat" data-field="lat" type="number" min="-90" max="90" step="any" required /></label>
+            <label>经度 <input id="orbit-lon" data-field="lon" type="number" min="-180" max="180" step="any" required /></label>
+            <label>椭球高 [m] <input id="orbit-alt" data-field="alt" type="number" min="-10000" max="100000" step="any" required /></label>
             <label>最低仰角 <input id="orbit-minel" type="number" value="10" /></label>
             <label>预报窗口 [h] <input id="orbit-hours" type="number" value="6" /></label>
             <button id="btn-visible">当前可见</button>
@@ -346,7 +353,7 @@
 
         <section id="tab-atmo" class="tab">
           <h2>大气改正与 3D 层析</h2>
-          <p class="hint">生成观测与反演共用同一射线模型。重建误差只衡量模型内部一致性，尚未用独立气象数据验证。</p>
+          <p class="hint">层析网格以实验站点为中心。假设各站等高，用椭球高近似海拔生成湿折射率剖面。反演和仿真共用射线模型，尚未用独立气象数据验证。</p>
           <div class="controls">
             <label>测站数 <input id="tomo-stations" type="number" value="6" /></label>
             <label>每站卫星数 <input id="tomo-sats" type="number" value="60" /></label>
@@ -362,7 +369,7 @@
           <div class="controls">
             <label>ZTD [m] <input id="tropo-ztd" type="number" value="2.4" step="0.01" /></label>
             <label>仰角 [deg] <input id="tropo-el" type="number" value="30" /></label>
-            <label>纬度 <input id="tropo-lat" type="number" value="59.92" step="0.001" /></label>
+            <label>纬度 <input id="tropo-lat" data-field="lat" type="number" min="-90" max="90" step="any" required /></label>
             <label>年积日 <input id="tropo-doy" type="number" value="70" /></label>
             <button id="btn-tropo">对流层延迟</button>
             <label>TEC [TECU] <input id="iono-tec" type="number" value="20" /></label>
@@ -410,8 +417,8 @@ A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始�
         <div><h3>统计口径</h3><p>P95 和覆盖率按收敛样本计算。厘米级次数以全部尝试为分母，失败计为未达标。95% 的尝试三维误差不超过 1 cm 是本次仿真目标。</p>
           <details><summary>如何解读覆盖率</summary><p>水平误差 e 和水平协方差 S 满足 eᵀS⁻¹e ≤ 5.991 时记为覆盖。比例区间用 Wilson 法计算。Huber 权重依赖数据，形式协方差只是近似。持续偏差可能让解收敛而覆盖率接近零。</p></details>
         </div>
-        <div><h3>实测与离线研究</h3><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/beam-track.md">StarLoc 11 场、33 路录波</a>缺少跨站同步的同波束观测和独立坐标真值，尚无法验证现场厘米级定位。</p>
-          <details><summary>查看研究依据</summary><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/onboard-arc.md">星载 GPS 定轨</a>使用实测短弧，缺少同步 Ku 下行。<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/beam-transfer.md">波束授时</a>与<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/mount-survey.md">天线标定</a>为仿真研究。这些结果不参与当前解算。</p></details>
+        <div><h3>实测与离线研究</h3><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.97/docs/beam-track.md">StarLoc 11 场、33 路录波</a>缺少跨站同步的同波束观测和独立坐标真值，尚无法验证现场厘米级定位。</p>
+          <details><summary>查看研究依据</summary><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.97/docs/onboard-arc.md">星载 GPS 定轨</a>使用实测短弧，缺少同步 Ku 下行。<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.97/docs/beam-transfer.md">波束授时</a>与<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.97/docs/mount-survey.md">天线标定</a>为仿真研究。这些结果不参与当前解算。</p></details>
         </div>
       </div>
     </section>
@@ -459,14 +466,14 @@ A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始�
   </dialog>
   <footer class="workspace-colophon">
     <div class="workspace-signature">
-      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.96" alt="spacelibre"></a>
-      <span>LeoSOP · v0.1.96</span>
+      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.97" alt="spacelibre"></a>
+      <span>LeoSOP · v0.1.97</span>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a><a href="https://vi.spacelibre.cn/">视觉规范</a>
       <a href="https://github.com/spacelibres/LeoSOP">GitHub ↗</a>
     </nav>
   </footer>
-  <script type="module" src="product.js?v=0.1.96"></script>
+  <script type="module" src="product.js?v=0.1.97"></script>
 </body>
 </html>

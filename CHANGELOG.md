@@ -7,6 +7,19 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.97] — 2026-12-21
+
+### Changed
+
+- Initialize the browser station with approximate GeoJS IP coordinates
+  and a locally sampled NOAA ETOPO 2022 WGS84 height. Show the source,
+  allow manual corrections and preserve archive and session replay.
+- Share the station across positioning, diagnostics, orbit playback and
+  the station-dependent WASM tools. Keep orbit playback available worldwide
+  without invented local metrics when the station is unknown.
+- Check all 72 terrain tiles in CI. Exercise manual overrides, IP timeouts,
+  missing elevation, archive reruns and station changes in browser tests.
+
 ## [0.1.96] — 2026-12-21
 
 ### Fixed

@@ -54,7 +54,15 @@
 #scenario-note { margin-top:-9px; min-height:38px }
 .pairs { display:grid; grid-template-columns:1fr 1fr; gap:12px }
 #site { border-block:1px solid var(--edge); padding:14px 0 }
-#site summary { color:var(--ink) }
+#site summary { color:var(--ink); overflow-wrap:anywhere }
+#site-origin { color:var(--action); font-size:12px; margin-left:5px }
+#site-summary { display:block; margin-top:5px; font:12px/1.6 var(--font-mono); color:var(--sub) }
+#site :is(p,button) { font-size:12px; line-height:1.6; margin-top:10px }
+#site p { color:var(--sub) }
+#site #site-error { color:var(--danger) }
+#site-error:empty { display:none }
+#site-refresh { color:var(--action); min-height:28px }
+#toolbox #tool-site { font-size:13px; color:var(--muted); margin-top:16px; overflow-wrap:anywhere }
 #site label { margin-top:10px; grid-template-columns:1fr 54%; align-items:center }
 #btn-locate { color:white; font-weight:bold; height:44px; background:var(--action) }
 #btn-locate:hover { background:var(--ink) }

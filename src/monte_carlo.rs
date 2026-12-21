@@ -147,10 +147,27 @@ pub fn sweep_snr(
     n_trials: usize,
     seed: u64,
 ) -> MonteCarloResult {
-    let rover_lat = 59.92;
-    let rover_lon = 10.79;
-    let rover_ecef = geodetic_to_ecef(rover_lat, rover_lon, 50.0);
-    let ref_ecef = geodetic_to_ecef(59.90, 10.75, 40.0);
+    sweep_snr_at(
+        n_sats,
+        snr_range_db,
+        n_snr_steps,
+        n_trials,
+        seed,
+        &Default::default(),
+    )
+}
+
+pub(crate) fn sweep_snr_at(
+    n_sats: usize,
+    snr_range_db: (f64, f64),
+    n_snr_steps: usize,
+    n_trials: usize,
+    seed: u64,
+    site: &crate::pipeline::PipelineOptions,
+) -> MonteCarloResult {
+    let (rover_lat, rover_lon) = (site.rover_lat, site.rover_lon);
+    let rover_ecef = geodetic_to_ecef(rover_lat, rover_lon, site.rover_alt);
+    let ref_ecef = geodetic_to_ecef(site.ref_lat, site.ref_lon, site.ref_alt);
 
     let snr_values: Vec<f64> = (0..n_snr_steps)
         .map(|i| {

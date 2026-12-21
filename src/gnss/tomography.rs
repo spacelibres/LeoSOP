@@ -249,13 +249,47 @@ pub fn simulate_tomography(
     damping: f64,
     seed: u64,
 ) -> Result<TomographyResult> {
+    simulate_tomography_at(
+        center_lat,
+        center_lon,
+        None,
+        n_stations,
+        n_satellites,
+        n_horizontal,
+        noise_m,
+        extent_deg,
+        damping,
+        seed,
+    )
+}
+
+/// With a site height, model layers above a flat local station network.
+/// Heights in the ray tracer stay relative to the grid floor. The exponential
+/// refractivity profile uses the site's ellipsoid height as a proxy for elevation.
+/// None reproduces the original fixture, 100 m above a zero-height grid floor.
+pub(crate) fn simulate_tomography_at(
+    center_lat: f64,
+    center_lon: f64,
+    site_height_m: Option<f64>,
+    n_stations: usize,
+    n_satellites: usize,
+    n_horizontal: usize,
+    noise_m: f64,
+    extent_deg: f64,
+    damping: f64,
+    seed: u64,
+) -> Result<TomographyResult> {
+    let (floor_km, station_km) = match site_height_m {
+        Some(height) => (height / 1000.0, 0.0),
+        None => (0.0, 0.1),
+    };
     let mut rng = StdRng::seed_from_u64(seed);
     let grid = create_grid(center_lat, center_lon, extent_deg, n_horizontal, None);
 
     let mut true_field = vec![0.0f64; grid.n_voxels()];
     for k in 0..grid.n_layers() {
         let h_center = (grid.height_edges_km[k] + grid.height_edges_km[k + 1]) / 2.0;
-        let base = 80.0 * (-h_center / 2.2).exp();
+        let base = 80.0 * (-(floor_km + h_center) / 2.2).exp();
         for i in 0..grid.n_lat() {
             for j in 0..grid.n_lon() {
                 let var: f64 = 1.0 + 0.2 * rng.sample::<f64, _>(StandardNormal);
@@ -272,10 +306,10 @@ pub fn simulate_tomography(
         stations.push((
             center_lat + r * angle.cos(),
             center_lon + r * angle.sin(),
-            0.1,
+            station_km,
         ));
     }
-    stations.push((center_lat, center_lon, 0.1));
+    stations.push((center_lat, center_lon, station_km));
 
     let mut observations = Vec::new();
     for (s_lat, s_lon, s_alt) in &stations {

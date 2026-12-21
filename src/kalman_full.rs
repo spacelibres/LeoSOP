@@ -516,15 +516,36 @@ pub fn simulate_full_ekf(
     doppler_sigma_mps: f64,
     seed: u64,
 ) -> Result<FullEkfSimulation> {
-    let mut rng = StdRng::seed_from_u64(seed);
+    use crate::core::coordinates::geodetic_to_ecef;
+    simulate_full_ekf_at(
+        n_sats,
+        n_epochs,
+        dt_s,
+        tdoa_sigma_m,
+        doppler_sigma_mps,
+        seed,
+        (
+            geodetic_to_ecef(59.92, 10.75, 30.0),
+            geodetic_to_ecef(59.95, 10.80, 45.0),
+        ),
+    )
+}
 
-    let true_pos = crate::core::coordinates::geodetic_to_ecef(59.92, 10.75, 30.0);
+pub(crate) fn simulate_full_ekf_at(
+    n_sats: usize,
+    n_epochs: usize,
+    dt_s: f64,
+    tdoa_sigma_m: f64,
+    doppler_sigma_mps: f64,
+    seed: u64,
+    (true_pos, ref_pos): (Vector3<f64>, Vector3<f64>),
+) -> Result<FullEkfSimulation> {
+    let mut rng = StdRng::seed_from_u64(seed);
     let true_vel = Vector3::zeros();
     let true_clk_bias = 150.0;
     let true_clk_drift = 0.3;
     let true_zwd = 0.18;
     let true_vtec = 12.0;
-    let ref_pos = crate::core::coordinates::geodetic_to_ecef(59.95, 10.80, 45.0);
 
     let r_orbit = 6371e3 + 550e3;
     let sat_ids: Vec<i32> = (40001..40001 + n_sats as i32).collect();

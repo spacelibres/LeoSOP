@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.96" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.97" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -262,6 +262,13 @@ Todd E. Humphreys, UT Austin. The summary is derived by LeoSOP.
 
 ## Product web app
 
+- **Station settings** start with a [GeoJS public-IP estimate and local
+  NOAA ETOPO height grid](web/THIRD_PARTY.md#station-estimates). The browser
+  contacts GeoJS on first use, reset or explicit refresh. Expand 仿真站点 to
+  edit WGS84 latitude, longitude and ellipsoid height. Manual edits cancel
+  a pending lookup. If the site is unavailable, orbit playback stays global
+  and station-dependent quantities stay blank. Archive reruns keep their
+  original sites. IP and terrain estimates are unsuitable as survey truth.
 - [Instrument](web/index.html) runs paired synthetic trials in a local WASM worker.
   Change the error scenario or weights, then inspect individual seeds in the
   ENU plane, whitened coverage plot and sky view. Download the full JSON
@@ -529,19 +536,25 @@ checks coverage counts and horizontal P95 against the archived results.
 
 ## WASM API (`src/wasm_api.rs`)
 
+The web app supplies `site = [latitude_deg, longitude_deg, ellipsoid_height_m]`
+to the following station demos. Older callers can omit the last argument.
+Dual-station examples use a synthetic reference 0.02° toward the equator,
+0.04° west and 10 m lower. Tomography assumes a flat station network with
+layers relative to the site and uses ellipsoid height as a proxy for elevation.
+
 | Function | Purpose |
 |---|---|
 | `version()` | crate version |
 | `bundled_tle()` | embedded 10-satellite demo TLE |
 | `ecef_to_latlon(x,y,z)` | ECEF → (lat, lon, alt) |
-| `demo_tdoa_case(n, noise_ns, seed)` | generate satellite geometry + noisy TDOA |
+| `demo_tdoa_case(n, noise_ns, seed, site)` | generate satellite geometry + noisy TDOA |
 | `solve_tdoa(sat_positions, reference, tdoa_ns)` | damped Gauss-Newton TDOA solver + DOP |
 | `cross_correlate(iq_a, iq_b, fs, max_lag)` | FFT cross-correlation TDOA |
 | `doppler_from_tle(...)` | SGP4 Doppler prediction |
 | `visible_from_tle(...)` | visible satellites from TLE text |
 | `passes_from_tle(...)` | pass prediction from TLE text |
-| `simulate_e2e(n, snr_db, seed)` | full OFDM IQ → TDOA → position pipeline |
-| `monte_carlo_snr(...)` | SNR sweep accuracy analysis |
+| `simulate_e2e(n, snr_db, seed, site)` | full OFDM IQ → TDOA → position pipeline |
+| `monte_carlo_snr(..., site)` | SNR sweep accuracy analysis |
 | `iq_psd(iq, fs, nfft)` | Welch PSD (Hann, 50% overlap) |
 | `decode_iq(bytes, format, max)` | decode cf32/cf64/cu8/cs8/ci16/f32/i16 bytes |
 | `iq_waterfall(...)` | spectrogram (flat power matrix) |
@@ -550,11 +563,11 @@ checks coverage counts and horizontal P95 against the archived results.
 | `iq_detect(...)` | spectral tracking + LEO classification |
 | `iq_ofdm(...)` | CP autocorrelation, symbol/CP, subcarrier spacing |
 | `iq_doppler_extract(...)` | sliding-FFT Doppler tracking |
-| `simulate_full_ekf(...)` | full multi-state EKF (dynamic state layout) |
+| `simulate_full_ekf(..., site)` | full multi-state EKF (dynamic state layout) |
 | `simulate_ambiguity(...)` | carrier-phase ambiguity resolution |
 | `troposphere_delay`, `iono_delay` | atmosphere delay calculators |
 | `ionex_summary`, `ionex_tec_at` | IONEX TEC map parsing/interpolation |
-| `tomography_simulate(...)` | 3D wet-refractivity tomography |
+| `tomography_simulate(..., site)` | 3D wet-refractivity tomography |
 | `constellation_frames(...)` | ECEF frames for the 3D globe |
 | `experiment(config)` | Reproducible synthetic calibration, JSON-compatible report |
 | `localize_single_demo(...)` | **product API**: single-receiver coordinates + epochs → position, accuracy, fix status |
@@ -592,7 +605,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.96**.
+Current version: **0.1.97**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

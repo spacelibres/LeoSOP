@@ -1,10 +1,10 @@
-import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.96";
+import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.97";
 
 const $ = id => document.getElementById(id);
 const dialog = $("globe"), flat = $("orbit-flat"), canvas = $("orbit-canvas");
 const ctx = flat.getContext("2d");
 const map = new Image();
-map.src = "./assets/earth-day.jpg?v=0.1.96";
+map.src = "./assets/earth-day.jpg?v=0.1.97";
 const toDegrees = 180/Math.PI;
 let catalog = subset, state = frame(subset), site, index, path, time, playing;
 let renderer, globeMode = false, choseMap = false, preparing = false, loading = false;
@@ -33,7 +33,7 @@ function chooseMode(useGlobe) {
   $("orbit-sphere").setAttribute("aria-pressed",String(globeMode));
   $("orbit-map").setAttribute("aria-pressed",String(!globeMode));
   $("orbit-focus").hidden = true;
-  $("orbit-source").textContent = (site.example ? "坐标无效，使用示例站点" : "使用实验站点")+
+  $("orbit-source").textContent = (site ? "使用实验站点，椭球高 "+site.alt+" m" : "全球视图，设置测站后可查看当地仰角和斜距")+
     " · 历史 TLE 插值回放，不参与定位。仰角只表示几何可见性。"+
     (globeMode ? "拖动旋转，滚轮缩放。" : "曲线为 80 分钟星下点轨迹。");
   if (globeMode) renderer.follow();
@@ -54,7 +54,7 @@ async function prepareGlobe() {
   preparing = true;
   try {
     if (!window.WebGLRenderingContext) throw Error("WebGL unavailable");
-    const { createGlobe } = await import("./orbit3d.js?v=0.1.96");
+    const { createGlobe } = await import("./orbit3d.js?v=0.1.97");
     renderer = createGlobe(canvas,map,colors,() => { $("orbit-focus").hidden = false; },draw);
     $("orbit-sphere").disabled = false;
     if (!choseMap && dialog.open) chooseMode(true);
@@ -94,7 +94,7 @@ async function loadCatalog() {
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),60000);
   try {
-    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.96",{signal:abort.signal});
+    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.97",{signal:abort.signal});
     if (!response.ok) throw Error("HTTP "+response.status);
     const full = await decodeCatalog(await response.arrayBuffer());
     const id = catalog.names[index];
@@ -158,16 +158,16 @@ new ResizeObserver(()=>draw()).observe(dialog.querySelector(".orbit-stage"));
 map.onload = () => draw();
 
 function draw() {
-  if (!dialog.open || !site || !path) return;
+  if (!dialog.open || !path) return;
   const t = Math.floor(time);
   $("orbit-time").value = String(t);
   $("orbit-elapsed").textContent = Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+" / 80:00";
   $("orbit-utc").textContent = new Date(epoch+1000*time).toISOString().slice(0,19).replace("T"," ")+" UTC";
   $("orbit-total").textContent = "SGP4 · "+state.count.toLocaleString("en-US")+" 星"+
     (catalog === subset ? (loading ? " · 加载完整星历中" : " · 预览") : "");
-  $("orbit-count").textContent = state.visible+" 颗";
-  $("orbit-elevation").textContent = state.elevation[index].toFixed(1)+"°";
-  $("orbit-distance").textContent = state.ranges[index].toFixed(1)+" km";
+  $("orbit-count").textContent = site ? state.visible+" 颗" : "—";
+  $("orbit-elevation").textContent = site ? state.elevation[index].toFixed(1)+"°" : "—";
+  $("orbit-distance").textContent = site ? state.ranges[index].toFixed(1)+" km" : "—";
   if (globeMode) {
     try { renderer.draw(state,site,index,path); }
     catch { useMap("三维绘制失败"); }
@@ -247,20 +247,25 @@ function drawMap() {
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
-  mark(toX(site.lon),toY(site.lat),colors.site,8);
+  if (site) mark(toX(site.lon),toY(site.lat),colors.site,8);
   mark(px(state.xyz,index*3),py(state.xyz,index*3),colors.track,6);
 }
 
-export function openOrbit(coords) {
-  site = station(...(coords || [59.92,10.79,50]));
-  site.example = !coords;
-  $("orbit-view").hidden = false;
-  readColors();
-  $("orbit-site").textContent = site.lat.toFixed(2)+"°, "+site.lon.toFixed(2)+"°";
-  time = 0;
+export function setStation(coords) {
+  site = coords ? station(...coords) : null;
+  $("orbit-best").disabled = !site;
+  for (const key of document.querySelectorAll(".orbit-legend span:not(:nth-child(2))")) key.hidden = !site;
+  $("orbit-site").textContent = site ? site.lat.toFixed(2)+"°, "+site.lon.toFixed(2)+"°" : "尚未定位";
   update(state,catalog,site,time);
   select(state.highest);
   chooseMode(!choseMap && !!renderer);
+}
+
+export function openOrbit(coords) {
+  $("orbit-view").hidden = false;
+  readColors();
+  time = 0;
+  setStation(coords);
   setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
   loadCatalog();
   prepareGlobe();

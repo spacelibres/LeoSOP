@@ -1,9 +1,11 @@
+import {bindSite} from "./site.js?v=0.1.97";
+
 // Run a complete batch off the main thread. Cancelling terminates the actual
 // computation, so an old report can never overwrite a newer experiment.
 if (typeof document === "undefined") {
   self.onmessage = async ({ data: { config, paired } }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.96");
+      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.97");
       await wasm.default();
       const reports = paired ? wasm.compare_experiment(config) : [wasm.experiment(config)];
       self.postMessage({ reports });
@@ -38,6 +40,20 @@ function init() {
   const compare = $("compare");
   const sessionKey = "leosop.trial." + new URL(import.meta.url).searchParams.get("v");
   const fields = ["lat","lon","alt","n_sats","n_epochs","seed","trials"];
+  const dialog = $("globe");
+  let orbitModule;
+  const site = bindSite({
+    start:()=>resetView("正在按 IP 估算仿真站点，可展开站点手动填写。"),
+    ready:()=>run(),
+    failed:message=>resetView(message),
+    changed:coords=>{
+      if (dialog.open) orbitModule?.setStation(coords);
+      for (const panel of document.querySelectorAll("#tab-tdoa,#tab-e2e,#tab-mc,#tab-full_ekf,#tab-atmo,#tab-doppler,#tab-orbit")) {
+        for (const output of panel.querySelectorAll(".result,.table-wrap")) output.replaceChildren();
+        for (const chart of panel.querySelectorAll(".chart")) chart.hidden = true;
+      }
+    }
+  });
 
   function status(text, state = "") {
     $("status").textContent = text;
@@ -132,6 +148,7 @@ function init() {
     $("diag-content").hidden = false;
     $("diag-status").textContent = [
       "合成观测", $("scenario").selectedOptions[0].text, methods.selectedOptions[0].text,
+      $("site-origin").textContent, $("site-summary").textContent,
       config.n_sats+" 星 × "+config.n_epochs+" 历元", "间隔 "+report.epoch_interval_s+" s",
       "种子 "+config.seed+" – "+(config.seed+config.trials-1), "v"+report.version,
     ].join(" · ");
@@ -260,7 +277,7 @@ function init() {
     $("next").disabled = seed === config.seed + config.trials - 1;
     const sample = samples[current];
     try {
-      sessionStorage.setItem(sessionKey, JSON.stringify({config, seed, paired:reports.length > 1}));
+      sessionStorage.setItem(sessionKey, JSON.stringify({config, seed, paired:reports.length > 1, site:site.source()}));
     } catch { /* optional */ }
     $("diagnose").textContent = "查看 #"+seed+" 诊断 ↓";
     renderComparison(seed);
@@ -336,7 +353,7 @@ function init() {
   // Wait for the browser to restore the controls before validating them.
   form.onreset = () => requestAnimationFrame(() => {
     $("site").open = false;
-    runDefaults();
+    site.locate();
   });
   form.onsubmit = e => {
     e.preventDefault();
@@ -353,9 +370,10 @@ function init() {
   $("download").onclick = () => download(report,methodKey(report.config));
   $("save-comparison").onclick = () => download(reports,"paired");
 
-  function applyConfig(config) {
+  function applyConfig(config, origin) {
     for (const field of [...fields, "scenario"]) form.elements.namedItem(field).value = config[field];
     methods.value = methodKey(config);
+    site.restore(origin);
     $("site").open = false;
   }
 
@@ -378,7 +396,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.96");
+        const resp = await fetch("./data/"+file+".json?v=0.1.97");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -415,8 +433,8 @@ function init() {
     state.dataset.loading = "true";
     state.textContent = "载入专项工具…";
     try {
-      const tools = await import("./app.js?v=0.1.96");
-      await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)});
+      const tools = await import("./app.js?v=0.1.97");
+      await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)}, site.read);
       $("toolbox").hidden = false;
       state.hidden = true;
     } catch (error) {
@@ -425,15 +443,12 @@ function init() {
   };
   navigate();
 
-  const dialog = $("globe");
-  let orbitModule;
   $("globe-open").onclick = async () => {
     dialog.showModal();
     try {
-      orbitModule ??= await import("./orbits.js?v=0.1.96");
+      orbitModule ??= await import("./orbits.js?v=0.1.97");
       if (!dialog.open) return;
-      const inputs = ["lat","lon","alt"].map(key=>form.elements.namedItem(key));
-      orbitModule.openOrbit(inputs.every(el=>el.validity.valid) ? inputs.map(el=>el.valueAsNumber) : null);
+      orbitModule.openOrbit(site.read());
     } catch (error) {
       $("orbit-notice").textContent = "轨道模块未载入，请刷新重试。"+error.message;
     }
@@ -446,7 +461,7 @@ function init() {
   try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch { /* optional */ }
   if (saved?.config && fields.every(k => Number.isFinite(saved.config[k])) &&
       Object.hasOwn(scenarios,saved.config.scenario)) {
-    applyConfig(saved.config);
+    applyConfig(saved.config, saved.site);
     if (form.checkValidity()) {
       run(saved.seed, saved.paired === true);
       return;
@@ -454,7 +469,7 @@ function init() {
     form.reset();
     return;
   }
-  runDefaults();
+  site.locate();
 }
 
 function distance(x) {

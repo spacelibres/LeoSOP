@@ -1,7 +1,11 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.96";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.97";
 
 const $ = (id) => document.getElementById(id);
-const num = (id) => parseFloat($(id).value);
+const num = id => {
+  const input = $(id);
+  if (input.required && !input.validity.valid) throw Error("请检查"+input.parentElement.textContent.trim()+"输入。");
+  return parseFloat(input.value);
+};
 const css = (name, fallback) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
@@ -93,7 +97,12 @@ function bindSettings(currentTrial) {
 
 // The ancillary tools have their own observation requirements. Load their
 // plotting dependency only when requested; never start a second PNT task.
-export async function boot(currentTrial) {
+export async function boot(currentTrial, readSite) {
+  function station() {
+    const coords = readSite();
+    if (!coords) throw Error("请先在单站实验中设置测站坐标。");
+    return coords;
+  }
   await init();
   if (!window.Plotly) await new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -138,13 +147,13 @@ export async function boot(currentTrial) {
     const out = $("tdoa-result");
     try {
       const n = parseInt($("tdoa-n").value, 10);
-      const demo = wasm.demo_tdoa_case(n, num("tdoa-noise"), parseInt($("tdoa-seed").value, 10));
+      const demo = wasm.demo_tdoa_case(n, num("tdoa-noise"), parseInt($("tdoa-seed").value, 10), station());
       const res = wasm.solve_tdoa(demo.sat_positions, demo.reference, demo.tdoa_ns);
       const truth = wasm.ecef_to_latlon(...demo.true_position);
       out.className = "result";
       out.innerHTML = `
         <div class="kv"><span>解算位置</span><b>${fmt(res.lat_deg, 6)}°, ${fmt(res.lon_deg, 6)}°, ${fmt(res.alt_m, 1)} m</b></div>
-        <div class="kv"><span>真值位置</span><b>${fmt(truth[0], 6)}°, ${fmt(truth[1], 6)}°, ${fmt(truth[2], 1)} m</b></div>
+        <div class="kv"><span>仿真真值</span><b>${fmt(truth[0], 6)}°, ${fmt(truth[1], 6)}°, ${fmt(truth[2], 1)} m</b></div>
         <div class="kv"><span>钟差</span><b>${fmt(res.clock_bias_ns, 2)} ns</b></div>
         <div class="kv"><span>RMS 残差</span><b>${fmt(res.rms_m, 2)} m</b></div>
         <div class="kv"><span>GDOP / PDOP</span><b>${fmt(res.gdop, 2)} / ${fmt(res.pdop, 2)}</b></div>
@@ -172,7 +181,7 @@ export async function boot(currentTrial) {
         const r = wasm.simulate_e2e(
           parseInt($("e2e-n").value, 10),
           num("e2e-snr"),
-          parseInt($("e2e-seed").value, 10),
+          parseInt($("e2e-seed").value, 10), station(),
         );
         out.innerHTML = `
           <div class="kv"><span>3D 误差</span><b>${fmt(r.error_3d_m, 2)} m</b></div>
@@ -198,7 +207,7 @@ export async function boot(currentTrial) {
           parseInt($("mc-n").value, 10),
           parseInt($("mc-steps").value, 10),
           parseInt($("mc-trials").value, 10),
-          parseInt($("mc-seed").value, 10),
+          parseInt($("mc-seed").value, 10), station(),
         );
         const best = Math.min(...r.error_3d_mean);
         out.innerHTML = `
@@ -477,7 +486,7 @@ export async function boot(currentTrial) {
         const r = wasm.simulate_full_ekf(
           parseInt($("fekf-n").value, 10),
           parseInt($("fekf-epochs").value, 10),
-          parseInt($("fekf-seed").value, 10),
+          parseInt($("fekf-seed").value, 10), station(),
         );
         out.innerHTML = `
           <div class="kv"><span>状态维度</span><b>${r.n_states}</b></div>
@@ -531,7 +540,7 @@ export async function boot(currentTrial) {
           parseInt($("tomo-sats").value, 10),
           parseInt($("tomo-nh").value, 10),
           num("tomo-noise"), num("tomo-extent"), num("tomo-damp"),
-          parseInt($("tomo-seed").value, 10),
+          parseInt($("tomo-seed").value, 10), station(),
         );
         out.innerHTML = `
           <div class="kv"><span>观测数</span><b>${r.n_observations}</b></div>

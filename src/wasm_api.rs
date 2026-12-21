@@ -17,7 +17,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::core::coordinates::{ecef_to_geodetic, geodetic_to_ecef};
 use crate::core::{C, EARTH_RADIUS_M, KU_BAND_CENTER_HZ, LEO_ALTITUDE_M};
-use crate::monte_carlo::sweep_snr;
+use crate::monte_carlo::sweep_snr_at;
 use crate::orbit::doppler::predict_doppler;
 use crate::orbit::passes::{find_visible_satellites_from_entries, predict_passes_from_entries};
 use crate::orbit::tle::parse_tle_text;
@@ -28,9 +28,9 @@ use crate::tdoa::solver::solve_position_tdoa;
 
 use crate::carrier_phase::simulate_ambiguity_resolution;
 use crate::gnss::ionosphere::{interpolate_tec, parse_ionex_text, slant_iono_delay_m};
-use crate::gnss::tomography::simulate_tomography;
+use crate::gnss::tomography::simulate_tomography_at;
 use crate::gnss::troposphere::compute_slant_delay;
-use crate::kalman_full::simulate_full_ekf as simulate_full_ekf_impl;
+use crate::kalman_full::simulate_full_ekf_at;
 use crate::orbit::propagator::{create_satellite, propagate};
 use crate::signal::detector::scan_for_leo;
 use crate::signal::doppler_extract::extract_doppler_fft;
@@ -153,9 +153,46 @@ pub fn solve_tdoa(
     })
 }
 
+// Browser demos share one WGS84 rover. The nearby reference is synthetic,
+// displaced toward the equator to keep polar stations in bounds.
+fn demo_site(site: JsValue) -> Result<PipelineOptions, JsValue> {
+    if site.is_undefined() {
+        return Ok(PipelineOptions::default()); // Compatibility for pre-0.1.97 callers.
+    }
+    let error = || JsValue::from_str("Invalid WGS84 station");
+    let [lat, lon, alt]: [f64; 3] = serde_wasm_bindgen::from_value(site).map_err(|_| error())?;
+    if !(-90.0..=90.0).contains(&lat)
+        || !(-180.0..=180.0).contains(&lon)
+        || !(-10000.0..=100000.0).contains(&alt)
+    {
+        return Err(error());
+    }
+    Ok(PipelineOptions {
+        rover_lat: lat,
+        rover_lon: lon,
+        rover_alt: alt,
+        ref_lat: lat - 0.02_f64.copysign(lat),
+        ref_lon: (lon - 0.04 + 180.0).rem_euclid(360.0) - 180.0,
+        ref_alt: alt - 10.0,
+        ..Default::default()
+    })
+}
+
+fn station_pair(site: &PipelineOptions) -> (Vector3<f64>, Vector3<f64>) {
+    (
+        geodetic_to_ecef(site.rover_lat, site.rover_lon, site.rover_alt),
+        geodetic_to_ecef(site.ref_lat, site.ref_lon, site.ref_alt),
+    )
+}
+
 /// Generate a demo TDOA case (satellite geometry + noisy TDOA measurements).
 #[wasm_bindgen]
-pub fn demo_tdoa_case(n_sats: usize, noise_ns: f64, seed: u32) -> Result<JsValue, JsValue> {
+pub fn demo_tdoa_case(
+    n_sats: usize,
+    noise_ns: f64,
+    seed: u32,
+    site: JsValue,
+) -> Result<JsValue, JsValue> {
     #[derive(Serialize)]
     struct Demo {
         sat_positions: Vec<f64>,
@@ -164,8 +201,8 @@ pub fn demo_tdoa_case(n_sats: usize, noise_ns: f64, seed: u32) -> Result<JsValue
         true_position: [f64; 3],
     }
 
-    let rover = geodetic_to_ecef(59.92, 10.79, 50.0);
-    let reference = geodetic_to_ecef(59.66, 10.77, 40.0);
+    let site = demo_site(site)?;
+    let (rover, reference) = station_pair(&site);
     let r_orbit = EARTH_RADIUS_M + LEO_ALTITUDE_M;
     let mut rng = StdRng::seed_from_u64(seed as u64);
 
@@ -173,8 +210,8 @@ pub fn demo_tdoa_case(n_sats: usize, noise_ns: f64, seed: u32) -> Result<JsValue
     let mut tdoa_ns = Vec::with_capacity(n_sats);
 
     for _ in 0..n_sats {
-        let theta: f64 = rng.gen_range(0.0..2.0 * PI);
-        let phi: f64 = rng.gen_range(-0.3..0.3) + 59.92f64.to_radians();
+        let theta: f64 = rng.gen_range(0.0..2.0 * PI) + site.rover_lon.to_radians();
+        let phi: f64 = rng.gen_range(-0.3..0.3) + site.rover_lat.to_radians();
         let sat = Vector3::new(
             r_orbit * phi.cos() * theta.cos(),
             r_orbit * phi.cos() * theta.sin(),
@@ -396,12 +433,17 @@ struct E2eJs {
 }
 
 #[wasm_bindgen]
-pub fn simulate_e2e(n_satellites: usize, snr_db: f64, seed: u32) -> Result<JsValue, JsValue> {
+pub fn simulate_e2e(
+    n_satellites: usize,
+    snr_db: f64,
+    seed: u32,
+    site: JsValue,
+) -> Result<JsValue, JsValue> {
     let opts = PipelineOptions {
         n_satellites,
         snr_db,
         seed: seed as u64,
-        ..Default::default()
+        ..demo_site(site)?
     };
     let r = run_e2e_pipeline(&opts).map_err(|e| JsValue::from_str(&e.to_string()))?;
 
@@ -439,8 +481,16 @@ pub fn monte_carlo_snr(
     n_steps: usize,
     n_trials: usize,
     seed: u32,
+    site: JsValue,
 ) -> Result<JsValue, JsValue> {
-    let r = sweep_snr(n_sats, (-5.0, 30.0), n_steps, n_trials, seed as u64);
+    let r = sweep_snr_at(
+        n_sats,
+        (-5.0, 30.0),
+        n_steps,
+        n_trials,
+        seed as u64,
+        &demo_site(site)?,
+    );
     to_js(&MonteCarloJs {
         parameter_name: r.parameter_name,
         parameter_values: r.parameter_values,
@@ -803,9 +853,22 @@ struct FullEkfJs {
 }
 
 #[wasm_bindgen]
-pub fn simulate_full_ekf(n_sats: usize, n_epochs: usize, seed: u32) -> Result<JsValue, JsValue> {
-    let r = simulate_full_ekf_impl(n_sats, n_epochs, 1.0, 3.0, 0.5, seed as u64)
-        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+pub fn simulate_full_ekf(
+    n_sats: usize,
+    n_epochs: usize,
+    seed: u32,
+    site: JsValue,
+) -> Result<JsValue, JsValue> {
+    let r = simulate_full_ekf_at(
+        n_sats,
+        n_epochs,
+        1.0,
+        3.0,
+        0.5,
+        seed as u64,
+        station_pair(&demo_site(site)?),
+    )
+    .map_err(|e| JsValue::from_str(&e.to_string()))?;
     to_js(&FullEkfJs {
         position_errors: r.position_errors,
         zwd_errors: r.zwd_errors,
@@ -925,10 +988,13 @@ pub fn tomography_simulate(
     extent_deg: f64,
     damping: f64,
     seed: u32,
+    site: JsValue,
 ) -> Result<JsValue, JsValue> {
-    let r = simulate_tomography(
-        59.92,
-        10.79,
+    let site = demo_site(site)?;
+    let r = simulate_tomography_at(
+        site.rover_lat,
+        site.rover_lon,
+        Some(site.rover_alt),
         n_stations,
         n_satellites,
         n_horizontal,

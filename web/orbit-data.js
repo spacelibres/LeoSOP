@@ -1,5 +1,5 @@
 // Browser display only. See src/orbit/display_catalog.rs for LSGP v1.
-import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.96";
+import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.97";
 export { epoch };
 export const duration = 4800; // Below the shortest sampled revolution. Never stitch two passes.
 export const earthKm = 6371;
@@ -80,6 +80,10 @@ export function update(state,catalog,site,time) {
   for (let i=0; i<state.count; i++) {
     const j = 3*i;
     position(catalog,i,time,cos,sin,xyz,j);
+    if (!site) {
+      ranges[i] = elevation[i] = NaN;
+      continue;
+    }
     const x = xyz[j]-site.xyz[0], y = xyz[j+1]-site.xyz[1], z = xyz[j+2]-site.xyz[2];
     ranges[i] = Math.sqrt(x*x+y*y+z*z);
     const vertical = (x*site.up[0]+y*site.up[1]+z*site.up[2])/ranges[i];

@@ -51,9 +51,9 @@ if ! grep -q "app.js?v=$version" web/product.js; then
   exit 1
 fi
 
-for dep in product.js:orbits.js orbits.js:orbit3d.js orbits.js:orbit-data.js orbit3d.js:orbit-data.js orbit-data.js:data/orbit-preview.js; do
+for dep in product.js:site.js product.js:orbits.js orbits.js:orbit3d.js orbits.js:orbit-data.js orbit3d.js:orbit-data.js orbit-data.js:data/orbit-preview.js; do
   if ! grep -Fq "${dep#*:}?v=$version" "web/${dep%%:*}"; then
-    echo "error: stale orbit module import $dep" >&2
+    echo "error: stale module import $dep" >&2
     exit 1
   fi
 done

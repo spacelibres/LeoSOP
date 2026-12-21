@@ -4,7 +4,13 @@ async page => {
   const check = (ok, message) => { if (!ok) throw Error(message); };
   const find = selector => page.locator(selector);
   const legacy = new URL("advanced.html", page.url()).href;
+  await page.route("https://get.geojs.io/**", r=>r.abort());
   await find("#settings button[type=reset]").click();
+  await find("#site-error").waitFor();
+  await find("#rover-lat").fill("59.92");
+  await find("#rover-lon").fill("10.79");
+  await find("#rover-alt").fill("50");
+  await find("#site summary").click();
   await find("#scenario").selectOption("combined");
   await find("#n-epochs").fill("80");
   await find("#trials").fill("3");

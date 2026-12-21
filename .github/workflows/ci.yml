@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check IP parsing and self-hosted ETOPO tiles
+        run: node scripts/test-site.mjs
+
       - name: Cross-check synthetic uncertainty and failure accounting
         run: |
           cargo build --release --locked

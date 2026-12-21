@@ -25,7 +25,13 @@ async page => {
         await p.route("**/three.module.min.js*", r=>r.abort());
       }
       await p.setViewportSize(fault === "normal" ? {width:1366,height:820} : {width:360,height:780});
+      await p.route("https://get.geojs.io/**", r=>r.abort());
       await p.goto(page.url());
+      await p.locator("#site-error").waitFor();
+      await p.locator("#rover-lat").fill("59.92");
+      await p.locator("#rover-lon").fill("10.79");
+      await p.locator("#rover-alt").fill("50");
+      await p.locator("#site summary").click();
       const el = id => p.locator("#"+id);
       await el("globe-open").click();
       await p.waitForFunction(()=>!document.querySelector("#orbit-sphere").disabled ||

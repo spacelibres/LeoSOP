@@ -4,19 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LeoSOP — spacelibre · WASM 自检</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.96" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.96" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.96" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.97" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.97" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.97" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.96" />
-  <link rel="stylesheet" href="style.css?v=0.1.96" />
-  <script src="theme.js?v=0.1.96" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.97" />
+  <link rel="stylesheet" href="style.css?v=0.1.97" />
+  <script src="theme.js?v=0.1.97" defer></script>
 </head>
 <body>
   <header class="topbar workspace-header">
     <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.96" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.96" alt="" width="48" height="48" />
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.97" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.97" alt="" width="48" height="48" />
       <span class="brand-caption">
         <span class="brand-product">LeoSOP</span>
         <small>spacelibre · 单站机会定位</small>
@@ -47,10 +47,10 @@
   <footer class="workspace-colophon">
     <div class="workspace-signature">
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.96" width="98" height="24" alt="spacelibre" />
+        <img src="assets/spacelibre-white.svg?v=0.1.97" width="98" height="24" alt="spacelibre" />
       </a>
       <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.96">v0.1.96</a>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.97">v0.1.97</a>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a>
@@ -60,7 +60,7 @@
   </footer>
 
   <script type="module">
-    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.96";
+    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.97";
 
     try {
       await init();
@@ -76,9 +76,14 @@
       if (report.solved !== 8 || report.failures.length ||
           Math.abs(report.samples[0].error_3d_m - single.error_3d_m) > 1e-8 ||
           single.horizontal.major95_m !== single.accuracy_95_m) throw Error("单站检验失败");
-      const demo = wasm.demo_tdoa_case(12, 5, 42);
+      const site = [-33.87, 151.21, 63];
+      const demo = wasm.demo_tdoa_case(12, 5, 42, site);
       const sol = wasm.solve_tdoa(demo.sat_positions, demo.reference, demo.tdoa_ns);
-      const e2e = wasm.simulate_e2e(8, 15, 42);
+      const e2e = wasm.simulate_e2e(8, 15, 42, site);
+      for (const xyz of [demo.true_position, e2e.true_position_ecef]) {
+        const actual = wasm.ecef_to_latlon(...xyz);
+        if (site.some((n,i)=>Math.abs(actual[i]-n)>1e-5)) throw Error("测站传递失败");
+      }
 
       const n = 65536, fs = 2.4e6;
       const iq = new Float64Array(2 * n);
@@ -93,9 +98,11 @@
       const ofdm = wasm.iq_ofdm(iq, fs);
       const dop = wasm.iq_doppler_extract(iq, fs, 2048);
 
-      const fe = wasm.simulate_full_ekf(12, 20, 42);
+      const fe = wasm.simulate_full_ekf(12, 20, 42, site);
       const cp = wasm.simulate_ambiguity(6, 8, 42);
-      const tomo = wasm.tomography_simulate(6, 15, 2, 0.005, 0.3, 0.1, 42);
+      const tomo = wasm.tomography_simulate(6, 15, 2, 0.005, 0.3, 0.1, 42, site);
+      const high = wasm.tomography_simulate(6, 15, 2, 0.005, 0.3, 0.1, 42, [site[0],site[1],site[2]+2200]);
+      if (Math.abs(high.true_field[0]/tomo.true_field[0]-Math.exp(-1))>1e-9) throw Error("层析高度传递失败");
       const cf = wasm.constellation_frames(wasm.bundled_tle(), 1760000000, 60, 3);
 
       document.getElementById("out").textContent = JSON.stringify(
@@ -122,6 +129,6 @@
       document.getElementById("out").textContent = "ERROR: " + err;
     }
   </script>
-  <script src="nav.js?v=0.1.96" defer></script>
+  <script src="nav.js?v=0.1.97" defer></script>
 </body>
 </html>

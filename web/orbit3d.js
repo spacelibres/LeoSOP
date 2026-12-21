@@ -1,5 +1,5 @@
-import * as THREE from "./three.module.min.js?v=0.1.96";
-import { earthKm } from "./orbit-data.js?v=0.1.96";
+import * as THREE from "./three.module.min.js?v=0.1.97";
+import { earthKm } from "./orbit-data.js?v=0.1.97";
 
 // ECEF kilometres -> Three.js globe with Y north and longitude zero along X.
 function vector(a,i=0) {
@@ -95,7 +95,8 @@ export function createGlobe(canvas,image,colors,detach,redraw) {
       line = new THREE.Mesh(new THREE.TubeGeometry(curve,360,.004,6,false),pathMaterial);
       scene.add(line);
     }
-    station.position.copy(vector(site.xyz)).normalize().multiplyScalar(1.009);
+    station.visible = !!site;
+    if (site) station.position.copy(vector(site.xyz)).normalize().multiplyScalar(1.009);
     satellite.position.copy(vector(state.xyz,3*index));
     halo.position.copy(satellite.position);
     if (geometry.attributes.position?.count !== state.count) {
