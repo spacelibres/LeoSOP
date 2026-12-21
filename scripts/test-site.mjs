@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {heightAt, locateIP} from "../web/site.js";
 
+const {version}=JSON.parse(readFileSync("web/pkg/package.json","utf8"));
+const {loadWasm}=await import("../web/wasm.js?v="+version);
+const wasm=await loadWasm({module_or_path:readFileSync("web/pkg/leosop_wasm_bg.wasm")});
+assert.equal(wasm.version(),version);
+assert.deepEqual(wasm.demo_iq(2.4e6,128,true),wasm.demo_iq(2.4e6,128,true));
+assert.equal(wasm.tle_rows(wasm.bundled_tle()).length,10);
+
 let data;
 globalThis.fetch = async (url, options) => {
   assert.equal(url, "https://get.geojs.io/v1/ip/geo.json");

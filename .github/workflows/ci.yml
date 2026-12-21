@@ -23,8 +23,20 @@ jobs:
       - name: Exercise the Rust MCP server over stdio
         run: cargo test --locked --no-default-features --features mcp --test mcp
 
-      - name: Check (wasm)
-        run: cargo check --locked --target wasm32-unknown-unknown --no-default-features --features wasm
+      - uses: actions/cache@v4
+        with:
+          path: target/tools
+          key: ${{ runner.os }}-wasm-bindgen-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-wasm-bindgen-
+
+      - name: Build isolated Rust WASM and browser bindings
+        shell: pwsh
+        run: ./scripts/build-web.ps1
+
+      - name: Check Rust asset generators and archived preview
+        run: |
+          cargo check --locked --no-default-features --features assets --example station_relief
+          cargo run --locked --no-default-features --features assets --example orbit_preview -- --check
 
       - uses: actions/setup-node@v4
         with:
@@ -45,7 +57,6 @@ jobs:
       - name: Check Doppler-rate fit and unique satellite accounting
         run: |
           python3 -m pip install numpy scipy sgp4 requests
-          python3 scripts/orbit-preview.py --check
           python3 scripts/test-orbit-display.py
           python3 scripts/test-starangle.py
           python3 scripts/test-misko.py

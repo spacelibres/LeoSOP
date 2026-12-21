@@ -14,18 +14,19 @@ The 3D homepage draws every satellite in the Starlink GP catalog as an SGP4 poin
 
 ```bash
 cargo run --offline -- starlink-display
-python scripts/orbit-preview.py --check
+cargo run --locked --no-default-features --features assets --example orbit_preview -- --check
+./build-wasm.sh
 python scripts/test-orbit-display.py
 ```
 
 The orbit dialog starts with 12 tracks extracted from this same binary and
-rounded to metres. Running `scripts/orbit-preview.py` without `--check`
+rounded to metres. Running the Rust `orbit_preview` example without `-- --check`
 regenerates the preview and the full array of Starlink numbers. The v1
 binary has no IDs, so verify both hashes and zero skipped rows before
 updating the catalog. The menu includes the preview and a selection of
 high-elevation objects. The highest-satellite button uses the current frame.
 
-Both views interpolate four neighbouring TEME samples, rotate by the epoch
+Both views call the Rust replay module through WASM to interpolate four neighbouring TEME samples, rotate by the epoch
 GMST plus the elapsed sidereal angle and calculate geometric elevation and
 slant range at the WGS84 site. The globe uses a spherical display surface.
 The map projects geocentric latitude and longitude. The 80-minute replay

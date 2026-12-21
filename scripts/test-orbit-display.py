@@ -12,7 +12,10 @@ root = Path(__file__).resolve().parents[1]
 script = """
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {epoch, duration, subset, decodeCatalog, frame, update, trajectory, station} from "./web/orbit-data.js";
+const {version}=JSON.parse(readFileSync("web/pkg/package.json","utf8"));
+const {loadWasm}=await import("./web/wasm.js?v="+version);
+await loadWasm({module_or_path:readFileSync("web/pkg/leosop_wasm_bg.wasm")});
+const {epoch, duration, subset, decodeCatalog, frame, update, trajectory, station}=await import("./web/orbit-data.js");
 const binary = readFileSync("web/data/starlink-sgp4.bin");
 await assert.rejects(decodeCatalog(binary.buffer.slice(0,100)));
 const full = await decodeCatalog(binary.buffer);

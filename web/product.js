@@ -1,12 +1,12 @@
-import {bindSite} from "./site.js?v=0.1.98";
+import {bindSite} from "./site.js?v=0.1.99";
+import {loadWasm} from "./wasm.js?v=0.1.99";
 
 // Run a complete batch off the main thread. Cancelling terminates the actual
 // computation, so an old report can never overwrite a newer experiment.
 if (typeof document === "undefined") {
   self.onmessage = async ({ data: { config, paired } }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.98");
-      await wasm.default();
+      const wasm = await loadWasm();
       const reports = paired ? wasm.compare_experiment(config) : [wasm.experiment(config)];
       self.postMessage({ reports });
     } catch (error) {
@@ -396,7 +396,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.98");
+        const resp = await fetch("./data/"+file+".json?v=0.1.99");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -433,7 +433,7 @@ function init() {
     state.dataset.loading = "true";
     state.textContent = "载入专项工具…";
     try {
-      const tools = await import("./app.js?v=0.1.98");
+      const tools = await import("./app.js?v=0.1.99");
       await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)}, site.read);
       $("toolbox").hidden = false;
       state.hidden = true;
@@ -446,7 +446,7 @@ function init() {
   $("globe-open").onclick = async () => {
     dialog.showModal();
     try {
-      orbitModule ??= await import("./orbits.js?v=0.1.98");
+      orbitModule ??= await import("./orbits.js?v=0.1.99");
       if (!dialog.open) return;
       orbitModule.openOrbit(site.read());
     } catch (error) {

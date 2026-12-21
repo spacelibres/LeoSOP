@@ -34,7 +34,6 @@ scripts/network_arc.py
 scripts/network_pnt.py
 scripts/network_study.py
 scripts/onboard_arc.py
-scripts/orbit-preview.py
 scripts/output_phase.py
 scripts/phase_lambda.py
 scripts/phase_origin.py
@@ -65,7 +64,6 @@ scripts/starloc_transfer.py
 scripts/starloc_waveform.py
 scripts/startup_grid.py
 scripts/startup_phase.py
-scripts/station-relief.py
 scripts/station_capture.py
 scripts/swarm_data.py
 scripts/swarm_orbit.py

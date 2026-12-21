@@ -9,6 +9,24 @@ use rustfft::FftPlanner;
 
 use crate::core::{C, EARTH_RADIUS_M, KU_BAND_CENTER_HZ, LEO_ALTITUDE_M};
 
+/// Reproducible interleaved 200 kHz tone or linear chirp for the IQ tools.
+pub fn demo_iq(rate: f64, count: usize, chirp: bool) -> anyhow::Result<Vec<f64>> {
+    anyhow::ensure!(
+        rate.is_finite() && rate >= 1. && (1..=1_048_576).contains(&count),
+        "Invalid sample rate or IQ buffer size"
+    );
+    let mut rng = StdRng::seed_from_u64(42);
+    let (slope, noise) = if chirp { (25e3, 0.03) } else { (0., 0.02) };
+    let mut iq = Vec::with_capacity(count * 2);
+    for i in 0..count {
+        let t = i as f64 / rate;
+        let (sin, cos) = (std::f64::consts::TAU * (200e3 * t + slope * t * t)).sin_cos();
+        iq.push(cos + (rng.gen::<f64>() - 0.5) * noise);
+        iq.push(sin + (rng.gen::<f64>() - 0.5) * noise);
+    }
+    Ok(iq)
+}
+
 /// OFDM signal configuration.
 #[derive(Debug, Clone)]
 pub struct OfdmConfig {

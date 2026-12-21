@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.99] — 2026-12-22
+
+- Replace the Python ETOPO and Starlink preview generators with optional
+  Rust examples. Check the pinned inputs and reproduce all 72 terrain tiles
+  and twelve preview tracks.
+- Move height lookup, orbit interpolation, WGS84 geometry, TLE parsing and
+  reproducible IQ signal generation from JavaScript to Rust. The browser
+  shares a WASM instance across the site, orbit and instrument tools.
+- Exercise the compiled WASM in the existing independent SGP4 comparison.
+
 ## [0.1.98] — 2026-12-22
 
 - Add the Rust-only `leosop-mcp` stdio server, a project-scoped Codex

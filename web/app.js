@@ -1,4 +1,5 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.98";
+import {loadWasm} from "./wasm.js?v=0.1.99";
+let wasm;
 
 const $ = (id) => document.getElementById(id);
 const num = id => {
@@ -31,18 +32,7 @@ function renderTable(el, headers, rows) {
 }
 
 function parseTle(text) {
-  const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-  const out = [];
-  let i = 0;
-  while (i + 2 < lines.length) {
-    if (lines[i + 1].startsWith("1 ") && lines[i + 2].startsWith("2 ")) {
-      out.push({ name: lines[i], l1: lines[i + 1], l2: lines[i + 2] });
-      i += 3;
-    } else {
-      i += 1;
-    }
-  }
-  return out;
+  return wasm.tle_rows(text).map(([name,l1,l2])=>({name,l1,l2}));
 }
 
 const chartLayout = (title, xt, yt) => ({
@@ -103,7 +93,7 @@ export async function boot(currentTrial, readSite) {
     if (!coords) throw Error("请先在单站实验中设置测站坐标。");
     return coords;
   }
-  await init();
+  wasm = await loadWasm();
   if (!window.Plotly) await new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = new URL("./plotly.min.js",import.meta.url);
@@ -326,13 +316,7 @@ export async function boot(currentTrial, readSite) {
       const fs = num("spec-rate") * 1e6;
       const nfft = parseInt($("spec-nfft").value, 10);
       const n = Math.max(nfft * 8, 65536);
-      const iq = new Float64Array(2 * n);
-      for (let i = 0; i < n; i++) {
-        const ph = 2 * Math.PI * 0.2e6 * (i / fs);
-        const noise = () => (Math.random() - 0.5) * 0.02;
-        iq[2 * i] = Math.cos(ph) + noise();
-        iq[2 * i + 1] = Math.sin(ph) + noise();
-      }
+      const iq = wasm.demo_iq(fs,n,false);
       plotPsd(wasm.iq_psd(iq, fs, nfft));
     } catch (e) {
       showError($("spec-summary"), e);
@@ -358,18 +342,6 @@ export async function boot(currentTrial, readSite) {
   // ================= A. IQ analysis =================
   let currentIq = null;
   let currentFs = 2.4e6;
-
-  function demoIq(fs, n) {
-    const iq = new Float64Array(2 * n);
-    for (let i = 0; i < n; i++) {
-      const t = i / fs;
-      const ph = 2 * Math.PI * (200e3 * t + 25e3 * t * t);
-      const noise = () => (Math.random() - 0.5) * 0.03;
-      iq[2 * i] = Math.cos(ph) + noise();
-      iq[2 * i + 1] = Math.sin(ph) + noise();
-    }
-    return iq;
-  }
 
   function renderIq(iq, fs, nfft) {
     const summary = $("iq-summary");
@@ -444,7 +416,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-iq-demo").addEventListener("click", () => {
     try {
       currentFs = num("iq-rate") * 1e6;
-      currentIq = demoIq(currentFs, 131072);
+      currentIq = wasm.demo_iq(currentFs,131072,true);
       renderIq(currentIq, currentFs, parseInt($("iq-nfft").value, 10));
     } catch (e) {
       showError($("iq-summary"), e);

@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 
 pub mod coordinates;
+pub mod relief;
 
 // --- Physical constants ---
 pub const C: f64 = 299_792_458.0; // Speed of light [m/s]

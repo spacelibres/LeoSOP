@@ -27,7 +27,7 @@ if ! grep -q "^## \[$version\]" CHANGELOG.md; then
   exit 1
 fi
 
-for file in web/product.js web/app.js web/selftest.html; do
+for file in web/wasm.js web/selftest.html; do
   if ! grep -q "leosop_wasm.js?v=$version" "$file"; then
     echo "error: $file is missing leosop_wasm.js?v=$version" >&2
     exit 1
@@ -51,7 +51,7 @@ if ! grep -q "app.js?v=$version" web/product.js; then
   exit 1
 fi
 
-for dep in product.js:site.js product.js:orbits.js orbits.js:orbit3d.js orbits.js:orbit-data.js orbit3d.js:orbit-data.js orbit-data.js:data/orbit-preview.js; do
+for dep in product.js:wasm.js app.js:wasm.js site.js:wasm.js orbit-data.js:wasm.js product.js:site.js product.js:orbits.js orbits.js:orbit3d.js orbits.js:orbit-data.js orbit3d.js:orbit-data.js orbit-data.js:data/orbit-preview.js; do
   if ! grep -Fq "${dep#*:}?v=$version" "web/${dep%%:*}"; then
     echo "error: stale module import $dep" >&2
     exit 1

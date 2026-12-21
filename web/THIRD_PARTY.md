@@ -17,8 +17,9 @@ and [geoid](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_g
 GeoTIFFs, accessed 2026-12-21. See the [ETOPO user guide](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/docs/1.2%20ETOPO%202022%20User%20Guide.pdf).
 
 To reproduce the tiles, save the two files as `target/relief/surface_elev.tif`
-and `target/relief/geoid.tif`, then run `python scripts/station-relief.py`
-with NumPy and Pillow installed. The script verifies both source hashes.
+and `target/relief/geoid.tif`, then run
+`cargo run --release --locked --no-default-features --features assets --example station_relief`.
+Append `-- --check` to compare bytes without writing. Rust verifies both source hashes.
 It takes separate 5 by 5 cell medians of surface H and geoid undulation N,
 then rounds max(H, 0) + N to whole metres for an approximate WGS84 height.
 Using sea level for nonpositive H avoids offshore IP centroids falling on

@@ -27,11 +27,13 @@ use crate::tdoa::correlator::cross_correlate_tdoa;
 use crate::tdoa::solver::solve_position_tdoa;
 
 use crate::carrier_phase::simulate_ambiguity_resolution;
+use crate::core::relief::Cell;
 use crate::gnss::ionosphere::{interpolate_tec, parse_ionex_text, slant_iono_delay_m};
 use crate::gnss::tomography::simulate_tomography_at;
 use crate::gnss::troposphere::compute_slant_delay;
 use crate::kalman_full::simulate_full_ekf_at;
 use crate::orbit::propagator::{create_satellite, propagate};
+use crate::orbit::replay::{Replay, DURATION_S};
 use crate::signal::detector::scan_for_leo;
 use crate::signal::doppler_extract::extract_doppler_fft;
 use crate::signal::iq_loader::{load_bytes, IqFormat};
@@ -66,6 +68,106 @@ pub fn bundled_tle() -> String {
 
 fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsValue> {
     serde_wasm_bindgen::to_value(value).map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
+fn js_error(err: anyhow::Error) -> JsValue {
+    JsValue::from_str(&err.to_string())
+}
+
+#[wasm_bindgen]
+pub fn relief_tile(lat: f64, lon: f64) -> Result<String, JsValue> {
+    Ok(Cell::at(lat, lon).map_err(js_error)?.tile)
+}
+
+#[wasm_bindgen]
+pub fn relief_height(lat: f64, lon: f64, bytes: &[u8]) -> Result<JsValue, JsValue> {
+    to_js(
+        &Cell::at(lat, lon)
+            .and_then(|cell| cell.read(bytes))
+            .map_err(js_error)?,
+    )
+}
+
+#[wasm_bindgen]
+pub fn station_xyz_km(lat: f64, lon: f64, alt: f64) -> Result<Vec<f64>, JsValue> {
+    if !crate::core::coordinates::valid_station(lat, lon, alt) {
+        return Err(JsValue::from_str("Invalid WGS84 station"));
+    }
+    Ok((geodetic_to_ecef(lat, lon, alt) / 1000.)
+        .as_slice()
+        .to_vec())
+}
+
+#[wasm_bindgen]
+pub fn tle_rows(text: &str) -> Result<JsValue, JsValue> {
+    to_js(&parse_tle_text(text))
+}
+
+#[wasm_bindgen]
+pub fn demo_iq(rate: f64, count: usize, chirp: bool) -> Result<Vec<f64>, JsValue> {
+    crate::signal::iq_simulator::demo_iq(rate, count, chirp).map_err(js_error)
+}
+
+#[wasm_bindgen]
+pub struct OrbitReplay(Replay);
+
+#[wasm_bindgen]
+impl OrbitReplay {
+    #[wasm_bindgen(constructor)]
+    pub fn new(
+        epoch_ms: f64,
+        gmst: f64,
+        samples: usize,
+        periods: Vec<f32>,
+        tracks: Vec<f32>,
+    ) -> Result<OrbitReplay, JsValue> {
+        Replay::new(epoch_ms as i64, gmst, samples, periods, tracks)
+            .map(Self)
+            .map_err(js_error)
+    }
+
+    pub fn decode(
+        bytes: &[u8],
+        epoch_ms: f64,
+        gmst: f64,
+        samples: usize,
+        count: usize,
+    ) -> Result<OrbitReplay, JsValue> {
+        let catalog = Replay::decode(bytes).map_err(js_error)?;
+        if catalog.epoch_ms as f64 != epoch_ms
+            || catalog.gmst != gmst
+            || catalog.samples != samples
+            || catalog.count() != count
+        {
+            return Err(JsValue::from_str("星历版本或长度不匹配"));
+        }
+        Ok(Self(catalog))
+    }
+
+    pub fn duration() -> usize {
+        DURATION_S
+    }
+
+    pub fn trajectory(&self, index: usize) -> Result<Vec<f64>, JsValue> {
+        self.0.trajectory(index).map_err(js_error)
+    }
+
+    pub fn update(
+        &self,
+        t: f64,
+        site: JsValue,
+        xyz: &mut [f64],
+        ranges: &mut [f64],
+        el: &mut [f64],
+    ) -> Result<Vec<u32>, JsValue> {
+        let coords: Option<[f64; 3]> = serde_wasm_bindgen::from_value(site)
+            .map_err(|_| JsValue::from_str("Invalid station"))?;
+        let stats = self
+            .0
+            .update(t, coords, xyz, ranges, el)
+            .map_err(js_error)?;
+        Ok(stats.map(|n| n as u32).to_vec())
+    }
 }
 
 fn dt_from_unix(secs: f64) -> DateTime<Utc> {

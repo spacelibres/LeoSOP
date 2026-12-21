@@ -1,3 +1,5 @@
+import {loadWasm} from "./wasm.js?v=0.1.99";
+
 // Only the IP provider sees the lookup request. Fetch one same-origin
 // ETOPO tile for automatic estimates. Manual and archive sites stay local.
 function coordinate(value, limit) {
@@ -21,21 +23,11 @@ export async function locateIP(signal) {
 }
 
 export async function heightAt(lat, lon, signal) {
-  // Pixel-is-area grid, north to south, 12 samples per degree. Both
-  // representations of the date line use the same cell.
-  const y = Math.min(2159,Math.floor((90-coordinate(lat,90))*12));
-  const x = Math.floor((180+coordinate(lon,180))*12) % 4320;
-  const side = 360;
-  const name = "r"+Math.floor(y/side)+"-c"+Math.floor(x/side)+".i16";
+  const wasm = await loadWasm();
+  const name = wasm.relief_tile(lat,lon);
   const response = await fetch("./data/relief/"+name,{signal});
   if (!response.ok) throw Error("Relief unavailable");
-  const bytes = await response.arrayBuffer();
-  if (bytes.byteLength !== side*side*2) throw Error("Invalid relief tile");
-  const raw = new DataView(bytes).getInt16(((y%side)*side+(x%side))*2,true);
-  const sea = raw < -5000;
-  const alt = sea ? raw+10000 : raw;
-  if (alt < -150 || alt > (sea ? 150 : 9000)) throw Error("Invalid relief sample");
-  return {alt,sea};
+  return wasm.relief_height(lat,lon,new Uint8Array(await response.arrayBuffer()));
 }
 
 export function bindSite({start, ready, changed, failed}) {

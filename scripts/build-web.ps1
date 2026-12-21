@@ -1,4 +1,4 @@
-# Windows equivalent of build-wasm.sh, using the CLI pinned by Cargo.lock.
+# Build WebAssembly with the CLI pinned by Cargo.lock on Windows and in CI.
 $ErrorActionPreference = 'Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
@@ -9,7 +9,8 @@ try {
     $lock = Get-Content Cargo.lock -Raw
     $bindgenVersion = [regex]::Match($lock, 'name = "wasm-bindgen"\s+version = "([^"]+)"').Groups[1].Value
     if (-not $version -or -not $bindgenVersion) { throw 'Missing package or bindgen version' }
-    $bindgen = Join-Path $metadata.target_directory 'tools/bin/wasm-bindgen.exe'
+    $bindgen = Join-Path $metadata.target_directory 'tools/bin/wasm-bindgen'
+    if ($env:OS -eq 'Windows_NT') { $bindgen += '.exe' }
     if (-not (Test-Path -LiteralPath $bindgen) -or (& $bindgen --version) -ne "wasm-bindgen $bindgenVersion") {
         cargo install wasm-bindgen-cli --bin wasm-bindgen --version $bindgenVersion --locked --root (Join-Path $metadata.target_directory 'tools')
         if ($LASTEXITCODE) { throw 'Failed to install local wasm-bindgen' }
