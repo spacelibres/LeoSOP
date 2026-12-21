@@ -121,11 +121,6 @@
 .workspace-colophon { padding-inline:max(3%,calc((100% - 1392px)/2)) }
 .workspace-colophon .workspace-signature img { width:156px; height:auto }
 .workspace-colophon .workspace-signature { gap:20px }
-#globe { width:min(1140px,94vw); padding:20px; background:var(--dark); color:var(--navy); border:1px solid var(--line); border-radius:12px }
-#globe::backdrop { background:rgb(0 0 0 / .66) }
-#globe p { margin:8px 0; color:var(--muted) }
-#globe .orbit-stage { height:min(68dvh,720px) }
-#globe .orbit-status { display:flex; inset:auto 16px 12px; font:13px var(--font-mono); color:var(--navy) }
 @media(max-width:1150px){
   .instrument .wrap { width:96% }
   .workspace { gap:12px }
@@ -194,7 +189,6 @@
   #settings :is(input,select) { font-size:12px }
 }
 
-#globe .orbit-tle { color:var(--hot) }
 :is(#reference,#diagnostics,#tools) { margin-top:20px; border:1px solid var(--edge); background:var(--paper); border-radius:12px; padding:16px 24px; color:var(--sub); font-size:13px }
 :is(#reference,#diagnostics,#tools) summary { color:var(--ink); font-size:16px }
 :is(#reference,#diagnostics) p { margin-top:12px }

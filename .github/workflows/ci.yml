@@ -23,6 +23,10 @@ jobs:
       - name: Check (wasm)
         run: cargo check --locked --target wasm32-unknown-unknown --no-default-features --features wasm
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Cross-check synthetic uncertainty and failure accounting
         run: |
           cargo build --release --locked
@@ -35,6 +39,8 @@ jobs:
       - name: Check Doppler-rate fit and unique satellite accounting
         run: |
           python3 -m pip install numpy scipy sgp4 requests
+          python3 scripts/orbit-preview.py --check
+          python3 scripts/test-orbit-display.py
           python3 scripts/test-starangle.py
           python3 scripts/test-misko.py
           python3 scripts/test-qin-timing.py

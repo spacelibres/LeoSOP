@@ -7,6 +7,14 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.96] — 2026-12-21
+
+### Fixed
+
+- The orbit dialog now draws a Canvas ground track before requesting WebGL. Missing WebGL, a transparent first frame or context loss keep a working map. A small same-epoch subset remains available if the full SGP4 catalog fails.
+- Both views share the instrument site, satellite selection, playback time, elevation and slant range. Show a selectable 80-minute Earth-fixed trajectory and geometric visibility above 10 degrees.
+- Check the preview against the archived catalog, compare 108 positions with a separate SGP4 implementation, and exercise browser failure modes.
+
 ## [0.1.95] — 2026-12-21
 
 ### Changed

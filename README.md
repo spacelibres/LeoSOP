@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.95" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.96" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -283,6 +283,10 @@ Todd E. Humphreys, UT Austin. The summary is derived by LeoSOP.
   carrier and atmosphere demonstrations have distinct inputs. Their outputs
   and offline studies are excluded from single-receiver scoring.
 - [WASM smoke test](web/selftest.html) exercises browser exports.
+- **轨道演示** replays the [archived Starlink catalog](web/data/tle/README.md)
+  at the instrument site. The 3D globe and the Canvas ground track share the
+  same 80-minute timeline. The map works without WebGL. Satellite visibility
+  here means elevation ≥ 10°, with no RF reception or positioning implied.
 
 ### Phase 2 status
 
@@ -588,7 +592,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.95**.
+Current version: **0.1.96**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

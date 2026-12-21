@@ -6,19 +6,19 @@
   <meta name="description" content="LeoSOP 单站定位实验室。用可复现的合成观测比较定位误差、置信椭圆覆盖率和稳健估计。">
   <meta name="theme-color" content="#0D1721">
   <title>单站定位实验室 · LeoSOP / spacelibre</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.95" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.95">
+  <link rel="icon" href="assets/favicon.svg?v=0.1.96" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.1.96">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=0.1.95">
-  <link rel="stylesheet" href="orbit3d.css?v=0.1.95">
-  <link rel="stylesheet" href="instrument.css?v=0.1.95">
-  <script src="theme.js?v=0.1.95" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.1.96">
+  <link rel="stylesheet" href="orbit3d.css?v=0.1.96">
+  <link rel="stylesheet" href="instrument.css?v=0.1.96">
+  <script src="theme.js?v=0.1.96" defer></script>
 </head>
 <body class="instrument" id="technology">
   <header class="lab-header">
     <div class="wrap">
       <a class="lab-brand" href="#technology" aria-label="LeoSOP">
-        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.95" width="48" height="48" alt="">
+        <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.96" width="48" height="48" alt="">
         LeoSOP
       </a>
       <nav aria-label="主导航">
@@ -410,27 +410,63 @@ A = −ρ̈ − g + εᴀ</pre><p>bₖ 为逐历元钟差，d₀、g 为初始�
         <div><h3>统计口径</h3><p>P95 和覆盖率按收敛样本计算。厘米级次数以全部尝试为分母，失败计为未达标。95% 的尝试三维误差不超过 1 cm 是本次仿真目标。</p>
           <details><summary>如何解读覆盖率</summary><p>水平误差 e 和水平协方差 S 满足 eᵀS⁻¹e ≤ 5.991 时记为覆盖。比例区间用 Wilson 法计算。Huber 权重依赖数据，形式协方差只是近似。持续偏差可能让解收敛而覆盖率接近零。</p></details>
         </div>
-        <div><h3>实测与离线研究</h3><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.95/docs/beam-track.md">StarLoc 11 场、33 路录波</a>缺少跨站同步的同波束观测和独立坐标真值，尚无法验证现场厘米级定位。</p>
-          <details><summary>查看研究依据</summary><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.95/docs/onboard-arc.md">星载 GPS 定轨</a>使用实测短弧，缺少同步 Ku 下行。<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.95/docs/beam-transfer.md">波束授时</a>与<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.95/docs/mount-survey.md">天线标定</a>为仿真研究。这些结果不参与当前解算。</p></details>
+        <div><h3>实测与离线研究</h3><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/beam-track.md">StarLoc 11 场、33 路录波</a>缺少跨站同步的同波束观测和独立坐标真值，尚无法验证现场厘米级定位。</p>
+          <details><summary>查看研究依据</summary><p><a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/onboard-arc.md">星载 GPS 定轨</a>使用实测短弧，缺少同步 Ku 下行。<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/beam-transfer.md">波束授时</a>与<a class="link" href="https://github.com/spacelibres/LeoSOP/blob/v0.1.96/docs/mount-survey.md">天线标定</a>为仿真研究。这些结果不参与当前解算。</p></details>
         </div>
       </div>
     </section>
   </main>
-  <dialog id="globe">
-    <div class="between"><h2>SGP4 轨道演示</h2><button type="button" id="globe-close">关闭 ×</button></div>
-    <p>固定示例站点与 TLE 传播星座，独立于本次试验。拖动旋转，滚轮缩放。</p>
-    <div class="orbit-stage"><canvas id="orbit-canvas"></canvas><div class="orbit-status"></div></div>
+  <dialog id="globe" aria-labelledby="orbit-heading">
+    <div class="between">
+      <h2 id="orbit-heading">Starlink 轨道演示</h2>
+      <button type="button" id="globe-close">关闭 ×</button>
+    </div>
+    <div id="orbit-notice" role="status">正在加载 SGP4 轨迹…</div>
+    <div id="orbit-view" hidden>
+      <div class="orbit-bar">
+        <select id="orbit-object" aria-label="跟踪卫星"></select>
+        <button id="orbit-best" type="button">切到最高星</button>
+        <div class="orbit-modes" role="group" aria-label="显示模式">
+          <button id="orbit-sphere" type="button" aria-pressed="false" disabled>三维地球</button>
+          <button id="orbit-map" type="button" aria-pressed="true">地面轨迹</button>
+        </div>
+      </div>
+      <div class="orbit-stage">
+        <canvas id="orbit-flat" aria-label="星下点、地面轨迹与测站"></canvas>
+        <canvas id="orbit-canvas" aria-label="三维地球、卫星轨迹与测站" hidden></canvas>
+        <div class="orbit-stamp"><time id="orbit-utc"></time><span id="orbit-total"></span></div>
+        <div class="orbit-legend"><span>测站</span><span>跟踪星</span><span>仰角 ≥ 10°</span></div>
+        <button id="orbit-focus" type="button" hidden>恢复跟随</button>
+      </div>
+      <div class="orbit-bar">
+        <button id="orbit-play" type="button">暂停</button>
+        <button id="orbit-reset" type="button">回到起点</button>
+        <input id="orbit-time" type="range" min="0" max="4800" step="1" value="0" aria-label="传播时间（秒）">
+        <output for="orbit-time" id="orbit-elapsed"></output>
+        <select id="orbit-speed" aria-label="播放速度">
+          <option value="1">1×</option><option value="24" selected>24×</option>
+          <option value="60">60×</option><option value="120">120×</option>
+        </select>
+      </div>
+      <dl class="orbit-metrics">
+        <div><dt>测站坐标</dt><dd id="orbit-site"></dd></div>
+        <div><dt>仰角 ≥ 10°</dt><dd id="orbit-count"></dd></div>
+        <div><dt>跟踪星仰角</dt><dd id="orbit-elevation"></dd></div>
+        <div><dt>星站斜距</dt><dd id="orbit-distance"></dd></div>
+      </dl>
+      <p id="orbit-source"></p>
+    </div>
   </dialog>
   <footer class="workspace-colophon">
     <div class="workspace-signature">
-      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.95" alt="spacelibre"></a>
-      <span>LeoSOP · v0.1.95</span>
+      <a href="https://spacelibre.cn"><img src="assets/spacelibre-white.svg?v=0.1.96" alt="spacelibre"></a>
+      <span>LeoSOP · v0.1.96</span>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a><a href="https://vi.spacelibre.cn/">视觉规范</a>
       <a href="https://github.com/spacelibres/LeoSOP">GitHub ↗</a>
     </nav>
   </footer>
-  <script type="module" src="product.js?v=0.1.95"></script>
+  <script type="module" src="product.js?v=0.1.96"></script>
 </body>
 </html>

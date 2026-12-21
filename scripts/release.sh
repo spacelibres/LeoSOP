@@ -51,6 +51,13 @@ if ! grep -q "app.js?v=$version" web/product.js; then
   exit 1
 fi
 
+for dep in product.js:orbits.js orbits.js:orbit3d.js orbits.js:orbit-data.js orbit3d.js:orbit-data.js orbit-data.js:data/orbit-preview.js; do
+  if ! grep -Fq "${dep#*:}?v=$version" "web/${dep%%:*}"; then
+    echo "error: stale orbit module import $dep" >&2
+    exit 1
+  fi
+done
+
 if ! grep -q 'url=index.html#diagnostics' web/advanced.html ||
    ! grep -q 'id="diagnostics"' web/index.html; then
   echo "error: the legacy URL must point to the instrument's diagnostics" >&2

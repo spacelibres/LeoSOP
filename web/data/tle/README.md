@@ -6,14 +6,32 @@ The 3D homepage draws every satellite in the Starlink GP catalog as an SGP4 poin
 - Source: `https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle`
 - Downloaded: 2026-12-17
 - TLE epochs: 2026-12-14T00:23:05Z through 2026-12-16T22:00:01Z
-- Display epoch: 2026-12-16T22:00:01Z, frame TEME, Earth angle is GMST at that epoch
+- Display epoch: 2026-12-16T22:00:01.999Z, frame TEME, Earth angle is GMST at that epoch
 - Globe file: `web/data/starlink-sgp4.bin`, 121 samples per revolution, interpolated, shown at 24× mean motion
-- SHA-256 TLE: `825a935c39fbb557b15ce1c2df5337c6e6f84d3fba1472152f06c66312414602`
+- SHA-256 TLE (CRLF): `825a935c39fbb557b15ce1c2df5337c6e6f84d3fba1472152f06c66312414602`
+- SHA-256 TLE (LF): `ea0f61b29261e2fbf2a3b9ab356c4ff8bd4c12ae26b005748ff9daeb77c1b6c1`
 - SHA-256 globe file: `68a85420cf051aa189ce111ab02d8a8df7c27329cd326b1aa8dae6f0f00a3cd6`
 
 ```bash
 cargo run --offline -- starlink-display
+python scripts/orbit-preview.py --check
+python scripts/test-orbit-display.py
 ```
+
+The orbit dialog starts with 12 tracks extracted from this same binary and
+rounded to metres. Running `scripts/orbit-preview.py` without `--check`
+regenerates the preview and the full array of Starlink numbers. The v1
+binary has no IDs, so verify both hashes and zero skipped rows before
+updating the catalog. The menu includes the preview and a selection of
+high-elevation objects. The highest-satellite button uses the current frame.
+
+Both views interpolate four neighbouring TEME samples, rotate by the epoch
+GMST plus the elapsed sidereal angle and calculate geometric elevation and
+slant range at the WGS84 site. The globe uses a spherical display surface.
+The map projects geocentric latitude and longitude. The 80-minute replay
+ends before any track repeats. The Python comparison uses the same source
+TLEs to check interpolation and frame conventions. It provides no independent
+satellite or receiver position truth.
 
 The historical homepage subset:
 

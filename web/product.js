@@ -3,7 +3,7 @@
 if (typeof document === "undefined") {
   self.onmessage = async ({ data: { config, paired } }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.95");
+      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.96");
       await wasm.default();
       const reports = paired ? wasm.compare_experiment(config) : [wasm.experiment(config)];
       self.postMessage({ reports });
@@ -378,7 +378,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.95");
+        const resp = await fetch("./data/"+file+".json?v=0.1.96");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -415,7 +415,7 @@ function init() {
     state.dataset.loading = "true";
     state.textContent = "载入专项工具…";
     try {
-      const tools = await import("./app.js?v=0.1.95");
+      const tools = await import("./app.js?v=0.1.96");
       await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)});
       $("toolbox").hidden = false;
       state.hidden = true;
@@ -426,11 +426,17 @@ function init() {
   navigate();
 
   const dialog = $("globe");
+  let orbitModule;
   $("globe-open").onclick = async () => {
     dialog.showModal();
-    try { await import("./orbit3d.js?v=0.1.95"); }
-    catch { dialog.querySelector("p").textContent = "轨道模块加载失败。"; }
-    if (dialog.querySelector(".orbit-no-webgl")) dialog.querySelector("p").textContent = "当前浏览器不支持 WebGL。";
+    try {
+      orbitModule ??= await import("./orbits.js?v=0.1.96");
+      if (!dialog.open) return;
+      const inputs = ["lat","lon","alt"].map(key=>form.elements.namedItem(key));
+      orbitModule.openOrbit(inputs.every(el=>el.validity.valid) ? inputs.map(el=>el.valueAsNumber) : null);
+    } catch (error) {
+      $("orbit-notice").textContent = "轨道模块未载入，请刷新重试。"+error.message;
+    }
   };
   $("globe-close").onclick = () => dialog.close();
   function runDefaults() { resetView(""); run(); }
