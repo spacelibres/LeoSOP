@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.94" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.95" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -267,8 +267,21 @@ Todd E. Humphreys, UT Austin. The summary is derived by LeoSOP.
   ENU plane, whitened coverage plot and sky view. Download the full JSON
   report or rerun a group from the 12,000-trial archive. The web default
   uses clock-constrained estimation on a synthetic static 31.9 s batch.
-- [Advanced diagnostics](web/advanced.html) covers spectrum, EKF, atmosphere,
-  carrier phase, the globe and legacy TDOA comparisons.
+- [Advanced diagnostics](web/index.html#diagnostics) reads the active instrument
+  report. Selecting a seed in either view updates both, including failed fits.
+  The old `advanced.html` URL forwards here. On reload, the tab replays the
+  versioned settings and selection when session storage is available. No IQ
+  files or reports are stored.
+- **Compare four methods** replays the configured batch. Rust generates each
+  scene and its measurements once, then fits WNBLS with offsets, WNBLS with
+  offsets and slopes, Huber and WLS. Switching reports preserves the seed,
+  even if a fit fails. P95 and coverage use each method's converged subset.
+  The 1 cm count uses all attempts. Single JSON export keeps the CLI report
+  format. The comparison download is an array of four such reports.
+- [Specialist tools](web/index.html#tools) load on demand. Compatible parameters
+  can be copied explicitly. Dual-station TDOA, assisted EKF, TLE, spectrum,
+  carrier and atmosphere demonstrations have distinct inputs. Their outputs
+  and offline studies are excluded from single-receiver scoring.
 - [WASM smoke test](web/selftest.html) exercises browser exports.
 
 ### Phase 2 status
@@ -575,7 +588,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.94**.
+Current version: **0.1.95**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

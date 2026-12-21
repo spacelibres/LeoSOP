@@ -60,7 +60,7 @@ Cel: złapać i zobaczyć rzeczywisty sygnał LEO w IF.
 **Co testujesz:**
 ```bash
 # Nagraj IQ z SDR (RTL-SDR / USRP) dowolnym narzędziem (np. rtl_sdr, rx_samples_to_file).
-# Następnie otwórz web/advanced.html → zakładka "IQ Analysis" i wczytaj plik:
+# Następnie otwórz web/index.html#tools → zakładka "IQ 分析" i wczytaj plik:
 # widmo (PSD), waterfall, detekcja i jakość IQ.
 
 # Szybka kontrola środowiska i symulacja:

@@ -4,19 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LeoSOP — spacelibre · WASM 自检</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.94" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.94" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.94" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.95" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.95" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.95" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.94" />
-  <link rel="stylesheet" href="style.css?v=0.1.94" />
-  <script src="theme.js?v=0.1.94" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.95" />
+  <link rel="stylesheet" href="style.css?v=0.1.95" />
+  <script src="theme.js?v=0.1.95" defer></script>
 </head>
 <body>
   <header class="topbar workspace-header">
     <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.94" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.94" alt="" width="48" height="48" />
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.95" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.95" alt="" width="48" height="48" />
       <span class="brand-caption">
         <span class="brand-product">LeoSOP</span>
         <small>spacelibre · 单站机会定位</small>
@@ -33,7 +33,7 @@
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">spacelibre</a>
       <a href="https://leopnt.net" target="_blank" rel="noreferrer">LEOPNT</a>
       <a href="index.html">仪器</a>
-      <a href="advanced.html">高级 / 诊断</a>
+      <a href="index.html#diagnostics">高级诊断</a>
     </nav>
   </header>
 
@@ -47,10 +47,10 @@
   <footer class="workspace-colophon">
     <div class="workspace-signature">
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.94" width="98" height="24" alt="spacelibre" />
+        <img src="assets/spacelibre-white.svg?v=0.1.95" width="98" height="24" alt="spacelibre" />
       </a>
       <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.94">v0.1.94</a>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.95">v0.1.95</a>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a>
@@ -60,13 +60,19 @@
   </footer>
 
   <script type="module">
-    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.94";
+    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.95";
 
     try {
       await init();
       const single = wasm.localize_single_demo(59.92, 10.79, 50, 8, 80, 42);
       const report = wasm.experiment({ lat:59.92, lon:10.79, alt:50, n_sats:8, n_epochs:80,
         scenario:"nominal", wls:false, seed:42, trials:8 });
+      const paired = wasm.compare_experiment(report.config);
+      const baseline = paired.find(r => !r.config.wnbls && !r.config.wls);
+      if (paired.length !== 4 || JSON.stringify(baseline) !== JSON.stringify(report) ||
+          paired.some(r => r.solved + r.failures.length !== report.config.trials)) {
+        throw Error("同观测对比检验失败");
+      }
       if (report.solved !== 8 || report.failures.length ||
           Math.abs(report.samples[0].error_3d_m - single.error_3d_m) > 1e-8 ||
           single.horizontal.major95_m !== single.accuracy_95_m) throw Error("单站检验失败");
@@ -97,6 +103,7 @@
           name: "LeoSOP",
           version: wasm.version(),
           synthetic: { solved:report.solved, covered:report.statistics.covered, seed42_m:single.error_3d_m },
+          paired: paired.map(r => ({wnbls:r.config.wnbls, drift:r.config.arc_drift, wls:r.config.wls, solved:r.solved})),
           tdoa: { lat: sol.lat_deg, rms_m: sol.rms_m, converged: sol.converged },
           e2e: { error_3d_m: e2e.error_3d_m, tdoa_rms_ns: e2e.tdoa_rms_ns },
           psd_bins: psd.freqs_hz.length,
@@ -115,6 +122,6 @@
       document.getElementById("out").textContent = "ERROR: " + err;
     }
   </script>
-  <script src="nav.js?v=0.1.94" defer></script>
+  <script src="nav.js?v=0.1.95" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Experiment workspace. Keep the legacy diagnostics on their dark aliases. */
+/* One experiment workspace, with dark panels for plots and specialist tools. */
 .instrument {
   --paper:var(--vi-card); --ink:var(--vi-ink); --edge:var(--vi-line);
   --sub:color-mix(in srgb,var(--vi-muted) 78%,var(--ink));
@@ -195,16 +195,77 @@
 }
 
 #globe .orbit-tle { color:var(--hot) }
-#reference { margin-top:20px; border:1px solid var(--edge); background:var(--paper); border-radius:12px; padding:16px 24px; color:var(--sub); font-size:13px }
-#reference summary { color:var(--ink); font-size:16px }
-#reference p { margin-top:12px }
-#reference .table-wrap { margin:12px 0 0; padding:0; overflow:auto; background:var(--paper); border-radius:0 }
-#reference table { width:100%; border-collapse:collapse; margin:0; color:var(--ink); background:transparent; white-space:nowrap }
-#reference :is(th,td) { background:transparent; border:0; padding:9px 12px; text-align:right; font:14px var(--font-mono); color:inherit; letter-spacing:normal }
-#reference th, #reference td:first-child { font:600 13px var(--font-body) }
-#reference th:first-child, #reference td:first-child { text-align:left }
-#reference tr { border-bottom:1px solid var(--edge) }
-#reference tbody tr:nth-child(even) { background:var(--vi-surface) }
+:is(#reference,#diagnostics,#tools) { margin-top:20px; border:1px solid var(--edge); background:var(--paper); border-radius:12px; padding:16px 24px; color:var(--sub); font-size:13px }
+:is(#reference,#diagnostics,#tools) summary { color:var(--ink); font-size:16px }
+:is(#reference,#diagnostics) p { margin-top:12px }
+:is(#reference,#diagnostics) .table-wrap { margin:12px 0 0; padding:0; overflow:auto; background:var(--paper); border-radius:0 }
+:is(#reference,#diagnostics) table { width:100%; border-collapse:collapse; margin:0; color:var(--ink); background:transparent; white-space:nowrap }
+:is(#reference,#diagnostics) :is(th,td) { background:transparent; border:0; padding:9px 12px; text-align:right; font:14px var(--font-mono); color:inherit; letter-spacing:normal }
+:is(#reference,#diagnostics) th, :is(#reference,#diagnostics) td:first-child { font:600 13px var(--font-body) }
+:is(#reference,#diagnostics) th:first-child, :is(#reference,#diagnostics) td:first-child { text-align:left }
+:is(#reference,#diagnostics) tr { border-bottom:1px solid var(--edge) }
+:is(#reference,#diagnostics) tbody tr:nth-child(even) { background:var(--vi-surface) }
 @media(max-width:860px) and (min-width:791px) { .lab-header .wrap { gap:20px } }
 @media(max-width:420px) { .lab-header nav { font-size:12px; gap:4px } }
 @media(max-width:350px) { .lab-header nav { font-size:11px } }
+
+
+#diagnostics,#tools,#reference { scroll-margin-top:16px }
+#diagnostics .between { flex-wrap:wrap; gap:8px }
+#diagnostics :is(h2,h3,dl,select),#tools summary { color:var(--ink) }
+#diagnostics > p,#diagnostics #comparison-status { margin-top:6px }
+#diagnostics .diagnostic-grid {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  padding:20px 0; margin:18px 0; border-block:1px solid var(--edge); gap:32px;
+}
+.diagnostic-grid > div { min-width:0 }
+#diag-detail { margin-top:12px; display:grid; gap:8px }
+#diag-detail div { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; justify-content:space-between }
+#diag-detail dt { color:var(--sub) }
+#diag-detail dd { font:14px var(--font-mono) }
+:is(#diag-detail,.selected) dd { overflow-wrap:anywhere }
+#diag-sample { max-width:160px }
+#diagnostics #worst { width:auto; font:600 13px var(--font-body); color:var(--action); padding-inline:8px }
+#compare { color:white; background:var(--action); padding:8px 16px; font-weight:600 }
+#diagnostics .current-method td { color:var(--action); font-weight:600 }
+#diagnostics tr :first-child { padding-left:0 }
+#diagnostics tr :last-child { padding-right:0 }
+#tools > p,#tool-state { margin-top:12px }
+#toolbox { color:var(--navy); color-scheme:dark; background:var(--vi-deep); margin-top:16px; border-radius:10px; padding:16px }
+#tools #tabs { position:static; padding:0 0 16px }
+#tool-inputs { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin-top:16px; color:var(--muted) }
+#copy-settings { color:var(--navy); border:1px solid var(--muted); padding:6px 12px }
+#toolbox .tab { margin-top:16px }
+#toolbox .tab :is(h2,.hint) { margin-bottom:12px }
+#toolbox .tab button { padding:8px 16px; background:var(--primary); color:var(--on-primary); font-weight:600 }
+#toolbox .controls { padding:16px }
+#toolbox .controls :is(input,select,label,button) { max-width:100%; min-width:0 }
+#toolbox .controls :is(input,select) { background:var(--panel); color:var(--navy); font-size:14px }
+#toolbox .chart { overflow:hidden }
+#toolbox :is(.result,.table-wrap):empty { display:none }
+#toolbox .kv { flex-wrap:wrap; overflow-wrap:anywhere; gap:4px 12px }
+#toolbox .table-wrap { padding:0 12px; margin:0; border-radius:8px }
+@media(max-width:960px){
+  #diagnostics .diagnostic-grid { grid-template-columns:1fr; gap:24px }
+}
+@media(max-width:600px){
+  #diagnostics,#tools,#reference { padding:16px }
+  #diagnostics :is(th,td) { padding:8px; font-size:12px }
+  #diagnostics .step { flex-wrap:wrap }
+  #toolbox { margin-inline:-8px; padding:12px }
+  #toolbox .controls { gap:12px; padding:12px }
+}
+
+@media(max-width:900px){
+  #diagnostics .method-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #diagnostics .method-table, #methods { display:block }
+  #methods tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:12px; white-space:normal }
+  #diagnostics #methods td { text-align:left; padding:0; overflow-wrap:anywhere }
+  #methods td:first-child { grid-area:1/1/2/-1 }
+  #methods td:last-child { grid-area:1 / 2; justify-self:end }
+  #diagnostics #methods td:first-child { padding-right:44px }
+  #methods td[data-label]::before { display:block; content:attr(data-label); font:12px var(--font-body); color:var(--sub); margin-bottom:4px }
+}
+@media(max-width:420px){
+  #diagnostics #channel-data :is(th,td) { padding:8px 2px; white-space:normal; overflow-wrap:anywhere }
+}

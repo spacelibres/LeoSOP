@@ -123,7 +123,10 @@ pub struct Report {
     pub samples: Vec<Sample>,
 }
 
-fn trial(opts: &SingleReceiverOptions, scenario: Scenario) -> Result<Sample> {
+fn observe(
+    opts: &SingleReceiverOptions,
+    scenario: Scenario,
+) -> Result<(SingleReceiverScene, ObservationSet)> {
     let scene = generate_scene(opts)?;
     let mut generator = opts.clone();
     if matches!(scenario, Scenario::Noise) {
@@ -197,7 +200,15 @@ fn trial(opts: &SingleReceiverOptions, scenario: Scenario) -> Result<Sample> {
             }
         }
     }
-    let r = solve_single_receiver(&scene, &data, opts)?;
+    Ok((scene, data))
+}
+
+fn score(
+    scene: &SingleReceiverScene,
+    data: &ObservationSet,
+    opts: &SingleReceiverOptions,
+) -> Result<Sample> {
+    let r = solve_single_receiver(scene, data, opts)?;
     let p = r.position_ecef;
     let (lat_deg, lon_deg, alt_m) = ecef_to_geodetic(p.x, p.y, p.z);
     let sky_deg = scene
@@ -274,6 +285,58 @@ fn statistics(samples: &[Sample]) -> Option<Statistics> {
 }
 
 pub fn run(config: Experiment) -> Result<Report> {
+    let [report] = run_methods(config, [config.method()])?;
+    Ok(report)
+}
+
+/// The four methods exposed by the instrument. Each trial shares a single
+/// immutable scene and measurement set, even when one of the fits fails.
+pub fn compare(config: Experiment) -> Result<[Report; 4]> {
+    run_methods(
+        config,
+        [
+            Method {
+                robust: true,
+                clock: Some(ClockProcess::default()),
+            },
+            Method {
+                robust: true,
+                clock: Some(ClockProcess {
+                    arc_drift: true,
+                    ..Default::default()
+                }),
+            },
+            Method {
+                robust: true,
+                clock: None,
+            },
+            Method {
+                robust: false,
+                clock: None,
+            },
+        ],
+    )
+}
+
+#[derive(Clone, Copy)]
+struct Method {
+    robust: bool,
+    clock: Option<ClockProcess>,
+}
+
+impl Experiment {
+    fn method(self) -> Method {
+        Method {
+            robust: !self.wls,
+            clock: self.wnbls.then_some(ClockProcess {
+                arc_drift: self.arc_drift,
+                ..Default::default()
+            }),
+        }
+    }
+}
+
+fn run_methods<const N: usize>(config: Experiment, methods: [Method; N]) -> Result<[Report; N]> {
     ensure!(
         (1..=10000).contains(&config.trials),
         "trials must be in 1..=10000"
@@ -292,46 +355,90 @@ pub fn run(config: Experiment) -> Result<Report> {
         rover_lat: config.lat,
         rover_lon: config.lon,
         rover_alt: config.alt,
-        robust: !config.wls,
-        clock_process: config.wnbls.then_some(ClockProcess {
-            arc_drift: config.arc_drift,
-            ..Default::default()
-        }),
         ..Default::default()
     };
     opts.validate()?;
-    let mut samples = Vec::new();
-    let mut failures = Vec::new();
-    for i in 0..config.trials as u32 {
-        let seed = config.seed + i;
-        opts.seed = u64::from(seed);
-        match trial(&opts, config.scenario) {
-            Ok(sample) => samples.push(sample),
-            Err(e) => failures.push(Failure {
-                seed,
-                reason: e.to_string(),
-            }),
-        }
-    }
-    Ok(Report {
+    let mut reports = methods.map(|method| Report {
         version: env!("CARGO_PKG_VERSION"),
         source: "synthetic",
-        config,
+        config: Experiment {
+            wls: !method.robust,
+            wnbls: method.clock.is_some(),
+            arc_drift: method.clock.is_some_and(|clock| clock.arc_drift),
+            ..config
+        },
         epoch_interval_s: opts.epoch_interval_s,
         initial_offset_m: opts.initial_position_error_m,
         assumed_sigma: opts.sigmas(),
         threshold: CHI2_95_2D,
-        clock_process: opts.clock_process,
-        solved: samples.len(),
-        statistics: statistics(&samples),
-        failures,
-        samples,
-    })
+        clock_process: method.clock,
+        solved: 0,
+        statistics: None,
+        failures: Vec::new(),
+        samples: Vec::new(),
+    });
+    for i in 0..config.trials as u32 {
+        let seed = config.seed + i;
+        opts.seed = u64::from(seed);
+        let observations = observe(&opts, config.scenario);
+        for (report, method) in reports.iter_mut().zip(methods) {
+            let fit = SingleReceiverOptions {
+                robust: method.robust,
+                clock_process: method.clock,
+                ..opts.clone()
+            };
+            let result = match &observations {
+                Ok((scene, data)) => score(scene, data, &fit).map_err(|e| e.to_string()),
+                Err(e) => Err(e.to_string()),
+            };
+            match result {
+                Ok(sample) => report.samples.push(sample),
+                Err(reason) => report.failures.push(Failure { seed, reason }),
+            }
+        }
+    }
+    for report in &mut reports {
+        report.solved = report.samples.len();
+        report.statistics = statistics(&report.samples);
+    }
+    Ok(reports)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn paired_reports_match_standalone_fits_including_failures() {
+        let mut config = Experiment {
+            n_sats: 8,
+            n_epochs: 40,
+            seed: 71,
+            trials: 3,
+            lat: -21.,
+            lon: 31.,
+            alt: 275.,
+            scenario: Scenario::Combined,
+            wnbls: false,
+            arc_drift: false,
+            wls: false,
+        };
+        for (sats, epochs) in [(8, 40), (4, 2)] {
+            config.n_sats = sats;
+            config.n_epochs = epochs;
+            let reports = compare(config).unwrap();
+            for report in reports {
+                assert_eq!(report.solved + report.failures.len(), config.trials);
+                let single = run(report.config).unwrap();
+                assert_eq!(
+                    serde_json::to_value(report).unwrap(),
+                    serde_json::to_value(single).unwrap()
+                );
+            }
+        }
+        config.seed = u32::MAX;
+        assert!(compare(config).is_err());
+    }
+
     #[test]
     fn no_solutions_has_no_statistics() {
         assert!(statistics(&[]).is_none());

@@ -1196,3 +1196,13 @@ pub fn experiment(input: JsValue) -> Result<JsValue, JsValue> {
         crate::pnt::experiment::run(config).map_err(|e| JsValue::from_str(&e.to_string()))?;
     to_js(&report)
 }
+
+/// Paired batch, with the same validation and statistics as experiment().
+#[wasm_bindgen]
+pub fn compare_experiment(input: JsValue) -> Result<JsValue, JsValue> {
+    let config =
+        serde_wasm_bindgen::from_value(input).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    let reports =
+        crate::pnt::experiment::compare(config).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    to_js(&reports)
+}

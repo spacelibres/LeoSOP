@@ -7,6 +7,14 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.95] — 2026-12-21
+
+### Changed
+
+- The instrument and advanced diagnostics share the active report and selected seed. The old advanced URL opens this workspace. The browser retains only input settings, comparison mode and seed in the tab for deterministic replay.
+- Compare WLS, Huber and both WNBLS models on one immutable observation set per seed in Rust. Inspect individual failures, four-channel residuals and coverage, and export all four reports.
+- Load the eleven specialist tools on demand. They can copy compatible settings, with independent data and scores kept separate from single-station statistics.
+
 ## [0.1.94] — 2026-12-20
 
 ### Added

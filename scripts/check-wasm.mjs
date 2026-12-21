@@ -4,9 +4,25 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { initSync, experiment, version } from "../web/pkg/leosop_wasm.js";
+import { initSync, experiment, compare_experiment, version } from "../web/pkg/leosop_wasm.js";
 
 initSync({ module: readFileSync("web/pkg/leosop_wasm_bg.wasm") });
+// Pair by attempted seed. A failed estimator must not lose a trial or
+// displace the next successful seed in the comparison.
+const config = {n_sats:8,n_epochs:80,seed:42,trials:3,lat:59.92,lon:10.79,alt:50,
+  scenario:"combined",wls:false,wnbls:true,arc_drift:true};
+const paired = compare_experiment(config);
+assert.deepEqual(paired.map(({config:c}) => [c.wnbls,c.arc_drift,c.wls]), [
+  [true,false,false],[true,true,false],[false,false,false],[false,false,true],
+]);
+assert.ok(paired.some(r=>r.failures.length) && paired.some(r=>r.solved===3));
+for (const report of paired) {
+  assert.deepEqual(report, experiment(report.config));
+  const seeds = [...report.samples,...report.failures].map(r=>r.seed).sort((a,b)=>a-b);
+  assert.deepEqual(seeds,[42,43,44]);
+}
+assert.throws(()=>compare_experiment({...config,seed:4294967295}));
+console.log("Paired reports agree with single fits, including failures.");
 const cli = resolve(process.platform === "win32" ? "target/release/leosop.exe" : "target/release/leosop");
 const archive = JSON.parse(readFileSync("web/data/calibration.json", "utf8"));
 assert.equal(archive.length, 8);

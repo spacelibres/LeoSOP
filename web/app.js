@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.94";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.95";
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => parseFloat($(id).value);
@@ -15,10 +15,15 @@ function showError(el, e) {
 }
 
 function renderTable(el, headers, rows) {
-  el.innerHTML =
-    `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
-    rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("") +
-    `</tbody></table>`;
+  const table = document.createElement("table");
+  const head = table.createTHead().insertRow();
+  for (const title of headers) head.appendChild(document.createElement("th")).textContent = title;
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  el.replaceChildren(table);
 }
 
 function parseTle(text) {
@@ -47,26 +52,84 @@ const chartLayout = (title, xt, yt) => ({
   legend: { orientation: "h" },
 });
 
-async function boot() {
-  const versionEl = $("version");
-  if (versionEl) versionEl.textContent = "v" + wasm.version();
+function plot(id, traces, layout) {
+  const chart = $(id);
+  chart.hidden = false;
+  return Plotly.newPlot(chart, traces, layout, {responsive:true, displaylogo:false});
+}
 
+// Match only quantities with the same meaning and units. A shared seed
+// alone cannot turn a dual-station or assisted model into a paired fit.
+function bindSettings(currentTrial) {
+  const names = {n_sats:"卫星数", seed:"种子", n_epochs:"历元数", lat:"纬度", lon:"经度", alt:"椭球高"};
+  let inputs;
+  const note = $("copy-note");
+  $("copy-settings").onclick = () => {
+    const trial = currentTrial();
+    if (!trial) {
+      note.textContent = "请先完成单站实验。";
+      return;
+    }
+    for (const input of inputs) {
+      const key = input.dataset.field, value = trial[key];
+      if ((input.min && value < Number(input.min)) || (input.max && value > Number(input.max))) {
+        note.textContent = names[key]+" "+value+" 超出本工具范围，保留原参数。";
+        return;
+      }
+    }
+    for (const input of inputs) input.value = trial[input.dataset.field];
+    const panel = inputs[0].closest(".tab");
+    for (const target of panel.querySelectorAll(".result,.table-wrap")) target.replaceChildren();
+    for (const chart of panel.querySelectorAll(".chart")) chart.hidden = true;
+    note.textContent = "已带入"+inputs.map(i => names[i.dataset.field]+" "+i.value).join("、")+"。运行工具将独立生成结果。";
+  };
+  return panel => {
+    inputs = [...panel.querySelectorAll("[data-field]")];
+    $("tool-inputs").hidden = !inputs.length;
+    note.textContent = "可带入"+inputs.map(i => names[i.dataset.field]).join("、")+"。仅复用参数。";
+    for (const input of inputs) input.oninput = () => { note.textContent = "参数已手动修改。"; };
+  };
+}
+
+// The ancillary tools have their own observation requirements. Load their
+// plotting dependency only when requested; never start a second PNT task.
+export async function boot(currentTrial) {
+  await init();
+  if (!window.Plotly) await new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = new URL("./plotly.min.js",import.meta.url);
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("无法加载绘图库"));
+    document.head.append(script);
+  });
+
+  const resize = new ResizeObserver(entries => {
+    for (const {target,contentRect} of entries) {
+      if (target.data && contentRect.width > 0) Plotly.Plots.resize(target);
+    }
+  });
+  for (const chart of document.querySelectorAll("#toolbox .chart")) {
+    chart.hidden = true;
+    resize.observe(chart);
+  }
   const tleText = wasm.bundled_tle();
   document.querySelectorAll(".tle-input").forEach((el) => (el.value = tleText));
 
   const entries = parseTle(tleText);
-  $("doppler-select").innerHTML = entries
-    .map((e, i) => `<option value="${i}">${e.name}</option>`)
-    .join("");
+  $("doppler-select").replaceChildren(...entries.map((e,i) => new Option(e.name,i)));
   $("globe-start").value = Math.floor(Date.now() / 1000);
 
   // Tabs
+  const bindPanel = bindSettings(currentTrial);
+  bindPanel(document.querySelector("#toolbox .tab.active"));
   document.querySelectorAll("#tabs button").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#tabs button").forEach((b) => b.classList.remove("active"));
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
       btn.classList.add("active");
-      $(`tab-${btn.dataset.tab}`).classList.add("active");
+      const panel = $(`tab-${btn.dataset.tab}`);
+      panel.classList.add("active");
+      bindPanel(panel);
     });
   });
 
@@ -142,7 +205,7 @@ async function boot() {
           <div class="kv"><span>扫描参数</span><b>${r.parameter_name}</b></div>
           <div class="kv"><span>最佳 3D 误差</span><b>${fmt(best, 2)} m</b></div>
           <div class="kv"><span>最小收敛率</span><b>${fmt(Math.min(...r.convergence_rate) * 100, 1)} %</b></div>`;
-        Plotly.newPlot(
+        plot(
           "mc-chart",
           [
             { x: r.parameter_values, y: r.error_3d_mean, type: "scatter", mode: "lines+markers", name: "3D 均值", line: { color: css("--primary", "#007BFF") } },
@@ -176,10 +239,11 @@ async function boot() {
       const minR = Math.min(...r.range_m);
       out.className = "result";
       out.innerHTML = `
-        <div class="kv"><span>卫星</span><b>${e.name}</b></div>
+        <div class="kv"><span>卫星</span><b></b></div>
         <div class="kv"><span>最大多普勒</span><b>${fmt(maxD / 1e3, 2)} kHz</b></div>
         <div class="kv"><span>最小距离</span><b>${fmt(minR / 1e3, 0)} km</b></div>`;
-      Plotly.newPlot(
+      out.querySelector("b").textContent = e.name;
+      plot(
         "doppler-chart",
         [{ x: r.times_s.map((t) => t / 60), y: r.doppler_hz.map((f) => f / 1e3), type: "scatter", mode: "lines", name: "Doppler", line: { color: css("--primary", "#007BFF"), width: 2 } }],
         chartLayout("多普勒曲线", "时间 [min]", "多普勒 [kHz]"),
@@ -241,7 +305,7 @@ async function boot() {
       <div class="kv"><span>RBW</span><b>${fmt(r.rbw_hz, 1)} Hz</b></div>
       <div class="kv"><span>峰值频率</span><b>${fmt(r.freqs_hz[peak] / 1e6, 4)} MHz</b></div>
       <div class="kv"><span>峰值功率</span><b>${fmt(r.power_db[peak], 1)} dB</b></div>`;
-    Plotly.newPlot(
+    plot(
       "spec-chart",
       [{ x: r.freqs_hz.map((f) => f / 1e6), y: r.power_db, type: "scatter", mode: "lines", name: "PSD", line: { color: css("--primary", "#007BFF"), width: 1 } }],
       chartLayout("Welch PSD", "频率 [MHz]", "功率 [dB]"),
@@ -304,7 +368,7 @@ async function boot() {
     summary.innerHTML = `<div class="kv"><span>采样率 / FFT</span><b>${fmt(fs / 1e6, 2)} MS/s / ${nfft}</b></div>`;
 
     const psd = wasm.iq_psd(iq, fs, nfft);
-    Plotly.newPlot(
+    plot(
       "iq-psd-chart",
       [{ x: psd.freqs_hz.map((f) => f / 1e6), y: psd.power_db, type: "scatter", mode: "lines", line: { color: css("--primary", "#007BFF"), width: 1 } }],
       chartLayout("Welch PSD", "频率 [MHz]", "功率 [dB]"),
@@ -342,7 +406,7 @@ async function boot() {
       <div class="kv"><span>CP 长度</span><b>${ofdm.t_cp_s != null ? fmt(ofdm.t_cp_s * 1e6, 2) + " µs" : "—"}</b></div>
       <div class="kv"><span>子载波间隔 (CP)</span><b>${ofdm.subcarrier_spacing_hz != null ? fmt(ofdm.subcarrier_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>
       <div class="kv"><span>子载波间隔 (PSD)</span><b>${ofdm.psd_spacing_hz != null ? fmt(ofdm.psd_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>`;
-    Plotly.newPlot(
+    plot(
       "iq-ofdm-chart",
       [{ x: ofdm.delays_s.map((d) => d * 1e6), y: ofdm.correlation, type: "scatter", mode: "lines", line: { color: css("--primary", "#007BFF"), width: 1 } }],
       chartLayout("CP 自相关", "延迟 [µs]", "归一化相关"),
@@ -353,7 +417,7 @@ async function boot() {
     for (let f = 0; f < wf.n_freq; f++) {
       z.push(Array.from(wf.power_dbfs.slice(f * wf.n_time, (f + 1) * wf.n_time)));
     }
-    Plotly.newPlot(
+    plot(
       "iq-wf-chart",
       [{ z, x: wf.times_s.map((t) => t * 1e3), y: wf.freqs_hz.map((f) => f / 1e6), type: "heatmap", colorscale: "Viridis" }],
       chartLayout("瀑布图", "时间 [ms]", "频率 [MHz]"),
@@ -361,7 +425,7 @@ async function boot() {
 
     const win = Math.max(64, Math.min(4096, Math.floor(iq.length / 4)));
     const dop = wasm.iq_doppler_extract(iq, fs, win);
-    Plotly.newPlot(
+    plot(
       "iq-doppler-chart",
       [{ x: dop.times_s.map((t) => t * 1e3), y: dop.freq_offsets_hz.map((f) => f / 1e3), type: "scatter", mode: "lines", line: { color: css("--secondary", "#FF3733"), width: 1 } }],
       chartLayout("多普勒提取", "时间 [ms]", "频偏 [kHz]"),
@@ -420,7 +484,7 @@ async function boot() {
           <div class="kv"><span>最终位置误差</span><b>${fmt(r.final_position_error_m, 2)} m</b></div>
           <div class="kv"><span>最终 ZWD 误差</span><b>${fmt(r.final_zwd_error_m * 100, 2)} cm</b></div>`;
         const x = r.position_errors.map((_, i) => i);
-        Plotly.newPlot(
+        plot(
           "fekf-chart",
           [
             { x, y: r.position_errors, type: "scatter", mode: "lines", name: "位置误差 [m]", line: { color: css("--primary", "#007BFF") } },
@@ -479,7 +543,7 @@ async function boot() {
         for (let i = 0; i < r.n_lat; i++) {
           z.push(Array.from(r.solved_field.slice(i * r.n_lon, (i + 1) * r.n_lon)));
         }
-        Plotly.newPlot(
+        plot(
           "tomo-chart",
           [{ z, type: "heatmap", colorscale: "Turbo" }],
           chartLayout("层析反演（底层湿折射率，ppm）", "经度格点", "纬度格点"),
@@ -585,7 +649,7 @@ async function boot() {
             }],
           }],
         };
-        Plotly.newPlot("globe-chart", [earth, sats], layout)
+        plot("globe-chart", [earth, sats], layout)
           .then(() => Plotly.addFrames("globe-chart", frames));
         out.innerHTML = `<div class="kv"><span>卫星数 / 帧数</span><b>${r.n_sats} / ${r.frames.length}</b></div>`;
       } catch (e) {
@@ -594,11 +658,3 @@ async function boot() {
     }, 20);
   });
 }
-
-init()
-  .then(boot)
-  .catch((err) => {
-    const versionEl = $("version");
-    if (versionEl) versionEl.textContent = "WASM 加载失败: " + err;
-    console.error(err);
-  });

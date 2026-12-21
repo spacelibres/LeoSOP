@@ -34,7 +34,7 @@ for file in web/product.js web/app.js web/selftest.html; do
   fi
 done
 
-for file in web/index.html web/advanced.html web/selftest.html; do
+for file in web/index.html web/selftest.html; do
   if ! grep -q "style.css?v=$version" "$file"; then
     echo "error: $file is missing style.css?v=$version" >&2
     exit 1
@@ -46,8 +46,14 @@ if ! grep -q "product.js?v=$version" web/index.html; then
   exit 1
 fi
 
-if ! grep -q "app.js?v=$version" web/advanced.html; then
-  echo "error: web/advanced.html is missing app.js?v=$version" >&2
+if ! grep -q "app.js?v=$version" web/product.js; then
+  echo "error: web/product.js is missing the versioned tools import" >&2
+  exit 1
+fi
+
+if ! grep -q 'url=index.html#diagnostics' web/advanced.html ||
+   ! grep -q 'id="diagnostics"' web/index.html; then
+  echo "error: the legacy URL must point to the instrument's diagnostics" >&2
   exit 1
 fi
 

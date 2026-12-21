@@ -1,11 +1,12 @@
 // Run a complete batch off the main thread. Cancelling terminates the actual
 // computation, so an old report can never overwrite a newer experiment.
 if (typeof document === "undefined") {
-  self.onmessage = async ({ data }) => {
+  self.onmessage = async ({ data: { config, paired } }) => {
     try {
-      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.94");
+      const wasm = await import("./pkg/leosop_wasm.js?v=0.1.95");
       await wasm.default();
-      self.postMessage({ report: wasm.experiment(data) });
+      const reports = paired ? wasm.compare_experiment(config) : [wasm.experiment(config)];
+      self.postMessage({ reports });
     } catch (error) {
       self.postMessage({ error: String(error) });
     }
@@ -29,9 +30,14 @@ function init() {
   };
   const methodKey = cfg => cfg.arc_drift ? "slopes" : cfg.wnbls ? "clock" : cfg.wls ? "wls" : "huber";
   const methodName = cfg => ({slopes:"弧段偏差与漂移",clock:"弧段偏差",huber:"Huber",wls:"WLS"})[methodKey(cfg)];
-  let worker, report, current = 0, mode = "plane";
+  let worker, report, reports = [], current = 0, mode = "plane";
   const plot = $("plot");
   const pick = $("sample");
+  const diagnosticPick = $("diag-sample");
+  const methods = form.elements.namedItem("method");
+  const compare = $("compare");
+  const sessionKey = "leosop.trial." + new URL(import.meta.url).searchParams.get("v");
+  const fields = ["lat","lon","alt","n_sats","n_epochs","seed","trials"];
 
   function status(text, state = "") {
     $("status").textContent = text;
@@ -41,6 +47,11 @@ function init() {
   function resetView(message) {
     worker?.terminate();
     worker = report = null;
+    reports = [];
+    $("diag-content").hidden = true;
+    $("diag-status").textContent = message;
+    compare.textContent = "对比四种方法";
+    try { sessionStorage.removeItem(sessionKey); } catch { /* Storage is optional. */ }
     $("scenario-note").textContent = scenarios[$("scenario").value];
     $("complete").hidden = $("fail-list").hidden = true;
     $("empty").hidden = false;
@@ -50,25 +61,30 @@ function init() {
     status(message);
   }
 
-  function run() {
+  function run(seed, paired = false) {
     if (worker) return resetView("已取消，可重新运行。");
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const method = data.get("method");
     const config = { scenario:data.get("scenario"), wls:method==="wls",
       wnbls:method==="clock" || method==="slopes", arc_drift:method==="slopes" };
-    for (const key of ["lat","lon","alt","n_sats","n_epochs","seed","trials"]) {
+    for (const key of fields) {
       config[key] = Number(data.get(key));
     }
     if (config.seed + config.trials - 1 > 4294967295) {
       resetView("种子范围超出上限，请减小起始种子。");
       return;
     }
-    resetView("正在生成观测并求解…");
+    resetView(paired ? "正在复跑四种方法的同观测对比…" : "正在生成观测并求解…");
     $("btn-locate").textContent = "取消计算";
+    compute(config, paired, seed);
+  }
+
+  function compute(config, paired, seed) {
     const failed = reason => {
-      resetView("本次计算未完成");
-      status("计算失败 · " + reason, "error");
+      if (paired && report) return stopComparison("对比未完成 · " + reason);
+      resetView("计算失败 · " + reason);
+      status($("diag-status").textContent, "error");
     };
     try {
       const job = new Worker(import.meta.url, { type:"module" });
@@ -80,29 +96,66 @@ function init() {
         worker = null;
         if (data.error) return failed(data.error);
         try {
-          report = data.report;
-          showResults();
+          reports = data.reports;
+          showResults(report ? Number(diagnosticPick.value) : seed);
         } catch (err) {
           failed(err.message);
         }
       };
-    } catch (error) { failed(error.message); return; }
-    worker.postMessage(config);
+      job.postMessage({ config, paired });
+    } catch (error) { failed(error.message); }
   }
 
-  function showResults() {
+  function stopComparison(message) {
+    worker?.terminate();
+    worker = null;
+    compare.textContent = "对比四种方法";
+    $("comparison-status").textContent = message;
+    $("btn-locate").textContent = "运行实验";
+  }
+
+  compare.onclick = () => {
+    if (worker) return stopComparison("对比已取消，保留原试验结果。");
+    compare.textContent = $("btn-locate").textContent = "取消对比";
+    $("comparison-status").textContent = "正在按原参数复跑，每个种子生成一份观测供四种方法共用…";
+    compute(report.config, true);
+  };
+
+  function showResults(seed) {
+    report = reports.find(r => methodKey(r.config) === methods.value);
     const { samples, failures, solved, config, statistics:s } = report;
     $("btn-locate").textContent = "运行实验";
     $("download").disabled = false;
     $("fail-list").hidden = !failures.length;
     $("fail-list").querySelector("pre").textContent = failures.map(f => "#" + f.seed + " · " + f.reason).join("\n");
     status("种子 " + config.seed + " – " + (config.seed + config.trials - 1) + " · " + methodName(config));
+    $("diag-content").hidden = false;
+    $("diag-status").textContent = [
+      "合成观测", $("scenario").selectedOptions[0].text, methods.selectedOptions[0].text,
+      config.n_sats+" 星 × "+config.n_epochs+" 历元", "间隔 "+report.epoch_interval_s+" s",
+      "种子 "+config.seed+" – "+(config.seed+config.trials-1), "v"+report.version,
+    ].join(" · ");
+    compare.hidden = reports.length > 1;
+    $("save-comparison").hidden = !compare.hidden;
+    $("comparison-status").textContent = compare.hidden
+      ? "四种方法共用每个种子的观测与初值。切换方法保留当前种子。"
+      : "对比会按当前参数复跑整批试验，四种方法共用每个种子的观测与初值。";
+    $("worst").disabled = !solved;
+    const failedSeeds = new Set(failures.map(f=>f.seed));
+    for (const menu of [pick, diagnosticPick]) {
+      menu.replaceChildren(...Array.from({length:config.trials}, (_,i)=>{
+        const n = config.seed+i;
+        return new Option("#"+n+(failedSeeds.has(n) ? " 失败" : ""),n);
+      }));
+    }
+    $("complete").hidden = !s;
+    $("empty").hidden = !!s;
+    selectSeed(Number.isInteger(seed) && seed >= config.seed && seed < config.seed + config.trials
+      ? seed : samples[0]?.seed ?? config.seed);
     if (!s) {
       $("empty").textContent = "全部 " + failures.length + " 次试验失败，无法计算统计量。";
       return;
     }
-    $("empty").hidden = true;
-    $("complete").hidden = false;
     const percent = n => (100*n).toFixed(1) + "%";
     const metric = (id,v,unit) => {
       const u = document.createElement("i");
@@ -125,8 +178,6 @@ function init() {
     warning.textContent = s.drift_warnings ? s.drift_warnings+" 次相位趋势异常，请检查漂移模型" :
       config.n_sats+" 星 · "+((config.n_epochs-1)*report.epoch_interval_s).toFixed(1)+" s";
     warning.classList.toggle("low",s.drift_warnings>0);
-    pick.replaceChildren(...samples.map((row,i) => new Option("#"+row.seed,i)));
-    select(0);
   }
 
   function rows(id, values) {
@@ -140,13 +191,94 @@ function init() {
     }));
   }
 
-  function select(i) {
-    const sample = report.samples[i];
-    if (!sample) return;
-    current = i;
-    pick.value = String(i);
-    $("prev").disabled = !i;
-    $("next").disabled = i === report.solved-1;
+  function renderDiagnostics(sample) {
+    const { diagnostics:d, error_3d_m:error } = sample;
+    rows("diag-detail", [
+      ["三维误差", fmt(error) + (error <= 0.01 ? " · 达标" : " · 超过 1 cm")],
+      ["水平 NEES / 95% 界限", sample.horizontal_nees.toFixed(3)+" / "+report.threshold.toFixed(3)],
+      ["水平真值", sample.covered ? "在椭圆内" : "在椭圆外"],
+      ["降权组 / 观测组", d.downweighted_blocks+" / "+d.observations],
+      ...(report.clock_process ? [
+        ["弧段 / 自动切分", d.arcs+" / "+d.automatic_splits],
+        ["噪声尺度 / 相位趋势", d.sigma_scale.toFixed(2)+" × / "+d.phase_trend.toFixed(2)+(d.drift_warning ? " · 异常" : "")],
+      ] : []),
+    ]);
+    const body = $("channels");
+    body.replaceChildren();
+    ["伪距","载波相位","多普勒","多普勒率"].forEach((name,i) => {
+      const row = body.insertRow();
+      const sigma = report.assumed_sigma[i], rms = d.rms[i];
+      const unit = ["","","/s","/s²"][i];
+      for (const text of [name, fmt(sigma)+unit, fmt(rms)+unit, (rms/sigma).toFixed(2)]) {
+        row.insertCell().textContent = text;
+      }
+    });
+  }
+
+  function renderComparison(seed) {
+    const body = $("methods");
+    body.replaceChildren();
+    $("seed-heading").textContent = "#"+seed+" 三维误差";
+    const headings = body.closest("table").tHead.rows[0].cells;
+    for (const result of reports) {
+      const {config, statistics:s, solved} = result;
+      // Never zip solved arrays: the same seed can fail in only one method.
+      const sample = result.samples.find(row => row.seed === seed);
+      const row = body.insertRow();
+      const name = methods.querySelector('[value="'+methodKey(config)+'"]').text;
+      const all = n => n+" / "+config.trials;
+      for (const text of [name, sample ? fmt(sample.error_3d_m) : "未收敛", all(solved),
+        s ? fmt(s.p95_h_m) : "—", s ? fmt(s.p95_3d_m) : "—", all(s?.within_1cm_3d ?? 0),
+        s ? (100*s.coverage).toFixed(1)+"%" : "—"]) {
+        const cell = row.insertCell();
+        cell.textContent = text;
+        if (cell.cellIndex) cell.dataset.label = headings[cell.cellIndex].textContent;
+      }
+      const action = row.insertCell();
+      if (result === report) {
+        row.className = "current-method";
+        action.textContent = "当前";
+      } else {
+        const button = document.createElement("button");
+        button.className = "link";
+        button.textContent = "查看";
+        button.setAttribute("aria-label","查看"+name);
+        button.onclick = () => {
+          methods.value = methodKey(config);
+          showResults(seed);
+        };
+        action.append(button);
+      }
+    }
+  }
+
+  function selectSeed(seed) {
+    const {config, samples} = report;
+    current = samples.findIndex(s => s.seed === seed);
+    pick.value = diagnosticPick.value = String(seed);
+    $("prev").disabled = seed === config.seed;
+    $("next").disabled = seed === config.seed + config.trials - 1;
+    const sample = samples[current];
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({config, seed, paired:reports.length > 1}));
+    } catch { /* optional */ }
+    $("diagnose").textContent = "查看 #"+seed+" 诊断 ↓";
+    renderComparison(seed);
+    $("channel-data").hidden = !sample;
+    $("residuals").parentElement.hidden = !sample;
+    $("fix-label").hidden = !sample;
+    if (!sample) {
+      const reason = report.failures.find(f => f.seed === seed).reason;
+      $("hit").textContent = "本次解算失败";
+      $("hit").classList.add("miss");
+      rows("detail", [["失败原因",reason]]);
+      rows("diag-detail", [["失败原因",reason]]);
+      plot.replaceChildren();
+      $("legend").replaceChildren();
+      $("caption").textContent = "种子 #"+seed+" 无收敛解。请选择其他种子或估计方法。";
+      return;
+    }
+    renderDiagnostics(sample);
     const { covered, ellipse:h, diagnostics:d, error_enu_m:[east,north,up] } = sample;
     $("hit").textContent = covered ? "真值在 95% 椭圆内" : "真值在 95% 椭圆外";
     $("hit").classList.toggle("miss",!covered);
@@ -172,7 +304,7 @@ function init() {
   }
 
   function draw() {
-    if (!report?.solved) return;
+    if (!report?.samples[current]) return;
     const sample = report.samples[current];
     const width = plot.clientWidth, height = plot.clientHeight;
     if (width < 100 || height < 100) return;
@@ -183,12 +315,13 @@ function init() {
   }
 
   plot.addEventListener("click",e=>{
-    if (e.target.hasAttribute("data-index")) select(Number(e.target.dataset.index));
+    if (e.target.hasAttribute("data-index")) selectSeed(report.samples[Number(e.target.dataset.index)].seed);
   });
   new ResizeObserver(draw).observe(plot);
-  $("prev").onclick = () => select(current-1);
-  $("next").onclick = () => select(current+1);
-  pick.onchange = () => select(Number(pick.value));
+  $("prev").onclick = () => selectSeed(Number(pick.value)-1);
+  $("next").onclick = () => selectSeed(Number(pick.value)+1);
+  pick.onchange = diagnosticPick.onchange = e => selectSeed(Number(e.target.value));
+  $("worst").onclick = () => selectSeed(report.samples.reduce((a,b)=>a.error_3d_m >= b.error_3d_m ? a:b).seed);
   const tabs = document.querySelectorAll("[data-mode]");
   for (const button of tabs) button.onclick = () => {
     mode = button.dataset.mode;
@@ -196,28 +329,48 @@ function init() {
     draw();
   };
   form.addEventListener("invalid", e => { if (e.target.closest("#site")) $("site").open = true; }, true);
-  form.oninput = () => resetView("参数已更改，请运行实验。");
+  form.oninput = e => {
+    if (e.target === methods && reports.length > 1) return showResults(Number(pick.value));
+    resetView("参数已更改，请运行实验。");
+  };
   // Wait for the browser to restore the controls before validating them.
   form.onreset = () => requestAnimationFrame(() => {
     $("site").open = false;
     runDefaults();
   });
-  form.onsubmit = e => { e.preventDefault(); run(); };
-  $("download").onclick = () => {
-    if (!report) return;
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (worker && report) return stopComparison("对比已取消，保留原试验结果。");
+    run();
+  };
+  function download(data, label) {
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
-    link.download = ["leosop",report.version,report.config.scenario,methodKey(report.config),report.config.n_sats,report.config.n_epochs,report.config.seed].join("-")+".json";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    link.download = ["leosop",report.version,report.config.scenario,label,report.config.n_sats,report.config.n_epochs,report.config.seed].join("-")+".json";
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  };
+  }
+  $("download").onclick = () => download(report,methodKey(report.config));
+  $("save-comparison").onclick = () => download(reports,"paired");
+
+  function applyConfig(config) {
+    for (const field of [...fields, "scenario"]) form.elements.namedItem(field).value = config[field];
+    methods.value = methodKey(config);
+    $("site").open = false;
+  }
+
   // Load the archived native report only when the reference table opens.
   const reference = $("reference");
-  const openReference = () => {
+  const navigate = () => {
+    for (const link of document.querySelectorAll(".lab-header nav a")) {
+      if (link.hash === (location.hash || "#technology")) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
     if (location.hash === "#reference") reference.open = true;
+    if (location.hash === "#tools") $("tools").open = true;
   };
   document.querySelector('a[href="#reference"]').onclick = () => { reference.open = true; };
-  window.addEventListener("hashchange",openReference);
+  window.addEventListener("hashchange",navigate);
   reference.ontoggle = async () => {
     const body = $("benchmarks"), info = $("benchmark-info");
     if (!reference.open || body.rows.length || reference.dataset.loading) return;
@@ -225,7 +378,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.94");
+        const resp = await fetch("./data/"+file+".json?v=0.1.95");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -244,11 +397,7 @@ function init() {
         button.textContent = "复跑";
         button.setAttribute("aria-label","复跑"+name+" "+method+" "+cfg.n_sats+" 星 "+cfg.n_epochs+" 历元");
         button.onclick = () => {
-          for (const [key,val] of Object.entries(cfg)) {
-            if (typeof val !== "boolean") form.elements.namedItem(key).value = val;
-          }
-          form.elements.namedItem("method").value = methodKey(cfg);
-          $("site").open = false;
+          applyConfig(cfg);
           document.getElementById("results").scrollIntoView({block:"center"});
           runDefaults();
         };
@@ -260,17 +409,45 @@ function init() {
       info.textContent = "基准结果载入失败，关闭后重新打开可重试。";
     } finally { delete reference.dataset.loading; }
   };
-  openReference();
+  $("tools").ontoggle = async () => {
+    const state = $("tool-state");
+    if (!$("tools").open || !$("toolbox").hidden || state.dataset.loading) return;
+    state.dataset.loading = "true";
+    state.textContent = "载入专项工具…";
+    try {
+      const tools = await import("./app.js?v=0.1.95");
+      await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)});
+      $("toolbox").hidden = false;
+      state.hidden = true;
+    } catch (error) {
+      state.textContent = "载入失败，关闭后重新打开可重试。"+error.message;
+    } finally { delete state.dataset.loading; }
+  };
+  navigate();
 
   const dialog = $("globe");
   $("globe-open").onclick = async () => {
     dialog.showModal();
-    try { await import("./orbit3d.js?v=0.1.94"); }
+    try { await import("./orbit3d.js?v=0.1.95"); }
     catch { dialog.querySelector("p").textContent = "轨道模块加载失败。"; }
     if (dialog.querySelector(".orbit-no-webgl")) dialog.querySelector("p").textContent = "当前浏览器不支持 WebGL。";
   };
   $("globe-close").onclick = () => dialog.close();
   function runDefaults() { resetView(""); run(); }
+  // Normal navigation never leaves this document. For a reload or a visit
+  // via the old URL, replay only validated inputs, never a stored report.
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch { /* optional */ }
+  if (saved?.config && fields.every(k => Number.isFinite(saved.config[k])) &&
+      Object.hasOwn(scenarios,saved.config.scenario)) {
+    applyConfig(saved.config);
+    if (form.checkValidity()) {
+      run(saved.seed, saved.paired === true);
+      return;
+    }
+    form.reset();
+    return;
+  }
   runDefaults();
 }
 
