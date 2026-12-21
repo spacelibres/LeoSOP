@@ -1,0 +1,24 @@
+---
+name: leosop
+description: 在 LeoSOP 项目中通过本地 Rust MCP 开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
+---
+
+# LeoSOP
+
+先看项目根目录的 AGENTS.md。用 leosop 服务器的工具列表核对参数和版本。若当前会话没有该服务，可在仓库内按 docs/mcp.md 构建并验证，单次实验也可直接运行 Rust CLI。保持计算在同一 Rust 核心中。
+
+## 选择数据来源
+
+- 需要判断实际定位能力时，先调用 `leosop_evidence`，传入 `{}`。列出资料路径、同步站数、独立波束身份、硬件锁定证据和独立真值。Qin 帧计时与 StarLoc 多标签窗口不能直接作位置精度证据。
+- 查看历史几何时用 `leosop_visibility`。传入 WGS84 的 lat、lon（度，北纬东经为正）、alt（椭球高米）和 elapsed_s（0 至 4800 整秒）。保留返回的 UTC 与仰角门限。几何可见性不能证明实际收到了信号。
+- 单方法用 `leosop_experiment`，同观测对照用 `leosop_compare`。输入示例只用于复现。用户测站须使用其给定或确认的坐标，并标明高度基准。不得用服务器 IP 代替访问者位置。
+
+```json
+{"lat":31.23,"lon":121.47,"alt":19.5,"n_sats":8,"n_epochs":80,"seed":42,"trials":10,"scenario":"combined","wls":false,"wnbls":true}
+```
+
+## 检查与报告
+
+读取返回的 config 确认实际方法。wnbls 开启时 arc_drift 控制是否拟合弧段漂移。wls 与 wnbls 不能同时开启。配对工具在同一批观测上运行四种方法。单次调用最多 100 次试验，卫星数 × 历元数 × 试验次数不超过 256000。大批量实验使用仓库的 Rust CLI。
+
+核对 solved + failed 等于 trials。按全部尝试计算 within_1cm_3d / trials，RMSE、P95 与 coverage 的样本为收敛子集。若 statistics 为空，说明无收敛解。保留方法、种子区间、版本、单位和失败数。分别说明合成结果、历史星历与实测证据。

@@ -1,5 +1,5 @@
-import * as THREE from "./three.module.min.js?v=0.1.97";
-import { earthKm } from "./orbit-data.js?v=0.1.97";
+import * as THREE from "./three.module.min.js?v=0.1.98";
+import { earthKm } from "./orbit-data.js?v=0.1.98";
 
 // ECEF kilometres -> Three.js globe with Y north and longitude zero along X.
 function vector(a,i=0) {

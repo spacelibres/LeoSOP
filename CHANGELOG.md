@@ -7,6 +7,14 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.98] — 2026-12-22
+
+- Add the Rust-only `leosop-mcp` stdio server, a project-scoped Codex
+  configuration and the `$leosop` skill. Expose single and paired experiments,
+  archived Starlink geometry and the Qin and StarLoc evidence summaries.
+- Enforce the Rust implementation boundary in tests. Check protocol discovery,
+  error handling and agreement with native paired experiments in CI.
+
 ## [0.1.97] — 2026-12-21
 
 ### Changed

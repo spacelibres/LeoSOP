@@ -228,9 +228,7 @@ impl SingleReceiverOptions {
         self.validate_fit()?;
         validate_size(self.n_satellites, self.n_epochs)?;
         ensure!(
-            (-90.0..=90.0).contains(&self.rover_lat)
-                && (-180.0..=180.0).contains(&self.rover_lon)
-                && (-10000.0..=100000.0).contains(&self.rover_alt),
+            crate::core::coordinates::valid_station(self.rover_lat, self.rover_lon, self.rover_alt),
             "invalid ground station coordinates"
         );
         ensure!(

@@ -8,6 +8,13 @@ pub const WGS84_A: f64 = 6_378_137.0; // Semi-major axis [m]
 pub const WGS84_F: f64 = 1.0 / 298.257223563; // Flattening
 pub const WGS84_E2: f64 = 2.0 * WGS84_F - WGS84_F * WGS84_F; // First eccentricity squared
 
+/// Shared ground station bounds, WGS84 degrees and ellipsoid metres.
+pub fn valid_station(lat: f64, lon: f64, alt: f64) -> bool {
+    (-90.0..=90.0).contains(&lat)
+        && (-180.0..=180.0).contains(&lon)
+        && (-10000.0..=100000.0).contains(&alt)
+}
+
 /// Convert geodetic (WGS84) to ECEF coordinates. Returns [X, Y, Z] in meters.
 pub fn geodetic_to_ecef(lat_deg: f64, lon_deg: f64, alt_m: f64) -> Vector3<f64> {
     let lat = lat_deg.to_radians();

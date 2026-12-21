@@ -161,10 +161,7 @@ fn demo_site(site: JsValue) -> Result<PipelineOptions, JsValue> {
     }
     let error = || JsValue::from_str("Invalid WGS84 station");
     let [lat, lon, alt]: [f64; 3] = serde_wasm_bindgen::from_value(site).map_err(|_| error())?;
-    if !(-90.0..=90.0).contains(&lat)
-        || !(-180.0..=180.0).contains(&lon)
-        || !(-10000.0..=100000.0).contains(&alt)
-    {
+    if !crate::core::coordinates::valid_station(lat, lon, alt) {
         return Err(error());
     }
     Ok(PipelineOptions {

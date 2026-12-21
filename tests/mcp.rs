@@ -1,0 +1,146 @@
+#![cfg(feature = "mcp")]
+
+use leosop::pnt::experiment;
+use serde_json::{json, Value};
+use std::io::{BufRead, BufReader, Write};
+use std::process::{Child, Command, Stdio};
+use std::sync::mpsc::{channel, Receiver};
+use std::time::Duration;
+
+struct Client {
+    server: Child,
+    responses: Receiver<String>,
+}
+
+impl Drop for Client {
+    fn drop(&mut self) {
+        let _ = self.server.kill();
+        let _ = self.server.wait();
+    }
+}
+
+impl Client {
+    fn connect() -> Self {
+        let mut server = Command::new(env!("CARGO_BIN_EXE_leosop-mcp"))
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let output = server.stdout.take().unwrap();
+        let (sender, responses) = channel();
+        std::thread::spawn(move || {
+            for line in BufReader::new(output).lines().map_while(Result::ok) {
+                if sender.send(line).is_err() {
+                    break;
+                }
+            }
+        });
+        Self { server, responses }
+    }
+
+    fn send(&mut self, value: Value) {
+        writeln!(self.server.stdin.as_mut().unwrap(), "{value}").unwrap();
+    }
+
+    fn rpc(&mut self, id: u32, method: &str, params: Value) -> Value {
+        self.send(json!({"jsonrpc":"2.0","id":id,"method":method,"params":params}));
+        let line = self
+            .responses
+            .recv_timeout(Duration::from_secs(30))
+            .expect("MCP response timeout or EOF");
+        let reply: Value = serde_json::from_str(&line).expect("stdout must be JSON-RPC only");
+        assert_eq!(reply["jsonrpc"], "2.0");
+        assert_eq!(reply["id"], id, "{reply}");
+        reply
+    }
+
+    fn call(&mut self, id: u32, name: &str, args: Value) -> Value {
+        let response = self.rpc(id, "tools/call", json!({"name":name,"arguments":args}));
+        assert!(
+            response.get("error").is_none() && response["result"]["isError"] != true,
+            "{response}"
+        );
+        response["result"]["structuredContent"].clone()
+    }
+}
+
+#[test]
+fn stdio_contract_and_shared_solver() {
+    let mut c = Client::connect();
+    let hello=c.rpc(1,"initialize",json!({
+        "protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"integration","version":"1"}
+    }));
+    assert_eq!(
+        hello["result"]["serverInfo"]["version"],
+        env!("CARGO_PKG_VERSION"),
+        "{hello}"
+    );
+    assert!(hello["result"]["capabilities"]["tools"].is_object());
+    c.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
+    let list = c.rpc(2, "tools/list", json!({}));
+    let tools = list["result"]["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 4, "{list}");
+    for tool in tools {
+        assert_eq!(tool["annotations"]["readOnlyHint"], true);
+        assert_eq!(tool["inputSchema"]["additionalProperties"], false, "{tool}");
+    }
+    let args = json!({"lat":-33.87,"lon":151.21,"alt":45,"n_sats":8,"n_epochs":40,
+        "trials":3,"seed":42,"scenario":"combined","wls":false,"wnbls":true});
+    let config = serde_json::from_value(args.clone()).unwrap();
+    let single = c.call(3, "leosop_experiment", args.clone());
+    let paired = c.call(4, "leosop_compare", args.clone());
+    assert_eq!(single, paired["reports"][0]);
+    let native = experiment::compare(config).unwrap();
+    for (i, report) in native.iter().enumerate() {
+        let r = &paired["reports"][i];
+        assert_eq!(r["source"], "synthetic");
+        assert_eq!(r["solved"], report.solved);
+        assert_eq!(r["failed"], report.failures.len());
+        assert_eq!(r["config"], serde_json::to_value(report.config).unwrap());
+        if let Some(stats) = &report.statistics {
+            assert!(
+                (r["statistics"]["rmse_3d_m"].as_f64().unwrap() - stats.rmse_3d_m).abs() < 1e-12
+            );
+            assert_eq!(r["statistics"]["within_1cm_3d"], stats.within_1cm_3d);
+        } else {
+            assert!(r["statistics"].is_null());
+        }
+    }
+    let orbit = c.call(
+        5,
+        "leosop_visibility",
+        json!({"lat":59.92,"lon":10.79,"alt":50,"elapsed_s":0}),
+    );
+    assert_eq!(orbit["catalog_size"], 10540);
+    assert_eq!(orbit["count"], 90);
+    assert_eq!(
+        orbit["highest"][0]["satellite"].as_str().unwrap().trim(),
+        "STARLINK-3046"
+    );
+    for (key, value) in [
+        ("lat", json!(91)),
+        ("trials", json!(101)),
+        ("seed", json!(u32::MAX)),
+        ("path", json!("anything")),
+        ("n_epochs", json!(-1)),
+    ] {
+        let mut invalid = args.clone();
+        invalid[key] = value;
+        let rejected = c.rpc(
+            6,
+            "tools/call",
+            json!({"name":"leosop_experiment","arguments":invalid}),
+        );
+        assert!(
+            rejected["error"].is_object() || rejected["result"]["isError"] == true,
+            "{rejected}"
+        );
+    }
+    let evidence = c.call(7, "leosop_evidence", json!({}));
+    assert_eq!(evidence["docs/qin-timing.json"]["timing"]["frames"], 1009);
+    assert_eq!(
+        evidence["docs/starloc-complete78.json"]["simultaneous_sites"],
+        1
+    );
+    assert_eq!(c.rpc(8, "ping", json!({}))["result"], json!({}));
+}

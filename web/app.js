@@ -1,4 +1,4 @@
-import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.97";
+import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.98";
 
 const $ = (id) => document.getElementById(id);
 const num = id => {

@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
+#[cfg_attr(feature = "mcp", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "native", derive(clap::ValueEnum))]
 pub enum Scenario {
     Nominal,
@@ -26,6 +27,7 @@ pub enum Scenario {
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
+#[cfg_attr(feature = "mcp", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "native", derive(clap::Args))]
 pub struct Experiment {
     #[cfg_attr(feature = "native", arg(long, default_value_t = 8))]

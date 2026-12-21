@@ -1,6 +1,7 @@
 [package]
 name = "leosop"
-version = "0.1.97"
+version = "0.1.98"
+default-run = "leosop"
 edition = "2021"
 rust-version = "1.89"
 description = "LeoSOP — passive positioning using LEO signals of opportunity"
@@ -18,9 +19,15 @@ name = "leosop"
 path = "src/main.rs"
 required-features = ["native"]
 
+[[bin]]
+name = "leosop-mcp"
+path = "src/bin/leosop-mcp.rs"
+required-features = ["mcp"]
+
 [features]
 default = ["native"]
 native = ["dep:clap", "dep:ureq", "dep:satkit"]
+mcp = ["dep:rmcp", "dep:schemars", "dep:tokio"]
 wasm = [
     "dep:wasm-bindgen",
     "dep:serde-wasm-bindgen",
@@ -51,6 +58,11 @@ wasm-bindgen = { version = "0.2", optional = true }
 serde-wasm-bindgen = { version = "0.6", optional = true }
 js-sys = { version = "0.3", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
+
+# Local stdio server only. Keep the protocol stack out of the browser build.
+rmcp = { version = "3.16", default-features = false, features = ["base64", "macros", "server", "transport-io"], optional = true }
+schemars = { version = "1", optional = true }
+tokio = { version = "1", features = ["macros", "rt", "sync"], optional = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 getrandom = { version = "0.2", features = ["js"] }

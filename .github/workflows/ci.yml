@@ -20,6 +20,9 @@ jobs:
       - name: Test (native)
         run: cargo test --locked
 
+      - name: Exercise the Rust MCP server over stdio
+        run: cargo test --locked --no-default-features --features mcp --test mcp
+
       - name: Check (wasm)
         run: cargo check --locked --target wasm32-unknown-unknown --no-default-features --features wasm
 

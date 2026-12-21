@@ -1,0 +1,189 @@
+//! Local, read-only MCP adapter. stdout belongs exclusively to the SDK.
+use std::sync::Arc;
+
+use anyhow::{ensure, Result};
+use chrono::DateTime;
+use leosop::{
+    core::coordinates::valid_station,
+    orbit::{passes::find_visible_satellites_from_entries, tle::parse_tle_text},
+    pnt::experiment::{self, Experiment, Report},
+};
+use rmcp::{
+    handler::server::wrapper::Parameters,
+    model::{CallToolResult, Implementation, ServerCapabilities, ServerConfig},
+    tool, tool_handler, tool_router, ServerHandler, ServiceExt,
+};
+use schemars::JsonSchema;
+use serde::Deserialize;
+use serde_json::{json, Value};
+use tokio::sync::Semaphore;
+
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+const CATALOG: &str = include_str!("../../data/tle/starlink_gp_20261217.tle");
+const EPOCH_MS: i64 = 1_797_458_401_999;
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Visibility {
+    /// WGS84 latitude in degrees.
+    lat: f64,
+    /// WGS84 longitude in degrees, east positive.
+    lon: f64,
+    /// WGS84 ellipsoid height in metres.
+    alt: f64,
+    /// Seconds after the archived display epoch, 0 through 4800.
+    #[schemars(range(min = 0, max = 4800))]
+    elapsed_s: u32,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Empty {}
+
+#[derive(Clone)]
+struct LeoSop(Arc<Semaphore>);
+
+fn error(message: &str) -> CallToolResult {
+    CallToolResult::structured_error(json!({"error": message}))
+}
+
+impl LeoSop {
+    // Keep stdio responsive during a fit. A cancelled RPC cannot free the
+    // permit while its blocking job is still using the CPU.
+    async fn compute(
+        &self,
+        work: impl FnOnce() -> Result<Value> + Send + 'static,
+    ) -> CallToolResult {
+        let Ok(permit) = self.0.clone().try_acquire_owned() else {
+            return error("A computation is running. Retry after it finishes.");
+        };
+        match tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            work()
+        })
+        .await
+        {
+            Ok(Ok(value)) => CallToolResult::structured(value),
+            Ok(Err(e)) => error(&e.to_string()),
+            Err(_) => error("Computation did not complete"),
+        }
+    }
+}
+
+fn summary(report: Report) -> Value {
+    json!({
+        "version": report.version, "source": report.source, "config": report.config,
+        "solved": report.solved, "failed": report.failures.len(),
+        "statistics": report.statistics, "epoch_interval_s": report.epoch_interval_s,
+        "first_failure": report.failures.first(),
+        "first_solution": report.samples.first()
+    })
+}
+
+fn check_budget(config: &Experiment) -> Result<()> {
+    ensure!((4..=24).contains(&config.n_sats) && (2..=900).contains(&config.n_epochs)
+        && (1..=100).contains(&config.trials)
+        && config.n_sats * config.n_epochs * config.trials <= 256_000,
+        "MCP requires 4–24 satellites, 2–900 epochs, 1–100 trials and at most 256000 satellite-epochs");
+    Ok(())
+}
+
+#[tool_router]
+impl LeoSop {
+    #[tool(
+        description = "Run a seeded synthetic LeoSOP experiment at WGS84 lat/lon (degrees), alt (ellipsoid metres). Return aggregate statistics, first solution and first failure. Limit 256000 satellite-epochs across up to 100 trials.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    async fn leosop_experiment(
+        &self,
+        Parameters(config): Parameters<Experiment>,
+    ) -> CallToolResult {
+        self.compute(move || {
+            check_budget(&config)?;
+            ensure!(!config.wls || !config.wnbls, "Select either WLS or WNBLS");
+            Ok(summary(experiment::run(config)?))
+        })
+        .await
+    }
+
+    #[tool(
+        description = "Compare four fits on the same synthetic observations at WGS84 lat/lon (degrees), alt (metres). Method flags are superseded by the paired methods. Same limits as leosop_experiment.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    async fn leosop_compare(&self, Parameters(config): Parameters<Experiment>) -> CallToolResult {
+        self.compute(move || {
+            check_budget(&config)?;
+            Ok(json!({"source":"synthetic","reports":experiment::compare(config)?.map(summary)}))
+        })
+        .await
+    }
+
+    #[tool(
+        description = "Archived Starlink SGP4 geometry from 2026-12-16T22:00:01.999Z. Count satellites at least 10 degrees up and return the highest 12. Historical geometry only.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    async fn leosop_visibility(&self, Parameters(v): Parameters<Visibility>) -> CallToolResult {
+        self.compute(move || {
+            ensure!(valid_station(v.lat, v.lon, v.alt), "Invalid WGS84 station");
+            ensure!(v.elapsed_s <= 4800, "elapsed_s must be in 0..=4800");
+            let time = DateTime::from_timestamp_millis(EPOCH_MS + i64::from(v.elapsed_s) * 1000)
+                .ok_or_else(|| anyhow::anyhow!("Invalid catalog epoch"))?;
+            let entries = parse_tle_text(CATALOG);
+            let visible =
+                find_visible_satellites_from_entries(&entries, v.lat, v.lon, v.alt, time, 10.0);
+            let top: Vec<_> = visible.iter().take(12).map(|s| json!({
+                "satellite":s.name,"norad_id":s.norad_id,"elevation_deg":s.elevation_deg,
+                "azimuth_deg":s.azimuth_deg,"range_m":s.range_m,"range_rate_m_s":s.range_rate_ms
+            })).collect();
+            Ok(
+                json!({"source":"archived_tle_sgp4","catalog":"starlink_gp_20261217.tle",
+                "utc":time,"catalog_size":entries.len(),"minimum_elevation_deg":10,
+                "count":visible.len(),"highest":top}),
+            )
+        })
+        .await
+    }
+
+    #[tool(
+        description = "Read bundled Qin timing and StarLoc observation audits. These archived summaries do not certify a centimetre field fix.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn leosop_evidence(&self, Parameters(_): Parameters<Empty>) -> CallToolResult {
+        let records = [
+            (
+                "docs/qin-timing.json",
+                include_str!("../../docs/qin-timing.json"),
+            ),
+            (
+                "docs/starloc-complete78.json",
+                include_str!("../../docs/starloc-complete78.json"),
+            ),
+        ];
+        let mut evidence = json!({"source":"archived_audit","version":VERSION});
+        for (name, raw) in records {
+            let Ok(report) = serde_json::from_str::<Value>(raw) else {
+                return error("Invalid bundled audit");
+            };
+            evidence[name] = report;
+        }
+        CallToolResult::structured(evidence)
+    }
+}
+
+#[tool_handler]
+impl ServerHandler for LeoSop {
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("leosop", VERSION))
+            .with_instructions("Keep simulations, historical geometry and field evidence separate. Aggregate centimetre rates use all attempts.")
+    }
+}
+
+#[tokio::main(flavor = "current_thread")]
+async fn main() -> Result<()> {
+    let service = LeoSop(Arc::new(Semaphore::new(1)))
+        .serve(rmcp::transport::stdio())
+        .await?;
+    service.waiting().await?;
+    Ok(())
+}

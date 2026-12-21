@@ -1,5 +1,5 @@
 // Browser display only. See src/orbit/display_catalog.rs for LSGP v1.
-import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.97";
+import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.98";
 export { epoch };
 export const duration = 4800; // Below the shortest sampled revolution. Never stitch two passes.
 export const earthKm = 6371;

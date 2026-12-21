@@ -1,0 +1,4 @@
+interface:
+  display_name: "LeoSOP"
+  short_description: "运行 LeoSOP 的 Rust 定位仿真、同观测对比与历史轨道分析"
+  default_prompt: "请用 $leosop 在指定测站对比四种解算方法，检查厘米级达标率和失败次数。"

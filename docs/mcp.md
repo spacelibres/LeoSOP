@@ -1,0 +1,58 @@
+# LeoSOP local MCP
+
+The native Rust binary uses the [official Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk)
+over stdio. It accepts structured requests and uses only in-process calculations
+and bundled inputs. No account, network service, path arguments or interpreter
+are required at runtime. The browser build excludes this feature.
+
+## Build and verify
+
+Run from the checkout root.
+
+```sh
+cargo build --release --locked --no-default-features --features mcp --bin leosop-mcp
+cargo test --release --locked --no-default-features --features mcp --test mcp
+```
+
+The integration test starts the actual binary and checks initialization,
+discovery, invalid arguments, native solver agreement and the embedded archives.
+Point an MCP client at the absolute path of `target/release/leosop-mcp`
+(`.exe` on Windows) with no arguments. Reserve stdout for JSON-RPC.
+
+Trusted Codex project sessions use [.codex/config.toml](../.codex/config.toml)
+and [the project skill](../.agents/skills/leosop/SKILL.md). Build once before
+first use to cache the dependencies. The project command runs the locked
+release binary through Cargo offline. Reopen the project after configuration
+changes. Check discovery with `codex mcp get leosop`. Invoke `$leosop` to
+compare a simulated trial with archived evidence.
+
+## Tools
+
+- `leosop_experiment` uses the same input as the browser experiment. Example
+  input for `leosop_experiment` or `leosop_compare` follows below.
+- `leosop_compare` fits all four methods on identical observations. The
+  returned configurations identify the methods and supersede input flags.
+- `leosop_visibility` takes `{"lat":31.23,"lon":121.47,"alt":19.5,"elapsed_s":0}`.
+  It runs direct SGP4 on the bundled 10,540-satellite TLE set, covering 0–4,800 s
+  after 2026-12-16 22:00:01.999 UTC. The count uses a 10° mask. Details are
+  limited to the highest twelve. These are predicted geometries only.
+- `leosop_evidence` takes `{}`. It returns the archived Qin frame timing
+  and StarLoc multi-label audits with the repository paths they came from.
+  It does not perform a new field experiment.
+
+```json
+{"lat":31.23,"lon":121.47,"alt":19.5,"n_sats":8,"n_epochs":80,"seed":42,"trials":10,"scenario":"combined","wls":false,"wnbls":true}
+```
+
+Supply WGS84 latitude and longitude in degrees and ellipsoid height in metres.
+No tool looks up the server's IP. See `tools/list` for scenarios and required
+fields. Use `wls:false` for Huber, `wls:true` for WLS, or `wls:false,wnbls:true`
+for clock-constrained fits with optional `arc_drift:true`. The server accepts
+one computation at a time, 4–24 satellites, 2–900 epochs, 1–100 trials and
+at most 256,000 satellite-epochs per request. Use the native CLI for larger runs.
+
+Experiment summaries include the first successful and first failed trial
+when present. Check that solved + failed equals trials. Report 3D centimetre
+counts over all attempts. Coverage, RMSE and P95 use converged trials only.
+No solutions yields null statistics. Synthetic coverage and historical TLE
+visibility cannot demonstrate centimetre performance on Starlink field data.
