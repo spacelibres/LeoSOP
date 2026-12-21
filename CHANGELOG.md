@@ -7,6 +7,12 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.100] — 2026-12-22
+
+- Start IP lookup and WASM initialization in parallel. Give IP, module
+  startup and tile retrieval independent time limits. Exercise a cold
+  download longer than the IP timeout in the browser regression.
+
 ## [0.1.99] — 2026-12-22
 
 - Replace the Python ETOPO and Starlink preview generators with optional

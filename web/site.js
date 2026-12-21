@@ -1,4 +1,4 @@
-import {loadWasm} from "./wasm.js?v=0.1.99";
+import {loadWasm} from "./wasm.js?v=0.1.100";
 
 // Only the IP provider sees the lookup request. Fetch one same-origin
 // ETOPO tile for automatic estimates. Manual and archive sites stay local.
@@ -22,12 +22,30 @@ export async function locateIP(signal) {
   };
 }
 
-export async function heightAt(lat, lon, signal) {
-  const wasm = await loadWasm();
+export async function heightAt(lat, lon, signal, wasm = null) {
+  wasm ??= await loadWasm();
   const name = wasm.relief_tile(lat,lon);
   const response = await fetch("./data/relief/"+name,{signal});
   if (!response.ok) throw Error("Relief unavailable");
   return wasm.relief_height(lat,lon,new Uint8Array(await response.arrayBuffer()));
+}
+
+// The module is shared with the globe. Stop waiting on a cancelled lookup
+// without cancelling another view's initialization.
+async function waitForStep(job, task, ms) {
+  const timeout = setTimeout(()=>job.abort(), ms);
+  let stop;
+  const cancelled = new Promise((_,reject)=>{
+    stop = ()=>reject(Error("Station lookup interrupted"));
+    job.signal.addEventListener("abort",stop,{once:true});
+    if (job.signal.aborted) stop();
+  });
+  try {
+    return await Promise.race([task,cancelled]);
+  } finally {
+    clearTimeout(timeout);
+    job.signal.removeEventListener("abort",stop);
+  }
 }
 
 export function bindSite({start, ready, changed, failed}) {
@@ -87,15 +105,20 @@ export function bindSite({start, ready, changed, failed}) {
     $("site-summary").textContent = "获取经纬度和地形高度";
     $("site-note").textContent = "可直接填写坐标，停止自动获取。";
     start();
-    let ip, terrain;
-    const timer = setTimeout(()=>job.abort(),8000);
+    let ip, terrain, wasm;
+    // A slow first download must not consume either HTTP lookup's budget.
+    const module = loadWasm().catch(()=>null);
     try {
-      ip = await locateIP(job.signal);
-      terrain = await heightAt(ip.lat,ip.lon,job.signal);
+      ip = await waitForStep(job,locateIP(job.signal),8000);
+      if (pending !== job) return;
+      $("site-summary").textContent = "已获取经纬度，正在加载高程模块…";
+      wasm = await waitForStep(job,module,30000);
+      if (pending !== job) return;
+      if (!wasm) throw Error("WASM unavailable");
+      $("site-summary").textContent = "正在读取当地地形…";
+      terrain = await waitForStep(job,heightAt(ip.lat,ip.lon,job.signal,wasm),8000);
     } catch {
       // Preserve a valid previous site on refresh failure.
-    } finally {
-      clearTimeout(timer);
     }
     if (pending !== job) return;
     cancel();
@@ -109,7 +132,7 @@ export function bindSite({start, ready, changed, failed}) {
     sync(true);
     if (terrain) return ready();
     panel.open = true;
-    const message = (ip ? "未能读取地形高度。" : "未能获取 IP 位置。")+
+    const message = (!ip ? "未能获取 IP 位置。" : !wasm ? "计算模块载入失败。" : "未能读取地形高度。")+
       (keep ? "已保留原坐标，可重新运行。" : ip ? "请补填椭球高或重试。" : "请填写坐标或重试。");
     $("site-error").textContent = message;
     failed(message);

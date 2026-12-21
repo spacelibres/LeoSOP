@@ -1,6 +1,6 @@
 // Browser adapter for the shared Rust LSGP replay engine.
-import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.99";
-import { loadWasm } from "./wasm.js?v=0.1.99";
+import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.100";
+import { loadWasm } from "./wasm.js?v=0.1.100";
 
 const { OrbitReplay, station_xyz_km } = await loadWasm();
 export { epoch };

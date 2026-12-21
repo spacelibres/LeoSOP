@@ -20,7 +20,16 @@ async page => {
   });
   const values = prefix=>Promise.all(["lat","lon","alt"].map(k=>el(prefix+"-"+k).inputValue()));
   try {
+    // A cold WASM download can exceed the IP timeout without either network
+    // service being slow. Delay just that response on the first visit.
+    await p.route("**/leosop_wasm_bg.wasm*", async r=>{
+      await p.waitForTimeout(8500);
+      await r.continue();
+    },{times:1});
     await p.goto(url);
+    await p.waitForFunction(()=>!document.querySelector("#complete").hidden ||
+      !!document.querySelector("#site-error").textContent);
+    check(await el("site-error").textContent()==="","cold WASM download consumed the lookup timeout");
     await el("complete").waitFor();
     for (const prefix of ["rover","orbit","doppler"]) {
       check((await values(prefix)).join() === "39.7392,-104.9903,1608",prefix+" station mismatch");

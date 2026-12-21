@@ -1,5 +1,5 @@
-import {bindSite} from "./site.js?v=0.1.99";
-import {loadWasm} from "./wasm.js?v=0.1.99";
+import {bindSite} from "./site.js?v=0.1.100";
+import {loadWasm} from "./wasm.js?v=0.1.100";
 
 // Run a complete batch off the main thread. Cancelling terminates the actual
 // computation, so an old report can never overwrite a newer experiment.
@@ -396,7 +396,7 @@ function init() {
     info.textContent = "读取基准结果…";
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.99");
+        const resp = await fetch("./data/"+file+".json?v=0.1.100");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -433,7 +433,7 @@ function init() {
     state.dataset.loading = "true";
     state.textContent = "载入专项工具…";
     try {
-      const tools = await import("./app.js?v=0.1.99");
+      const tools = await import("./app.js?v=0.1.100");
       await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)}, site.read);
       $("toolbox").hidden = false;
       state.hidden = true;
@@ -446,7 +446,7 @@ function init() {
   $("globe-open").onclick = async () => {
     dialog.showModal();
     try {
-      orbitModule ??= await import("./orbits.js?v=0.1.99");
+      orbitModule ??= await import("./orbits.js?v=0.1.100");
       if (!dialog.open) return;
       orbitModule.openOrbit(site.read());
     } catch (error) {
