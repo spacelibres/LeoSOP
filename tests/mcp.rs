@@ -79,7 +79,7 @@ fn stdio_contract_and_shared_solver() {
     c.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
     let list = c.rpc(2, "tools/list", json!({}));
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 4, "{list}");
+    assert_eq!(tools.len(), 5, "{list}");
     for tool in tools {
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         assert_eq!(tool["inputSchema"]["additionalProperties"], false, "{tool}");
@@ -143,4 +143,24 @@ fn stdio_contract_and_shared_solver() {
         1
     );
     assert_eq!(c.rpc(8, "ping", json!({}))["result"], json!({}));
+    let catalog = c.call(9, "leosop_algorithms", json!({}));
+    assert_eq!(catalog["live_verification"], false);
+    assert_eq!(catalog["version"], env!("CARGO_PKG_VERSION"));
+    assert!(catalog["families"].as_array().unwrap().len() >= 17);
+    let detail = c.call(10, "leosop_algorithms", json!({"family":"clock"}));
+    assert_eq!(detail["families"].as_array().unwrap().len(), 1);
+    assert!(detail["proofs"]["radial_clock_separation"]
+        .as_str()
+        .unwrap()
+        .contains("a ≠ b"));
+    assert_eq!(detail["references"]["dual"]["kind"], "paper");
+    assert_eq!(detail["references"]["rtklib"]["kind"], "project");
+    for args in [json!({"family":"missing"}), json!({"path":"file.lean"})] {
+        let result = c.rpc(
+            11,
+            "tools/call",
+            json!({"name":"leosop_algorithms","arguments":args}),
+        );
+        assert!(result["error"].is_object() || result["result"]["isError"] == true);
+    }
 }

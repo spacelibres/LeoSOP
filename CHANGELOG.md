@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.101] — 2026-12-22
+
+- Register 17 algorithm families with source paths, references, scope and
+  remaining gaps. Expose the catalogue and exact Lean proofs through the
+  read-only Rust MCP tool `leosop_algorithms` and project skill.
+- Check 36 model properties with pinned Lean and Mathlib4, including clock
+  observability and integer-origin ambiguity. Add Rust numerical regressions,
+  a verifier for theorem dependencies and a separate CI job. These checks
+  make no new claim of field accuracy.
+
 ## [0.1.100] — 2026-12-22
 
 - Start IP lookup and WASM initialization in parallel. Give IP, module

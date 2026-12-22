@@ -502,6 +502,57 @@ mod tests {
     use super::*;
     use nalgebra::Matrix2x5;
 
+    // LeoSOP.doppler_cubic and startup_integer_gauge. At t=2 the primitive
+    // of 1 + 2t + 3t² + 4t³ is 30. A common phase origin is invisible,
+    // while changing just the second observation must move the innovation.
+    #[test]
+    fn cubic_increment_and_prelock_integer() {
+        let state = |time_s| SatelliteState {
+            id: 0,
+            time_s,
+            position_ecef: Vector3::zeros(),
+            velocity_ecef: Vector3::zeros(),
+            clock_bias_s: 0.,
+            clock_drift_s_s: 0.,
+        };
+        let prev = state(0.);
+        let next = state(2.);
+        let observation =
+            |epoch, carrier_phase_m, doppler_m_s, doppler_rate_m_s2| SingleObservation {
+                epoch,
+                satellite: 0,
+                pseudorange_m: if epoch == 0 { 100. } else { 70. },
+                carrier_phase_m,
+                doppler_m_s,
+                doppler_rate_m_s2,
+                loss_of_lock: false,
+            };
+        let check = |origin: f64, jump: f64| {
+            let a = observation(0, 100. + origin, 1., 2.);
+            let b = observation(1, 70. + origin + jump, 49., 62.);
+            innovations(
+                &Sample {
+                    sat: &prev,
+                    obs: &a,
+                    arc: 0,
+                },
+                &Sample {
+                    sat: &next,
+                    obs: &b,
+                    arc: 0,
+                },
+                [1.; 4],
+                ClockProcess::default(),
+            )
+        };
+        for cycles in [-200, 0, 127] {
+            let origin = f64::from(cycles) * 0.025;
+            let [code, phase] = check(origin, 0.);
+            assert!(code.abs() < 1e-13 && phase.abs() < 1e-13);
+            assert!(check(origin, 0.025)[1] > 0.01);
+        }
+    }
+
     #[test]
     fn conditional_process_matches_full_inverse_at_irregular_steps() {
         let clock = ClockProcess::default();

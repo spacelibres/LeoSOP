@@ -1,0 +1,273 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.Order
+
+open scoped BigOperators
+
+namespace LeoSOP
+
+/-- Finite weighted least squares. At orthogonality, every feasible
+    perturbation satisfying the cross-term condition costs at least as much. -/
+theorem weighted_minimum {ι : Type} (s : Finset ι) (w r d : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (orth : ∑ i in s, w i * r i * d i = 0) :
+    ∑ i in s, w i * r i ^ 2 ≤ ∑ i in s, w i * (r i + d i) ^ 2 := by
+  have expand : ∑ i in s, w i * (r i + d i)^2 =
+      (∑ i in s, w i * r i^2) + 2 * (∑ i in s, w i * r i * d i) +
+      ∑ i in s, w i * d i^2 := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [expand, orth, mul_zero, add_zero]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun i hi => mul_nonneg (hw i hi) (sq_nonneg _))
+
+/-- Scalar block elimination with positive pivot q and right hand side (u,v). -/
+theorem schur_recover (a b q u v x : ℝ) (hq : 0 < q)
+    (reduced : (a - b*b/q)*x = u - b*v/q) :
+    a*x + b*((v-b*x)/q) = u ∧ b*x + q*((v-b*x)/q) = v := by
+  have hn := ne_of_gt hq
+  field_simp [hn] at reduced ⊢
+  constructor <;> linarith
+
+/-- The outlier branch of the radial Huber weight caps the whitened norm. -/
+theorem huber_cap (z : ℝ) (hz : 3 < z) :
+    0 < 3/z ∧ 3/z < 1 ∧ (3/z)*z = 3 := by
+  have hp : 0 < z := by linarith
+  exact ⟨by positivity, (div_lt_one hp).2 hz, by field_simp [ne_of_gt hp]⟩
+
+/-- Project the integrated drift noise off its end-point increment. -/
+theorem clock_innovation (qb qd t : ℝ) (hb : 0 ≤ qb) (hd : 0 < qd) (ht : 0 < t) :
+    qd*t^2/2 - (t/2)*(qd*t) = 0 ∧
+    qb*t + qd*t^3/3 - 2*(t/2)*(qd*t^2/2) + (t/2)^2*(qd*t) = qb*t + qd*t^3/12 ∧
+    0 < qb*t + qd*t^3/12 := by
+  exact ⟨by ring, by ring, by positivity⟩
+
+/-- The Hermite quadrature equals the cubic's primitive difference. -/
+theorem doppler_cubic (a b c d h : ℝ) :
+    h*(a + (a+b*h+c*h^2+d*h^3))/2 +
+      h^2*(b - (b+2*c*h+3*d*h^2))/12 =
+      a*h + b*h^2/2 + c*h^3/3 + d*h^4/4 := by ring
+
+/-- Observable geometric range minus satellite clock in metres has a null mode. -/
+theorem range_clock_gauge (r clock c shift : ℝ) :
+    (r + c*shift) - c*(clock + shift) = r - c*clock := by ring
+
+/-- In a quadratic-plus-periodic clock model, change the reference epoch
+    algebraically. s denotes the same sine value at the observation epoch. -/
+theorem clock_rebase (a b c d s t h : ℝ) :
+    (a+b*h+c*h^2) + (b+2*c*h)*(t-h) + c*(t-h)^2 + d*s =
+    a + b*t + c*t^2 + d*s := by ring
+
+/-- Cubic segment ends at the supplied position and velocity. -/
+theorem hermite_endpoint (p q v w h : ℝ) (hh : h ≠ 0) :
+    let a := (3*(q-p)/h-2*v-w)/h
+    let b := (v+w-2*(q-p)/h)/(h*h)
+    p+h*(v+h*(a+h*b)) = q ∧ v+h*(2*a+3*h*b) = w := by
+  dsimp
+  constructor <;> field_simp [hh] <;> ring
+
+/-- A constant pre-lock integer is invisible to the increment test,
+    including when the Doppler integral is nonzero. -/
+theorem startup_integer_gauge (p q lam integral : ℝ) (k : ℤ) :
+    (q + k*lam) - (p + k*lam) + integral = q - p + integral := by ring
+
+/-- Two candidates separated by one wavelength or more cannot both fit
+    a strict half-wavelength prediction bound. No guarantee at equality. -/
+theorem phase_unique (x y prediction lam : ℝ)
+    (gap : lam ≤ y-x) (hx : |x-prediction| < lam/2) :
+    lam/2 < |y-prediction| := by
+  have lower := (abs_lt.mp hx).1
+  exact lt_of_lt_of_le (by linarith : lam/2 < y-prediction) (le_abs_self _)
+
+/-- Integer-origin changes cancel only when the correction follows them. -/
+theorem ambiguity_origin (phase lam : ℝ) (n k : ℤ) :
+    ((phase + k) - ↑(n+k))*lam = (phase-n)*lam := by
+  rw [Int.cast_add]
+  ring
+
+/-- The ratio test can pass for a fixed pair of scores even with an
+    unmodelled common origin. This is only the positive-denominator branch. -/
+theorem ratio_threshold (best second threshold : ℝ) (hb : 0 < best) :
+    threshold ≤ second/best ↔ threshold*best ≤ second := le_div_iff hb
+
+/-- Positive definite horizontal covariance yields nonnegative NEES. -/
+theorem nees_nonnegative (ee nn en e n : ℝ) (he : 0 < ee) (hd : 0 < ee*nn-en^2) :
+    0 ≤ (nn*e^2 - 2*en*e*n + ee*n^2)/(ee*nn-en^2) := by
+  apply div_nonneg _ hd.le
+  apply nonneg_of_mul_nonneg_left _ he
+  have h : 0 ≤ (ee*n-en*e)^2 + (ee*nn-en^2)*e^2 :=
+    add_nonneg (sq_nonneg _) (mul_nonneg hd.le (sq_nonneg _))
+  nlinarith
+
+/-- Squared-axis eigenvalues of the symmetric 2x2 block have product det. -/
+theorem ellipse_product (ee nn en root : ℝ)
+    (hr : root^2 = (ee-nn)^2 + (2*en)^2) :
+    ((ee+nn+root)/2)*((ee+nn-root)/2) = ee*nn-en^2 := by nlinarith
+
+/-- Wilson score inversion after clearing denominators, n positive. -/
+theorem wilson_score (n k z p : ℝ) (hn : 0 < n) :
+    (n*p-k)^2 ≤ n*z^2*p*(1-p) ↔
+    n*((n+z^2)*p-(k+z^2/2))^2 ≤ z^2*(k*(n-k)+n*z^2/4) := by
+  have hp : 0 < n+z^2 := by positivity
+  rw [← mul_le_mul_left hp]
+  constructor <;> intro h <;> linarith
+
+/-- Dropping failed attempts inflates the success fraction. -/
+theorem all_attempts (k solved attempted : ℝ) (hk : 0 ≤ k)
+    (hs : 0 < solved) (ha : solved ≤ attempted) :
+    k/attempted ≤ k/solved := div_le_div_of_nonneg_left hk hs ha
+
+/-- Necessary metadata gate, not a statement that the metadata is true. -/
+theorem capture_gate (total simultaneous : ℕ) (sync timing truth iq orbit calibrated : Prop)
+    (ready : total ≥ simultaneous ∧ simultaneous ≥ 4 ∧ sync ∧ timing ∧ truth ∧
+      iq ∧ orbit ∧ calibrated) :
+    4 ≤ total ∧ sync ∧ truth ∧ calibrated := by
+  obtain ⟨h1,h2,h3,_,h4,_,_,h5⟩ := ready
+  exact ⟨le_trans h2 h1,h3,h4,h5⟩
+
+/-- In-plane Earth rotation preserves squared distance. -/
+theorem rotation_norm (x y s c : ℝ) (unit : s^2+c^2=1) :
+    (x*c+y*s)^2+(y*c-x*s)^2 = x^2+y^2 := by
+  calc
+    _ = (x^2+y^2)*(s^2+c^2) := by ring
+    _ = _ := by rw [unit,mul_one]
+
+/-- Full ECEF to ENU transformation under two unit-circle hypotheses. -/
+theorem enu_norm (x y z s c u v : ℝ) (lon : s^2+c^2=1) (lat : u^2+v^2=1) :
+    (-s*x+c*y)^2+(-u*c*x-u*s*y+v*z)^2+(v*c*x+v*s*y+u*z)^2 = x^2+y^2+z^2 := by
+  have h := rotation_norm (x*c+y*s) z u v lat
+  linarith [rotation_norm x y s c lon]
+
+/-- Ocean surface convention before geoid conversion, quantisation and tagging. -/
+theorem relief_ocean (height geoid : ℝ) (sea : height ≤ 0) :
+    max height 0 + geoid = geoid := by rw [max_eq_right sea, zero_add]
+
+theorem doppler_inverse (rate freq light : ℝ) (hf : freq ≠ 0) (hc : light ≠ 0) :
+    -(-freq*rate/light)*light/freq = rate := by
+  field_simp [hf,hc]
+  ring
+
+/-- Four-sample equispaced Lagrange interpolation including the m to km scale. -/
+theorem replay_cubic (a b c d u : ℝ) :
+    let f := fun t : ℝ => a+b*t+c*t^2+d*t^3
+    f 0 * (-(u-1)*(u-2)*(u-3)/6000) + f 1 * (u*(u-2)*(u-3)/2000) +
+    f 2 * (-u*(u-1)*(u-3)/2000) + f 3 * (u*(u-1)*(u-2)/6000) =
+      f u / 1000 := by
+  dsimp
+  ring
+
+/-- Zonal J2 and central force have no axial torque. T is the common
+    two-body factor, J and Z are the common J2 and latitude factors. -/
+theorem zonal_torque (x y T J Z : ℝ) :
+    x*(T*y+J*y*(Z-1))-y*(T*x+J*x*(Z-1)) = 0 := by ring
+
+/-- Exact position and velocity step for the constant-acceleration case. -/
+theorem rk4_constant (p v a h : ℝ) :
+    p+(v+2*(v+a*h/2)+2*(v+a*h/2)+(v+a*h))*(h/6) = p+v*h+a*h^2/2 ∧
+    v+(a+2*a+2*a+a)*(h/6) = v+a*h := by constructor <;> ring
+
+theorem ionosphere_scaling (k tec f : ℝ) (hf : f ≠ 0) :
+    4*(k*tec/((2*f)*(2*f))) = k*tec/(f*f) := by
+  field_simp [hf]
+  ring
+
+/-- At zenith the normalised dry and wet mapping numerators equal
+    their denominators. The split recombines for every dry fraction. -/
+theorem zenith_delay (dry wet f z : ℝ) (hd : dry ≠ 0) (hw : wet ≠ 0) :
+    z*f*(dry/dry)+z*(1-f)*(wet/wet) = z := by
+  rw [div_self hd, div_self hw]
+  ring
+
+/-- Directional positivity of a damped normal matrix. -/
+theorem damping_positive {ι : Type} (s : Finset ι) (w projected : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (d normSq : ℝ) (hd : 0 < d) (hn : 0 < normSq) :
+    0 < (∑ i in s, w i * projected i ^ 2) + d*normSq :=
+  add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun i hi =>
+    mul_nonneg (hw i hi) (sq_nonneg _)) (mul_pos hd hn)
+
+/-- Scalar direct measurement with independent errors. The optimal gain
+    gives the simplified covariance and minimises the posterior variance. -/
+theorem kalman_scalar (p r k : ℝ) (hp : 0 ≤ p) (hr : 0 < r) :
+    (1-p/(p+r))*p ≤ (1-k)^2*p+k^2*r := by
+  have hs : 0 < p+r := by positivity
+  have eq : ((1-k)^2*p+k^2*r) - (1-p/(p+r))*p = ((p+r)*k-p)^2/(p+r) := by
+    field_simp [ne_of_gt hs]
+    ring
+  exact sub_nonneg.mp (eq.symm ▸ div_nonneg (sq_nonneg _) hs.le :
+    0 ≤ ((1-k)^2*p+k^2*r) - (1-p/(p+r))*p)
+
+theorem tdoa_common (a b c d satelliteA satelliteB rover base : ℝ) :
+    ((a+rover+satelliteA)-(b+base+satelliteA)) -
+    ((c+rover+satelliteB)-(d+base+satelliteB)) = (a-b)-(c-d) := by ring
+
+/-- Normalised complex cross-correlation has squared magnitude at most 1
+    when both energies are positive. The cross-multiplied bound also allows
+    zero signal energy. R + iI is sum(conj(template) * signal). -/
+theorem correlation_bound {ι : Type} (s : Finset ι) (a b x y : ι → ℝ)
+    (A R I : ℝ) (ha : 0 < A) (e : ∑ j in s, (a j^2 + b j^2) = A)
+    (re : ∑ j in s, (a j*x j + b j*y j) = R)
+    (im : ∑ j in s, (a j*y j - b j*x j) = I) :
+    R^2+I^2 ≤ A*(∑ j in s, (x j^2+y j^2)) := by
+  have bound : 0 ≤ A^2*(∑ j in s, (x j^2+y j^2)) +
+      (R^2+I^2)*(∑ j in s, (a j^2+b j^2)) -
+      2*A*R*(∑ j in s, (a j*x j+b j*y j)) -
+      2*A*I*(∑ j in s, (a j*y j-b j*x j)) := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    apply Finset.sum_nonneg
+    intro j _
+    have h := add_nonneg (sq_nonneg (A*x j - R*a j + I*b j))
+      (sq_nonneg (A*y j - R*b j - I*a j))
+    linarith
+  rw [e,re,im] at bound
+  apply (mul_le_mul_left ha).mp
+  linarith
+
+/-- Unnormalised radix-two FFT butterfly energy identity, including twiddle. -/
+theorem butterfly_energy (x y a b s c : ℝ) (unit : s^2+c^2=1) :
+    (x+(a*c+b*s))^2+(y+(b*c-a*s))^2+(x-(a*c+b*s))^2+(y-(b*c-a*s))^2 =
+      2*(x^2+y^2+a^2+b^2) := by linarith [rotation_norm a b s c unit]
+
+/-- A dominated path reaching the same trellis state cannot overtake
+    the survivor after a common suffix. -/
+theorem viterbi_survivor (weak strong suffix : ℝ) (h : weak ≤ strong) :
+    weak + suffix ≤ strong + suffix := add_le_add_right h _
+
+/-- Normalised min-sum exclusion of the unique smallest magnitude. -/
+theorem minsum_exclusion (m next a b c d e : ℝ)
+    (h : next = min a (min b (min c (min d e)))) (hm : m < next) :
+    min m (min a (min b (min c (min d e)))) = m ∧
+    next ≤ a ∧ next ≤ b ∧ next ≤ c ∧ next ≤ d ∧ next ≤ e := by
+  rw [← h, min_eq_left hm.le]
+  have hn := h.le
+  simp only [le_min_iff] at hn
+  exact ⟨rfl, hn⟩
+
+/-- Two linearised observations of the same radial error and clock (metres).
+    This uses distinct projections and a single common clock. Independent beam
+    offsets would introduce additional unknowns. -/
+theorem radial_clock_separation (a b r clock y z : ℝ)
+    (geometry : a ≠ b) (h1 : y = a*r-clock) (h2 : z = b*r-clock) :
+    (y-z)/(a-b) = r ∧ a*((y-z)/(a-b))-y = clock := by
+  have hr : (y-z)/(a-b) = r := by
+    apply (div_eq_iff (sub_ne_zero.mpr geometry)).2
+    rw [h1,h2]
+    ring
+  exact ⟨hr, by rw [hr,h1]; ring⟩
+
+/-- Differential noise is amplified by the reciprocal projection gap. -/
+theorem radial_noise (a b r clock e f : ℝ) (geometry : a ≠ b) :
+    ((a*r-clock+e)-(b*r-clock+f))/(a-b)-r = (e-f)/(a-b) := by
+  field_simp [sub_ne_zero.mpr geometry]
+  ring
+
+/-- Any pair of beam offsets can absorb the same radial perturbation
+    when they are estimated without a physical tie. -/
+theorem free_beam_gauge (a b r u v shift : ℝ) :
+    a*(r+shift)-(u+a*shift) = a*r-u ∧
+    b*(r+shift)-(v+b*shift) = b*r-v := by constructor <;> ring
+
+end LeoSOP

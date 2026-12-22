@@ -1,0 +1,296 @@
+{
+  "references": {
+    "morgan": {
+      "kind": "paper",
+      "title": "Morgan et al. (2026), Toward Pseudorange-Based PNT with Starlink, §VII",
+      "url": "https://arxiv.org/abs/2611.13655"
+    },
+    "dual": {
+      "kind": "paper",
+      "title": "Morgan & Humphreys, NAVICON dual-receiver experiment",
+      "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/sMorganNavicon.pdf"
+    },
+    "huber": {
+      "kind": "paper",
+      "title": "Huber (1964), Robust Estimation of a Location Parameter",
+      "url": "https://doi.org/10.1214/aoms/1177703732"
+    },
+    "kalman": {
+      "kind": "paper",
+      "title": "Kalman (1960), A New Approach to Linear Filtering and Prediction Problems",
+      "url": "https://doi.org/10.1115/1.3662552"
+    },
+    "lambda": {
+      "kind": "paper",
+      "title": "New LAMBDA toolbox for mixed-integer models",
+      "url": "https://doi.org/10.1007/s10291-024-01738-z"
+    },
+    "wilson": {
+      "kind": "paper",
+      "title": "Wilson (1927), Probable Inference, the Law of Succession, and Statistical Inference",
+      "url": "https://www.jhanley.biostat.mcgill.ca/c607/ch08/wilson_jasa_1927.pdf"
+    },
+    "vallado": {
+      "kind": "paper",
+      "title": "Vallado et al. (2006), Revisiting Spacetrack Report #3",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/"
+    },
+    "niell": {
+      "kind": "paper",
+      "title": "Niell (1996), Global mapping functions for the atmosphere delay at radio wavelengths",
+      "url": "https://doi.org/10.1029/95JB03048"
+    },
+    "welch": {
+      "kind": "paper",
+      "title": "Welch (1967), FFT power spectrum estimation by averaging modified periodograms",
+      "url": "https://doi.org/10.1109/TAU.1967.1161901"
+    },
+    "viterbi": {
+      "kind": "paper",
+      "title": "Viterbi (1967), Error Bounds for Convolutional Codes and an Asymptotically Optimum Decoding Algorithm",
+      "url": "https://doi.org/10.1109/TIT.1967.1054010"
+    },
+    "qin": {
+      "kind": "paper",
+      "title": "Qin et al., Pilots and Other Predictable Elements of the Starlink Ku-Band Downlink",
+      "url": "https://arxiv.org/abs/2602.02627"
+    },
+    "downlink": {
+      "kind": "paper",
+      "title": "Signal Structure of the Starlink Ku-Band Downlink",
+      "url": "https://arxiv.org/abs/2210.11578"
+    },
+    "timing": {
+      "kind": "paper",
+      "title": "Timing Properties of the Starlink Ku-Band Downlink",
+      "url": "https://arxiv.org/abs/2501.05302"
+    },
+    "code": {
+      "kind": "paper",
+      "title": "Control-Field and Quasi-Cyclic Code Recovery in Starlink Downlink Signals",
+      "url": "https://arxiv.org/abs/2610.29387"
+    },
+    "esa": {
+      "kind": "reference",
+      "title": "ESA Navipedia, Parameters adjustment",
+      "url": "https://gssc.esa.int/navipedia/index.php/Parameters_adjustment"
+    },
+    "enu": {
+      "kind": "reference",
+      "title": "ESA Navipedia, Transformations between ECEF and ENU coordinates",
+      "url": "https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates"
+    },
+    "iono": {
+      "kind": "reference",
+      "title": "ESA Navipedia, Ionospheric Delay",
+      "url": "https://gssc.esa.int/navipedia/index.php/Ionospheric_Delay"
+    },
+    "etopo": {
+      "kind": "reference",
+      "title": "NOAA ETOPO 2022 User Guide",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/docs/1.2%20ETOPO%202022%20User%20Guide.pdf"
+    },
+    "exemplar": {
+      "kind": "data",
+      "title": "UT Austin Radionavigation Lab, Qin exemplar",
+      "url": "https://rnl-data.ae.utexas.edu/datastore/supplementaryMaterial/qin-starlink-pilots/"
+    },
+    "misko": {
+      "kind": "project",
+      "title": "misko/leo-tracker-reduxredux",
+      "url": "https://github.com/misko/leo-tracker-reduxredux"
+    },
+    "rtklib": {
+      "kind": "project",
+      "title": "RTKLIB",
+      "url": "https://github.com/tomojitakasu/RTKLIB"
+    },
+    "sdr": {
+      "kind": "project",
+      "title": "GNSS-SDR",
+      "url": "https://github.com/gnss-sdr/gnss-sdr"
+    },
+    "sgp4": {
+      "kind": "project",
+      "title": "python-sgp4",
+      "url": "https://github.com/brandon-rhodes/python-sgp4"
+    },
+    "satkit": {
+      "kind": "project",
+      "title": "SatKit",
+      "url": "https://github.com/ssmichael1/satkit"
+    }
+  },
+  "families": [
+    {
+      "id": "wls",
+      "algorithm": "静态伪距、相位、多普勒及变化率的加权最小二乘与分块 Huber",
+      "rust": ["src/pnt/mod.rs", "src/pnt/estimator.rs"],
+      "refs": ["esa", "huber", "morgan", "rtklib"],
+      "theorems": ["weighted_minimum", "huber_cap"],
+      "scope": "固定非负权且交叉项为零时目标不能下降。白化范数超过 3 时限制其加权影响。",
+      "limitations": "未证明非线性迭代全局收敛、Huber 权重迭代或噪声模型成立。",
+      "checks": ["tests/robust_map.rs", "tests/scientific.rs", "tests/single_receiver.rs"]
+    },
+    {
+      "id": "wnbls",
+      "algorithm": "随机钟差与漂移、分块 Schur 消元、弧段创新检测",
+      "rust": ["src/pnt/estimator/wnbls.rs"],
+      "refs": ["morgan", "timing", "rtklib"],
+      "theorems": ["clock_innovation", "schur_recover", "doppler_cubic"],
+      "scope": "钟过程协方差去相关和条件方差、二元消元回代、三次多普勒积分恒等式。",
+      "limitations": "标量消元仅是矩阵算法的特例。未证明实际钟噪声谱、重置检出率或与论文实现等价。",
+      "checks": ["tests/clock_batch.rs", "tests/cycle_slip.rs"]
+    },
+    {
+      "id": "clock",
+      "algorithm": "多项式加周期项的星钟拟合、星座钟、径向轨道与发射钟差可辨识性",
+      "rust": ["src/clock/mod.rs", "src/clock/estimator.rs", "src/pnt/estimator/session.rs"],
+      "refs": ["timing", "morgan", "dual", "rtklib"],
+      "theorems": ["clock_rebase", "range_clock_gauge", "radial_clock_separation", "radial_noise", "free_beam_gauge"],
+      "scope": "同一周期相位下换参考历元。两条线性化视线共用钟差且投影不同可分离，投影差决定差分噪声放大。自由逐束钟差可吸收径向扰动。",
+      "limitations": "双视线仅为可辨识性分析。未实现独立定轨，尚缺星载接收钟与发射钟的实测物理联系。",
+      "checks": ["tests/science.rs", "tests/session.rs"]
+    },
+    {
+      "id": "session",
+      "algorithm": "发射时刻迭代、轨道钟差 Hermite 插值与地球自转补偿",
+      "rust": ["src/pnt/estimator/session.rs"],
+      "refs": ["morgan", "vallado", "satkit"],
+      "theorems": ["hermite_endpoint", "rotation_norm"],
+      "scope": "非零时间步的三次段末端位置和速度复现，单位圆旋转保距。",
+      "limitations": "未证明光行时迭代收敛、产品参考系正确或插值误差界。",
+      "checks": ["tests/session.rs", "tests/scientific.rs"]
+    },
+    {
+      "id": "phase",
+      "algorithm": "多普勒辅助相位连续跟踪、整周校正、候选搜索与比值判决",
+      "rust": ["src/pnt/phase_counter.rs", "src/carrier_phase.rs", "src/pnt/estimator/wnbls.rs"],
+      "refs": ["lambda", "timing", "dual", "rtklib"],
+      "theorems": ["startup_integer_gauge", "phase_unique", "ambiguity_origin", "ratio_threshold"],
+      "scope": "常整周偏差对增量不可见。严格半波长内候选唯一，同步平移整数原点保持校正值。正分母比值与乘积判决等价。",
+      "limitations": "不覆盖半周边界、分母截断、候选全局最优或误固定概率。当前搜索不能视为完整 LAMBDA。",
+      "checks": ["tests/phase_counter.rs", "tests/carrier_phase.rs", "tests/cycle_slip.rs", "tests/science.rs"]
+    },
+    {
+      "id": "integrity",
+      "algorithm": "水平置信椭圆、NEES、Wilson 区间与全尝试成功率",
+      "rust": ["src/pnt/estimator.rs", "src/pnt/experiment.rs", "src/monte_carlo.rs"],
+      "refs": ["wilson", "esa", "rtklib"],
+      "theorems": ["ellipse_product", "nees_nonnegative", "wilson_score", "all_attempts"],
+      "scope": "正定协方差下 NEES 非负、特征值乘积、得分不等式配方及只计收敛样本的乐观偏差。",
+      "limitations": "未证明独立同分布、95% 实际覆盖率或残差检测可排除共模错误。",
+      "checks": ["tests/experiments.rs", "tests/scientific.rs"]
+    },
+    {
+      "id": "readiness",
+      "algorithm": "Qin 与 StarLoc 绝对定位元数据门槛",
+      "rust": ["src/pnt/data_audit.rs"],
+      "refs": ["qin", "exemplar", "dual", "misko"],
+      "theorems": ["capture_gate"],
+      "scope": "通过清单门槛必有至少四星、共同时基、接收机真值和测距标定声明。",
+      "limitations": "门槛是本项目的必要检查，不能证明元数据真实、跨站同束或厘米级达标。",
+      "checks": ["tests/data_audit.rs", "tests/science.rs"]
+    },
+    {
+      "id": "geodesy",
+      "algorithm": "WGS84、大地坐标与 ECEF、ENU 旋转、地形及大地水准面",
+      "rust": ["src/core/mod.rs", "src/core/coordinates.rs", "src/core/relief.rs"],
+      "refs": ["enu", "etopo", "rtklib"],
+      "theorems": ["enu_norm", "relief_ocean"],
+      "scope": "单位正弦余弦对下三维 ENU 保距，海面约定在量化前只留下大地水准面起伏。",
+      "limitations": "未证明椭球反算、极区数值行为、IP 坐标或地形栅格精度。",
+      "checks": ["tests/coordinates.rs", "tests/science.rs"]
+    },
+    {
+      "id": "orbit",
+      "algorithm": "TLE、SGP4、TEME 到 ECEF、过境和历史四点轨迹回放",
+      "rust": ["src/orbit/mod.rs", "src/orbit/propagator.rs", "src/orbit/tle.rs", "src/orbit/display_catalog.rs", "src/orbit/scene.rs", "src/orbit/replay.rs", "src/orbit/passes.rs"],
+      "refs": ["vallado", "sgp4", "satkit"],
+      "theorems": ["rotation_norm", "replay_cubic"],
+      "scope": "平面旋转保距，等间距拉格朗日四点回放精确复现三次多项式并完成米到千米换算。",
+      "limitations": "SGP4 库、时间尺度、地球定向、可见性和真实轨道误差尚未形式化。",
+      "checks": ["tests/propagator.rs", "tests/tle_scene.rs"]
+    },
+    {
+      "id": "dynamics",
+      "algorithm": "二体加 J2 的 RK4 与原生 SatKit 全力模型调用",
+      "rust": ["src/orbit/hpop.rs", "src/orbit/full_hpop.rs"],
+      "refs": ["vallado", "satkit"],
+      "theorems": ["zonal_torque", "rk4_constant"],
+      "scope": "轴对称加速度的轴向力矩为零，常加速度时 RK4 单步精确。",
+      "limitations": "未证明变加速度下的截断误差、长期稳定性或 SatKit 力模型。Vallado 用于区分 SGP4 对照。",
+      "checks": ["tests/tle_scene.rs"]
+    },
+    {
+      "id": "doppler",
+      "algorithm": "视线距离率与多普勒频移",
+      "rust": ["src/orbit/doppler.rs"],
+      "refs": ["downlink", "morgan", "misko"],
+      "theorems": ["doppler_inverse"],
+      "scope": "非零载频和光速下 Hz 与 m/s 的带符号往返恒等。",
+      "limitations": "不覆盖本振偏差、波束预补偿、相对论或真实频率误差。",
+      "checks": ["tests/science.rs", "tests/scientific.rs"]
+    },
+    {
+      "id": "atmosphere",
+      "algorithm": "IONEX、电离层一阶改正、简化 Niell 干湿映射及湿折射率层析",
+      "rust": ["src/gnss/mod.rs", "src/gnss/ionosphere.rs", "src/gnss/troposphere.rs", "src/gnss/tomography.rs"],
+      "refs": ["iono", "niell", "esa", "rtklib"],
+      "theorems": ["ionosphere_scaling", "zenith_delay", "damping_positive"],
+      "scope": "频率加倍一阶延迟减为四分之一，天顶干湿分量复合还原，非负观测权和正阻尼给出正方向曲率。",
+      "limitations": "未证明 IONEX 时空插值、完整 Niell 季节纬度变化、射线追踪或层析重建精度。",
+      "checks": ["tests/gnss_ionosphere.rs", "tests/gnss_troposphere.rs", "tests/gnss_tomography.rs", "tests/science.rs"]
+    },
+    {
+      "id": "ekf",
+      "algorithm": "位置速度钟差及多状态扩展卡尔曼滤波",
+      "rust": ["src/kalman.rs", "src/kalman_full.rs"],
+      "refs": ["kalman", "esa", "rtklib"],
+      "theorems": ["kalman_scalar"],
+      "scope": "标量直接观测、独立误差与正观测方差下的后验方差最优性。",
+      "limitations": "未证明多维 EKF 的线性化、协方差数值稳定性和一致性。",
+      "checks": ["tests/kalman.rs", "tests/kalman_full.rs"]
+    },
+    {
+      "id": "tdoa",
+      "algorithm": "时差互相关、双差和非线性定位链路",
+      "rust": ["src/tdoa/mod.rs", "src/tdoa/correlator.rs", "src/tdoa/solver.rs", "src/pipeline.rs"],
+      "refs": ["esa", "dual", "sdr"],
+      "theorems": ["tdoa_common", "weighted_minimum"],
+      "scope": "同一时刻可分离的站钟和星钟项在双差中抵消，线性化最小二乘满足条件极小性。",
+      "limitations": "未证明同步、互相关峰唯一、双差协方差或位置解唯一。",
+      "checks": ["tests/tdoa.rs", "tests/pipeline.rs", "tests/science.rs"]
+    },
+    {
+      "id": "spectrum",
+      "algorithm": "IQ 读取与仿真、OFDM、FFT、谱估计、信号检测、频偏和质量指标",
+      "rust": ["src/signal/mod.rs", "src/signal/detector.rs", "src/signal/doppler_extract.rs", "src/signal/iq_loader.rs", "src/signal/iq_simulator.rs", "src/signal/ofdm_analysis.rs", "src/signal/quality.rs", "src/signal/spectrum.rs"],
+      "refs": ["welch", "downlink", "sdr", "misko"],
+      "theorems": ["butterfly_energy"],
+      "scope": "单位旋转因子下未归一化基二蝶形的输出能量为输入的两倍。",
+      "limitations": "未证明 RustFFT、完整 FFT、窗口归一化、PSD、EVM、分类或检测概率。",
+      "checks": ["tests/signal_detector.rs", "tests/signal_doppler_extract.rs", "tests/signal_iq_loader.rs", "tests/signal_ofdm_analysis.rs", "tests/signal_quality.rs", "tests/signal_spectrum.rs"]
+    },
+    {
+      "id": "receiver",
+      "algorithm": "采样窗口、PSS 捕获、SSS 网格、导频均衡与真实帧重放",
+      "rust": ["src/receiver/mod.rs", "src/receiver/capture.rs", "src/receiver/frontend.rs", "src/receiver/legacy.rs", "src/receiver/pss.rs", "src/receiver/qin.rs", "src/receiver/sss.rs", "src/pnt/pilot.rs", "src/code5/real_scene.rs"],
+      "refs": ["qin", "downlink", "exemplar", "misko", "sdr"],
+      "theorems": ["correlation_bound"],
+      "scope": "有限复序列相关幅值平方不超过两能量之积，归一化时两能量均须为正。",
+      "limitations": "未证明解调、索引、时钟同步、波束身份、发射时间或绝对伪距正确。",
+      "checks": ["tests/capture.rs", "tests/pss_real.rs", "tests/pilot_iq.rs", "tests/receiver_workflow.rs", "tests/receiver_iq_real.rs"]
+    },
+    {
+      "id": "coding",
+      "algorithm": "Code 5 帧头、卷积码 Viterbi、PN15 与 QC-LDPC 归一化最小和",
+      "rust": ["src/code5/mod.rs", "src/code5/header.rs", "src/code5/viterbi.rs", "src/code5/pn15.rs", "src/code5/ldpc.rs"],
+      "refs": ["viterbi", "code", "misko"],
+      "theorems": ["viterbi_survivor", "minsum_exclusion"],
+      "scope": "同状态加相同后缀保持路径优劣，六边检查节点排除唯一最小值后其余最小值的界。",
+      "limitations": "未证明近似并列判定、迭代收敛、PN15、帧头字段或整帧解码。",
+      "checks": ["tests/code5_header.rs", "tests/code5_ldpc.rs", "tests/code5_real_frames.rs", "tests/code5_viterbi.rs", "tests/code5_viterbi_real.rs"]
+    }
+  ]
+}

@@ -1,11 +1,17 @@
 ---
 name: leosop
-description: 在 LeoSOP 项目中通过本地 Rust MCP 开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
+description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mathlib4 证明，开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
 ---
 
 # LeoSOP
 
 先看项目根目录的 AGENTS.md。用 leosop 服务器的工具列表核对参数和版本。若当前会话没有该服务，可在仓库内按 docs/mcp.md 构建并验证，单次实验也可直接运行 Rust CLI。保持计算在同一 Rust 核心中。
+
+## 先核对算法依据
+
+调用 `leosop_algorithms`，传入 `{}` 查看清单，传入 `{"family":"clock"}` 查看选定族的定理原文。参数是无单位的精确 ID。按 refs 查询 references，区分论文、数据、参考项目和实际执行的对照。逐项引用 Rust 路径、定理名称、物理单位、前提和 limitations。清单来自 docs/algorithms.json，证明来自 formal/LeoSOP.lean。
+
+live_verification 为 false。要报告通过情况，应按 docs/verification.md 运行 Rust 验证器或核对同一提交的 CI。单独列出模型证明、浮点回归、独立对照和现场证据，绝不能从清单推断实测精度。修改算法时同步更新证明、数值对照与清单。
 
 ## 选择数据来源
 

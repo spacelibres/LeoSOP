@@ -7,6 +7,30 @@ on:
     branches: [main]
 
 jobs:
+  mathlib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install the pinned Lean toolchain
+        working-directory: formal
+        run: |
+          version=$(sed -n 's/^leanprover\/lean4:v//p' lean-toolchain)
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch locked Mathlib dependencies and compiled imports
+        working-directory: formal
+        run: |
+          git clone --depth 1 --branch v4.7.0 https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
+          lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/FieldSimp.lean Mathlib/Tactic/Positivity.lean Mathlib/Algebra/BigOperators/Ring.lean Mathlib/Algebra/BigOperators/Order.lean
+          git diff --exit-code -- lake-manifest.json
+      - name: Check the algorithm catalogue, proofs and axiom dependencies
+        run: |
+          cargo test --locked --no-default-features --test science --example verify_math
+          cargo run --locked --no-default-features --example verify_math
+
   rust:
     runs-on: ubuntu-latest
     steps:

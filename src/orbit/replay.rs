@@ -177,6 +177,18 @@ impl Replay {
 mod tests {
     use super::*;
     #[test]
+    fn exact_cubic_track_in_kilometres() -> Result<()> {
+        let f = |u: f64| 7_000_000. + 125. * u - 4. * u * u + u.powi(3);
+        let tracks = (0..4).flat_map(|j| [f(j as f64) as f32, 0., 0.]).collect();
+        let r = Replay::new(0, 0., 4, vec![6000.], tracks)?;
+        for u in [0., 0.5, 1.25, 2.375, 3.] {
+            let p = r.position(0, 2000. * u, (0., 1.));
+            assert!((p.x - f(u) / 1000.).abs() < 1e-10);
+        }
+        Ok(())
+    }
+
+    #[test]
     fn replay_bounds_and_global_view() -> Result<()> {
         assert!(Replay::decode(b"LSGP").is_err());
         let r = Replay::new(0, 0., 4, vec![6000.], vec![7000000., 0., 0.].repeat(4))?;

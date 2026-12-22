@@ -28,6 +28,16 @@ compare a simulated trial with archived evidence.
 
 ## Tools
 
+- `leosop_algorithms` accepts `{}` for the catalogue or `{"family":"phase"}`
+  for an exact, unitless family ID. The selected response includes the actual
+  Lean declarations and proofs, Rust paths, papers, project links and gaps.
+  The `checks` array lists related Rust tests without implying a pass.
+  Names under `refs` index `references`. Distances use metres unless explicitly
+  scaled, time uses seconds, frequency uses Hz and ambiguity labels use cycles.
+  The integer-origin theorem assumes a single continuous arc. Unrecognised IDs
+  fail. The server reads bundled [metadata](algorithms.json) and [proof text](../formal/LeoSOP.lean).
+  `live_verification` is always false. Use the [verification procedure](verification.md)
+  for a particular checkout. A reference link conveys no benchmark result.
 - `leosop_experiment` uses the same input as the browser experiment. Example
   input for `leosop_experiment` or `leosop_compare` follows below.
 - `leosop_compare` fits all four methods on identical observations. The

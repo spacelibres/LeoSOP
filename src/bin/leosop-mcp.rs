@@ -40,6 +40,13 @@ struct Visibility {
 #[serde(deny_unknown_fields)]
 struct Empty {}
 
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct AlgorithmQuery {
+    /// Omit for the catalogue, or select one exact family ID such as clock.
+    family: Option<String>,
+}
+
 #[derive(Clone)]
 struct LeoSop(Arc<Semaphore>);
 
@@ -142,6 +149,17 @@ impl LeoSop {
             )
         })
         .await
+    }
+
+    #[tool(
+        description = "List algorithm families or select one by ID for Rust paths, papers, projects, Lean statements and gaps. Bundled metadata only. Never infers field accuracy or a live CI result.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn leosop_algorithms(&self, Parameters(query): Parameters<AlgorithmQuery>) -> CallToolResult {
+        match leosop::science::query(query.family.as_deref()) {
+            Ok(result) => CallToolResult::structured(result),
+            Err(e) => error(&e.to_string()),
+        }
     }
 
     #[tool(

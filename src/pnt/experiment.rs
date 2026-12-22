@@ -446,6 +446,20 @@ mod tests {
         assert!(statistics(&[]).is_none());
     }
     #[test]
+    fn wilson_endpoints_solve_score_equation() {
+        for n in [1, 2, 11, 100, 1009] {
+            for k in 0..=n {
+                for p in wilson(k, n) {
+                    let x = n as f64;
+                    let lhs = (x * p - k as f64).powi(2);
+                    let rhs = x * 1.959963984540054_f64.powi(2) * p * (1. - p);
+                    assert!((lhs - rhs).abs() < 1e-10, "k={k} n={n} p={p}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn wilson_handles_extremes() {
         assert_eq!(wilson(0, 10)[0], 0.);
         assert_eq!(wilson(10, 10)[1], 1.);

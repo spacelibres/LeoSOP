@@ -35,3 +35,6 @@ data/satkit-data/
 
 # Local UI verification artifacts
 /output/playwright/
+
+# Isolated Lean proof dependencies and build products
+/formal/.lake/

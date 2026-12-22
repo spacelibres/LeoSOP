@@ -5,6 +5,16 @@ use std::{collections::BTreeSet, path::Path, process::Command};
 const LEGACY: &str = include_str!("legacy-scripts.txt");
 
 fn allowed(path: &str) -> bool {
+    // Proof-only sources. No Lean runtime, FFI, or generated solver.
+    if path.starts_with("formal/") {
+        return matches!(
+            path,
+            "formal/lean-toolchain"
+                | "formal/lakefile.lean"
+                | "formal/lake-manifest.json"
+                | "formal/LeoSOP.lean"
+        );
+    }
     if path.ends_with(".rs") || path == "tests/legacy-scripts.txt" {
         return true;
     }
@@ -69,6 +79,9 @@ fn rust_core_and_browser_boundary() {
         "examples/app.mjs",
         "web/solver.py",
         "tools/simulator.go",
+        "src/solver.lean",
+        "formal/solver.lean",
+        "scripts/bypass.lean",
     ] {
         assert!(!allowed(bad), "{bad}");
     }

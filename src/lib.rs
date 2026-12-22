@@ -16,6 +16,8 @@ pub mod orbit;
 pub mod pipeline;
 pub mod pnt;
 pub mod receiver;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod science;
 pub mod signal;
 pub mod tdoa;
 

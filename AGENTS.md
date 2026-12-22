@@ -10,6 +10,8 @@
 
 ## 统一接口与验证
 
+- 新增或变更算法时，同步维护 docs/algorithms.json 的 Rust 文件、论文或标准、对照项目、假设、定理和未证范围。用 Mathlib4 证明与算法直接相关的数学性质，补充调用实际 Rust 实现的数值对照。新增模块不得漏登。没有完整证明时明确标注部分覆盖，禁止把局部恒等式当成实现等价或现场精度认证。
+- Lean 仅限 formal/ 的证明和 Lake 配置。验证入口用 Rust 的 `cargo run --locked --no-default-features --example verify_math`，不得引入占位证明或附加公理。按 docs/verification.md 复现，保持 MCP 和 WASM 不依赖 Lean 运行时。
 - 适合程序调用的能力应通过 Rust MCP 开放，并维护 .agents/skills/leosop/SKILL.md 和 docs/mcp.md 中的输入、单位、来源和限制。
 - 合成试验、历史 TLE 演示与实测数据须分开报告。厘米级现场结论需要独立坐标真值、同步观测和完整失败统计。
 - 运行对应的 Rust 测试、MCP stdio 集成测试、WASM 构建和受影响的浏览器回归。检查 Cargo.lock、功能隔离和版本化资源引用。
