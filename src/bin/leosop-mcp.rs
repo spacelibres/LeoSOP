@@ -4,6 +4,7 @@ use std::sync::Arc;
 use anyhow::{ensure, Result};
 use chrono::DateTime;
 use leosop::{
+    carrier_phase::{audit_phase, CycleAnchor},
     core::coordinates::valid_station,
     orbit::{passes::find_visible_satellites_from_entries, tle::parse_tle_text},
     pnt::experiment::{self, Experiment, Report},
@@ -45,6 +46,21 @@ struct Empty {}
 struct AlgorithmQuery {
     /// Omit for the catalogue, or select one exact family ID such as clock.
     family: Option<String>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct PhaseQuery {
+    /// Independent float ambiguity estimates in cycles, ordered by channel.
+    #[schemars(length(min = 1, max = 64))]
+    float_cycles: Vec<f64>,
+    /// Positive diagonal variances in cycles squared, in the same order.
+    #[schemars(length(min = 1, max = 64))]
+    variance_cycles2: Vec<f64>,
+    /// Dimensionless second/best score threshold, strictly greater than one.
+    ratio_threshold: f64,
+    /// Optional independent ambiguity estimates with hard absolute bounds below half a cycle.
+    anchors: Option<Vec<CycleAnchor>>,
 }
 
 #[derive(Clone)]
@@ -97,6 +113,33 @@ fn check_budget(config: &Experiment) -> Result<()> {
 
 #[tool_router]
 impl LeoSop {
+    #[tool(
+        description = "Audit 1–64 independent carrier ambiguities in cycles. Returns the two best candidates, ratio test and independent anchor consistency. Diagonal variances only. No claim of field accuracy.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn leosop_phase_check(&self, Parameters(q): Parameters<PhaseQuery>) -> CallToolResult {
+        if !(1..=64).contains(&q.float_cycles.len()) {
+            return error("MCP requires 1–64 carrier channels");
+        }
+        match audit_phase(
+            &q.float_cycles,
+            &q.variance_cycles2,
+            q.ratio_threshold,
+            q.anchors.as_deref(),
+        ) {
+            Ok(audit) => CallToolResult::structured(json!({
+                "version": VERSION,
+                "source": "caller_supplied",
+                "model": "independent_cycles",
+                "ratio_threshold": q.ratio_threshold,
+                "algorithm_family": "phase",
+                "audit": audit,
+                "limits": "Anchor independence and bounds are caller assumptions. No field accuracy certification."
+            })),
+            Err(e) => error(&e.to_string()),
+        }
+    }
+
     #[tool(
         description = "Run a seeded synthetic LeoSOP experiment at WGS84 lat/lon (degrees), alt (ellipsoid metres). Return aggregate statistics, first solution and first failure. Limit 256000 satellite-epochs across up to 100 trials.",
         annotations(read_only_hint = true, open_world_hint = false)

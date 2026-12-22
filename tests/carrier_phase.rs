@@ -1,9 +1,9 @@
 use approx::assert_relative_eq;
 
 use leosop::carrier_phase::{
-    apply_ambiguity_correction, compute_dd_carrier_phase, float_solution, lambda_decorrelation,
-    lambda_search, multi_epoch_float, resolve_ambiguities, simulate_ambiguity_resolution,
-    LAMBDA_KU,
+    apply_ambiguity_correction, audit_phase, compute_dd_carrier_phase, float_solution,
+    lambda_decorrelation, lambda_search, multi_epoch_float, rank_independent_cycles,
+    resolve_ambiguities, simulate_ambiguity_resolution, AnchorStatus, CycleAnchor, LAMBDA_KU,
 };
 
 #[test]
@@ -105,6 +105,140 @@ fn decorrelation_diagonal_is_identity() {
 }
 
 #[test]
+fn half_cycle_tie_must_never_be_fixed() {
+    for x in [0.5, -0.5, 3.5, -7.5] {
+        let state = resolve_ambiguities(&[x], &[0.], 0.01, 3., None);
+        assert_eq!(state.ratio_test, 1., "tie at {x} cycles: {state:?}");
+        assert!(!state.success && state.fixed_ambiguities.is_none());
+        let q = nalgebra::DMatrix::identity(1, 1);
+        let (a, b, _) = lambda_search(&[x], &q, 2);
+        assert_ne!(a, b);
+        assert_eq!((b[0] as f64 - x).abs(), 0.5);
+    }
+}
+
+#[test]
+fn no_fixed_count_if_the_vector_is_rejected() {
+    let state = resolve_ambiguities(&[1., 2.49], &[0.; 2], 0.01, 3., None);
+    assert!(!state.success);
+    assert_eq!(state.n_fixed, 0);
+}
+
+// Independent integer arithmetic oracle: 33 x 33 floats on an eighth-cycle
+// grid and three distinct weight pairs. All nearest and runner-up scores
+// occur inside [-3,3]^2 because both float coordinates are in [-2,2].
+#[test]
+fn two_best_candidates_match_integer_enumeration() {
+    for (w1, w2) in [(1_i64, 1_i64), (1, 4), (16, 2)] {
+        for x in -16_i64..=16 {
+            for y in -16_i64..=16 {
+                let cost = |a: i64, b: i64| w1 * (8 * a - x).pow(2) + w2 * (8 * b - y).pow(2);
+                let mut scores = Vec::with_capacity(49);
+                for a in -3..=3 {
+                    for b in -3..=3 {
+                        scores.push(cost(a, b));
+                    }
+                }
+                scores.sort_unstable();
+                let audit = audit_phase(
+                    &[x as f64 / 8., y as f64 / 8.],
+                    &[1. / w1 as f64, 1. / w2 as f64],
+                    3.,
+                    None,
+                )
+                .unwrap();
+                let c = &audit.candidates;
+                assert_ne!(c.best, c.second);
+                assert_eq!(cost(c.best[0], c.best[1]), scores[0]);
+                assert_eq!(cost(c.second[0], c.second[1]), scores[1]);
+                assert_eq!(64. * c.best_score, scores[0] as f64);
+                assert_eq!(64. * c.second_score, scores[1] as f64);
+                assert_eq!(audit.ratio_passed, scores[1] >= 3 * scores[0]);
+                assert!(audit.anchored_candidate.is_none());
+            }
+        }
+    }
+}
+
+#[test]
+fn common_prelock_bias_preserves_ratio_but_conflicts_with_anchors() {
+    let anchors = [
+        CycleAnchor {
+            center_cycles: 2.125,
+            max_error_cycles: 0.125,
+        },
+        CycleAnchor {
+            center_cycles: -0.875,
+            max_error_cycles: 0.125,
+        },
+    ];
+    let check = |k: f64| {
+        audit_phase(
+            &[2.0625 + k, -1.0625 + k],
+            &[0.25, 0.125],
+            3.,
+            Some(&anchors),
+        )
+        .unwrap()
+    };
+    let nominal = check(0.);
+    assert_eq!(nominal.anchored_candidate, Some(vec![2, -1]));
+    for shift in -50..=50 {
+        if shift == 0 {
+            continue;
+        }
+        let shifted = check(shift as f64);
+        assert!(shifted.ratio_passed && nominal.ratio_passed);
+        assert_eq!(shifted.candidates.ratio, nominal.candidates.ratio);
+        assert_eq!(shifted.conflicting_channels, vec![0, 1]);
+        assert!(matches!(shifted.anchor_status, AnchorStatus::Conflict));
+        assert!(shifted.anchored_candidate.is_none());
+    }
+    let tied = audit_phase(&[2.5, -1.], &[1.; 2], 3., Some(&anchors)).unwrap();
+    assert!(!tied.ratio_passed && tied.anchored_candidate.is_none());
+}
+
+#[test]
+fn zero_score_and_invalid_inputs_are_distinct() {
+    let exact = rank_independent_cycles(&[3., 5.], &[1., 4.]).unwrap();
+    assert_eq!(exact.best_score, 0.);
+    assert_eq!(exact.second_score, 0.25);
+    assert_eq!(exact.ratio, None);
+    assert!(rank_independent_cycles(&[], &[]).is_err());
+    assert!(rank_independent_cycles(&[1.], &[]).is_err());
+    for x in [
+        f64::INFINITY,
+        f64::NAN,
+        (1_u64 << 52) as f64,
+        f64::MIN_POSITIVE,
+    ] {
+        assert!(rank_independent_cycles(&[x], &[1.]).is_err());
+    }
+    for v in [0., -1., f64::INFINITY, f64::NAN] {
+        assert!(rank_independent_cycles(&[1.], &[v]).is_err());
+        assert!(!resolve_ambiguities(&[1.], &[0.], v, 3., None).success);
+    }
+    for t in [0., 1., f64::INFINITY, f64::NAN] {
+        assert!(audit_phase(&[0.], &[1.], t, None).is_err());
+        assert!(!resolve_ambiguities(&[0.], &[0.], 0.01, t, None).success);
+    }
+    assert!(!resolve_ambiguities(&[], &[], 0.01, 3., None).success);
+    assert!(!resolve_ambiguities(&[1., 2.], &[0.], 0.01, 3., None).success);
+    assert!(
+        multi_epoch_float(&[vec![1.], vec![]], &[vec![0.], vec![0.]], 0.01)
+            .0
+            .is_empty()
+    );
+    assert!(simulate_ambiguity_resolution(3, 0, 0.01, 1).is_err());
+    let correlated = nalgebra::DMatrix::from_row_slice(2, 2, &[1., 0.2, 0.2, 1.]);
+    assert_eq!(
+        lambda_search(&[0., 0.], &correlated, 2),
+        (vec![], vec![], 0.)
+    );
+    assert_eq!(lambda_search(&[0.], &correlated, 2), (vec![], vec![], 0.));
+}
+
+#[test]
 fn lambda_search_recovers_integer() {
     let true_n = [5.0, -3.0, 8.0];
     let float_n = [5.1, -3.05, 8.15];
@@ -203,6 +337,23 @@ fn multi_epoch_covariance_shrinks() {
     let ranges = vec![r.to_vec(), r.to_vec(), r.to_vec(), r.to_vec()];
     let (_, q4) = multi_epoch_float(&epochs, &ranges, 0.01);
     assert!(q4[(0, 0)] < q1[(0, 0)]);
+}
+
+#[test]
+fn independent_phase_noise_matches_difference_variance() {
+    let sigma = 0.125_f64;
+    let x = [sigma, -sigma, sigma, -sigma];
+    let y = [sigma, sigma, -sigma, -sigma];
+    let empirical = x.iter().zip(y).map(|(a, b)| (a - b).powi(2)).sum::<f64>() / 4.;
+    let (_, single) = float_solution(&[0.], &[0.], sigma);
+    let (_, batch) = multi_epoch_float(&vec![vec![0.]; 4], &vec![vec![0.]; 4], sigma);
+    assert_eq!(empirical, single[(0, 0)]);
+    assert_eq!(empirical / 4., batch[(0, 0)]);
+    assert_relative_eq!(
+        empirical,
+        (std::f64::consts::SQRT_2 * sigma).powi(2),
+        epsilon = 1e-16
+    );
 }
 
 #[test]

@@ -79,7 +79,7 @@ fn stdio_contract_and_shared_solver() {
     c.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
     let list = c.rpc(2, "tools/list", json!({}));
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 5, "{list}");
+    assert_eq!(tools.len(), 6, "{list}");
     for tool in tools {
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         assert_eq!(tool["inputSchema"]["additionalProperties"], false, "{tool}");
@@ -134,6 +134,48 @@ fn stdio_contract_and_shared_solver() {
         assert!(
             rejected["error"].is_object() || rejected["result"]["isError"] == true,
             "{rejected}"
+        );
+    }
+    let args = json!({"float_cycles":[0.5], "variance_cycles2":[0.0002], "ratio_threshold":3.0});
+    let tied = c.call(20, "leosop_phase_check", args.clone());
+    assert_eq!(tied["audit"]["ratio_passed"], false);
+    assert_eq!(tied["audit"]["candidates"]["ratio"], 1.0);
+    assert_eq!(tied["audit"]["anchor_status"], "missing");
+    let mut anchored = args.clone();
+    anchored["float_cycles"] = json!([1.0]);
+    let unverified = c.call(21, "leosop_phase_check", anchored.clone());
+    assert_eq!(unverified["audit"]["ratio_passed"], true);
+    assert!(unverified["audit"]["anchored_candidate"].is_null());
+    anchored["anchors"] = json!([{"center_cycles":0., "max_error_cycles":0.01}]);
+    let conflict = c.call(22, "leosop_phase_check", anchored.clone());
+    assert_eq!(conflict["audit"]["anchor_status"], "conflict");
+    assert_eq!(conflict["audit"]["conflicting_channels"], json!([0]));
+    assert!(conflict["audit"]["anchored_candidate"].is_null());
+    anchored["anchors"][0]["center_cycles"] = json!(1.);
+    let accepted = c.call(23, "leosop_phase_check", anchored);
+    assert_eq!(accepted["audit"]["anchored_candidate"], json!([1]));
+    assert!(accepted["audit"]["candidates"]["ratio"].is_null());
+    for (key, value) in [
+        ("ratio_threshold", json!(1.)),
+        ("variance_cycles2", json!([-1.])),
+        ("float_cycles", json!(vec![0.; 65])),
+        ("anchors", json!([])),
+        (
+            "anchors",
+            json!([{"center_cycles":0., "max_error_cycles":0.5}]),
+        ),
+        ("covariance", json!([[1.]])),
+    ] {
+        let mut invalid = args.clone();
+        invalid[key] = value;
+        let result = c.rpc(
+            24,
+            "tools/call",
+            json!({"name":"leosop_phase_check","arguments":invalid}),
+        );
+        assert!(
+            result["error"].is_object() || result["result"]["isError"] == true,
+            "{result}"
         );
     }
     let evidence = c.call(7, "leosop_evidence", json!({}));

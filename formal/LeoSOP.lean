@@ -270,4 +270,109 @@ theorem free_beam_gauge (a b r u v shift : ℝ) :
     a*(r+shift)-(u+a*shift) = a*r-u ∧
     b*(r+shift)-(v+b*shift) = b*r-v := by constructor <;> ring
 
+/-- Residual r is float minus rounded cycles. Every nonzero integer change
+    pays at least the nearest adjacent cost, including the half-cycle tie. -/
+theorem phase_cycle_gap (r : ℝ) (m : ℤ) (hm : m ≠ 0) (hr : |r| ≤ 1/2) :
+    1 - 2*|r| ≤ ((m : ℝ)-r)^2 - r^2 := by
+  have h : (1 : ℝ) ≤ |(m : ℝ)| := by exact_mod_cast Int.one_le_abs hm
+  have h1 : 0 ≤ |(m : ℝ)|-1 := by linarith
+  have h2 : 0 ≤ |(m : ℝ)|+1-2*|r| := by linarith
+  have h3 := le_abs_self ((m : ℝ)*r)
+  rw [abs_mul] at h3
+  nlinarith [mul_nonneg h1 h2, sq_abs (m : ℝ)]
+
+/-- The signed one-cycle change toward the float estimate attains the gap. -/
+theorem phase_adjacent_gap (r : ℝ) :
+    ((if 0 ≤ r then (1 : ℝ) else -1)-r)^2 - r^2 = 1-2*|r| := by
+  by_cases h : 0 ≤ r
+  · rw [if_pos h, abs_of_nonneg h]
+    ring
+  · rw [if_neg h, abs_of_neg (lt_of_not_ge h)]
+    ring
+
+/-- For diagonal inverse variances the smallest component gap is a lower
+    bound for every distinct integer vector, even a multi-channel change. -/
+theorem phase_vector_bound {ι : Type} (s : Finset ι) (w r : ι → ℝ) (m : ι → ℤ)
+    (hw : ∀ i ∈ s, 0 < w i) (hr : ∀ i ∈ s, |r i| ≤ 1/2)
+    (j : ι) (hj : j ∈ s)
+    (hmin : ∀ i ∈ s, w j * (1-2*|r j|) ≤ w i * (1-2*|r i|))
+    (changed : ∃ i ∈ s, m i ≠ 0) :
+    w j * (1-2*|r j|) ≤ (∑ i in s, w i * ((m i : ℝ)-r i)^2) -
+      ∑ i in s, w i * r i^2 := by
+  rw [← Finset.sum_sub_distrib]
+  obtain ⟨k,hk,hne⟩ := changed
+  have bound (i : ι) (hi : i ∈ s) (hn : m i ≠ 0) :
+      w j * (1-2*|r j|) ≤ w i * ((m i : ℝ)-r i)^2 - w i * r i^2 := by
+    rw [← mul_sub]
+    exact (hmin i hi).trans (mul_le_mul_of_nonneg_left
+      (phase_cycle_gap (r i) (m i) hn (hr i hi)) (hw i hi).le)
+  apply (bound k hk hne).trans
+  apply Finset.single_le_sum _ hk
+  intro i hi
+  by_cases hn : m i = 0
+  · simp [hn, neg_sq]
+  · apply le_trans _ (bound i hi hn)
+    exact mul_nonneg (hw j hj).le (by linarith [hr j hj])
+
+/-- A one-channel runner-up realizes the preceding lower bound at j. -/
+theorem phase_vector_witness {ι : Type} [DecidableEq ι] (s : Finset ι)
+    (w r : ι → ℝ) (j : ι) (hj : j ∈ s) :
+    (∑ i in s, w i * ((if i = j then (if 0 ≤ r j then (1 : ℝ) else -1) else 0)-r i)^2) -
+      (∑ i in s, w i * r i^2) = w j * (1-2*|r j|) := by
+  rw [← Finset.sum_sub_distrib, Finset.sum_eq_single_of_mem j hj]
+  · rw [if_pos rfl, ← mul_sub, phase_adjacent_gap]
+  · intro i _ h
+    simp [h, neg_sq]
+
+/-- A threshold strictly greater than one rejects a positive-score tie. -/
+theorem phase_tie_rejected (best threshold w r : ℝ) (hb : 0 < best)
+    (ht : 1 < threshold) (half : |r| = 1/2) :
+    (best+w*(1-2*|r|))/best < threshold := by
+  apply (div_lt_iff hb).2
+  rw [half]
+  nlinarith
+
+/-- A separate bounded reference can certify an integer label only under
+    the hypothesis that it really bounds the unknown true label. -/
+theorem phase_anchor_unique (candidate truth : ℤ) (center bound : ℝ)
+    (small : bound < 1/2) (hc : |(candidate : ℝ)-center| ≤ bound)
+    (ht : |(truth : ℝ)-center| ≤ bound) : candidate = truth := by
+  by_contra h
+  have hgap : (1 : ℝ) ≤ |((candidate-truth : ℤ) : ℝ)| := by
+    exact_mod_cast Int.one_le_abs (sub_ne_zero.mpr h)
+  rw [Int.cast_sub] at hgap
+  have close : |(candidate : ℝ)-(truth : ℝ)| < 1 := by
+    rw [abs_lt]
+    constructor <;> linarith [(abs_le.mp hc).1, (abs_le.mp hc).2, (abs_le.mp ht).1, (abs_le.mp ht).2]
+  exact (not_le.mpr close) hgap
+
+/-- A joint integer shift of a candidate and float estimate cannot change
+    a weighted residual. A high ratio alone does not recover the origin. -/
+theorem phase_shift_score (n k : ℤ) (x w : ℝ) :
+    w * (↑(n+k) - (x + k))^2 = w * ((n : ℝ)-x)^2 := by
+  rw [Int.cast_add]
+  ring
+
+/-- For equal-energy zero-cross-term errors, differencing gives twice
+    the energy, matching a single stream scaled by the square root of two.
+    This moment identity is not an independence test on a recording. -/
+theorem phase_difference_energy {ι : Type} (s : Finset ι) (x y : ι → ℝ) (scale : ℝ)
+    (same : ∑ i in s, y i^2 = ∑ i in s, x i^2)
+    (cross : ∑ i in s, x i*y i = 0) (hs : scale^2 = 2) :
+    (∑ i in s, (x i-y i)^2) = 2*(∑ i in s, x i^2) ∧
+    (∑ i in s, (scale*x i)^2) = 2*(∑ i in s, x i^2) := by
+  constructor
+  · have split : (∑ i in s, (x i-y i)^2) =
+        (∑ i in s, x i^2) + (∑ i in s, y i^2) - 2*(∑ i in s, x i*y i) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    rw [split, same, cross]
+    ring
+  · rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [mul_pow, hs]
+
 end LeoSOP

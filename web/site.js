@@ -1,4 +1,4 @@
-import {loadWasm} from "./wasm.js?v=0.1.101";
+import {loadWasm} from "./wasm.js?v=0.1.102";
 
 // Only the IP provider sees the lookup request. Fetch one same-origin
 // ETOPO tile for automatic estimates. Manual and archive sites stay local.

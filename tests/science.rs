@@ -87,7 +87,7 @@ fn every_domain_source_and_theorem_is_accounted_for() {
         }
     }
     assert_eq!(names, catalog.theorems());
-    assert!(names.len() >= 36, "review changes to the proof baseline");
+    assert!(names.len() >= 44, "review changes to the proof baseline");
     assert!(query(Some("")).is_err());
 }
 

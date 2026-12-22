@@ -1,10 +1,10 @@
-import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.101";
+import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.102";
 
 const $ = id => document.getElementById(id);
 const dialog = $("globe"), flat = $("orbit-flat"), canvas = $("orbit-canvas");
 const ctx = flat.getContext("2d");
 const map = new Image();
-map.src = "./assets/earth-day.jpg?v=0.1.101";
+map.src = "./assets/earth-day.jpg?v=0.1.102";
 const toDegrees = 180/Math.PI;
 let catalog = subset, state = frame(subset), site, index, path, time, playing;
 let renderer, globeMode = false, choseMap = false, preparing = false, loading = false;
@@ -54,7 +54,7 @@ async function prepareGlobe() {
   preparing = true;
   try {
     if (!window.WebGLRenderingContext) throw Error("WebGL unavailable");
-    const { createGlobe } = await import("./orbit3d.js?v=0.1.101");
+    const { createGlobe } = await import("./orbit3d.js?v=0.1.102");
     renderer = createGlobe(canvas,map,colors,() => { $("orbit-focus").hidden = false; },draw);
     $("orbit-sphere").disabled = false;
     if (!choseMap && dialog.open) chooseMode(true);
@@ -94,7 +94,7 @@ async function loadCatalog() {
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),60000);
   try {
-    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.101",{signal:abort.signal});
+    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.102",{signal:abort.signal});
     if (!response.ok) throw Error("HTTP "+response.status);
     const full = await decodeCatalog(await response.arrayBuffer());
     const id = catalog.names[index];

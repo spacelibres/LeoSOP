@@ -1,4 +1,4 @@
-import {loadWasm} from "./wasm.js?v=0.1.101";
+import {loadWasm} from "./wasm.js?v=0.1.102";
 let wasm;
 
 const $ = (id) => document.getElementById(id);

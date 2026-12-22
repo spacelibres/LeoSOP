@@ -20,6 +20,16 @@
       "title": "Kalman (1960), A New Approach to Linear Filtering and Prediction Problems",
       "url": "https://doi.org/10.1115/1.3662552"
     },
+    "ratio": {
+      "kind": "paper",
+      "title": "The GNSS ambiguity ratio-test revisited: a better way of using it (Survey Review, 2009)",
+      "url": "https://doi.org/10.1179/003962609X390058"
+    },
+    "sdr_ratio": {
+      "kind": "reference",
+      "title": "GNSS-SDR PVT, ratio of second-best to best squared residuals",
+      "url": "https://gnss-sdr.org/docs/sp-blocks/pvt/"
+    },
     "lambda": {
       "kind": "paper",
       "title": "New LAMBDA toolbox for mixed-integer models",
@@ -164,12 +174,12 @@
     },
     {
       "id": "phase",
-      "algorithm": "多普勒辅助相位连续跟踪、整周校正、候选搜索与比值判决",
+      "algorithm": "多普勒辅助相位跟踪、独立通道整周候选排序、比值判决与独立整周起点核验",
       "rust": ["src/pnt/phase_counter.rs", "src/carrier_phase.rs", "src/pnt/estimator/wnbls.rs"],
-      "refs": ["lambda", "timing", "dual", "rtklib"],
-      "theorems": ["startup_integer_gauge", "phase_unique", "ambiguity_origin", "ratio_threshold"],
-      "scope": "常整周偏差对增量不可见。严格半波长内候选唯一，同步平移整数原点保持校正值。正分母比值与乘积判决等价。",
-      "limitations": "不覆盖半周边界、分母截断、候选全局最优或误固定概率。当前搜索不能视为完整 LAMBDA。",
+      "refs": ["ratio", "sdr_ratio", "lambda", "timing", "dual", "rtklib", "sdr"],
+      "theorems": ["startup_integer_gauge", "phase_unique", "ambiguity_origin", "ratio_threshold", "phase_cycle_gap", "phase_adjacent_gap", "phase_vector_bound", "phase_vector_witness", "phase_tie_rejected", "phase_anchor_unique", "phase_shift_score", "phase_difference_energy"],
+      "scope": "给定正对角权重和半周以内的舍入残差，所有不同整周向量都有分数下界，单通道相邻候选达到它。半周并列必须拒绝。整周平移保持分数。若独立参考对真值有严格小于半周的硬误差界，界内整数唯一。等能且交叉项为零的两路误差差分后能量翻倍。",
+      "limitations": "不适用于相关协方差或完整 LAMBDA。比值不能验证起点，参考独立性和误差界必须外部证明。未证明浮点等价、误固定概率或现场精度。",
       "checks": ["tests/phase_counter.rs", "tests/carrier_phase.rs", "tests/cycle_slip.rs", "tests/science.rs"]
     },
     {

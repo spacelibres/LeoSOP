@@ -40,6 +40,8 @@ compare a simulated trial with archived evidence.
   for a particular checkout. A reference link conveys no benchmark result.
 - `leosop_experiment` uses the same input as the browser experiment. Example
   input for `leosop_experiment` or `leosop_compare` follows below.
+- [`leosop_phase_check`](#carrier-ambiguity-audit) checks a caller-supplied
+  independent-channel ambiguity model and optional reference bounds.
 - `leosop_compare` fits all four methods on identical observations. The
   returned configurations identify the methods and supersede input flags.
 - `leosop_visibility` takes `{"lat":31.23,"lon":121.47,"alt":19.5,"elapsed_s":0}`.
@@ -66,3 +68,35 @@ when present. Check that solved + failed equals trials. Report 3D centimetre
 counts over all attempts. Coverage, RMSE and P95 use converged trials only.
 No solutions yields null statistics. Synthetic coverage and historical TLE
 visibility cannot demonstrate centimetre performance on Starlink field data.
+
+## Carrier ambiguity audit
+
+`leosop_phase_check` accepts 1–64 independent ambiguity estimates, one
+positive variance in cycles squared per channel and a finite, dimensionless
+threshold greater than one. The optional `anchors` array must cover the same
+channels in the same order and cycle datum. Each bound is an absolute error
+limit in [0, 0.5) cycles. A standard deviation cannot serve as this bound.
+Shared-reference differences with correlated errors are outside this model.
+
+```json
+{
+  "float_cycles": [2.0625, -1.0625],
+  "variance_cycles2": [0.25, 0.125],
+  "ratio_threshold": 3,
+  "anchors": [
+    {"center_cycles": 2.125, "max_error_cycles": 0.125},
+    {"center_cycles": -0.875, "max_error_cycles": 0.125}
+  ]
+}
+```
+
+The response reports `source=caller_supplied`. In `audit.candidates`, scores
+are dimensionless. The ratio is second/best, with a tie returning 1. A zero
+best score and positive second score pass the ratio gate with a null ratio.
+The older Rust and WASM scalar fields use the largest finite f64 for this case.
+The example returns `audit.anchored_candidate=[2,-1]`. Adding one cycle to
+both inputs leaves the ratio unchanged but produces `anchor_status=conflict`
+on zero-based channels 0 and 1. Omitting anchors yields `missing`. Only a
+passing ratio and `consistent` anchors produce an anchored candidate.
+Independence and error limits require external evidence. See the
+[mathematical assumptions and counterexamples](verification.md).

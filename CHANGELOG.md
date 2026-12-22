@@ -7,6 +7,18 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.102] — 2026-12-22
+
+- Fix a false carrier ambiguity acceptance at exact half cycles. Rank two
+  distinct candidates for independent channels and reject ties. The legacy
+  search now declines correlated covariance matrices and invalid inputs.
+- Add eight Mathlib4 results, an integer enumeration oracle, common-offset
+  controls and a read-only Rust MCP tool, `leosop_phase_check`. Its optional
+  independent anchors have explicit per-channel error bounds.
+- Count fixed labels only on vector acceptance. Match the synthetic phase
+  difference noise to its stated variance and count a correct multi-epoch
+  result only when accepted. Previous simulation results can differ.
+
 ## [0.1.101] — 2026-12-22
 
 - Register 17 algorithm families with source paths, references, scope and

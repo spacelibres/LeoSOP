@@ -1,6 +1,6 @@
 ---
 name: leosop
-description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mathlib4 证明，开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
+description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mathlib4 证明，核验载波整周候选与独立起点，开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
 ---
 
 # LeoSOP
@@ -12,6 +12,12 @@ description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mat
 调用 `leosop_algorithms`，传入 `{}` 查看清单，传入 `{"family":"clock"}` 查看选定族的定理原文。参数是无单位的精确 ID。按 refs 查询 references，区分论文、数据、参考项目和实际执行的对照。逐项引用 Rust 路径、定理名称、物理单位、前提和 limitations。清单来自 docs/algorithms.json，证明来自 formal/LeoSOP.lean。
 
 live_verification 为 false。要报告通过情况，应按 docs/verification.md 运行 Rust 验证器或核对同一提交的 CI。单独列出模型证明、浮点回归、独立对照和现场证据，绝不能从清单推断实测精度。修改算法时同步更新证明、数值对照与清单。
+
+## 检查整周候选
+
+先查 `leosop_algorithms` 的 phase 族。只对 1 至 64 个独立通道调用 `leosop_phase_check`。输入 float_cycles（周）、variance_cycles2（周²）和 ratio_threshold（无量纲且大于 1）。共享参考星等导致的相关协方差不能丢弃非对角项后套用此接口。
+
+可选 anchors 按通道给出同一整周基准的独立 center_cycles 和 max_error_cycles（均为周，绝对误差上界小于 0.5）。不要把标准差、解算残差或本次候选当独立基准。报告 ratio_passed、anchor_status 和从 0 开始的冲突通道编号。缺少基准或基准冲突时不报告绝对整数。即使 anchored_candidate 有值，也要说明独立性和上界由调用方提供，不能宣称现场精度。
 
 ## 选择数据来源
 
