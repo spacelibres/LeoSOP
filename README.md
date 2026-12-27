@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.102" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.103" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -26,15 +26,17 @@ before adding a new tool or a numerical workflow.
 The [algorithm catalogue](docs/algorithms.json) maps Rust sources to papers,
 comparison projects, theorem names and open questions. Ask the native MCP
 tool `leosop_algorithms` for `{}` or `{"family":"clock"}`. Follow the
-[verification guide](docs/verification.md) to reproduce the 44 Lean/Mathlib4
+[verification guide](docs/verification.md) to reproduce the 53 Lean/Mathlib4
 proofs across 17 families and run the separate Rust checks. Coverage is
 partial. Field accuracy still needs synchronised observations and independent
 survey truth.
 
-For independent carrier channels, [`leosop_phase_check`](docs/mcp.md#carrier-ambiguity-audit)
-reports the two best integer candidates, rejects half-cycle ties and checks
-optional independent origin bounds. A ratio alone cannot establish an
-absolute integer origin. Shared-reference correlations require another model.
+[`leosop_phase_check`](docs/mcp.md#carrier-ambiguity-audit) supports independent
+channels or a common reference satellite and can veto inconsistent hardware
+reset logs. [`leosop_orbit_clock`](docs/mcp.md#radial-orbit-and-beam-clocks)
+fits a radial correction and one clock per beam. See the [WUT replay and
+IGS geometry experiment](docs/reference-clock.md) for observations, controlled
+injections and remaining limits.
 
 ## Field measurements
 
@@ -628,7 +630,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.102**.
+Current version: **0.1.103**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

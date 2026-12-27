@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.103] — 2026-12-27
+
+- Model a shared reference satellite explicitly in the Rust carrier audit.
+  Check paired preset commands and independently logged counter histories
+  without treating the local register zero as a propagation ambiguity.
+- Add a one-epoch radial correction and per-beam clock fit, with an optional
+  independent radius observation, covariance and observability checks.
+- Add nine Mathlib4 properties, Rust dense controls, a WUT GPS reference
+  swap replay and controlled injections on IGS geometry. Extend the MCP
+  and project skill. No new Starlink field accuracy claim.
+
 ## [0.1.102] — 2026-12-22
 
 - Fix a false carrier ambiguity acceptance at exact half cycles. Rank two

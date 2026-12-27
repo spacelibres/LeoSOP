@@ -1,0 +1,29 @@
+{
+  "clock_change_from_10mm_radius_bias_m": {
+    "median": 0.009703415425273254,
+    "p95": 0.009897977881984751
+  },
+  "elevation_mask_geocentric_deg": 10,
+  "external_sigma_m": 0.01,
+  "fewer_than_four_links": 10696,
+  "field_accuracy_verified": false,
+  "formal_clock_sigma_with_radius_m": {
+    "median": 0.009737284261248045,
+    "p95": 0.009932900331047434
+  },
+  "formal_clock_sigma_without_radius_m": {
+    "median": 0.09303887822882213,
+    "p95": 0.4588368968303273
+  },
+  "gps_epochs": 480,
+  "gps_rows": 15360,
+  "injected_clock_m": 0.04,
+  "injected_radial_m": 0.1,
+  "invalid_positions": 0,
+  "link_sigma_m": 0.001,
+  "manifest": "docs/cors-clock-sources.json",
+  "max_noiseless_aided_clock_error_m": 1.2132855817248434e-8,
+  "solved": 4664,
+  "source": "IGS rapid 2025-01-13..17 and 13 NOAA CORS ARPs",
+  "synthetic_residuals": true
+}

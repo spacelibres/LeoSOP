@@ -47,6 +47,9 @@ jobs:
       - name: Exercise the Rust MCP server over stdio
         run: cargo test --locked --no-default-features --features mcp --test mcp
 
+      - name: Compile offline WUT and IGS controls without external recordings
+        run: cargo check --locked --no-default-features --features replay --example reference_replay --example clock_geometry
+
       - uses: actions/cache@v4
         with:
           path: target/tools

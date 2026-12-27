@@ -79,7 +79,7 @@ fn stdio_contract_and_shared_solver() {
     c.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
     let list = c.rpc(2, "tools/list", json!({}));
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 6, "{list}");
+    assert_eq!(tools.len(), 7, "{list}");
     for tool in tools {
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         assert_eq!(tool["inputSchema"]["additionalProperties"], false, "{tool}");
@@ -178,6 +178,32 @@ fn stdio_contract_and_shared_solver() {
             "{result}"
         );
     }
+    let mut reset: Value =
+        serde_json::from_str(include_str!("../docs/origin-example.json")).unwrap();
+    let out = c.call(25, "leosop_phase_check", reset.clone());
+    assert_eq!(out["model"], "shared_reference");
+    assert_eq!(out["audit"]["local_reset"]["local_reset_consistent"], true);
+    assert_eq!(out["audit"]["anchored_candidate"], json!([2]));
+    assert_eq!(out["audit"]["absolute_integer_origin_verified"], false);
+    reset["origin"]["record"]["logs"][1]["samples"][1]["witness_turns"] = json!(0);
+    let veto = c.call(26, "leosop_phase_check", reset);
+    assert_eq!(
+        veto["audit"]["local_reset"]["local_reset_consistent"],
+        false
+    );
+    assert!(veto["audit"]["anchored_candidate"].is_null());
+    let mut epoch: Value =
+        serde_json::from_str(include_str!("../docs/clock-example.json")).unwrap();
+    let clocks = c.call(27, "leosop_orbit_clock", epoch.clone());
+    assert!((clocks["fit"]["radial_m"].as_f64().unwrap() - 0.1).abs() < 1e-12);
+    assert_eq!(clocks["fit"]["beams"].as_array().unwrap().len(), 2);
+    epoch["radial"]["satellite"] = json!("unrelated");
+    let rejected = c.rpc(
+        28,
+        "tools/call",
+        json!({"name":"leosop_orbit_clock","arguments":epoch}),
+    );
+    assert_eq!(rejected["result"]["isError"], true);
     let evidence = c.call(7, "leosop_evidence", json!({}));
     assert_eq!(evidence["docs/qin-timing.json"]["timing"]["frames"], 1009);
     assert_eq!(

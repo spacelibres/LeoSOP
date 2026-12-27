@@ -1,0 +1,48 @@
+{
+  "float_cycles": [2.0625],
+  "variance_cycles2": [0.125],
+  "reference_variance_cycles2": 0.25,
+  "ratio_threshold": 3,
+  "anchors": [{"center_cycles": 2.125, "max_error_cycles": 0.125}],
+  "origin": {
+    "station": "synthetic-station",
+    "epoch_gps_ns": "1400000000010000000",
+    "targets": [{"satellite":"S1","beam":"A","main_arc":"M1","witness_arc":"W1"}],
+    "reference": {"satellite":"S2","beam":"B","main_arc":"M2","witness_arc":"W2"},
+    "record": {
+      "station": "synthetic-station",
+      "controller_id": "test-controller",
+      "recorder_id": "test-logger",
+      "receiver_id": "test-main",
+      "witness_id": "test-witness",
+      "timebase_id": "test-time",
+      "predictor_id": "test-predictor",
+      "epoch_gps_ns": "1400000000010000000",
+      "cadence_ns": 10000000,
+      "commands": [
+        {"channel":{"satellite":"S1","beam":"A","main_arc":"M1","witness_arc":"W1"},
+         "issued_gps_ns":"1399999999999999999","edge_gps_ns":"1400000000000000000",
+         "main_preset_turns":1,"witness_preset_turns":0},
+        {"channel":{"satellite":"S2","beam":"B","main_arc":"M2","witness_arc":"W2"},
+         "issued_gps_ns":"1399999999999999999","edge_gps_ns":"1400000000000000000",
+         "main_preset_turns":-1,"witness_preset_turns":0}
+      ],
+      "logs": [
+        {"channel":{"satellite":"S1","beam":"A","main_arc":"M1","witness_arc":"W1"},
+         "samples":[
+           {"gps_ns":"1400000000000000000","main_locked":true,"witness_locked":true,"main_turns":1,"witness_turns":0,
+            "main_fraction":0.4,"witness_fraction":0.35,"predicted_change_cycles":0,"max_error_cycles":0.02},
+           {"gps_ns":"1400000000010000000","main_locked":true,"witness_locked":true,"main_turns":3,"witness_turns":2,
+            "main_fraction":-0.35,"witness_fraction":-0.40,"predicted_change_cycles":1.25,"max_error_cycles":0.02}
+         ]},
+        {"channel":{"satellite":"S2","beam":"B","main_arc":"M2","witness_arc":"W2"},
+         "samples":[
+           {"gps_ns":"1400000000000000000","main_locked":true,"witness_locked":true,"main_turns":-1,"witness_turns":0,
+            "main_fraction":0.2,"witness_fraction":0.25,"predicted_change_cycles":0,"max_error_cycles":0.02},
+           {"gps_ns":"1400000000010000000","main_locked":true,"witness_locked":true,"main_turns":-2,"witness_turns":-1,
+            "main_fraction":-0.05,"witness_fraction":0,"predicted_change_cycles":-1.25,"max_error_cycles":0.02}
+         ]}
+      ]
+    }
+  }
+}

@@ -8,6 +8,11 @@ use rand::{Rng, SeedableRng};
 use rand_distr::StandardNormal;
 use serde::{Deserialize, Serialize};
 
+pub mod origin;
+pub mod reference;
+#[cfg(feature = "replay")]
+pub mod replay;
+
 pub const C_LIGHT: f64 = 299_792_458.0;
 pub const KU_FREQ_HZ: f64 = 11.325e9;
 pub const LAMBDA_KU: f64 = C_LIGHT / KU_FREQ_HZ; // ~26.5 mm
@@ -209,6 +214,9 @@ pub struct PhaseAudit {
     pub conflicting_channels: Vec<usize>,
     /// Conditional on independent references and valid error bounds. No field claim.
     pub anchored_candidate: Option<Vec<i64>>,
+    pub local_reset: Option<origin::OriginReport>,
+    /// This software never authenticates the physical absolute phase origin.
+    pub absolute_integer_origin_verified: bool,
 }
 
 /// Check a candidate against independent references. Consistency does not
@@ -219,11 +227,52 @@ pub fn audit_phase(
     ratio_threshold: f64,
     anchors: Option<&[CycleAnchor]>,
 ) -> Result<PhaseAudit> {
+    audit_phase_model(
+        float_cycles,
+        variance_cycles2,
+        None,
+        ratio_threshold,
+        anchors,
+    )
+}
+
+/// Variances are always the independent terms. With a shared reference,
+/// its variance contributes once to every diagonal AND off-diagonal.
+pub fn audit_phase_model(
+    float_cycles: &[f64],
+    variance_cycles2: &[f64],
+    reference_variance_cycles2: Option<f64>,
+    ratio_threshold: f64,
+    anchors: Option<&[CycleAnchor]>,
+) -> Result<PhaseAudit> {
+    audit_observation(
+        float_cycles,
+        variance_cycles2,
+        reference_variance_cycles2,
+        ratio_threshold,
+        anchors,
+        None,
+    )
+}
+
+/// A supplied counter record is an additional veto. It cannot substitute
+/// for independent physical bounds on the propagation ambiguities.
+pub fn audit_observation(
+    float_cycles: &[f64],
+    variance_cycles2: &[f64],
+    reference_variance_cycles2: Option<f64>,
+    ratio_threshold: f64,
+    anchors: Option<&[CycleAnchor]>,
+    origin: Option<&origin::OriginEvidence>,
+) -> Result<PhaseAudit> {
     ensure!(
         ratio_threshold.is_finite() && ratio_threshold > 1.,
         "ratio threshold must exceed one"
     );
-    let candidates = rank_independent_cycles(float_cycles, variance_cycles2)?;
+    let candidates = match reference_variance_cycles2 {
+        Some(v) => reference::rank_shared_cycles(float_cycles, variance_cycles2, v)?,
+        None => rank_independent_cycles(float_cycles, variance_cycles2)?,
+    };
     let ratio_passed = candidates.passes(ratio_threshold);
     let mut conflicting_channels = Vec::new();
     let anchor_status = if let Some(anchors) = anchors {
@@ -248,14 +297,23 @@ pub fn audit_phase(
     } else {
         AnchorStatus::Missing
     };
-    let anchored_candidate = (ratio_passed && matches!(anchor_status, AnchorStatus::Consistent))
-        .then(|| candidates.best.clone());
+    let local_reset = origin
+        .map(|e| origin::check_origin(e, float_cycles.len(), reference_variance_cycles2.is_some()))
+        .transpose()?;
+    let anchored_candidate = (ratio_passed
+        && matches!(anchor_status, AnchorStatus::Consistent)
+        && local_reset
+            .as_ref()
+            .is_none_or(|r| r.local_reset_consistent))
+    .then(|| candidates.best.clone());
     Ok(PhaseAudit {
         candidates,
         ratio_passed,
         anchor_status,
         conflicting_channels,
         anchored_candidate,
+        local_reset,
+        absolute_integer_origin_verified: false,
     })
 }
 

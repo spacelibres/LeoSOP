@@ -1,0 +1,30 @@
+{
+  "absolute_integer_truth": false,
+  "diagonal_approximation": {
+    "both_pass": 86352,
+    "both_reject": 24,
+    "decision_changed": 0,
+    "different_labels_when_both_pass": 0,
+    "max_best_score_change": 1.2320570746325268,
+    "max_second_score_change": 1.2300571152828945
+  },
+  "eligible": 86376,
+  "hour_files": 48,
+  "independent_reset_records": false,
+  "insufficient_clean_satellites": 0,
+  "manifest": "docs/splitter-sources.json",
+  "position_test": false,
+  "ratio_threshold": 3.0,
+  "shared": {
+    "both_pass": 86352,
+    "both_reject": 24,
+    "decision_changed": 0,
+    "different_labels_when_both_pass": 0,
+    "max_best_score_change": 1.1102230246251565e-16,
+    "max_second_score_change": 6.661338147750939e-16
+  },
+  "source": "WUT0/WUT1 2024-03-08 GPS L1C common antenna",
+  "test": "lowest vs highest PRN, one-second double-difference increments",
+  "unit_pre_reference_variances": true,
+  "within_hour_pairs": 86376
+}

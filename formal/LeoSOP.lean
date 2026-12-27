@@ -375,4 +375,124 @@ theorem phase_difference_energy {ι : Type} (s : Finset ι) (x y : ι → ℝ) (
     intro i _
     rw [mul_pow, hs]
 
+/-- The reference nuisance offset minimizes the weighted sum of squares.
+    The reference observation itself has residual zero and weight q. -/
+theorem reference_profile {ι : Type} (s : Finset ι) (w d : ι → ℝ) (q t u : ℝ)
+    (normal : ∑ i in s, w i * (d i-t) = q*t) :
+    q*u^2 + (∑ i in s, w i*(d i-u)^2) =
+    q*t^2 + (∑ i in s, w i*(d i-t)^2) + (q+∑ i in s, w i)*(u-t)^2 := by
+  have expand : (∑ i in s, w i*(d i-u)^2) =
+      (∑ i in s, w i*(d i-t)^2) + (∑ i in s, w i)*(u-t)^2 -
+      (∑ i in s, w i*(d i-t))*(2*(u-t)) := by
+    rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [expand, normal]
+  ring
+
+/-- Re-referencing every link and the common offset preserves the full
+    lifted objective. The reference row remains in the sum. -/
+theorem reference_datum {ι : Type} (s : Finset ι) (w d : ι → ℝ) (a b t : ℝ) :
+    (∑ i in s, w i*((d i-a)-(t-a))^2) =
+    (∑ i in s, w i*((d i-b)-(t-b))^2) := by
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+/-- At a fixed offset in the sweep, the two breakpoints of each
+    centered residual give a nearest integer (both choices fit at ties). -/
+theorem reference_breakpoints (r t : ℝ) (hr : |r| ≤ 1/2) (ht : |t| ≤ 1) :
+    |r-t-(if t < r-1/2 then (1 : ℝ) else if t < r+1/2 then 0 else -1)| ≤ 1/2 := by
+  obtain ⟨a,b⟩ := abs_le.mp hr
+  obtain ⟨c,d⟩ := abs_le.mp ht
+  split_ifs <;> rw [abs_le] <;> constructor <;> linarith
+
+/-- Outside the sweep, two distinct whole-cycle shifts strictly improve
+    the reference penalty while every target residual stays unchanged. -/
+theorem reference_window (q t : ℝ) (hq : 0 < q) (ht : 1 < |t|) :
+    ∃ a b : ℤ, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
+      q*(t-a)^2 < q*t^2 ∧ q*(t-b)^2 < q*t^2 ∧
+      ∀ x : ℝ, (x-a)-(t-a) = x-t ∧ (x-b)-(t-b) = x-t := by
+  rcases lt_abs.mp ht with hp | hn
+  · refine ⟨1,2,by decide,by decide,by decide,?_,?_,?_⟩
+    · apply mul_lt_mul_of_pos_left _ hq
+      norm_num
+      nlinarith
+    · apply mul_lt_mul_of_pos_left _ hq
+      norm_num
+      nlinarith
+    · intro x
+      constructor <;> ring
+  · refine ⟨-1,-2,by decide,by decide,by decide,?_,?_,?_⟩
+    · apply mul_lt_mul_of_pos_left _ hq
+      norm_num
+      nlinarith
+    · apply mul_lt_mul_of_pos_left _ hq
+      norm_num
+      nlinarith
+    · intro x
+      constructor <;> ring
+
+/-- Two latches shifted together satisfy the same pair difference, but
+    an independent commanded zero detects every nonzero initial shift. -/
+theorem origin_paired_reset (preset shift : ℤ) :
+    (preset+shift)-shift = preset ∧
+    ((preset+shift = preset ∧ 0+shift = 0) ↔ shift = 0) := by
+  simp
+
+/-- Given a valid independent prediction bound, an additional nonzero
+    whole cycle cannot pass the cumulative comparison to the first latch. -/
+theorem origin_bridge (err bound : ℝ) (shift : ℤ) (hs : shift ≠ 0)
+    (he : |err| ≤ bound) (hb : bound < 1/2) : bound < |err + shift| := by
+  have h : (1 : ℝ) ≤ |(shift : ℝ)| := by exact_mod_cast Int.one_le_abs hs
+  have triangle := abs_sub (err+(shift : ℝ)) err
+  rw [add_sub_cancel_left] at triangle
+  linarith
+
+/-- For one beam, center the radial projections a and observed residuals y.
+    Only within-beam variation survives elimination of that beam's clock. -/
+theorem beam_clock_profile {ι : Type} (s : Finset ι) (w a y : ι → ℝ)
+    (A Y r c : ℝ) (ha : ∑ i in s, w i*(a i-A) = 0)
+    (hy : ∑ i in s, w i*(y i-Y) = 0) :
+    (∑ i in s, w i*(a i*r-c-y i)^2) =
+    (∑ i in s, w i*((a i-A)*r-(y i-Y))^2) + (∑ i in s, w i)*(A*r-Y-c)^2 := by
+  have expand : (∑ i in s, w i*(a i*r-c-y i)^2) =
+      (∑ i in s, w i*((a i-A)*r-(y i-Y))^2) + (∑ i in s, w i)*(A*r-Y-c)^2 +
+      ((∑ i in s, w i*(a i-A))*r - (∑ i in s, w i*(y i-Y)))*(2*(A*r-Y-c)) := by
+    rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib, Finset.sum_mul,
+        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [expand,ha,hy]
+  ring
+
+/-- The profiled normal equation includes an optional independent radius
+    with weight p. Positive total information makes the minimizer unique. -/
+theorem radial_profile_minimum {ι : Type} (s : Finset ι) (w a y : ι → ℝ)
+    (p z r u : ℝ) (normal : (p + ∑ i in s, w i*(a i)^2)*r =
+      p*z + ∑ i in s, w i*a i*y i)
+    (info : 0 < p + ∑ i in s, w i*(a i)^2) (other : u ≠ r) :
+    p*(r-z)^2 + (∑ i in s, w i*(a i*r-y i)^2) <
+    p*(u-z)^2 + (∑ i in s, w i*(a i*u-y i)^2) := by
+  have expand (v : ℝ) : (∑ i in s, w i*(a i*v-y i)^2) =
+      (∑ i in s, w i*(a i)^2)*v^2 - (∑ i in s, w i*a i*y i)*(2*v) +
+      (∑ i in s, w i*(y i)^2) := by
+    rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [expand, expand]
+  have gap := mul_pos info (sq_pos_of_ne_zero (u-r) (sub_ne_zero.mpr other))
+  linarith [congrArg (fun x : ℝ => x*(2*(u-r))) normal]
+
+/-- Radial variance V and per-beam precision W. The recovered clock
+    variance and radial-clock covariance retain a positive determinant. -/
+theorem beam_covariance (V W A : ℝ) (hv : 0 < V) (hw : 0 < W) :
+    V*(1/W+A^2*V)-(A*V)^2 = V/W ∧ 0 < V/W := by
+  constructor
+  · ring
+  · exact div_pos hv hw
+
 end LeoSOP

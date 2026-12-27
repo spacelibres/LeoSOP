@@ -1,5 +1,30 @@
 {
   "references": {
+    "dd_cov": {
+      "kind": "paper",
+      "title": "Gopaul et al., double-difference covariance with a common reference",
+      "url": "https://www.yorku.ca/jgwang/pub/NGopaul_Paper_VCE.pdf"
+    },
+    "wut": {
+      "kind": "data",
+      "title": "Borio, Susi and Węzka, GNSS data from a zero-baseline configuration",
+      "url": "https://doi.org/10.5281/zenodo.15118153"
+    },
+    "observable": {
+      "kind": "reference",
+      "title": "GNSS-SDR carrier observables and ambiguity",
+      "url": "https://gnss-sdr.org/docs/sp-blocks/observables/"
+    },
+    "slr": {
+      "kind": "paper",
+      "title": "Galileo orbit determination using combined GNSS and SLR observations",
+      "url": "https://portal.fis.tum.de/en/publications/galileo-orbit-determination-using-combined-gnss-and-slr-observati/"
+    },
+    "galileo": {
+      "kind": "paper",
+      "title": "Galileo orbit and clock quality of the IGS Multi-GNSS Experiment",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0273117714004104"
+    },
     "morgan": {
       "kind": "paper",
       "title": "Morgan et al. (2026), Toward Pseudorange-Based PNT with Starlink, §VII",
@@ -154,13 +179,13 @@
     },
     {
       "id": "clock",
-      "algorithm": "多项式加周期项的星钟拟合、星座钟、径向轨道与发射钟差可辨识性",
-      "rust": ["src/clock/mod.rs", "src/clock/estimator.rs", "src/pnt/estimator/session.rs"],
-      "refs": ["timing", "morgan", "dual", "rtklib"],
-      "theorems": ["clock_rebase", "range_clock_gauge", "radial_clock_separation", "radial_noise", "free_beam_gauge"],
-      "scope": "同一周期相位下换参考历元。两条线性化视线共用钟差且投影不同可分离，投影差决定差分噪声放大。自由逐束钟差可吸收径向扰动。",
-      "limitations": "双视线仅为可辨识性分析。未实现独立定轨，尚缺星载接收钟与发射钟的实测物理联系。",
-      "checks": ["tests/science.rs", "tests/session.rs"]
+      "algorithm": "星钟拟合、单星单历元径向轨道改正与逐波束发射钟差联合估计",
+      "rust": ["src/clock/mod.rs", "src/clock/estimator.rs", "src/pnt/estimator/session.rs", "src/clock/radial.rs", "src/clock/geometry.rs"],
+      "refs": ["timing", "morgan", "dual", "rtklib", "slr", "galileo"],
+      "theorems": ["clock_rebase", "range_clock_gauge", "radial_clock_separation", "radial_noise", "free_beam_gauge", "beam_clock_profile", "radial_profile_minimum", "beam_covariance"],
+      "scope": "已改正站钟和传播延迟且权重独立时，逐束加权中心化消去钟差。径向总信息为正时剖面目标有唯一最小值。恢复的径向与单束钟差协方差块行列式为正。",
+      "limitations": "单历元线性化，不能替代三维精密定轨。真实 GPS 几何试验只注入合成观测。外部半径约束偏差能传入钟差，尚缺星载接收钟与发射钟的实测关系。",
+      "checks": ["tests/science.rs", "tests/session.rs", "tests/reference_clock.rs", "tests/mcp.rs"]
     },
     {
       "id": "session",
@@ -174,13 +199,13 @@
     },
     {
       "id": "phase",
-      "algorithm": "多普勒辅助相位跟踪、独立通道整周候选排序、比值判决与独立整周起点核验",
-      "rust": ["src/pnt/phase_counter.rs", "src/carrier_phase.rs", "src/pnt/estimator/wnbls.rs"],
-      "refs": ["ratio", "sdr_ratio", "lambda", "timing", "dual", "rtklib", "sdr"],
-      "theorems": ["startup_integer_gauge", "phase_unique", "ambiguity_origin", "ratio_threshold", "phase_cycle_gap", "phase_adjacent_gap", "phase_vector_bound", "phase_vector_witness", "phase_tie_rejected", "phase_anchor_unique", "phase_shift_score", "phase_difference_energy"],
-      "scope": "给定正对角权重和半周以内的舍入残差，所有不同整周向量都有分数下界，单通道相邻候选达到它。半周并列必须拒绝。整周平移保持分数。若独立参考对真值有严格小于半周的硬误差界，界内整数唯一。等能且交叉项为零的两路误差差分后能量翻倍。",
-      "limitations": "不适用于相关协方差或完整 LAMBDA。比值不能验证起点，参考独立性和误差界必须外部证明。未证明浮点等价、误固定概率或现场精度。",
-      "checks": ["tests/phase_counter.rs", "tests/carrier_phase.rs", "tests/cycle_slip.rs", "tests/science.rs"]
+      "algorithm": "相位跟踪、独立通道或共享单参考星的整周评分、独立起锁寄存器核验",
+      "rust": ["src/pnt/phase_counter.rs", "src/carrier_phase.rs", "src/pnt/estimator/wnbls.rs", "src/carrier_phase/reference.rs", "src/carrier_phase/origin.rs", "src/carrier_phase/replay.rs"],
+      "refs": ["ratio", "sdr_ratio", "lambda", "timing", "dual", "rtklib", "sdr", "dd_cov", "wut", "observable"],
+      "theorems": ["startup_integer_gauge", "phase_unique", "ambiguity_origin", "ratio_threshold", "phase_cycle_gap", "phase_adjacent_gap", "phase_vector_bound", "phase_vector_witness", "phase_tie_rejected", "phase_anchor_unique", "phase_shift_score", "phase_difference_energy", "reference_profile", "reference_datum", "reference_breakpoints", "reference_window", "origin_paired_reset", "origin_bridge"],
+      "scope": "正对角权重下的相邻候选下界与可达性，半周并列拒绝。单参考模型的公共偏差消元、基准不变性、断点和搜索窗口。独立复位可检出初始共模跳变，可信累计预测界严格小于半周时可拒绝额外整周。",
+      "limitations": "仅支持独立误差或一个共享参考项。未形式化整个枚举程序和浮点误差。硬件本地零点不能证明绝对传播整周。独立性及预测界须由实测给出。",
+      "checks": ["tests/phase_counter.rs", "tests/carrier_phase.rs", "tests/cycle_slip.rs", "tests/science.rs", "tests/reference_clock.rs", "tests/mcp.rs"]
     },
     {
       "id": "integrity",

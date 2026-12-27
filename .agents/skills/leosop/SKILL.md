@@ -15,9 +15,15 @@ live_verification 为 false。要报告通过情况，应按 docs/verification.m
 
 ## 检查整周候选
 
-先查 `leosop_algorithms` 的 phase 族。只对 1 至 64 个独立通道调用 `leosop_phase_check`。输入 float_cycles（周）、variance_cycles2（周²）和 ratio_threshold（无量纲且大于 1）。共享参考星等导致的相关协方差不能丢弃非对角项后套用此接口。
+先查 `leosop_algorithms` 的 phase 族。对 1 至 64 个目标调用 `leosop_phase_check`。输入 float_cycles（周）、variance_cycles2（独立目标项，周²）和 ratio_threshold（无量纲且大于 1）。单一共享参考星时另给正的 reference_variance_cycles2（周²），目标方差不能重复包含参考项。若还有其他相关误差则不能使用此模型。
 
 可选 anchors 按通道给出同一整周基准的独立 center_cycles 和 max_error_cycles（均为周，绝对误差上界小于 0.5）。不要把标准差、解算残差或本次候选当独立基准。报告 ratio_passed、anchor_status 和从 0 开始的冲突通道编号。缺少基准或基准冲突时不报告绝对整数。即使 anchored_candidate 有值，也要说明独立性和上界由调用方提供，不能宣称现场精度。
+
+有独立复位日志时按 docs/origin-example.json 提供 origin。先核对观测站、GPS 纳秒字符串、目标通道及最后的参考通道。检查指令、双链锁存、累计预测和首个失败索引。缺日志或 local_reset_consistent 为假时，不能报告硬件核验成功。示例仅为仿真。本地寄存器置零不能确定传播整周。
+
+## 估计径向改正与逐束钟差
+
+查 clock 族，按 docs/clock-example.json 调用 `leosop_orbit_clock`。每次给出同一颗卫星、同一 GPS 纳秒的 1 至 256 条站束观测。输入站钟和传播延迟已改正的距离残差、标准差（米）和径向投影（无量纲）。只可将独立、同星同历元的地心半径改正作为 radial。报告米制径向与钟差、外部信息占比、相关系数、自由度。几何不可辨识时不得用零改正冒充估计结果。区分 docs/reference-clock.md 中的真实 GPS 换参考试验、合成注入和现场证据。
 
 ## 选择数据来源
 

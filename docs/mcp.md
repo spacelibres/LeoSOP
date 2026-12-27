@@ -40,8 +40,10 @@ compare a simulated trial with archived evidence.
   for a particular checkout. A reference link conveys no benchmark result.
 - `leosop_experiment` uses the same input as the browser experiment. Example
   input for `leosop_experiment` or `leosop_compare` follows below.
-- [`leosop_phase_check`](#carrier-ambiguity-audit) checks a caller-supplied
-  independent-channel ambiguity model and optional reference bounds.
+- [`leosop_phase_check`](#carrier-ambiguity-audit) checks independent or shared-reference
+  ambiguity candidates, optional independent bounds and paired reset records.
+- [`leosop_orbit_clock`](#radial-orbit-and-beam-clocks) fits one epoch and
+  reports radial sensitivity and covariance for each beam.
 - `leosop_compare` fits all four methods on identical observations. The
   returned configurations identify the methods and supersede input flags.
 - `leosop_visibility` takes `{"lat":31.23,"lon":121.47,"alt":19.5,"elapsed_s":0}`.
@@ -71,12 +73,14 @@ visibility cannot demonstrate centimetre performance on Starlink field data.
 
 ## Carrier ambiguity audit
 
-`leosop_phase_check` accepts 1–64 independent ambiguity estimates, one
+`leosop_phase_check` accepts 1–64 float ambiguity estimates in cycles, one
 positive variance in cycles squared per channel and a finite, dimensionless
 threshold greater than one. The optional `anchors` array must cover the same
 channels in the same order and cycle datum. Each bound is an absolute error
 limit in [0, 0.5) cycles. A standard deviation cannot serve as this bound.
-Shared-reference differences with correlated errors are outside this model.
+For a single shared satellite, pass a positive `reference_variance_cycles2`.
+Each `variance_cycles2` entry must then exclude that reference term. Omitting
+the field selects the independent model. General covariance is unsupported.
 
 ```json
 {
@@ -100,3 +104,33 @@ on zero-based channels 0 and 1. Omitting anchors yields `missing`. Only a
 passing ratio and `consistent` anchors produce an anchored candidate.
 Independence and error limits require external evidence. See the
 [mathematical assumptions and counterexamples](verification.md).
+
+The [synthetic reset example](origin-example.json) includes optional `origin`.
+Supply the station, GPS nanoseconds as decimal strings, ordered target
+satellite/beam/arc keys and a final reference key when shared. The record
+must match these keys, the station and observation epoch. Each channel
+needs a prior paired command (main ±1, witness 0 turns) and 2–256 consecutive
+locked latches at `cadence_ns` from the reset edge to the observation.
+Fractional phases use [-0.5, 0.5) cycles. Independent cumulative predictions
+start at zero and require hard discrepancy bounds in [0, 0.5) cycles.
+The controller, logger, receiver, witness, timebase and predictor IDs must
+be distinct. Malformed evidence is rejected. A failed reset or bridge vetoes
+`anchored_candidate` even if the ratio and anchors pass. A missing record
+leaves `local_reset` null. A local reset never sets
+`absolute_integer_origin_verified` to true.
+
+## Radial orbit and beam clocks
+
+Send the [synthetic epoch](clock-example.json) to `leosop_orbit_clock`.
+Supply one satellite, one GPS epoch (decimal ns text), and 1–256 distinct
+station/beam links. Use independent station-clock and propagation corrected
+range residuals and positive standard deviations in metres. Projection is
+the station-to-satellite unit ray dotted with the outward radial unit vector.
+Each beam shares a clock in range metres. The model is
+`residual_m = projection * radial_m - clock_m`.
+Optional `radial` must be an independent observed minus nominal geocentric
+radius at that satellite and epoch in metres, with a positive `sigma_m`.
+Zero information returns an error. Read `fit.radial_sigma_m`, each beam's
+`clock_sigma_m` and `radial_clock_covariance_m2` as conditional uncertainties.
+Check the external information fraction and degrees of freedom. A zero
+degree-of-freedom fit has no residual redundancy. See [limits](reference-clock.md).

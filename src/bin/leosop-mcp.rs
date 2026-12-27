@@ -4,7 +4,8 @@ use std::sync::Arc;
 use anyhow::{ensure, Result};
 use chrono::DateTime;
 use leosop::{
-    carrier_phase::{audit_phase, CycleAnchor},
+    carrier_phase::{audit_observation, origin::OriginEvidence, CycleAnchor},
+    clock::radial,
     core::coordinates::valid_station,
     orbit::{passes::find_visible_satellites_from_entries, tle::parse_tle_text},
     pnt::experiment::{self, Experiment, Report},
@@ -51,12 +52,16 @@ struct AlgorithmQuery {
 #[derive(Debug, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct PhaseQuery {
-    /// Independent float ambiguity estimates in cycles, ordered by channel.
+    /// Float ambiguities in cycles, ordered by target.
     #[schemars(length(min = 1, max = 64))]
     float_cycles: Vec<f64>,
-    /// Positive diagonal variances in cycles squared, in the same order.
+    /// Positive independent target variances in cycles squared, excluding any shared term.
     #[schemars(length(min = 1, max = 64))]
     variance_cycles2: Vec<f64>,
+    /// Single shared reference variance in cycles squared, before differencing.
+    reference_variance_cycles2: Option<f64>,
+    /// Optional independent paired reset command and raw latch history.
+    origin: Option<OriginEvidence>,
     /// Dimensionless second/best score threshold, strictly greater than one.
     ratio_threshold: f64,
     /// Optional independent ambiguity estimates with hard absolute bounds below half a cycle.
@@ -114,27 +119,47 @@ fn check_budget(config: &Experiment) -> Result<()> {
 #[tool_router]
 impl LeoSop {
     #[tool(
-        description = "Audit 1–64 independent carrier ambiguities in cycles. Returns the two best candidates, ratio test and independent anchor consistency. Diagonal variances only. No claim of field accuracy.",
+        description = "Audit 1–64 cycle estimates with independent target variances and optional single shared reference variance. Check optional reset logs and independent cycle bounds. No field certification.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     fn leosop_phase_check(&self, Parameters(q): Parameters<PhaseQuery>) -> CallToolResult {
         if !(1..=64).contains(&q.float_cycles.len()) {
             return error("MCP requires 1–64 carrier channels");
         }
-        match audit_phase(
+        match audit_observation(
             &q.float_cycles,
             &q.variance_cycles2,
+            q.reference_variance_cycles2,
             q.ratio_threshold,
             q.anchors.as_deref(),
+            q.origin.as_ref(),
         ) {
             Ok(audit) => CallToolResult::structured(json!({
                 "version": VERSION,
                 "source": "caller_supplied",
-                "model": "independent_cycles",
+                "model": if q.reference_variance_cycles2.is_some() {"shared_reference"} else {"independent_cycles"},
+                "reference_variance_cycles2": q.reference_variance_cycles2,
                 "ratio_threshold": q.ratio_threshold,
                 "algorithm_family": "phase",
                 "audit": audit,
-                "limits": "Anchor independence and bounds are caller assumptions. No field accuracy certification."
+                "limits": "Local reset is not absolute range. Hardware independence, phase predictions and anchor bounds require external evidence."
+            })),
+            Err(e) => error(&e.to_string()),
+        }
+    }
+
+    #[tool(
+        description = "Estimate one satellite radial correction and a clock per beam from 1–256 synchronous, station-corrected links. Optional independent radius correction. GPS ns text, metres and dimensionless projections. Independent measurement errors assumed.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn leosop_orbit_clock(&self, Parameters(epoch): Parameters<radial::Epoch>) -> CallToolResult {
+        if epoch.links.len() > 256 {
+            return error("MCP requires 1–256 links");
+        }
+        match radial::fit(&epoch) {
+            Ok(fit) => CallToolResult::structured(json!({
+                "version":VERSION,"source":"caller_supplied","algorithm_family":"clock","fit":fit,
+                "limits":"One linearized epoch, independent errors, y = projection * radial_m - clock_m. No field truth or onboard to transmit clock transfer."
             })),
             Err(e) => error(&e.to_string()),
         }

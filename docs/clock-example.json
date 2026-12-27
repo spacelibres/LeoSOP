@@ -1,0 +1,10 @@
+{
+  "satellite":"simulated-S1",
+  "epoch_gps_ns":"1400000000010000000",
+  "links":[
+    {"station":"east","beam":"A","projection":0.80,"residual_m":0.04,"sigma_m":0.002},
+    {"station":"west","beam":"A","projection":0.95,"residual_m":0.055,"sigma_m":0.003},
+    {"station":"north","beam":"B","projection":0.90,"residual_m":0.110,"sigma_m":0.004}
+  ],
+  "radial":{"source_id":"synthetic-radius","satellite":"simulated-S1","epoch_gps_ns":"1400000000010000000","correction_m":0.10,"sigma_m":0.01}
+}
