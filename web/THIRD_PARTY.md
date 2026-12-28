@@ -1,5 +1,16 @@
 # Third-party assets
 
+## Downlink monitor
+
+The embedded replay includes transformed data © 2026 Wenkai Qin, Mark L.
+Psiaki, John R. Bowman and Todd E. Humphreys, [paper](https://doi.org/10.1038/s44459-026-00075-6),
+[original dataset](https://rnl-data.ae.utexas.edu/datastore/supplementaryMaterial/qin-starlink-pilots/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include
+symbol extraction, normalization, quantization, relative spectra, decoded
+state fields and mixed IF playback. This attribution applies to the Qin
+subset. The separate 2472 archive is derived from the project's existing
+legacy recording. See [provenance and limits](https://github.com/spacelibres/LeoSOP/blob/main/docs/downlink.md).
+
 ## Station estimates
 
 The browser queries [GeoJS](https://www.geojs.io/docs/v1/endpoints/geo/)

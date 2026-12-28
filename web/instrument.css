@@ -210,6 +210,15 @@
 @media(max-width:860px) and (min-width:791px) { .lab-header .wrap { gap:20px } }
 @media(max-width:420px) { .lab-header nav { font-size:12px; gap:4px } }
 @media(max-width:350px) { .lab-header nav { font-size:11px } }
+@media(min-width:791px) and (max-width:1080px) {
+  .lab-header .wrap { gap:16px }
+  .lab-header nav { gap:12px; font-size:13px }
+  .lab-header .theme-select { max-width:116px }
+}
+@media(max-width:395px) {
+  .lab-header nav { font-size:11px; gap:3px; flex-wrap:wrap; height:auto }
+  .lab-header nav :is(a,button) { min-height:34px }
+}
 
 
 #diagnostics,#tools,#reference { scroll-margin-top:16px }

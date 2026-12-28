@@ -79,7 +79,7 @@ fn stdio_contract_and_shared_solver() {
     c.send(json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
     let list = c.rpc(2, "tools/list", json!({}));
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 7, "{list}");
+    assert_eq!(tools.len(), 8, "{list}");
     for tool in tools {
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         assert_eq!(tool["inputSchema"]["additionalProperties"], false, "{tool}");
@@ -204,6 +204,17 @@ fn stdio_contract_and_shared_solver() {
         json!({"name":"leosop_orbit_clock","arguments":epoch}),
     );
     assert_eq!(rejected["result"]["isError"], true);
+    let replay = c.call(
+        32,
+        "leosop_downlink",
+        json!({"mode":"qin","elapsed_ms":7606,"baseline_m":3010.,"skew_ns":0.,"turns":1}),
+    );
+    assert_eq!(replay["accepted"], 1009);
+    assert_eq!(
+        replay["channels"][5]["last"]["pair"]["reset_ok"],
+        json!([true, false])
+    );
+    assert!(replay["receiver_fix"].is_null());
     let evidence = c.call(7, "leosop_evidence", json!({}));
     assert_eq!(evidence["docs/qin-timing.json"]["timing"]["frames"], 1009);
     assert_eq!(

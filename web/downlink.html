@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111b30">
+  <title>宽带下行监测 · Starlink 八信道录波回放 · LeoSOP</title>
+  <link rel="icon" href="assets/favicon.svg?v=0.1.104" type="image/svg+xml">
+  <link rel="stylesheet" href="downlink.css?v=0.1.104">
+  <script src="theme.js?v=0.1.104" defer></script>
+</head>
+<body>
+<main id="monitor">
+  <header>
+    <a href="index.html" title="返回单站实验室" aria-label="返回 LeoSOP"><img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.104" alt=""></a>
+    <h1>宽带下行监测</h1>
+    <b id="model">IW 48DR　/　J11</b>
+    <select id="mode" aria-label="回放模式">
+      <option value="video">录波混播</option>
+      <option value="all">八路满载</option>
+      <option value="qin">Qin 1009 帧</option>
+      <option value="local">本地 IQ</option>
+    </select>
+    <b class="spec" id="spec">2 GHz　/　1228.8 MHz　/　2.4576 GS/s</b>
+    <div class="fill"></div>
+    <span class="live">当前解码 <strong id="live">—</strong> / 8</span>
+    <button id="lab">双站仿真</button>
+    <button id="play" disabled>载入中</button>
+    <button id="screenStatus" title="退出仪表全屏">▪ 仿真回放</button>
+  </header>
+  <section class="panel spectrum">
+    <div class="legend">
+      <h2 id="spectrumTitle">中频频谱</h2>
+      <span id="fft">dBFS/bin　 /　 FFT 2048　 /　 1.2 MHz</span>
+      <span id="instant"></span>
+      <div class="fill"></div>
+      <span class="trace">瞬时</span>
+      <button class="trace hold" id="hold" aria-pressed="true" title="切换最近 15 秒的峰值保持">峰值保持</button>
+      <span>MHz</span>
+    </div>
+    <div class="canvas"><canvas id="spectrum" aria-label="频谱和十五秒峰值保持"></canvas><output id="cursor" hidden></output></div>
+  </section>
+  <section class="rack" aria-label="八路信道">
+    <div class="head columns">
+      <span>通道</span><span><b id="historyTitle">功率历史</b>　60 s　/　每格 15 s</span>
+      <span id="unit">dBFS</span><span>星座</span><span>星号候选</span><span>最近接收</span>
+    </div>
+    <div id="rows"></div>
+  </section>
+  <aside class="panel detail" aria-label="广播详情">
+    <div class="detail-head"><h2>广播详情</h2><strong id="selected"></strong><button id="cycle" aria-pressed="true">轮显</button><span id="state"></span></div>
+    <div class="mod"><b id="mcs">MCS 5　/　BPSK</b><span id="pointCount">均衡去扰后　/　256 点</span></div>
+    <div class="canvas"><canvas id="cloud" aria-label="选中信道的均衡星座图"></canvas></div>
+    <div class="identity"><div>星号候选<strong id="sat"></strong></div><div>GPS 时间　/　s<b id="gps"></b></div></div>
+    <div class="vectors">
+      <div>三维位置　ECEF / m<b id="xyz"></b></div>
+      <div>速度　/　m/s<b id="velocity"></b></div>
+    </div>
+    <div class="geo">
+      <div>星下点纬度、经度与高度<b id="geo"></b></div>
+      <div>波束中心候选　纬度、经度 <small>视频标注</small><strong id="beam"></strong></div>
+      <div>区域候选<b id="region"></b></div>
+    </div>
+    <div class="summary">
+      <div>本路累计　<b id="count"></b><strong id="age"></strong></div>
+      <div>SEQ　<b id="seq"></b><span>CW　<b id="cw"></b></span></div>
+    </div>
+  </aside>
+  <footer>
+    <div class="numbers">
+      <span id="snapLabel">频谱快照 <b id="snap"></b></span><span>接收尝试 <b id="tested"></b></span>
+      <span>有效广播 <strong id="accepted"></strong></span><span>漏读 <b id="missed"></b></span><span>拒收 <b id="rejected"></b></span>
+      <span id="pl">PL 1024</span>
+      <span id="source"></span><span>灰色为历史记录</span>
+      <button id="options">回放设置</button>
+    </div>
+    <div class="transport">
+      <button id="previous" aria-label="上一帧" title="上一帧（←）">◀</button>
+      <output id="time">0.000 s</output>
+      <input type="range" aria-label="播放时间（毫秒）" id="seek" min="0" max="31868" value="0">
+      <output id="duration">31.868 s</output>
+      <button id="next" aria-label="下一帧" title="下一帧（→）">▶</button>
+      <select id="rate" aria-label="播放速度">
+        <option value=".02">0.02×</option><option value=".1">0.1×</option>
+        <option value=".5">0.5×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="4">4×</option>
+      </select>
+      <button id="loop" aria-pressed="true">循环</button>
+      <button id="full" title="按视频布局显示，Esc 退出">全屏</button>
+    </div>
+  </footer>
+  <div id="loading" role="status">正在加载 Rust 接收机与均衡符号…</div>
+</main>
+<dialog id="settings">
+  <div class="title"><h2>录波回放设置</h2><button data-close>关闭</button></div>
+  <p>混播按视频中的信道切换顺序运行，含 60 秒历史。满载模式同时激励八个频带。两者都用不同时间的 2472 和 31848 录波合成中频，功率为仿真值。每次按已知资源位置核对 H1 和 CRC，广播字段取自离线解码结果。</p>
+  <fieldset id="weakChannels"><legend>信道衰减试验　·　勾选后重新计算整段</legend><div id="checks"></div></fieldset>
+  <p>Qin 模式保留 1009 帧原始到达顺序。仅 CH 06 显示均衡后的相对谱与实测 SINR。波束和区域来自视频标注，SEQ 是源帧序号。GPS 时间为广播状态标签。</p>
+  <fieldset>
+    <legend>本地中频快照　·　只读频谱与功率</legend>
+    <p>复数 CI16 小端交织，2.4576 GS/s，0 Hz 对应第 0 个频点。每块 2048 个采样，限 1–600 块。文件仅在浏览器内处理。</p>
+    <label>快照间隔（ms） <input id="cadence" type="number" min="1" max="1000" value="100"></label>
+    <input id="file" type="file" aria-label="本地中频快照">
+    <button id="import">载入快照</button><output id="fileError" role="alert"></output>
+  </fieldset>
+  <div class="bottom"><button id="export">导出当前数据 JSON</button><div class="topbar-actions"></div></div>
+  <p class="credits">均衡符号改编自 <a href="https://doi.org/10.1038/s44459-026-00075-6">Qin、Psiaki、Bowman 与 Humphreys（2026）</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。<a href="https://github.com/spacelibres/LeoSOP/blob/main/docs/downlink.md">数据来源与验证方法</a></p>
+</dialog>
+<dialog id="pair">
+  <div class="title"><h2>双站同波束仿真</h2><button data-close>关闭</button></div>
+  <p id="pairFrame"></p>
+  <p>假设 A 站位于视频标注的波束中心，椭球高 0 m。B 站在 A 站的东向切线上。两站使用同一条卫星广播，按 B 减 A 计算。输入参数，查看误差和复位检查。</p>
+  <div class="inputs">
+    <label>东向基线 / m<input id="baseline" type="number" min="0" max="100000" step="any" value="3010"></label>
+    <label>B 站钟差 / ns<input id="skew" type="number" min="-1000" max="1000" step="any" value="0"></label>
+    <label>B 共模偏差 / 周<input id="turns" type="number" min="-10" max="10" step="1" value="0"></label>
+  </div>
+  <div class="presets"><button data-skew="0" data-turns="0">无偏差</button><button data-skew="0.1" data-turns="0">+0.1 ns</button><button data-skew="0" data-turns="1">起锁前 +1 周</button></div>
+  <div id="pairResult"></div>
+  <p>每站模拟主、见证两条计数链的 11 次锁存。复位一致只说明本地计数符合指令。单条距离差无法独立求出三维站址，且没有实测跨站同步或独立厘米级真值。</p>
+</dialog>
+<script type="module" src="downlink.js?v=0.1.104"></script>
+</body></html>

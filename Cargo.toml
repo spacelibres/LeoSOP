@@ -1,6 +1,6 @@
 [package]
 name = "leosop"
-version = "0.1.103"
+version = "0.1.104"
 default-run = "leosop"
 edition = "2021"
 rust-version = "1.89"
@@ -40,11 +40,16 @@ required-features = ["replay"]
 name = "clock_geometry"
 required-features = ["replay"]
 
+[[example]]
+name = "downlink_pack"
+required-features = ["recordings"]
+
 [features]
 default = ["native"]
 native = ["dep:clap", "dep:ureq", "dep:satkit"]
 mcp = ["dep:rmcp", "dep:schemars", "dep:tokio"]
 assets = ["dep:tiff", "dep:sha2"]
+recordings = ["dep:hdf5-reader", "dep:sha2"]
 replay = ["dep:zip", "dep:flate2", "dep:sha2"]
 wasm = [
     "dep:wasm-bindgen",
@@ -67,6 +72,7 @@ rand = "0.8"
 rand_distr = "0.4"
 
 # Offline generation only.
+hdf5-reader = { version = "0.13.1", optional = true, default-features = false }
 zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2"], optional = true }
 flate2 = { version = "1", optional = true }
 tiff = { version = "0.11.3", default-features = false, features = ["deflate"], optional = true }

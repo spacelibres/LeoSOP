@@ -50,6 +50,9 @@ jobs:
       - name: Compile offline WUT and IGS controls without external recordings
         run: cargo check --locked --no-default-features --features replay --example reference_replay --example clock_geometry
 
+      - name: Compile the Rust downlink archive builder
+        run: cargo check --locked --no-default-features --features recordings --example downlink_pack
+
       - uses: actions/cache@v4
         with:
           path: target/tools

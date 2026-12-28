@@ -7,6 +7,14 @@ const {version}=JSON.parse(readFileSync("web/pkg/package.json","utf8"));
 const {loadWasm}=await import("../web/wasm.js?v="+version);
 const wasm=await loadWasm({module_or_path:readFileSync("web/pkg/leosop_wasm_bg.wasm")});
 assert.equal(wasm.version(),version);
+const downlink=new wasm.DownlinkMonitor("qin",0);
+assert.equal(downlink.snapshot(655,3010,0,0).channels[5].last.gps,"1421546982.309089640");
+const ending=downlink.view(downlink.duration_ms(),3010,0,1);
+assert.equal(ending.accepted,1009);
+assert.deepEqual(ending.channels[5].last.pair.reset_ok,[true,false]);
+assert.equal(ending.receiver_fix,undefined); // serde-wasm-bindgen Option::None
+assert.equal(ending.synchronized_field_pair,false);
+downlink.free();
 assert.deepEqual(wasm.demo_iq(2.4e6,128,true),wasm.demo_iq(2.4e6,128,true));
 assert.equal(wasm.tle_rows(wasm.bundled_tle()).length,10);
 

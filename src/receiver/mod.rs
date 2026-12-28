@@ -7,6 +7,7 @@
 
 #[cfg(feature = "native")]
 pub mod capture;
+pub mod downlink;
 pub mod frontend;
 pub mod legacy;
 pub mod pss;

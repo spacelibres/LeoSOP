@@ -15,6 +15,63 @@ use rustfft::FftPlanner;
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
+use crate::receiver::downlink::{Mode, Monitor};
+
+#[wasm_bindgen]
+pub struct DownlinkMonitor(Monitor);
+
+#[wasm_bindgen]
+impl DownlinkMonitor {
+    #[wasm_bindgen(constructor)]
+    pub fn new(mode: &str, weak: u8) -> Result<DownlinkMonitor, JsValue> {
+        let mode: Mode = serde_json::from_value(serde_json::Value::String(mode.into()))
+            .map_err(|_| JsValue::from_str("Unknown replay mode"))?;
+        Monitor::new(mode, weak)
+            .map(DownlinkMonitor)
+            .map_err(js_error)
+    }
+
+    pub fn local(bytes: &[u8], cadence_ms: i32) -> Result<DownlinkMonitor, JsValue> {
+        Monitor::local(bytes, cadence_ms)
+            .map(DownlinkMonitor)
+            .map_err(js_error)
+    }
+
+    pub fn duration_ms(&self) -> i32 {
+        self.0.duration_ms()
+    }
+
+    pub fn snapshot(
+        &self,
+        index: usize,
+        baseline_m: f64,
+        skew_ns: f64,
+        turns: i32,
+    ) -> Result<JsValue, JsValue> {
+        to_js(
+            &self
+                .0
+                .snapshot(index, baseline_m, skew_ns, turns, true)
+                .map_err(js_error)?,
+        )
+    }
+
+    pub fn view(
+        &self,
+        ms: i32,
+        baseline_m: f64,
+        skew_ns: f64,
+        turns: i32,
+    ) -> Result<JsValue, JsValue> {
+        to_js(
+            &self
+                .0
+                .view(ms, baseline_m, skew_ns, turns, true)
+                .map_err(js_error)?,
+        )
+    }
+}
+
 use crate::core::coordinates::{ecef_to_geodetic, geodetic_to_ecef};
 use crate::core::{C, EARTH_RADIUS_M, KU_BAND_CENTER_HZ, LEO_ALTITUDE_M};
 use crate::monte_carlo::sweep_snr_at;

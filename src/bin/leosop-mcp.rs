@@ -9,6 +9,7 @@ use leosop::{
     core::coordinates::valid_station,
     orbit::{passes::find_visible_satellites_from_entries, tle::parse_tle_text},
     pnt::experiment::{self, Experiment, Report},
+    receiver::downlink::{Mode, Monitor},
 };
 use rmcp::{
     handler::server::wrapper::Parameters,
@@ -41,6 +42,25 @@ struct Visibility {
 #[derive(Debug, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct Empty {}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct DownlinkQuery {
+    /// video (mixed schedule), all (8 simultaneous synthetic slots), qin (original arrival order).
+    mode: String,
+    /// Milliseconds from playback start. 0–31868 mixed or 0–7606 Qin.
+    elapsed_ms: Option<i32>,
+    /// Alternative to elapsed_ms. One-based absolute snapshot number, including any pre-roll.
+    snapshot: Option<usize>,
+    /// Simulated eastward spacing (metres).
+    baseline_m: f64,
+    /// B minus A timing offset in nanoseconds.
+    skew_ns: f64,
+    /// B common register offset, whole cycles.
+    turns: i32,
+    /// Optional attenuation bitmask (CH01 is bit 0), mixed modes only.
+    weak: Option<u8>,
+}
 
 #[derive(Debug, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -118,6 +138,25 @@ fn check_budget(config: &Experiment) -> Result<()> {
 
 #[tool_router]
 impl LeoSop {
+    #[tool(
+        description = "Replay eight downlink slots or the Qin 1009-frame archive. Output includes a synthetic station pair, not a field fix. No file access.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    async fn leosop_downlink(&self, Parameters(q): Parameters<DownlinkQuery>) -> CallToolResult {
+        self.compute(move || {
+            let mode: Mode = serde_json::from_value(json!(q.mode))?;
+            let monitor = Monitor::new(mode, q.weak.unwrap_or(0))?;
+            let view = match (q.elapsed_ms, q.snapshot) {
+                (Some(ms), None) => monitor.view(ms, q.baseline_m, q.skew_ns, q.turns, false)?,
+                (None, Some(index)) => {
+                    monitor.snapshot(index, q.baseline_m, q.skew_ns, q.turns, false)?
+                }
+                _ => anyhow::bail!("provide exactly one of elapsed_ms or snapshot"),
+            };
+            Ok(serde_json::to_value(view)?)
+        })
+        .await
+    }
     #[tool(
         description = "Audit 1–64 cycle estimates with independent target variances and optional single shared reference variance. Check optional reset logs and independent cycle bounds. No field certification.",
         annotations(read_only_hint = true, open_world_hint = false)

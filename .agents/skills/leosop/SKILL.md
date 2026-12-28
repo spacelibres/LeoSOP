@@ -1,6 +1,6 @@
 ---
 name: leosop
-description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mathlib4 证明，核验载波整周候选与独立起点，开展 Starlink 单站定位仿真、四方法配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。适用于复现实验或审查厘米级定位主张。
+description: 用 LeoSOP 的 Rust MCP 回放 Starlink 八路中频与 Qin 帧，模拟双站偏差，查询算法、论文和 Mathlib4 证明，核验整周起点，开展单站定位仿真、配对比较、历史轨道可见性查询，核查 Qin 与 StarLoc 实测证据。
 ---
 
 # LeoSOP
@@ -12,6 +12,12 @@ description: 用 LeoSOP 的 Rust MCP 查询算法、论文、对照项目和 Mat
 调用 `leosop_algorithms`，传入 `{}` 查看清单，传入 `{"family":"clock"}` 查看选定族的定理原文。参数是无单位的精确 ID。按 refs 查询 references，区分论文、数据、参考项目和实际执行的对照。逐项引用 Rust 路径、定理名称、物理单位、前提和 limitations。清单来自 docs/algorithms.json，证明来自 formal/LeoSOP.lean。
 
 live_verification 为 false。要报告通过情况，应按 docs/verification.md 运行 Rust 验证器或核对同一提交的 CI。单独列出模型证明、浮点回归、独立对照和现场证据，绝不能从清单推断实测精度。修改算法时同步更新证明、数值对照与清单。
+
+## 回放下行录波
+
+先查询 downlink 族。按 docs/downlink.md 调用 `leosop_downlink`。例如 `{"mode":"qin","snapshot":655,"baseline_m":3010,"skew_ns":0.1,"turns":1}`。单路 qin 用原始 TOA，video 混播和 all 八路满载用仿真时间。snapshot 从 1 计数，video 的前 600 项仅供历史显示。也可以改用 elapsed_ms。weak 是混播衰减掩码，最低位代表 CH 01。列出输入来源、IF 与 RF（MHz）、帧序号、GPS 标签和漏读、拒收、接受总数。核对 tested = missed + rejected + accepted。
+
+东向基线单位米，B 减 A 钟差单位纳秒，B 站共模偏差单位整周。报告模拟距离差、误差毫米值和双链检查。不得将跨年份混播、视频中的区域和波束标注、虚拟站锁存或卫星星下点解释为现场同步、硬件复位或接收机坐标。
 
 ## 检查整周候选
 

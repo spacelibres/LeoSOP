@@ -118,7 +118,58 @@ async page => {
     await p.waitForFunction(()=>!document.querySelector("#out").textContent.includes("running"));
     const selftest = await el("out").textContent();
     check(!selftest.startsWith("ERROR"),selftest);
+    await p.goto(new URL("downlink.html",url).href);
+    await el("loading").waitFor({state:"hidden"});
+    const seek = ms => el("seek").evaluate((slider,t)=>{
+      slider.value=String(t);
+      slider.dispatchEvent(new Event("input",{bubbles:true}));
+    },ms);
+    const read=id=>el(id).textContent();
+    await seek(0);
+    check(await read("live")==="2" && await read("gps")==="1421546979.286465766","opening frame");
+    await seek(14035);
+    check(await read("live")==="3" && await read("selected")==="CH 03","handover");
+    await p.getByRole("button",{name:"CH 06 广播详情"}).click();
+    await seek(30736);
+    check(await read("live")==="0" && await read("state")==="历史记录" && await read("selected")==="CH 06","retained broadcast");
+    await el("lab").click();
+    await p.getByText("起锁前 +1 周",{exact:true}).click();
+    check((await read("pairResult")).includes("B 拒绝"),"common offset veto");
+    await p.getByText("+0.1 ns",{exact:true}).click();
+    check((await read("pairResult")).includes("29.979 mm"),"skew in millimetres");
+    await p.keyboard.press("Escape");
+    await el("mode").selectOption("all");
+    await seek(500);
+    check(await read("live")==="8","parallel channels");
+    await el("options").click();
+    await p.locator("#checks input").first().check();
+    check(await read("live")==="7" && await read("missed")==="6","attenuated channel");
+    await el("theme-select").selectOption("aurora-jump");
+    check(await p.locator("html").getAttribute("data-theme")==="aurora-jump","downlink theme");
+    await el("theme-select").selectOption("electric-orbit");
+    await p.keyboard.press("Escape");
+    await el("mode").selectOption("qin");
+    await seek(4921);
+    check(await read("seq")==="Qin 656","Qin simultaneous display millisecond");
+    await el("previous").click();
+    check(await read("seq")==="Qin 655","Qin previous source index");
+    await el("next").click();
+    check(await read("seq")==="Qin 656","Qin next source index");
+    await seek(7606);
+    check(await read("accepted")==="1009" && await read("live")==="1","Qin count");
+    await el("mode").selectOption("local");
+    await el("file").setInputFiles({name:"truncated.bin",mimeType:"application/octet-stream",buffer:Buffer.alloc(8191)});
+    await el("import").click();
+    check((await read("fileError")).includes("8192"),"block size guard");
+    await el("file").setInputFiles({name:"quiet.bin",mimeType:"application/octet-stream",buffer:Buffer.alloc(8192)});
+    await el("import").click();
+    await el("settings").waitFor({state:"hidden"});
+    check(await read("accepted")==="0" && await read("state")==="无记录" && await el("lab").isDisabled(),"no synthetic attribution on local IQ");
+    for (const width of [1920,1366,960,390,320]) {
+      await p.setViewportSize({width,height:width===1920?1080:800});
+      check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"monitor overflow "+width);
+    }
     check(!errors.length,errors.join(", "));
-    return {calls, tools:true, globalOrbit:true, manual:true, archive:true, timeout:true, selftest:true};
+    return {calls, tools:true, globalOrbit:true, manual:true, archive:true, timeout:true, selftest:true,downlink:true};
   } finally { unblock(); await p.close(); }
 }

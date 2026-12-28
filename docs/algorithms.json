@@ -308,6 +308,16 @@
       "checks": ["tests/signal_detector.rs", "tests/signal_doppler_extract.rs", "tests/signal_iq_loader.rs", "tests/signal_ofdm_analysis.rs", "tests/signal_quality.rs", "tests/signal_spectrum.rs"]
     },
     {
+      "id": "downlink",
+      "algorithm": "八路 Ku 中频录波仿真、均衡符号回放、双站时钟和复位偏差注入",
+      "rust": ["src/receiver/downlink.rs", "src/receiver/downlink/bank.rs", "src/receiver/downlink/pack.rs", "src/receiver/downlink/pair.rs"],
+      "refs": ["downlink", "qin", "exemplar", "dual", "misko", "sdr"],
+      "theorems": ["downlink_guard", "downlink_bins", "downlink_power", "downlink_pair"],
+      "scope": "250 MHz 间隔下 240 MHz 半开区间互斥，1.2 MHz 栅格每路 200 点，线性功率归一化，非零光速和波长下双站时差与周差的等效距离误差。",
+      "limitations": "频分复用均衡资源仅为相干回环。未证明整机等价、连续射频同步、噪声分布、解调判决、波束身份、物理复位或接收机精度。真实帧只来自两个不同步的记录。",
+      "checks": ["tests/downlink.rs", "tests/mcp.rs"]
+    },
+    {
       "id": "receiver",
       "algorithm": "采样窗口、PSS 捕获、SSS 网格、导频均衡与真实帧重放",
       "rust": ["src/receiver/mod.rs", "src/receiver/capture.rs", "src/receiver/frontend.rs", "src/receiver/legacy.rs", "src/receiver/pss.rs", "src/receiver/qin.rs", "src/receiver/sss.rs", "src/pnt/pilot.rs", "src/code5/real_scene.rs"],

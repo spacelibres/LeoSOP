@@ -7,6 +7,17 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.104] — 2026-12-28
+
+- Add the eight-channel downlink instrument, fullscreen replay, time and
+  frame controls, local CI16LE power snapshots and two-station fault injection.
+- Package normalized symbols and decoded states from 1009 Qin and 17 legacy
+  frames with a Rust-only offline builder. Preserve distinct frames within
+  one millisecond. Check H1 and CRC in a synthetic eight-slot IF loopback.
+- Expose the same Rust monitor via WASM and native MCP. Register four more
+  Mathlib4 results and independent numerical checks. No synchronized
+  Starlink receiver position or independent hardware reset is claimed.
+
 ## [0.1.103] — 2026-12-27
 
 - Model a shared reference satellite explicitly in the Rust carrier audit.

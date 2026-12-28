@@ -28,6 +28,21 @@ compare a simulated trial with archived evidence.
 
 ## Tools
 
+- `leosop_downlink` runs the [downlink monitor](downlink.md) in process.
+  Example input is `{"mode":"video","elapsed_ms":14035,"baseline_m":3010,"skew_ns":0.1,"turns":1}`.
+  Choose exactly one cursor, elapsed_ms (0–31868 in video/all, 0–7606 in qin)
+  or a one-based snapshot (601–919 video, 1–319 all, 1–1009 qin). A snapshot
+  selects an exact source row even when two arrivals share a millisecond.
+  Optional weak is an attenuation mask 0–255, bit zero for CH 01, zero for qin.
+  Use 0–100000 metres east, ±1000 ns B minus A and ±10 whole B register turns.
+  The eight entries in channels give IF/RF MHz, counts, age_ms, broadcast
+  GPS tag string, source toa_s, ECEF metres, velocity m/s and geodetic
+  subpoint in degrees and km. Level is simulated dBFS in video/all or
+  measured SINR dB on the single Qin channel. Arrays for plotting are
+  omitted from computation and returned empty. The synthetic pair reports
+  range difference in metres, delay in ns and errors in mm. No file paths,
+  live receiver, absolute origin or receiver fix are supported by this tool.
+
 - `leosop_algorithms` accepts `{}` for the catalogue or `{"family":"phase"}`
   for an exact, unitless family ID. The selected response includes the actual
   Lean declarations and proofs, Rust paths, papers, project links and gaps.

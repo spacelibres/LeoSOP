@@ -495,4 +495,48 @@ theorem beam_covariance (V W A : ℝ) (hv : 0 < V) (hw : 0 < W) :
   · ring
   · exact div_pos hv hw
 
+/-- Disjoint 240 MHz intervals even before the 1.2 MHz bin grid is applied.
+    A centre belongs to the half-open slot, not to the guard band. -/
+theorem downlink_guard (i j f : ℝ) (order : i + 1 ≤ j)
+    (left : f < 353.8 + 250*i + 120) :
+    f + 10 < 353.8 + 250*j - 120 := by
+  linarith
+
+/-- Bin centres on a 1.2 MHz grid fill exactly 200 slots in [a,a+240).
+    The starting index is the ceiling of a / 1.2. -/
+theorem downlink_bins (a : ℝ) (k n : ℤ)
+    (prev : 6 * ((k:ℝ)-1) < 5*a) (first : 5*a ≤ 6 * (k:ℝ)) :
+    (5*a ≤ 6 * (n:ℝ) ∧ 6 * (n:ℝ) < 5*(a + 240)) ↔ k ≤ n ∧ n < k+200 := by
+  constructor
+  · rintro ⟨lo,hi⟩
+    constructor
+    · by_contra bad
+      have h : n+1 ≤ k := Int.add_one_le_of_lt (lt_of_not_ge bad)
+      have t : (n:ℝ)+1 ≤ (k:ℝ) := by exact_mod_cast h
+      linarith
+    · by_contra bad
+      have t : (k:ℝ)+200 ≤ (n:ℝ) := by exact_mod_cast le_of_not_gt bad
+      linarith
+  · rintro ⟨lo,hi⟩
+    have l : (k:ℝ) ≤ (n:ℝ) := by exact_mod_cast lo
+    have t : n+1 ≤ k+200 := Int.add_one_le_of_lt hi
+    have u : (n:ℝ)+1 ≤ (k:ℝ)+200 := by exact_mod_cast t
+    constructor <;> linarith
+
+/-- Integrating normalized complex bins in linear power before converting to dB. -/
+theorem downlink_power {ι : Type} (s : Finset ι) (x y : ι → ℝ) (n : ℝ) :
+    (∑ i in s, ((x i/n)^2 + (y i/n)^2)) =
+    (∑ i in s, ((x i)^2+(y i)^2)) / n^2 := by
+  rw [Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [div_pow, div_pow, add_div]
+
+/-- Metre error from a B-minus-A clock bias (seconds) and a local cycle
+    offset. The ideal differential propagation time is d / c. -/
+theorem downlink_pair (d c dt lam k : ℝ) (hc : c ≠ 0) (hl : lam ≠ 0) :
+    ((d/c+dt)*c/lam+k)*lam-d = c*dt+k*lam := by
+  field_simp
+  ring
+
 end LeoSOP
