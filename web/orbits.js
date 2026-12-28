@@ -1,10 +1,11 @@
-import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.104";
+import {tr} from "./i18n.js?v=0.1.105";
+import { decodeCatalog, duration, epoch, frame, station, subset, trajectory, update } from "./orbit-data.js?v=0.1.105";
 
 const $ = id => document.getElementById(id);
 const dialog = $("globe"), flat = $("orbit-flat"), canvas = $("orbit-canvas");
 const ctx = flat.getContext("2d");
 const map = new Image();
-map.src = "./assets/earth-day.jpg?v=0.1.104";
+map.src = "./assets/earth-day.jpg?v=0.1.105";
 const toDegrees = 180/Math.PI;
 let catalog = subset, state = frame(subset), site, index, path, time, playing;
 let renderer, globeMode = false, choseMap = false, preparing = false, loading = false;
@@ -33,9 +34,9 @@ function chooseMode(useGlobe) {
   $("orbit-sphere").setAttribute("aria-pressed",String(globeMode));
   $("orbit-map").setAttribute("aria-pressed",String(!globeMode));
   $("orbit-focus").hidden = true;
-  $("orbit-source").textContent = (site ? "使用实验站点，椭球高 "+site.alt+" m" : "全球视图，设置测站后可查看当地仰角和斜距")+
-    " · 历史 TLE 插值回放，不参与定位。仰角只表示几何可见性。"+
-    (globeMode ? "拖动旋转，滚轮缩放。" : "曲线为 80 分钟星下点轨迹。");
+  $("orbit-source").textContent = (site ? tr("使用实验站点，椭球高 ")+site.alt+" m" : tr("全球视图，设置测站后可查看当地仰角和斜距"))+
+    tr(" · 历史 TLE 插值回放，不参与定位。仰角只表示几何可见性。")+" "+
+    (globeMode ? tr("拖动旋转，滚轮缩放。") : tr("曲线为 80 分钟星下点轨迹。"));
   if (globeMode) renderer.follow();
   draw();
 }
@@ -43,7 +44,7 @@ function chooseMode(useGlobe) {
 function useMap(reason) {
   renderer?.dispose();
   renderer = null;
-  gpuError = reason+"，已切换到动态地面轨迹。";
+  gpuError = reason+tr("，已切换到动态地面轨迹。");
   $("orbit-sphere").disabled = true;
   notice();
   chooseMode(false);
@@ -54,16 +55,16 @@ async function prepareGlobe() {
   preparing = true;
   try {
     if (!window.WebGLRenderingContext) throw Error("WebGL unavailable");
-    const { createGlobe } = await import("./orbit3d.js?v=0.1.104");
+    const { createGlobe } = await import("./orbit3d.js?v=0.1.105");
     renderer = createGlobe(canvas,map,colors,() => { $("orbit-focus").hidden = false; },draw);
     $("orbit-sphere").disabled = false;
     if (!choseMap && dialog.open) chooseMode(true);
   } catch {
-    useMap("三维渲染不可用");
+    useMap(tr("三维渲染不可用"));
   } finally { preparing = false; }
 }
 
-canvas.addEventListener("webglcontextlost", () => useMap("三维渲染中断"));
+canvas.addEventListener("webglcontextlost", () => useMap(tr("三维渲染中断")));
 $("orbit-sphere").onclick = () => { choseMap = false; chooseMode(true); };
 $("orbit-map").onclick = () => { choseMap = true; chooseMode(false); };
 $("orbit-focus").onclick = () => { renderer.follow(); $("orbit-focus").hidden = true; draw(); };
@@ -94,7 +95,7 @@ async function loadCatalog() {
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),60000);
   try {
-    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.104",{signal:abort.signal});
+    const response = await fetch("./data/starlink-sgp4.bin?v=0.1.105",{signal:abort.signal});
     if (!response.ok) throw Error("HTTP "+response.status);
     const full = await decodeCatalog(await response.arrayBuffer());
     const id = catalog.names[index];
@@ -102,7 +103,7 @@ async function loadCatalog() {
     state = update(frame(full),full,site,time);
     select(full.names.indexOf(id),false);
   } catch {
-    loadingError = "完整星历未能载入，保留 12 星预览。重新打开可重试。";
+    loadingError = tr("完整星历未能载入，保留 12 星预览。重新打开可重试。");
     notice();
   } finally {
     loading = false;
@@ -113,7 +114,7 @@ async function loadCatalog() {
 
 function setPlaying(value) {
   playing = value;
-  $("orbit-play").textContent = value ? "暂停" : "播放";
+  $("orbit-play").textContent = value ? tr("暂停") : tr("播放");
   previous = performance.now();
   cancelAnimationFrame(raf);
   if (playing && dialog.open && !document.hidden) raf = requestAnimationFrame(tick);
@@ -163,14 +164,14 @@ function draw() {
   $("orbit-time").value = String(t);
   $("orbit-elapsed").textContent = Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+" / 80:00";
   $("orbit-utc").textContent = new Date(epoch+1000*time).toISOString().slice(0,19).replace("T"," ")+" UTC";
-  $("orbit-total").textContent = "SGP4 · "+state.count.toLocaleString("en-US")+" 星"+
-    (catalog === subset ? (loading ? " · 加载完整星历中" : " · 预览") : "");
-  $("orbit-count").textContent = site ? state.visible+" 颗" : "—";
+  $("orbit-total").textContent = "SGP4 · "+state.count.toLocaleString(document.documentElement.lang)+tr(" 星")+
+    (catalog === subset ? (loading ? tr(" · 加载完整星历中") : tr(" · 预览")) : "");
+  $("orbit-count").textContent = site ? state.visible+tr(" 颗") : "—";
   $("orbit-elevation").textContent = site ? state.elevation[index].toFixed(1)+"°" : "—";
   $("orbit-distance").textContent = site ? state.ranges[index].toFixed(1)+" km" : "—";
   if (globeMode) {
     try { renderer.draw(state,site,index,path); }
-    catch { useMap("三维绘制失败"); }
+    catch { useMap(tr("三维绘制失败")); }
   } else drawMap();
 }
 
@@ -255,7 +256,7 @@ export function setStation(coords) {
   site = coords ? station(...coords) : null;
   $("orbit-best").disabled = !site;
   for (const key of document.querySelectorAll(".orbit-legend span:not(:nth-child(2))")) key.hidden = !site;
-  $("orbit-site").textContent = site ? site.lat.toFixed(2)+"°, "+site.lon.toFixed(2)+"°" : "尚未定位";
+  $("orbit-site").textContent = site ? site.lat.toFixed(2)+"°, "+site.lon.toFixed(2)+"°" : tr("尚未定位");
   update(state,catalog,site,time);
   select(state.highest);
   chooseMode(!choseMap && !!renderer);

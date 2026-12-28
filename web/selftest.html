@@ -4,19 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LeoSOP — spacelibre · WASM 自检</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.104" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.104" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.104" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.105" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.105" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.105" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.104" />
-  <link rel="stylesheet" href="style.css?v=0.1.104" />
-  <script src="theme.js?v=0.1.104" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.105" />
+  <link rel="stylesheet" href="style.css?v=0.1.105" />
+  <link rel="stylesheet" href="i18n.css?v=0.1.105" />
+  <script src="theme.js?v=0.1.105" defer></script>
 </head>
 <body>
   <header class="topbar workspace-header">
     <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.104" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.104" alt="" width="48" height="48" />
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.105" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.105" alt="" width="48" height="48" />
       <span class="brand-caption">
         <span class="brand-product">LeoSOP</span>
         <small>spacelibre · 单站机会定位</small>
@@ -41,16 +42,16 @@
     <p class="eyebrow">01 / WASM</p>
     <h2>WASM 自检</h2>
     <p class="hint">依次调用单站定位、覆盖率检验、TDOA、端到端、频谱、OFDM、多普勒、EKF、载波相位与层析导出函数。</p>
-    <pre id="out">running…</pre>
+    <pre id="out" aria-busy="true"></pre>
   </main>
 
   <footer class="workspace-colophon">
     <div class="workspace-signature">
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.104" width="98" height="24" alt="spacelibre" />
+        <img src="assets/spacelibre-white.svg?v=0.1.105" width="98" height="24" alt="spacelibre" />
       </a>
       <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.104">v0.1.104</a>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.105">v0.1.105</a>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a>
@@ -60,8 +61,11 @@
   </footer>
 
   <script type="module">
-    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.104";
+    import {tr} from "./i18n.js?v=0.1.105";
 
+    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.105";
+
+    document.getElementById("out").textContent = tr("计算中…");
     try {
       await init();
       const single = wasm.localize_single_demo(59.92, 10.79, 50, 8, 80, 42);
@@ -71,18 +75,18 @@
       const baseline = paired.find(r => !r.config.wnbls && !r.config.wls);
       if (paired.length !== 4 || JSON.stringify(baseline) !== JSON.stringify(report) ||
           paired.some(r => r.solved + r.failures.length !== report.config.trials)) {
-        throw Error("同观测对比检验失败");
+        throw Error(tr("同观测对比检验失败"));
       }
       if (report.solved !== 8 || report.failures.length ||
           Math.abs(report.samples[0].error_3d_m - single.error_3d_m) > 1e-8 ||
-          single.horizontal.major95_m !== single.accuracy_95_m) throw Error("单站检验失败");
+          single.horizontal.major95_m !== single.accuracy_95_m) throw Error(tr("单站检验失败"));
       const site = [-33.87, 151.21, 63];
       const demo = wasm.demo_tdoa_case(12, 5, 42, site);
       const sol = wasm.solve_tdoa(demo.sat_positions, demo.reference, demo.tdoa_ns);
       const e2e = wasm.simulate_e2e(8, 15, 42, site);
       for (const xyz of [demo.true_position, e2e.true_position_ecef]) {
         const actual = wasm.ecef_to_latlon(...xyz);
-        if (site.some((n,i)=>Math.abs(actual[i]-n)>1e-5)) throw Error("测站传递失败");
+        if (site.some((n,i)=>Math.abs(actual[i]-n)>1e-5)) throw Error(tr("测站传递失败"));
       }
 
       const n = 65536, fs = 2.4e6;
@@ -102,7 +106,7 @@
       const cp = wasm.simulate_ambiguity(6, 8, 42);
       const tomo = wasm.tomography_simulate(6, 15, 2, 0.005, 0.3, 0.1, 42, site);
       const high = wasm.tomography_simulate(6, 15, 2, 0.005, 0.3, 0.1, 42, [site[0],site[1],site[2]+2200]);
-      if (Math.abs(high.true_field[0]/tomo.true_field[0]-Math.exp(-1))>1e-9) throw Error("层析高度传递失败");
+      if (Math.abs(high.true_field[0]/tomo.true_field[0]-Math.exp(-1))>1e-9) throw Error(tr("层析高度传递失败"));
       const cf = wasm.constellation_frames(wasm.bundled_tle(), 1760000000, 60, 3);
 
       document.getElementById("out").textContent = JSON.stringify(
@@ -126,9 +130,11 @@
         2,
       );
     } catch (err) {
-      document.getElementById("out").textContent = "ERROR: " + err;
+      document.getElementById("out").textContent = tr("错误: ") + err;
+    } finally {
+      document.getElementById("out").setAttribute("aria-busy","false");
     }
   </script>
-  <script src="nav.js?v=0.1.104" defer></script>
+  <script src="nav.js?v=0.1.105" defer></script>
 </body>
 </html>

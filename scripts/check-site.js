@@ -4,7 +4,7 @@ async page => {
   const check = (ok,msg) => { if (!ok) throw Error(msg); };
   const p = await page.context().newPage();
   const el = id => p.locator("#"+id);
-  const url = new URL("./",page.url()).href;
+  const url = new URL("./?lang=zh-CN",page.url()).href;
   const errors = [];
   p.on("pageerror",e=>errors.push(e.message));
   let calls=0, mode="normal", unblock;
@@ -114,11 +114,11 @@ async page => {
     await el("site-error").waitFor({timeout:12000});
     releaseTimeout();
     check(await el("site-refresh").isEnabled() && (await values("rover")).join()===",,","timeout fallback");
-    await p.goto(new URL("selftest.html",url).href);
-    await p.waitForFunction(()=>!document.querySelector("#out").textContent.includes("running"));
+    await p.goto(new URL("selftest.html?lang=zh-CN",url).href);
+    await p.locator('#out[aria-busy="false"]').waitFor();
     const selftest = await el("out").textContent();
-    check(!selftest.startsWith("ERROR"),selftest);
-    await p.goto(new URL("downlink.html",url).href);
+    check(!!JSON.parse(selftest).globe,selftest);
+    await p.goto(new URL("downlink.html?lang=zh-CN",url).href);
     await el("loading").waitFor({state:"hidden"});
     const seek = ms => el("seek").evaluate((slider,t)=>{
       slider.value=String(t);
@@ -169,7 +169,60 @@ async page => {
       await p.setViewportSize({width,height:width===1920?1080:800});
       check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"monitor overflow "+width);
     }
+    const checkPage = async (path,lang,dir="ltr")=>{
+      await p.goto(new URL(path,url).href);
+      await el("language").waitFor();
+      const actual = await p.evaluate(()=>[document.documentElement.lang,document.documentElement.dir]);
+      check(actual.join() === [lang,dir].join(),path+" language "+actual);
+      for (const width of [1366,960,390,320]) {
+        await p.setViewportSize({width,height:800});
+        check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+" overflow "+width);
+      }
+    };
+    const saved = await p.evaluate(()=>localStorage.getItem("leosop.language"));
+    try {
+      await p.addInitScript(()=>Object.defineProperty(navigator,"languages",{value:["zz", "fr-CA"]}));
+      await p.evaluate(()=>localStorage.removeItem("leosop.language"));
+      await checkPage("downlink.html","fr");
+      await el("loading").waitFor({state:"hidden"});
+      await el("language").click();
+      await p.locator("#languages input").fill("العربية");
+      await p.locator('[data-locale="ar"]').click();
+      await p.waitForURL(/lang=ar/);
+      await el("loading").waitFor({state:"hidden"});
+      check(await p.locator("html").getAttribute("dir")==="rtl","picker direction");
+      await seek(0);
+      check(await read("gps")==="1421546979.286465766","language changed GPS");
+      await el("lab").click();
+      await p.locator('[data-turns="1"]').click();
+      check(await p.locator("#pairResult b.error").count()===1,"localised reset veto");
+      await p.keyboard.press("Escape");
+      await checkPage("selftest.html","ar","rtl");
+      await p.locator('#out[aria-busy="false"]').waitFor();
+      check(await read("out")===selftest,"language changed WASM JSON");
+      await checkPage("advanced.html?lang=de-AT","de");
+      check(p.url().includes("#diagnostics"),"legacy diagnostics URL");
+      await checkPage("index.html?lang=en-GB","en");
+      await el("complete").waitFor();
+      check((await el("btn-locate").textContent())==="Run experiment","dynamic English results");
+      check(!/[一-龥]/.test(await p.locator("body").innerText()),"untranslated English UI");
+      check((await p.locator('a[href*="downlink.html"]').first().getAttribute("href")).includes("lang=en"),"locale lost on navigation");
+      await checkPage("downlink.html?lang=zh-HK","zh-Hant");
+      await checkPage("downlink.html?lang=he-IL","he","rtl");
+      await checkPage("downlink.html?lang=ja","ja");
+      await el("language").click();
+      await p.locator("#languages > button").click();
+      await p.waitForURL(u=>!u.searchParams.has("lang"));
+      await el("language").waitFor();
+      check(await p.locator("html").getAttribute("lang")==="fr","automatic language");
+      await p.route("**/locales/es.json*",route=>route.fulfill({json:{}}));
+      await checkPage("downlink.html?lang=es","en");
+      check(!!(await read("language-notice")),"missing pack warning");
+    } finally {
+      await p.evaluate(v=>v===null ? localStorage.removeItem("leosop.language") :
+        localStorage.setItem("leosop.language",v),saved);
+    }
     check(!errors.length,errors.join(", "));
-    return {calls, tools:true, globalOrbit:true, manual:true, archive:true, timeout:true, selftest:true,downlink:true};
+    return {calls,tools:true,globalOrbit:true,manual:true,archive:true,timeout:true,selftest:true,downlink:true,languages:true};
   } finally { unblock(); await p.close(); }
 }

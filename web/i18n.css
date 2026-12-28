@@ -1,0 +1,163 @@
+/* Shared locale picker, independent of the scales used by each instrument. */
+#language, #languages button {
+  display:flex; align-items:center; gap:8px; min-width:0; padding:8px 10px;
+  font:500 14px/1.4 var(--font-body,Arial),system-ui,sans-serif; cursor:pointer;
+  border:1px solid transparent; border-radius:6px; color:inherit; background:transparent;
+  text-align:start; white-space:normal; overflow-wrap:anywhere;
+}
+#language {
+  color:var(--vi-surface); border-color:color-mix(in srgb,currentColor 28%,transparent);
+  height:36px; font-size:13px; flex:none;
+}
+#language svg { flex:none }
+#language span { max-width:9em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#language:hover, #language:focus-visible { border-color:var(--vi-planetOnDark) }
+#languages, #language-notice {
+  color-scheme:light; color:var(--vi-ink); background:var(--vi-card);
+  border:1px solid var(--vi-line); border-radius:14px; padding:22px;
+  font:14px/1.5 var(--font-body,Arial),system-ui,sans-serif;
+}
+#languages { width:min(94vw,660px); max-height:94dvh; margin:auto; overflow:auto }
+#languages::backdrop { background:color-mix(in srgb,var(--vi-deep) 68%,transparent) }
+#languages > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:8px }
+#languages h2 { color:inherit; white-space:normal; font:bold 22px/1.3 var(--font-display,Arial),system-ui,sans-serif; margin:0 }
+#languages > div:first-child button { font-size:25px; line-height:1 }
+#languages input {
+  width:100%; margin:14px 0 8px; padding:10px 12px; background:var(--vi-surface);
+  border:1px solid var(--vi-line); border-radius:6px; color:inherit; font:inherit; font-size:16px;
+}
+#languages :focus-visible { outline:2px solid var(--vi-primaryOnLight); outline-offset:-2px }
+#languages button:hover, #languages button[aria-pressed=true] {
+  color:var(--vi-primaryOnLight); background:var(--vi-surface);
+}
+#languages button[aria-pressed=true] { border-color:currentColor }
+#languages button[aria-pressed=true]::after { content:"✓"; margin-inline-start:auto }
+#languages .language-list {
+  margin:10px 0; padding:10px 0; border-block:1px solid var(--vi-line);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px;
+  max-height:min(48dvh,420px); overflow:auto; overscroll-behavior:contain;
+}
+#languages .language-list button { display:grid; gap:2px; grid-template-columns:auto 1fr; align-content:center }
+#languages .language-list small { grid-row:2; grid-column:1/-1; font-size:12px; color:var(--vi-ink); opacity:.8 }
+#languages .language-list bdi { font-size:16px; font-weight:600; line-height:1.55 }
+#languages [hidden] { display:none!important }
+#languages p { font-size:13px; margin:8px 0 0 }
+#language-notice { position:fixed; inset-block-end:16px; inset-inline:4%; z-index:100; margin:auto; max-width:460px }
+.topbar-actions { display:flex; align-items:center; gap:10px; flex-shrink:0 }
+.lab-header .wrap { gap:clamp(12px,2.8vw,48px) }
+.lab-header nav { gap:clamp(12px,1.8vw,32px); text-align:center; min-width:0; overflow-wrap:anywhere }
+.lab-header .theme-select, .workspace-header .theme-select { max-width:190px }
+.lab-brand, #download { flex-shrink:0 }
+.lab-brand, .workspace-signature { direction:ltr }
+.instrument :is(.between,.intro h1,.step,.switches) { flex-wrap:wrap }
+.instrument :is(.measures>div,.pairs>label,.notes>div,.intro>div,.switches button) { min-width:0; overflow-wrap:anywhere }
+.instrument .switches { gap:6px 18px }
+.instrument .pairs { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.instrument .measures>div { grid-template-rows:1fr auto auto }
+.instrument .measures small { min-height:2.4em }
+#settings :is(label,button), #globe { overflow-wrap:anywhere }
+#btn-locate { height:auto; min-height:44px }
+.orbit-legend { max-width:95%; flex-wrap:wrap }
+#globe .orbit-metrics > div { min-width:0 }
+#globe .orbit-metrics dd { overflow-wrap:anywhere }
+:where([dir=rtl]) :is(input[type=number],input[type=range],textarea,pre,.chart,#plot,.step,.orbit-metrics dd,
+  #site-summary,.measures b,#precision-summary b,.kv b,.selected dd,#diag-detail dd,#orbit-elapsed,
+  .transport,.canvas,.columns,.detail b,.detail strong,.numbers b,.numbers strong,.orbit-stamp,#checks,.legend #fft,
+  #spec,#instant,#model,#gps,#pairFrame,#pairResult b,.mod b,#loop,#time,#duration) {
+  direction:ltr; unicode-bidi:isolate;
+}
+[dir=rtl] :is(.instrument th,.instrument td,#diagnostics #methods td) { text-align:start }
+[dir=rtl] #trend-alert { margin-left:0; margin-inline-start:auto }
+[dir=rtl] :is(#interval,#rmse3,#site-summary,#benchmark-info b) { direction:ltr; unicode-bidi:isolate }
+[dir=rtl] .summary :is(strong,span), [dir=rtl] .geo small { float:left }
+[dir=rtl] #monitor :is(.trace,.hold)::before { margin:0 0 0 .45em }
+[dir=rtl] #monitor .numbers :is(strong,b) { margin-left:0; margin-inline-start:.4em }
+[dir=rtl] .spec { border:0; border-inline-start:1px solid var(--rule); padding-inline:1em 0 }
+[dir=rtl] .measures>div+div { border-left:0; border-inline-start:1px solid var(--edge) }
+[dir=rtl] :is(button,h1,h2,h3) { letter-spacing:normal }
+@media(max-width:1150px) {
+  .lab-header .wrap { flex-wrap:wrap; padding:8px 0 0; gap:0 10px }
+  .lab-header nav { order:3; width:100%; justify-content:space-between; min-height:42px; height:auto }
+  .lab-header nav :is(a,button) { padding-block:8px }
+}
+@media(max-width:700px) {
+  .topbar-actions { gap:6px }
+  #language { padding:7px }
+  #language span { display:none }
+  .lab-header nav { flex-wrap:wrap; gap:0 10px; font-size:13px }
+  .instrument .intro { grid-template-columns:minmax(0,1fr); gap:12px }
+  .instrument .intro p { max-width:none }
+  .instrument #download { justify-self:start }
+  .lab-header .theme-select, .workspace-header .theme-select { max-width:116px; padding-inline:5px }
+  #languages { padding:14px }
+  #languages .language-list { gap:3px }
+  #languages .language-list button { padding:7px }
+  .workspace-header .brand-caption { display:none }
+  .instrument .switches { gap:6px 12px }
+  .instrument .measures b { font-size:clamp(19px,5.5vw,25px) }
+}
+@media(max-width:480px) {
+  .lab-brand { font-size:21px; gap:6px }
+  .lab-brand img.brand-icon { width:34px; height:34px }
+  .lab-header .theme-select,.workspace-header .theme-select { max-width:clamp(85px,29vw,116px) }
+  .lab-header nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); line-height:1.25 }
+  .lab-header nav :is(a,button) { min-height:36px }
+  .instrument #settings label:has(select) { grid-column:1/-1 }
+  .instrument #scenario-note { grid-row:auto }
+  .workspace-header { gap:8px; padding-inline:12px }
+  .workspace-header .brand-icon { max-width:36px }
+  #languages .language-list { grid-template-columns:1fr }
+}
+
+/* Keep the channel grid on the same time axis in every writing direction. */
+#monitor #language { height:auto; padding:.35em; border-color:transparent }
+#monitor #language span, :fullscreen body[data-mode=video] #language { display:none }
+#monitor header { gap:.7rem }
+#monitor .head { white-space:normal; line-height:1.12 }
+#monitor .head > span { overflow-wrap:anywhere; min-width:0; max-height:3.4em; overflow:auto }
+#monitor .head > span:nth-child(5) { padding-inline-start:.3rem }
+#monitor .age { overflow:hidden; text-overflow:ellipsis; min-width:0 }
+#monitor .last-line b { flex:none }
+#monitor :is(.detail-head,.mod) { gap:.45rem }
+#monitor :is(h1,h2,#cycle,.trace,.numbers button,.live,#lab,#play) { white-space:normal; overflow-wrap:anywhere }
+#monitor .detail-head h2 { font-size:1.1rem }
+#monitor :is(.detail-head,.mod,.geo,.summary,.numbers,.legend,.vectors,.identity) { min-width:0; overflow:auto }
+#monitor .mod b,#monitor #selected { white-space:nowrap }
+#monitor .numbers { gap:.5rem }
+#monitor .numbers span { min-width:0; overflow-wrap:anywhere }
+#monitor .legend { gap:.7rem }
+#monitor .legend h2 { font-size:1.2rem }
+#monitor .legend #instant { margin:0 }
+#monitor #pointCount { text-align:end }
+#pair :is(.inputs label,#pairResult div) { overflow-wrap:anywhere; gap:8px }
+#pair #pairResult b { min-width:35%; text-align:end }
+#pair .presets button { white-space:normal }
+@media(min-width:901px) {
+  #monitor #mode { max-width:14vw }
+  #monitor .head { font-size:.86rem }
+  #monitor header h1 { font-size:1.55rem }
+  #monitor .detail { padding-inline:.75rem }
+  #monitor .detail-head, #monitor .mod { font-size:.9rem }
+}
+@media(max-width:900px) {
+  #monitor .legend { gap:5px }
+  #monitor .legend h2 { font-size:1.1rem }
+  #monitor .numbers { flex-wrap:wrap; justify-content:flex-start; gap:5px 10px }
+  #monitor .transport { flex-wrap:wrap }
+  #monitor .transport input { min-width:60px }
+  #monitor .head { font-size:10px }
+  #monitor .rack { grid-template-rows:minmax(44px,auto) minmax(0,1fr) }
+  #monitor .numbers b,#monitor .numbers strong { margin-inline:.25em }
+  #monitor header h1 { font-size:1.28rem }
+}
+@media(max-width:620px) {
+  #monitor #mode { max-width:12em }
+  #monitor .head > span:nth-child(2) { max-height:44px }
+  #monitor .head b { font-size:10px }
+  #monitor .detail { height:570px; padding-inline:8px }
+  #monitor .detail-head h2 { font-size:1.15rem }
+  #monitor .spectrum { min-height:175px; grid-template-rows:auto minmax(115px,1fr) }
+  #monitor .legend { flex-wrap:wrap; padding-block:6px; white-space:normal }
+  #pair .inputs { grid-template-columns:1fr }
+  #pair,dialog#settings { padding:15px; overflow-wrap:anywhere }
+}

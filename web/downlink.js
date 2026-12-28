@@ -1,8 +1,15 @@
-import { loadWasm } from "./wasm.js?v=0.1.104";
+import {tr} from "./i18n.js?v=0.1.105";
+import { loadWasm } from "./wasm.js?v=0.1.105";
 
 const $ = id => document.getElementById(id);
 const set = (id, value) => { $(id).textContent = value ?? "—"; };
 const names = ["video", "all", "qin", "local"];
+const regions = new Map();
+if (Intl.DisplayNames && document.documentElement.lang !== "en") {
+  const regionNames = new Intl.DisplayNames([document.documentElement.lang,"en"],{type:"region"});
+  regions.set("United States of America",regionNames.of("US"));
+  regions.set("Ukraine",regionNames.of("UA"));
+}
 const colors = ["#9bf2f1", "#e3dafa", "#9bf2c1", "#ffd276", "#b4d6ff", "#ffbbd1", "#f6ee91", "#b2f8ef"];
 const ch = i => "CH " + String(i).padStart(2,"0");
 const age = ms => ms == null ? "—" : ms < 1000 ? ms+" ms" : Math.floor(ms/1000)+" s";
@@ -14,7 +21,7 @@ const rows = colors.map((color,i) => {
   row.type="button";
   row.className="row columns";
   row.style.setProperty("--ch",color);
-  row.setAttribute("aria-label",ch(i+1)+" 广播详情");
+  row.setAttribute("aria-label",ch(i+1)+tr(" 广播详情"));
   row.innerHTML='<span class="label"><span class="channel"></span><span class="if"></span></span>'+
     '<span class="canvas"><canvas class="history"></canvas></span><span class="level"></span>'+
     '<span class="canvas"><canvas class="mini"></canvas></span><span class="last">'+
@@ -121,7 +128,7 @@ function cloud(canvas,r,big=false){
   const radius=big?Math.max(1.6,font*.127):1.2;
   for(const [re,im] of r.points)c.fillRect(x+re*dx,y-im*dy,radius,radius);
   if(big&&!r.points.length){
-    c.fillStyle="#bfcfea";c.fillText("无均衡符号",x,y-font);
+    c.fillStyle="#bfcfea";c.fillText(tr("无均衡符号"),x,y-font);
   }
 }
 function values(id,list){
@@ -132,16 +139,16 @@ function detail(r){
   const aside=document.querySelector("aside");
   aside.style.setProperty("--ch",colors[r.channel-1]);
   aside.classList.toggle("expired",!r.live);
-  set("selected",ch(r.channel));set("state",r.live?"当前记录":m?"历史记录":"无记录");
-  set("mcs",m?"MCS 5　/　BPSK":"未解码");
-  set("pointCount",m?"均衡去扰后　/　"+r.points.length+" 点":"—");
+  set("selected",ch(r.channel));set("state",r.live?tr("当前记录"):m?tr("历史记录"):tr("无记录"));
+  set("mcs",m?"MCS 5　/　BPSK":tr("未解码"));
+  set("pointCount",m?tr("均衡去扰后　/　")+r.points.length+tr(" 点"):"—");
   cloud($("cloud"),r,true);
   set("sat",m?.satellite);set("gps",m?.gps);
   const vec=(v,places)=>v?.map((x,i)=>"XYZ"[i]+"  "+x.toFixed(places)).join("\n");
   set("xyz",vec(m?.xyz,1));set("velocity",vec(m?.velocity,2));
   values("geo",m?.subpoint.map((x,i)=>i===2?x.toFixed(2)+" km":x.toFixed(5)));
   values("beam",m?.video_beam.map(x=>x.toFixed(6)));
-  set("region",m?.video_region);set("count",r.accepted);set("age",age(r.age_ms));
+  set("region",regions.get(m?.video_region) ?? m?.video_region);set("count",r.accepted);set("age",age(r.age_ms));
   set("seq",m?m.source+" "+m.index:null);set("cw",m?.cw);
   $("lab").disabled=!m;
   if($("pair").open)pairDetail(r);
@@ -162,11 +169,11 @@ function render(v){
     const p=rows[i],m=r.last;
     p.row.setAttribute("aria-pressed",String(selected===r.channel));
     p.row.classList.toggle("live-row",r.live);
-    p.row.title=ch(r.channel)+" · RF "+r.rf_mhz.toFixed(4)+" MHz · 点击固定详情";
+    p.row.title=ch(r.channel)+" · RF "+r.rf_mhz.toFixed(4)+tr(" MHz · 点击固定详情");
     p.if.textContent=r.if_mhz.toFixed(1);
     p.level.textContent=r.level==null?"—":r.level.toFixed(q?1:0);
     p.sat.textContent=m?.satellite??"--";
-    p.age.textContent=m?(r.live?"▪ 当前  ":"已过期  ")+age(r.age_ms):local?"仅功率":q?"未录制":"未接收";
+    p.age.textContent=m?(r.live?tr("▪ 当前  "):tr("已过期  "))+age(r.age_ms):local?tr("仅功率"):q?tr("未录制"):tr("未接收");
     p.stamp.textContent=m?.gps??"GPS　--";
     historyPlot(p.history,r,q);
     cloud(p.mini,r);
@@ -176,28 +183,28 @@ function render(v){
 
 function pairDetail(r){
   const m=r.last,p=m?.pair;
-  if(!p){set("pairFrame","该信道无可用广播");set("pairResult","—");return;}
-  set("pairFrame",ch(r.channel)+"　"+m.source+" #"+m.index+"　卫星 "+m.satellite+"　GPS "+m.gps+" s");
+  if(!p){set("pairFrame",tr("该信道无可用广播"));set("pairResult","—");return;}
+  set("pairFrame",ch(r.channel)+"　"+m.source+" #"+m.index+tr("　卫星 ")+m.satellite+"　GPS "+m.gps+" s");
   const shown=[
-    ["几何距离差",p.true_delta_m.toFixed(4)+" m"],
-    ["模拟到达时差",p.observed_tdoa_ns.toFixed(4)+" ns"],
-    ["钟差等效距离误差",p.time_error_mm.toFixed(3)+" mm"],
-    ["当前载波波长",p.wavelength_mm.toFixed(3)+" mm"],
-    ["含整周偏差的相位距离误差",p.phase_error_mm.toFixed(3)+" mm"],
-    ["复位日志检查",p.reset_ok.map((ok,i)=>"AB"[i]+(ok?" 一致":" 拒绝")).join("　")],
-    ["绝对整周起点","未验证"]
+    [tr("几何距离差"),p.true_delta_m.toFixed(4)+" m"],
+    [tr("模拟到达时差"),p.observed_tdoa_ns.toFixed(4)+" ns"],
+    [tr("钟差等效距离误差"),p.time_error_mm.toFixed(3)+" mm"],
+    [tr("当前载波波长"),p.wavelength_mm.toFixed(3)+" mm"],
+    [tr("含整周偏差的相位距离误差"),p.phase_error_mm.toFixed(3)+" mm"],
+    [tr("复位日志检查"),p.reset_ok.map((ok,i)=>"AB"[i]+(ok?tr(" 一致"):tr(" 拒绝"))).join("　"),p.reset_ok.includes(false)],
+    [tr("绝对整周起点"),tr("未验证")]
   ];
-  $("pairResult").replaceChildren(...shown.map(([k,v])=>{
+  $("pairResult").replaceChildren(...shown.map(([k,v,error])=>{
     const row=document.createElement("div"), b=document.createElement("b");
     b.textContent=v;
-    if(v.includes("拒绝"))b.className="error";
+    if(error)b.className="error";
     row.append(k,b);return row;
   }));
 }
 function choose(n){
   fixed=n;
   $("cycle").setAttribute("aria-pressed",String(!fixed));
-  set("cycle",fixed?"固定":"轮显");
+  set("cycle",fixed?tr("固定"):tr("轮显"));
   render(view);
 }
 function position(ms,ordinal=0){
@@ -207,8 +214,8 @@ function position(ms,ordinal=0){
 function status(on){
   playing=on&&view.duration_ms>0;
   origin=performance.now()-view.elapsed_ms/Number($("rate").value);
-  set("play",playing?"Ⅱ 暂停":"▶ 播放");
-  set("screenStatus",playing?"▪ 仿真回放":"Ⅱ 已暂停");
+  set("play",playing?tr("Ⅱ 暂停"):tr("▶ 播放"));
+  set("screenStatus",playing?tr("▪ 仿真回放"):tr("Ⅱ 已暂停"));
   $("play").classList.toggle("paused",!playing);
   $("play").disabled=view.duration_ms===0;
 }
@@ -230,16 +237,16 @@ function openMode(mode,next,ms=0){
   document.body.dataset.mode=mode;
   $("mode").value=mode;
   fixed=0;
-  $("cycle").setAttribute("aria-pressed","true");set("cycle","轮显");
+  $("cycle").setAttribute("aria-pressed","true");set("cycle",tr("轮显"));
   const q=mode==="qin",local=mode==="local";
   $("weakChannels").disabled=q||local;
   $("seek").max=monitor.duration_ms();
-  set("source",["混播仿真","八路仿真","实测单路","本地功率"][names.indexOf(mode)]);
-  set("spec",q?"CH 06　/　31848　/　1009 帧":"2 GHz　/　1228.8 MHz　/　2.4576 GS/s");
-  set("fft",q?"相对 dB　/　1024 点　/　240 MHz":"dBFS/bin　/　FFT 2048　/　1.2 MHz");
+  set("source",[tr("混播仿真"),tr("八路仿真"),tr("实测单路"),tr("本地功率")][names.indexOf(mode)]);
+  set("spec",q?tr("CH 06　/　31848　/　1009 帧"):"2 GHz　/　1228.8 MHz　/　2.4576 GS/s");
+  set("fft",q?tr("相对 dB　/　1024 点　/　240 MHz"):"dBFS/bin　/　FFT 2048　/　1.2 MHz");
   set("unit",q?"dB":"dBFS");
-  set("historyTitle",q?"SINR 历史":"功率历史");
-  set("spectrumTitle",q?"均衡符号谱":"中频频谱");
+  set("historyTitle",q?tr("SINR 历史"):tr("功率历史"));
+  set("spectrumTitle",q?tr("均衡符号谱"):tr("中频频谱"));
   $("cursor").hidden=true;
   position(ms);
   status(!$("settings").open);
@@ -263,14 +270,14 @@ $("rate").onchange=()=>status(playing);
 $("loop").onclick=()=>toggle("loop");
 $("hold").onclick=()=>{toggle("hold");spectrum(view);};
 $("cycle").onclick=()=>choose(fixed?0:view.selected);
-$("cycle").title="切换自动轮显与固定信道";
+$("cycle").title=tr("切换自动轮显与固定信道");
 $("full").onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen();
   else await document.documentElement.requestFullscreen();
 };
 $("screenStatus").onclick=()=>document.exitFullscreen();
 document.addEventListener("fullscreenchange",()=>{
-  set("full",document.fullscreenElement?"退出全屏":"全屏");
+  set("full",document.fullscreenElement?tr("退出全屏"):tr("全屏"));
   if(document.fullscreenElement)document.activeElement?.blur();
   if(view)render(view);
 });
@@ -298,7 +305,7 @@ $("import").onclick=async()=>{
   const file=$("file").files[0],cadence=$("cadence").valueAsNumber;
   set("fileError","");
   if(!file||file.size>600*8192||!file.size||file.size%8192!==0||!Number.isInteger(cadence)||!$("cadence").checkValidity()){
-    set("fileError","请选择 1–600 个完整的 8192 字节块，间隔为 1–1000 整毫秒。");return;
+    set("fileError",tr("请选择 1–600 个完整的 8192 字节块，间隔为 1–1000 整毫秒。"));return;
   }
   try{
     const bytes=new Uint8Array(await file.arrayBuffer());
@@ -310,7 +317,7 @@ $("import").onclick=async()=>{
 const fields=["baseline","skew","turns"].map($);
 function recalc(){
   if(fields.some(f=>!f.value||!f.checkValidity())){
-    set("pairResult","请输入 0–100000 m、±1000 ns 和 ±10 整周范围内的参数。");return;
+    set("pairResult",tr("请输入 0–100000 m、±1000 ns 和 ±10 整周范围内的参数。"));return;
   }
   pairArgs=fields.map(f=>f.valueAsNumber);
   position(view.elapsed_ms,index);
@@ -346,5 +353,5 @@ try{
   $("loading").hidden=true;
   requestAnimationFrame(animate);
 }catch(e){
-  set("loading","接收机加载失败，请刷新页面。"+String(e));
+  set("loading",tr("接收机加载失败，请刷新页面。")+String(e));
 }

@@ -1,6 +1,7 @@
+import {tr} from "./i18n.js?v=0.1.105";
 // Browser adapter for the shared Rust LSGP replay engine.
-import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.104";
-import { loadWasm } from "./wasm.js?v=0.1.104";
+import { epoch, gmst, ids, preview, samples } from "./data/orbit-preview.js?v=0.1.105";
+import { loadWasm } from "./wasm.js?v=0.1.105";
 
 const { OrbitReplay, station_xyz_km } = await loadWasm();
 export { epoch };
@@ -18,7 +19,7 @@ export async function decodeCatalog(buffer) {
     const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",buffer));
     const hex = Array.from(hash, x=>x.toString(16).padStart(2,"0")).join("");
     if (hex !== "68a85420cf051aa189ce111ab02d8a8df7c27329cd326b1aa8dae6f0f00a3cd6") {
-      throw Error("星历校验失败");
+      throw Error(tr("星历校验失败"));
     }
   }
   return {names:ids, replay:OrbitReplay.decode(new Uint8Array(buffer),epoch,gmst,samples,ids.length)};

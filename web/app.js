@@ -1,10 +1,11 @@
-import {loadWasm} from "./wasm.js?v=0.1.104";
+import {tr, th} from "./i18n.js?v=0.1.105";
+import {loadWasm} from "./wasm.js?v=0.1.105";
 let wasm;
 
 const $ = (id) => document.getElementById(id);
 const num = id => {
   const input = $(id);
-  if (input.required && !input.validity.valid) throw Error("请检查"+input.parentElement.textContent.trim()+"输入。");
+  if (input.required && !input.validity.valid) throw Error(tr("请检查")+" "+input.parentElement.textContent.trim()+" "+tr("输入。"));
   return parseFloat(input.value);
 };
 const css = (name, fallback) =>
@@ -16,7 +17,7 @@ function fmt(x, d = 2) {
 
 function showError(el, e) {
   el.className = "result error";
-  el.textContent = "错误: " + (e && e.message ? e.message : e);
+  el.textContent = tr("错误: ") + (e && e.message ? e.message : e);
 }
 
 function renderTable(el, headers, rows) {
@@ -55,19 +56,19 @@ function plot(id, traces, layout) {
 // Match only quantities with the same meaning and units. A shared seed
 // alone cannot turn a dual-station or assisted model into a paired fit.
 function bindSettings(currentTrial) {
-  const names = {n_sats:"卫星数", seed:"种子", n_epochs:"历元数", lat:"纬度", lon:"经度", alt:"椭球高"};
+  const names = {n_sats:tr("卫星数"), seed:tr("种子"), n_epochs:tr("历元数"), lat:tr("纬度"), lon:tr("经度"), alt:tr("椭球高")};
   let inputs;
   const note = $("copy-note");
   $("copy-settings").onclick = () => {
     const trial = currentTrial();
     if (!trial) {
-      note.textContent = "请先完成单站实验。";
+      note.textContent = tr("请先完成单站实验。");
       return;
     }
     for (const input of inputs) {
       const key = input.dataset.field, value = trial[key];
       if ((input.min && value < Number(input.min)) || (input.max && value > Number(input.max))) {
-        note.textContent = names[key]+" "+value+" 超出本工具范围，保留原参数。";
+        note.textContent = names[key]+" "+value+tr(" 超出本工具范围，保留原参数。");
         return;
       }
     }
@@ -75,13 +76,13 @@ function bindSettings(currentTrial) {
     const panel = inputs[0].closest(".tab");
     for (const target of panel.querySelectorAll(".result,.table-wrap")) target.replaceChildren();
     for (const chart of panel.querySelectorAll(".chart")) chart.hidden = true;
-    note.textContent = "已带入"+inputs.map(i => names[i.dataset.field]+" "+i.value).join("、")+"。运行工具将独立生成结果。";
+    note.textContent = tr("已带入")+" "+inputs.map(i => names[i.dataset.field]+" "+i.value).join(tr("、")+" ")+tr("。运行工具将独立生成结果。");
   };
   return panel => {
     inputs = [...panel.querySelectorAll("[data-field]")];
     $("tool-inputs").hidden = !inputs.length;
-    note.textContent = "可带入"+inputs.map(i => names[i.dataset.field]).join("、")+"。仅复用参数。";
-    for (const input of inputs) input.oninput = () => { note.textContent = "参数已手动修改。"; };
+    note.textContent = tr("可带入")+" "+inputs.map(i => names[i.dataset.field]).join(tr("、")+" ")+tr("。仅复用参数。");
+    for (const input of inputs) input.oninput = () => { note.textContent = tr("参数已手动修改。"); };
   };
 }
 
@@ -90,7 +91,7 @@ function bindSettings(currentTrial) {
 export async function boot(currentTrial, readSite) {
   function station() {
     const coords = readSite();
-    if (!coords) throw Error("请先在单站实验中设置测站坐标。");
+    if (!coords) throw Error(tr("请先在单站实验中设置测站坐标。"));
     return coords;
   }
   wasm = await loadWasm();
@@ -98,7 +99,7 @@ export async function boot(currentTrial, readSite) {
     const script = document.createElement("script");
     script.src = new URL("./plotly.min.js",import.meta.url);
     script.onload = resolve;
-    script.onerror = () => reject(new Error("无法加载绘图库"));
+    script.onerror = () => reject(new Error(tr("无法加载绘图库")));
     document.head.append(script);
   });
 
@@ -142,12 +143,12 @@ export async function boot(currentTrial, readSite) {
       const truth = wasm.ecef_to_latlon(...demo.true_position);
       out.className = "result";
       out.innerHTML = `
-        <div class="kv"><span>解算位置</span><b>${fmt(res.lat_deg, 6)}°, ${fmt(res.lon_deg, 6)}°, ${fmt(res.alt_m, 1)} m</b></div>
-        <div class="kv"><span>仿真真值</span><b>${fmt(truth[0], 6)}°, ${fmt(truth[1], 6)}°, ${fmt(truth[2], 1)} m</b></div>
-        <div class="kv"><span>钟差</span><b>${fmt(res.clock_bias_ns, 2)} ns</b></div>
-        <div class="kv"><span>RMS 残差</span><b>${fmt(res.rms_m, 2)} m</b></div>
+        <div class="kv"><span>${th("解算位置")}</span><b>${fmt(res.lat_deg, 6)}°, ${fmt(res.lon_deg, 6)}°, ${fmt(res.alt_m, 1)} m</b></div>
+        <div class="kv"><span>${th("仿真真值")}</span><b>${fmt(truth[0], 6)}°, ${fmt(truth[1], 6)}°, ${fmt(truth[2], 1)} m</b></div>
+        <div class="kv"><span>${th("钟差")}</span><b>${fmt(res.clock_bias_ns, 2)} ns</b></div>
+        <div class="kv"><span>${th("RMS 残差")}</span><b>${fmt(res.rms_m, 2)} m</b></div>
         <div class="kv"><span>GDOP / PDOP</span><b>${fmt(res.gdop, 2)} / ${fmt(res.pdop, 2)}</b></div>
-        <div class="kv"><span>收敛</span><b>${res.converged ? "✓" : "✗"}</b></div>`;
+        <div class="kv"><span>${th("收敛")}</span><b>${res.converged ? "✓" : "✗"}</b></div>`;
       const rows = [];
       for (let i = 0; i < demo.tdoa_ns.length; i++) {
         const x = demo.sat_positions[3 * i] / 1000;
@@ -165,7 +166,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-e2e").addEventListener("click", () => {
     const out = $("e2e-result");
     out.className = "result";
-    out.textContent = "计算中…";
+    out.textContent = tr("计算中…");
     setTimeout(() => {
       try {
         const r = wasm.simulate_e2e(
@@ -174,12 +175,12 @@ export async function boot(currentTrial, readSite) {
           parseInt($("e2e-seed").value, 10), station(),
         );
         out.innerHTML = `
-          <div class="kv"><span>3D 误差</span><b>${fmt(r.error_3d_m, 2)} m</b></div>
-          <div class="kv"><span>E / N / U 误差</span><b>${fmt(r.error_enu_m[0], 2)} / ${fmt(r.error_enu_m[1], 2)} / ${fmt(r.error_enu_m[2], 2)} m</b></div>
+          <div class="kv"><span>${th("3D 误差")}</span><b>${fmt(r.error_3d_m, 2)} m</b></div>
+          <div class="kv"><span>${th("E / N / U 误差")}</span><b>${fmt(r.error_enu_m[0], 2)} / ${fmt(r.error_enu_m[1], 2)} / ${fmt(r.error_enu_m[2], 2)} m</b></div>
           <div class="kv"><span>TDOA RMS</span><b>${fmt(r.tdoa_rms_ns, 2)} ns</b></div>
-          <div class="kv"><span>求解残差 RMS</span><b>${fmt(r.solver_rms_m, 2)} m</b></div>
+          <div class="kv"><span>${th("求解残差 RMS")}</span><b>${fmt(r.solver_rms_m, 2)} m</b></div>
           <div class="kv"><span>GDOP</span><b>${fmt(r.gdop, 2)}</b></div>
-          <div class="kv"><span>卫星数 / 收敛</span><b>${r.n_satellites} / ${r.converged ? "✓" : "✗"}</b></div>`;
+          <div class="kv"><span>${th("卫星数 / 收敛")}</span><b>${r.n_satellites} / ${r.converged ? "✓" : "✗"}</b></div>`;
       } catch (e) {
         showError(out, e);
       }
@@ -190,7 +191,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-mc").addEventListener("click", () => {
     const out = $("mc-summary");
     out.className = "result";
-    out.textContent = "计算中…";
+    out.textContent = tr("计算中…");
     setTimeout(() => {
       try {
         const r = wasm.monte_carlo_snr(
@@ -201,18 +202,18 @@ export async function boot(currentTrial, readSite) {
         );
         const best = Math.min(...r.error_3d_mean);
         out.innerHTML = `
-          <div class="kv"><span>扫描参数</span><b>${r.parameter_name}</b></div>
-          <div class="kv"><span>最佳 3D 误差</span><b>${fmt(best, 2)} m</b></div>
-          <div class="kv"><span>最小收敛率</span><b>${fmt(Math.min(...r.convergence_rate) * 100, 1)} %</b></div>`;
+          <div class="kv"><span>${th("扫描参数")}</span><b>${r.parameter_name}</b></div>
+          <div class="kv"><span>${th("最佳 3D 误差")}</span><b>${fmt(best, 2)} m</b></div>
+          <div class="kv"><span>${th("最小收敛率")}</span><b>${fmt(Math.min(...r.convergence_rate) * 100, 1)} %</b></div>`;
         plot(
           "mc-chart",
           [
-            { x: r.parameter_values, y: r.error_3d_mean, type: "scatter", mode: "lines+markers", name: "3D 均值", line: { color: css("--primary", "#007BFF") } },
+            { x: r.parameter_values, y: r.error_3d_mean, type: "scatter", mode: "lines+markers", name: tr("3D 均值"), line: { color: css("--primary", "#007BFF") } },
             { x: r.parameter_values, y: r.error_3d_p95, type: "scatter", mode: "lines+markers", name: "3D P95", line: { color: css("--secondary", "#FF3733"), dash: "dot" } },
-            { x: r.parameter_values, y: r.error_h_mean, type: "scatter", mode: "lines", name: "水平", line: { color: css("--success", "#176E55") } },
-            { x: r.parameter_values, y: r.error_v_mean, type: "scatter", mode: "lines", name: "垂直", line: { color: css("--accent", "#F4F764") } },
+            { x: r.parameter_values, y: r.error_h_mean, type: "scatter", mode: "lines", name: tr("水平"), line: { color: css("--success", "#176E55") } },
+            { x: r.parameter_values, y: r.error_v_mean, type: "scatter", mode: "lines", name: tr("垂直"), line: { color: css("--accent", "#F4F764") } },
           ],
-          chartLayout("位置误差 vs " + r.parameter_name, r.parameter_name, "误差 [m]"),
+          chartLayout(tr("位置误差 vs ") + r.parameter_name, r.parameter_name, tr("误差 [m]")),
         );
       } catch (e) {
         showError(out, e);
@@ -227,7 +228,7 @@ export async function boot(currentTrial, readSite) {
       const list = parseTle($("doppler-tle").value);
       const idx = parseInt($("doppler-select").value || "0", 10);
       const e = list[Math.min(idx, list.length - 1)];
-      if (!e) throw new Error("TLE 为空");
+      if (!e) throw new Error(tr("TLE 为空"));
       const freq = num("doppler-freq") * 1e9;
       const r = wasm.doppler_from_tle(
         e.l1, e.l2,
@@ -238,14 +239,14 @@ export async function boot(currentTrial, readSite) {
       const minR = Math.min(...r.range_m);
       out.className = "result";
       out.innerHTML = `
-        <div class="kv"><span>卫星</span><b></b></div>
-        <div class="kv"><span>最大多普勒</span><b>${fmt(maxD / 1e3, 2)} kHz</b></div>
-        <div class="kv"><span>最小距离</span><b>${fmt(minR / 1e3, 0)} km</b></div>`;
+        <div class="kv"><span>${th("卫星")}</span><b></b></div>
+        <div class="kv"><span>${th("最大多普勒")}</span><b>${fmt(maxD / 1e3, 2)} kHz</b></div>
+        <div class="kv"><span>${th("最小距离")}</span><b>${fmt(minR / 1e3, 0)} km</b></div>`;
       out.querySelector("b").textContent = e.name;
       plot(
         "doppler-chart",
         [{ x: r.times_s.map((t) => t / 60), y: r.doppler_hz.map((f) => f / 1e3), type: "scatter", mode: "lines", name: "Doppler", line: { color: css("--primary", "#007BFF"), width: 2 } }],
-        chartLayout("多普勒曲线", "时间 [min]", "多普勒 [kHz]"),
+        chartLayout(tr("多普勒曲线"), tr("时间 [min]"), tr("多普勒 [kHz]")),
       );
     } catch (e) {
       showError(out, e);
@@ -264,10 +265,10 @@ export async function boot(currentTrial, readSite) {
     try {
       const rows = wasm.visible_from_tle(...orbitArgs());
       out.className = "result";
-      out.innerHTML = `<div class="kv"><span>可见卫星</span><b>${rows.length}</b></div>`;
+      out.innerHTML = `<div class="kv"><span>${th("可见卫星")}</span><b>${rows.length}</b></div>`;
       renderTable(
         $("orbit-table"),
-        ["NORAD", "名称", "仰角", "方位", "距离 [km]", "多普勒 [kHz]"],
+        ["NORAD", tr("名称"), tr("仰角"), tr("方位"), tr("距离 [km]"), tr("多普勒 [kHz]")],
         rows.slice(0, 60).map((s) => [s.norad_id, s.name, fmt(s.elevation_deg, 1) + "°", fmt(s.azimuth_deg, 1) + "°", fmt(s.range_km, 0), fmt(s.doppler_hz / 1e3, 1)]),
       );
     } catch (e) {
@@ -284,11 +285,11 @@ export async function boot(currentTrial, readSite) {
         Date.now() / 1000, num("orbit-hours"), num("orbit-minel"), 10,
       );
       out.className = "result";
-      out.innerHTML = `<div class="kv"><span>过境数</span><b>${rows.length}</b></div>`;
-      const t = (u) => new Date(u * 1000).toLocaleTimeString();
+      out.innerHTML = `<div class="kv"><span>${th("过境数")}</span><b>${rows.length}</b></div>`;
+      const t = (u) => new Date(u * 1000).toLocaleTimeString(document.documentElement.lang);
       renderTable(
         $("orbit-table"),
-        ["NORAD", "名称", "升起", "峰值", "落下", "峰值仰角", "时长 [s]"],
+        ["NORAD", tr("名称"), tr("升起"), tr("峰值"), tr("落下"), tr("峰值仰角"), tr("时长 [s]")],
         rows.slice(0, 60).map((p) => [p.norad_id, p.name, t(p.rise_unix), t(p.peak_unix), t(p.set_unix), fmt(p.peak_elevation_deg, 1) + "°", fmt(p.duration_s, 0)]),
       );
     } catch (e) {
@@ -302,12 +303,12 @@ export async function boot(currentTrial, readSite) {
     $("spec-summary").className = "result";
     $("spec-summary").innerHTML = `
       <div class="kv"><span>RBW</span><b>${fmt(r.rbw_hz, 1)} Hz</b></div>
-      <div class="kv"><span>峰值频率</span><b>${fmt(r.freqs_hz[peak] / 1e6, 4)} MHz</b></div>
-      <div class="kv"><span>峰值功率</span><b>${fmt(r.power_db[peak], 1)} dB</b></div>`;
+      <div class="kv"><span>${th("峰值频率")}</span><b>${fmt(r.freqs_hz[peak] / 1e6, 4)} MHz</b></div>
+      <div class="kv"><span>${th("峰值功率")}</span><b>${fmt(r.power_db[peak], 1)} dB</b></div>`;
     plot(
       "spec-chart",
       [{ x: r.freqs_hz.map((f) => f / 1e6), y: r.power_db, type: "scatter", mode: "lines", name: "PSD", line: { color: css("--primary", "#007BFF"), width: 1 } }],
-      chartLayout("Welch PSD", "频率 [MHz]", "功率 [dB]"),
+      chartLayout("Welch PSD", tr("频率 [MHz]"), tr("功率 [dB]")),
     );
   }
 
@@ -346,51 +347,51 @@ export async function boot(currentTrial, readSite) {
   function renderIq(iq, fs, nfft) {
     const summary = $("iq-summary");
     summary.className = "result";
-    summary.innerHTML = `<div class="kv"><span>采样率 / FFT</span><b>${fmt(fs / 1e6, 2)} MS/s / ${nfft}</b></div>`;
+    summary.innerHTML = `<div class="kv"><span>${th("采样率 / FFT")}</span><b>${fmt(fs / 1e6, 2)} MS/s / ${nfft}</b></div>`;
 
     const psd = wasm.iq_psd(iq, fs, nfft);
     plot(
       "iq-psd-chart",
       [{ x: psd.freqs_hz.map((f) => f / 1e6), y: psd.power_db, type: "scatter", mode: "lines", line: { color: css("--primary", "#007BFF"), width: 1 } }],
-      chartLayout("Welch PSD", "频率 [MHz]", "功率 [dB]"),
+      chartLayout("Welch PSD", tr("频率 [MHz]"), tr("功率 [dB]")),
     );
 
     const q = wasm.iq_quality(iq, fs, nfft);
     $("iq-quality").className = "result";
     $("iq-quality").innerHTML = `
-      <div class="kv"><span>样本数</span><b>${q.iq.n_samples}</b></div>
-      <div class="kv"><span>平均 / 峰值功率</span><b>${fmt(q.iq.mean_power_dbfs, 1)} / ${fmt(q.iq.peak_power_dbfs, 1)} dBFS</b></div>
-      <div class="kv"><span>IQ 不平衡 / 相位误差</span><b>${fmt(q.iq.iq_imbalance, 4)} / ${fmt(q.iq.iq_phase_error_deg, 2)}°</b></div>
-      <div class="kv"><span>噪声底 / 峰值 SNR</span><b>${fmt(q.spectral.noise_floor_db, 1)} dB / ${fmt(q.spectral.peak_snr_db, 1)} dB</b></div>
+      <div class="kv"><span>${th("样本数")}</span><b>${q.iq.n_samples}</b></div>
+      <div class="kv"><span>${th("平均 / 峰值功率")}</span><b>${fmt(q.iq.mean_power_dbfs, 1)} / ${fmt(q.iq.peak_power_dbfs, 1)} dBFS</b></div>
+      <div class="kv"><span>${th("IQ 不平衡 / 相位误差")}</span><b>${fmt(q.iq.iq_imbalance, 4)} / ${fmt(q.iq.iq_phase_error_deg, 2)}°</b></div>
+      <div class="kv"><span>${th("噪声底 / 峰值 SNR")}</span><b>${fmt(q.spectral.noise_floor_db, 1)} dB / ${fmt(q.spectral.peak_snr_db, 1)} dB</b></div>
       <div class="kv"><span>OBW(99%) / SFDR</span><b>${fmt(q.spectral.occupied_bandwidth_hz / 1e3, 1)} kHz / ${fmt(q.spectral.spurious_free_dynamic_range_db, 1)} dB</b></div>
       ${q.evm ? `<div class="kv"><span>EVM RMS</span><b>${fmt(q.evm.evm_rms_percent, 2)} % (${fmt(q.evm.evm_db, 1)} dB)</b></div>` : ""}`;
 
     const peaks = wasm.iq_peaks(iq, fs, nfft, 6);
     renderTable(
       $("iq-peaks-table"),
-      ["频率 [MHz]", "功率 [dB]", "SNR [dB]", "带宽 [kHz]"],
+      [tr("频率 [MHz]"), tr("功率 [dB]"), "SNR [dB]", tr("带宽 [kHz]")],
       peaks.slice(0, 20).map((p) => [fmt(p.freq_hz / 1e6, 4), fmt(p.power_db, 1), fmt(p.snr_db, 1), fmt(p.bandwidth_hz / 1e3, 1)]),
     );
 
     const det = wasm.iq_detect(iq, fs, 2048, 6);
     renderTable(
       $("iq-detect-table"),
-      ["中心 [MHz]", "漂移 [kHz/s]", "置信度", "LEO"],
+      [tr("中心 [MHz]"), tr("漂移 [kHz/s]"), tr("置信度"), "LEO"],
       det.signals.slice(0, 20).map((d) => [fmt(d.center_freq_hz / 1e6, 4), fmt(d.doppler_rate_hz_s / 1e3, 1), fmt(d.confidence, 2), d.is_leo_candidate ? "✓" : ""]),
     );
 
     const ofdm = wasm.iq_ofdm(iq, fs);
     $("iq-ofdm-summary").className = "result";
     $("iq-ofdm-summary").innerHTML = `
-      <div class="kv"><span>符号时长 T_sym</span><b>${ofdm.t_symbol_s != null ? fmt(ofdm.t_symbol_s * 1e6, 2) + " µs" : "—"}</b></div>
-      <div class="kv"><span>有用符号 T_u</span><b>${ofdm.t_useful_s != null ? fmt(ofdm.t_useful_s * 1e6, 2) + " µs" : "—"}</b></div>
-      <div class="kv"><span>CP 长度</span><b>${ofdm.t_cp_s != null ? fmt(ofdm.t_cp_s * 1e6, 2) + " µs" : "—"}</b></div>
-      <div class="kv"><span>子载波间隔 (CP)</span><b>${ofdm.subcarrier_spacing_hz != null ? fmt(ofdm.subcarrier_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>
-      <div class="kv"><span>子载波间隔 (PSD)</span><b>${ofdm.psd_spacing_hz != null ? fmt(ofdm.psd_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>`;
+      <div class="kv"><span>${th("符号时长 T_sym")}</span><b>${ofdm.t_symbol_s != null ? fmt(ofdm.t_symbol_s * 1e6, 2) + " µs" : "—"}</b></div>
+      <div class="kv"><span>${th("有用符号 T_u")}</span><b>${ofdm.t_useful_s != null ? fmt(ofdm.t_useful_s * 1e6, 2) + " µs" : "—"}</b></div>
+      <div class="kv"><span>${th("CP 长度")}</span><b>${ofdm.t_cp_s != null ? fmt(ofdm.t_cp_s * 1e6, 2) + " µs" : "—"}</b></div>
+      <div class="kv"><span>${th("子载波间隔 (CP)")}</span><b>${ofdm.subcarrier_spacing_hz != null ? fmt(ofdm.subcarrier_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>
+      <div class="kv"><span>${th("子载波间隔 (PSD)")}</span><b>${ofdm.psd_spacing_hz != null ? fmt(ofdm.psd_spacing_hz / 1e3, 1) + " kHz" : "—"}</b></div>`;
     plot(
       "iq-ofdm-chart",
       [{ x: ofdm.delays_s.map((d) => d * 1e6), y: ofdm.correlation, type: "scatter", mode: "lines", line: { color: css("--primary", "#007BFF"), width: 1 } }],
-      chartLayout("CP 自相关", "延迟 [µs]", "归一化相关"),
+      chartLayout(tr("CP 自相关"), tr("延迟 [µs]"), tr("归一化相关")),
     );
 
     const wf = wasm.iq_waterfall(iq, fs, 1024, 300);
@@ -401,7 +402,7 @@ export async function boot(currentTrial, readSite) {
     plot(
       "iq-wf-chart",
       [{ z, x: wf.times_s.map((t) => t * 1e3), y: wf.freqs_hz.map((f) => f / 1e6), type: "heatmap", colorscale: "Viridis" }],
-      chartLayout("瀑布图", "时间 [ms]", "频率 [MHz]"),
+      chartLayout(tr("瀑布图"), tr("时间 [ms]"), tr("频率 [MHz]")),
     );
 
     const win = Math.max(64, Math.min(4096, Math.floor(iq.length / 4)));
@@ -409,7 +410,7 @@ export async function boot(currentTrial, readSite) {
     plot(
       "iq-doppler-chart",
       [{ x: dop.times_s.map((t) => t * 1e3), y: dop.freq_offsets_hz.map((f) => f / 1e3), type: "scatter", mode: "lines", line: { color: css("--secondary", "#FF3733"), width: 1 } }],
-      chartLayout("多普勒提取", "时间 [ms]", "频偏 [kHz]"),
+      chartLayout(tr("多普勒提取"), tr("时间 [ms]"), tr("频偏 [kHz]")),
     );
   }
 
@@ -425,7 +426,7 @@ export async function boot(currentTrial, readSite) {
 
   $("btn-iq-analyze").addEventListener("click", () => {
     try {
-      if (!currentIq) throw new Error("请先上传文件或点击“示例信号”");
+      if (!currentIq) throw new Error(tr("请先上传文件或点击“示例信号”"));
       renderIq(currentIq, currentFs, parseInt($("iq-nfft").value, 10));
     } catch (e) {
       showError($("iq-summary"), e);
@@ -441,7 +442,7 @@ export async function boot(currentTrial, readSite) {
       currentIq = Float64Array.from(decoded.samples);
       currentFs = num("iq-rate") * 1e6;
       $("iq-summary").className = "result";
-      $("iq-summary").innerHTML = `<div class="kv"><span>已加载</span><b>${decoded.n_samples} 样本 (${decoded.format_name})</b></div>`;
+      $("iq-summary").innerHTML = `<div class="kv"><span>${th("已加载")}</span><b>${decoded.n_samples} ${th("样本")} (${decoded.format_name})</b></div>`;
       renderIq(currentIq, currentFs, parseInt($("iq-nfft").value, 10));
     } catch (e) {
       showError($("iq-summary"), e);
@@ -452,7 +453,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-fekf").addEventListener("click", () => {
     const out = $("fekf-summary");
     out.className = "result";
-    out.textContent = "计算中…";
+    out.textContent = tr("计算中…");
     setTimeout(() => {
       try {
         const r = wasm.simulate_full_ekf(
@@ -461,17 +462,17 @@ export async function boot(currentTrial, readSite) {
           parseInt($("fekf-seed").value, 10), station(),
         );
         out.innerHTML = `
-          <div class="kv"><span>状态维度</span><b>${r.n_states}</b></div>
-          <div class="kv"><span>最终位置误差</span><b>${fmt(r.final_position_error_m, 2)} m</b></div>
-          <div class="kv"><span>最终 ZWD 误差</span><b>${fmt(r.final_zwd_error_m * 100, 2)} cm</b></div>`;
+          <div class="kv"><span>${th("状态维度")}</span><b>${r.n_states}</b></div>
+          <div class="kv"><span>${th("最终位置误差")}</span><b>${fmt(r.final_position_error_m, 2)} m</b></div>
+          <div class="kv"><span>${th("最终 ZWD 误差")}</span><b>${fmt(r.final_zwd_error_m * 100, 2)} cm</b></div>`;
         const x = r.position_errors.map((_, i) => i);
         plot(
           "fekf-chart",
           [
-            { x, y: r.position_errors, type: "scatter", mode: "lines", name: "位置误差 [m]", line: { color: css("--primary", "#007BFF") } },
-            { x, y: r.zwd_errors.map((v) => v * 100), type: "scatter", mode: "lines", name: "ZWD 误差 [cm]", line: { color: css("--accent", "#F4F764") } },
+            { x, y: r.position_errors, type: "scatter", mode: "lines", name: tr("位置误差 [m]"), line: { color: css("--primary", "#007BFF") } },
+            { x, y: r.zwd_errors.map((v) => v * 100), type: "scatter", mode: "lines", name: tr("ZWD 误差 [cm]"), line: { color: css("--accent", "#F4F764") } },
           ],
-          { ...chartLayout("全状态 EKF 收敛", "历元", "误差"), yaxis: { type: "log", title: "误差", gridcolor: css("--line", "#3F4851") } },
+          { ...chartLayout(tr("全状态 EKF 收敛"), tr("历元"), tr("误差")), yaxis: { type: "log", title: tr("误差"), gridcolor: css("--line", "#3F4851") } },
         );
       } catch (e) {
         showError(out, e);
@@ -490,11 +491,11 @@ export async function boot(currentTrial, readSite) {
       );
       out.className = "result";
       out.innerHTML = `
-        <div class="kv"><span>双差个数</span><b>${r.n_dd}</b></div>
-        <div class="kv"><span>波长</span><b>${fmt(r.wavelength_mm, 2)} mm</b></div>
-        <div class="kv"><span>单历元 固定/正确</span><b>${r.single_success ? "✓" : "✗"} / ${r.single_correct ? "✓" : "✗"} (ratio ${fmt(r.single_ratio, 1)})</b></div>
-        <div class="kv"><span>多历元 固定/正确</span><b>${r.multi_success ? "✓" : "✗"} / ${r.multi_correct ? "✓" : "✗"} (ratio ${fmt(r.multi_ratio, 1)})</b></div>
-        <div class="kv"><span>浮点解残差 RMS</span><b>${fmt(r.multi_float_residual_rms, 3)} cycles</b></div>`;
+        <div class="kv"><span>${th("双差个数")}</span><b>${r.n_dd}</b></div>
+        <div class="kv"><span>${th("波长")}</span><b>${fmt(r.wavelength_mm, 2)} mm</b></div>
+        <div class="kv"><span>${th("单历元 固定/正确")}</span><b>${r.single_success ? "✓" : "✗"} / ${r.single_correct ? "✓" : "✗"} (ratio ${fmt(r.single_ratio, 1)})</b></div>
+        <div class="kv"><span>${th("多历元 固定/正确")}</span><b>${r.multi_success ? "✓" : "✗"} / ${r.multi_correct ? "✓" : "✗"} (ratio ${fmt(r.multi_ratio, 1)})</b></div>
+        <div class="kv"><span>${th("浮点解残差 RMS")}</span><b>${fmt(r.multi_float_residual_rms, 3)} cycles</b></div>`;
     } catch (e) {
       showError(out, e);
     }
@@ -504,7 +505,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-tomo").addEventListener("click", () => {
     const out = $("tomo-summary");
     out.className = "result";
-    out.textContent = "计算中…";
+    out.textContent = tr("计算中…");
     setTimeout(() => {
       try {
         const r = wasm.tomography_simulate(
@@ -515,10 +516,10 @@ export async function boot(currentTrial, readSite) {
           parseInt($("tomo-seed").value, 10), station(),
         );
         out.innerHTML = `
-          <div class="kv"><span>观测数</span><b>${r.n_observations}</b></div>
-          <div class="kv"><span>体素网格</span><b>${r.n_lat} × ${r.n_lon} × ${r.n_layers}</b></div>
-          <div class="kv"><span>RMS 误差</span><b>${fmt(r.rms_error_ppm, 2)} ppm</b></div>
-          <div class="kv"><span>相关系数</span><b>${fmt(r.correlation, 3)}</b></div>`;
+          <div class="kv"><span>${th("观测数")}</span><b>${r.n_observations}</b></div>
+          <div class="kv"><span>${th("体素网格")}</span><b>${r.n_lat} × ${r.n_lon} × ${r.n_layers}</b></div>
+          <div class="kv"><span>${th("RMS 误差")}</span><b>${fmt(r.rms_error_ppm, 2)} ppm</b></div>
+          <div class="kv"><span>${th("相关系数")}</span><b>${fmt(r.correlation, 3)}</b></div>`;
         const n = r.n_lat * r.n_lon;
         const z = [];
         for (let i = 0; i < r.n_lat; i++) {
@@ -527,7 +528,7 @@ export async function boot(currentTrial, readSite) {
         plot(
           "tomo-chart",
           [{ z, type: "heatmap", colorscale: "Turbo" }],
-          chartLayout("层析反演（底层湿折射率，ppm）", "经度格点", "纬度格点"),
+          chartLayout(tr("层析反演（底层湿折射率，ppm）"), tr("经度格点"), tr("纬度格点")),
         );
         void n;
       } catch (e) {
@@ -543,7 +544,7 @@ export async function boot(currentTrial, readSite) {
         parseInt($("tropo-doy").value, 10), 0.9,
       );
       $("atmo-calc").className = "result";
-      $("atmo-calc").textContent = `对流层斜延迟: ${fmt(d, 4)} m`;
+      $("atmo-calc").textContent = tr("对流层斜延迟: ")+fmt(d, 4)+" m";
     } catch (e) {
       showError($("atmo-calc"), e);
     }
@@ -555,7 +556,7 @@ export async function boot(currentTrial, readSite) {
         num("iono-tec"), num("tropo-el"), num("iono-freq") * 1e9,
       );
       $("atmo-calc").className = "result";
-      $("atmo-calc").textContent = `电离层斜延迟: ${fmt(d, 4)} m`;
+      $("atmo-calc").textContent = tr("电离层斜延迟: ")+fmt(d, 4)+" m";
     } catch (e) {
       showError($("atmo-calc"), e);
     }
@@ -565,7 +566,7 @@ export async function boot(currentTrial, readSite) {
   $("btn-globe").addEventListener("click", () => {
     const out = $("globe-summary");
     out.className = "result";
-    out.textContent = "计算中…";
+    out.textContent = tr("计算中…");
     setTimeout(() => {
       try {
         const r = wasm.constellation_frames(
@@ -614,7 +615,7 @@ export async function boot(currentTrial, readSite) {
           return { name: String(idx), data: [{ x: p.x, y: p.y, z: p.z }] };
         });
         const layout = {
-          ...chartLayout("3D 星座", "X [km]", "Y [km]"),
+          ...chartLayout(tr("3D 星座"), "X [km]", "Y [km]"),
           scene: {
             xaxis: { title: "X [km]", gridcolor: css("--line", "#3F4851") },
             yaxis: { title: "Y [km]", gridcolor: css("--line", "#3F4851") },
@@ -625,14 +626,14 @@ export async function boot(currentTrial, readSite) {
           updatemenus: [{
             type: "buttons",
             buttons: [{
-              label: "播放", method: "animate",
+              label: tr("播放"), method: "animate",
               args: [null, { frame: { duration: 200, redraw: true }, fromcurrent: true, transition: { duration: 0 } }],
             }],
           }],
         };
         plot("globe-chart", [earth, sats], layout)
           .then(() => Plotly.addFrames("globe-chart", frames));
-        out.innerHTML = `<div class="kv"><span>卫星数 / 帧数</span><b>${r.n_sats} / ${r.frames.length}</b></div>`;
+        out.innerHTML = `<div class="kv"><span>${th("卫星数 / 帧数")}</span><b>${r.n_sats} / ${r.frames.length}</b></div>`;
       } catch (e) {
         showError(out, e);
       }

@@ -7,6 +7,18 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.105] — 2026-12-28
+
+- Localise the experiment, diagnostics, orbit viewer, eight-channel replay
+  and WASM self-test. Ship 227 language and script options with 591 UI
+  messages each, searchable by native name, translated name or language tag.
+- Support browser preferences, explicit language links, saved choices,
+  right-to-left text and an English fallback. Load one same-origin catalogue
+  on demand. Scientific inputs and exported data retain their original format.
+- Test catalogue parity, numeric thresholds, language selection and replay.
+  Use receiver flags to highlight rejected resets independently of wording.
+  Most translations are machine-assisted and need native technical review.
+
 ## [0.1.104] — 2026-12-28
 
 - Add the eight-channel downlink instrument, fullscreen replay, time and

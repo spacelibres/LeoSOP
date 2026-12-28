@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="assets/favicon.svg?v=0.1.104" type="image/svg+xml">
-  <meta http-equiv="refresh" content="0; url=index.html#diagnostics">
+  <link rel="icon" href="assets/favicon.svg?v=0.1.105" type="image/svg+xml">
+  <script>
+    const url = new URL("index.html#diagnostics",location.href);
+    const language = new URL(location.href).searchParams.get("lang");
+    if (language) url.searchParams.set("lang",language);
+    location.replace(url);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#diagnostics"></noscript>
   <title>高级诊断 · LeoSOP</title>
 </head>
 <body><a href="index.html#diagnostics">进入单站定位实验室的高级诊断</a></body>

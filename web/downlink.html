@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111b30">
   <title>宽带下行监测 · Starlink 八信道录波回放 · LeoSOP</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.104" type="image/svg+xml">
-  <link rel="stylesheet" href="downlink.css?v=0.1.104">
-  <script src="theme.js?v=0.1.104" defer></script>
+  <link rel="icon" href="assets/favicon.svg?v=0.1.105" type="image/svg+xml">
+  <link rel="stylesheet" href="downlink.css?v=0.1.105">
+  <link rel="stylesheet" href="i18n.css?v=0.1.105">
+  <script src="theme.js?v=0.1.105" defer></script>
 </head>
 <body>
 <main id="monitor">
   <header>
-    <a href="index.html" title="返回单站实验室" aria-label="返回 LeoSOP"><img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.104" alt=""></a>
+    <a href="index.html" title="返回单站实验室" aria-label="返回 LeoSOP"><img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.105" alt=""></a>
     <h1>宽带下行监测</h1>
     <b id="model">IW 48DR　/　J11</b>
     <select id="mode" aria-label="回放模式">
@@ -23,7 +24,7 @@
     </select>
     <b class="spec" id="spec">2 GHz　/　1228.8 MHz　/　2.4576 GS/s</b>
     <div class="fill"></div>
-    <span class="live">当前解码 <strong id="live">—</strong> / 8</span>
+    <span class="live">当前解码 <bdi dir="ltr"><strong id="live">—</strong> / 8</bdi></span>
     <button id="lab">双站仿真</button>
     <button id="play" disabled>载入中</button>
     <button id="screenStatus" title="退出仪表全屏">▪ 仿真回放</button>
@@ -43,7 +44,7 @@
   <section class="rack" aria-label="八路信道">
     <div class="head columns">
       <span>通道</span><span><b id="historyTitle">功率历史</b>　60 s　/　每格 15 s</span>
-      <span id="unit">dBFS</span><span>星座</span><span>星号候选</span><span>最近接收</span>
+      <span id="unit">dBFS</span><span title="星座">星座</span><span>星号候选</span><span>最近接收</span>
     </div>
     <div id="rows"></div>
   </section>
@@ -119,5 +120,5 @@
   <div id="pairResult"></div>
   <p>每站模拟主、见证两条计数链的 11 次锁存。复位一致只说明本地计数符合指令。单条距离差无法独立求出三维站址，且没有实测跨站同步或独立厘米级真值。</p>
 </dialog>
-<script type="module" src="downlink.js?v=0.1.104"></script>
+<script type="module" src="downlink.js?v=0.1.105"></script>
 </body></html>

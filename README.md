@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.104" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.105" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -14,6 +14,15 @@
   <a href="https://leosop.com">leosop.com</a> ·
   <a href="https://github.com/spacelibres/LeoSOP">GitHub</a>
 </p>
+
+## Website languages
+
+Use the globe in the header to search 227 language and script options.
+The [experiment](https://www.leosop.com/?lang=en), [diagnostics](https://www.leosop.com/?lang=fr#diagnostics),
+[downlink replay](https://www.leosop.com/downlink.html?lang=ar) and
+[self-test](https://www.leosop.com/selftest.html?lang=zh-Hant) share the same
+language preference. See [translation coverage and checks](docs/languages.md)
+for fallback rules and limitations.
 
 ## Rust interfaces
 
@@ -636,7 +645,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.104**.
+Current version: **0.1.105**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

@@ -2,6 +2,21 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {heightAt, locateIP} from "../web/site.js";
+import {match, direction} from "../web/i18n.js";
+import {languages} from "../web/languages.js";
+
+for (const code of Object.keys(languages)) {
+  assert.equal(match(code),code);
+  assert.ok(["rtl","ltr"].includes(direction(code)));
+}
+for (const [tag,code] of Object.entries({
+  "zh-HK":"zh-Hant","zh_TW":"zh-Hant","zh-SG":"zh-CN","zh-Hans-HK":"zh-CN",
+  "pt-BR":"pt","es-419":"es","en-NZ":"en","ar-SA":"ar","pa-PK":"pa-Arab",
+  "ms-Arab":"ms-Arab","iw":"he","no-NO":"nb","fil-PH":"fil","de-AT-u-nu-latn":"de",
+})) assert.equal(match(tag),code);
+for (const code of ["ar","he","fa","ur","dv","ms-Arab","pa-Arab"]) assert.equal(direction(code),"rtl");
+for (const bad of ["","../../data","__proto__","unknown-language","zz-ZZ"]) assert.equal(match(bad),undefined);
+console.log("Language resolution passed for",Object.keys(languages).length,"catalogues");
 
 const {version}=JSON.parse(readFileSync("web/pkg/package.json","utf8"));
 const {loadWasm}=await import("../web/wasm.js?v="+version);

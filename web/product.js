@@ -1,5 +1,6 @@
-import {bindSite} from "./site.js?v=0.1.104";
-import {loadWasm} from "./wasm.js?v=0.1.104";
+import {tr, th} from "./i18n.js?v=0.1.105";
+import {bindSite} from "./site.js?v=0.1.105";
+import {loadWasm} from "./wasm.js?v=0.1.105";
 
 // Run a complete batch off the main thread. Cancelling terminates the actual
 // computation, so an old report can never overwrite a newer experiment.
@@ -21,17 +22,17 @@ function init() {
   const $ = id => document.getElementById(id);
   const form = $("settings");
   const scenarios = {
-    nominal: "四种观测的生成噪声与求解假设一致。",
-    spike: "只给首历元第一颗星的伪距增加 1,000 m。",
-    noise: "四通道噪声均放大 3 倍。WNBLS 依据相邻观测增量估计噪声尺度。",
-    bias: "每星抽取一个标准差 0.25 m 的固定偏差，同时加到伪距和相位。",
-    wander: "各星带固定偏差，接收机钟差和钟漂随机变化。模拟静止测站。",
-    jump: "一颗星相位跳变 7 周，另一颗星伪距跳变 30 m，均不提供失锁标记。",
-    drift: "每颗星路径变化率标准差为 5 mm/s，伪距、相位及多普勒同步变化。",
-    combined: "叠加固定偏差、时钟游走、两次跳变和每星线性漂移。",
+    nominal: tr("四种观测的生成噪声与求解假设一致。"),
+    spike: tr("只给首历元第一颗星的伪距增加 1,000 m。"),
+    noise: tr("四通道噪声均放大 3 倍。WNBLS 依据相邻观测增量估计噪声尺度。"),
+    bias: tr("每星抽取一个标准差 0.25 m 的固定偏差，同时加到伪距和相位。"),
+    wander: tr("各星带固定偏差，接收机钟差和钟漂随机变化。模拟静止测站。"),
+    jump: tr("一颗星相位跳变 7 周，另一颗星伪距跳变 30 m，均不提供失锁标记。"),
+    drift: tr("每颗星路径变化率标准差为 5 mm/s，伪距、相位及多普勒同步变化。"),
+    combined: tr("叠加固定偏差、时钟游走、两次跳变和每星线性漂移。"),
   };
   const methodKey = cfg => cfg.arc_drift ? "slopes" : cfg.wnbls ? "clock" : cfg.wls ? "wls" : "huber";
-  const methodName = cfg => ({slopes:"弧段偏差与漂移",clock:"弧段偏差",huber:"Huber",wls:"WLS"})[methodKey(cfg)];
+  const methodName = cfg => ({slopes:tr("弧段偏差与漂移"),clock:tr("弧段偏差"),huber:"Huber",wls:"WLS"})[methodKey(cfg)];
   let worker, report, reports = [], current = 0, mode = "plane";
   const plot = $("plot");
   const pick = $("sample");
@@ -43,7 +44,7 @@ function init() {
   const dialog = $("globe");
   let orbitModule;
   const site = bindSite({
-    start:()=>resetView("正在按 IP 估算仿真站点，可展开站点手动填写。"),
+    start:()=>resetView(tr("正在按 IP 估算仿真站点，可展开站点手动填写。")),
     ready:()=>run(),
     failed:message=>resetView(message),
     changed:coords=>{
@@ -66,19 +67,19 @@ function init() {
     reports = [];
     $("diag-content").hidden = true;
     $("diag-status").textContent = message;
-    compare.textContent = "对比四种方法";
+    compare.textContent = tr("对比四种方法");
     try { sessionStorage.removeItem(sessionKey); } catch { /* Storage is optional. */ }
     $("scenario-note").textContent = scenarios[$("scenario").value];
     $("complete").hidden = $("fail-list").hidden = true;
     $("empty").hidden = false;
     $("empty").textContent = message;
     $("download").disabled = true;
-    $("btn-locate").textContent = "运行实验";
+    $("btn-locate").textContent = tr("运行实验");
     status(message);
   }
 
   function run(seed, paired = false) {
-    if (worker) return resetView("已取消，可重新运行。");
+    if (worker) return resetView(tr("已取消，可重新运行。"));
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const method = data.get("method");
@@ -88,24 +89,24 @@ function init() {
       config[key] = Number(data.get(key));
     }
     if (config.seed + config.trials - 1 > 4294967295) {
-      resetView("种子范围超出上限，请减小起始种子。");
+      resetView(tr("种子范围超出上限，请减小起始种子。"));
       return;
     }
-    resetView(paired ? "正在复跑四种方法的同观测对比…" : "正在生成观测并求解…");
-    $("btn-locate").textContent = "取消计算";
+    resetView(paired ? tr("正在复跑四种方法的同观测对比…") : tr("正在生成观测并求解…"));
+    $("btn-locate").textContent = tr("取消计算");
     compute(config, paired, seed);
   }
 
   function compute(config, paired, seed) {
     const failed = reason => {
-      if (paired && report) return stopComparison("对比未完成 · " + reason);
-      resetView("计算失败 · " + reason);
+      if (paired && report) return stopComparison(tr("对比未完成 · ") + reason);
+      resetView(tr("计算失败 · ") + reason);
       status($("diag-status").textContent, "error");
     };
     try {
       const job = new Worker(import.meta.url, { type:"module" });
       worker = job;
-      job.onerror = e => { if (worker === job) failed(e.message || "无法加载计算模块"); };
+      job.onerror = e => { if (worker === job) failed(e.message || tr("无法加载计算模块")); };
       job.onmessage = ({ data }) => {
         if (worker !== job) return;
         job.terminate();
@@ -125,44 +126,44 @@ function init() {
   function stopComparison(message) {
     worker?.terminate();
     worker = null;
-    compare.textContent = "对比四种方法";
+    compare.textContent = tr("对比四种方法");
     $("comparison-status").textContent = message;
-    $("btn-locate").textContent = "运行实验";
+    $("btn-locate").textContent = tr("运行实验");
   }
 
   compare.onclick = () => {
-    if (worker) return stopComparison("对比已取消，保留原试验结果。");
-    compare.textContent = $("btn-locate").textContent = "取消对比";
-    $("comparison-status").textContent = "正在按原参数复跑，每个种子生成一份观测供四种方法共用…";
+    if (worker) return stopComparison(tr("对比已取消，保留原试验结果。"));
+    compare.textContent = $("btn-locate").textContent = tr("取消对比");
+    $("comparison-status").textContent = tr("正在按原参数复跑，每个种子生成一份观测供四种方法共用…");
     compute(report.config, true);
   };
 
   function showResults(seed) {
     report = reports.find(r => methodKey(r.config) === methods.value);
     const { samples, failures, solved, config, statistics:s } = report;
-    $("btn-locate").textContent = "运行实验";
+    $("btn-locate").textContent = tr("运行实验");
     $("download").disabled = false;
     $("fail-list").hidden = !failures.length;
     $("fail-list").querySelector("pre").textContent = failures.map(f => "#" + f.seed + " · " + f.reason).join("\n");
-    status("种子 " + config.seed + " – " + (config.seed + config.trials - 1) + " · " + methodName(config));
+    status(tr("种子 ") + config.seed + " – " + (config.seed + config.trials - 1) + " · " + methodName(config));
     $("diag-content").hidden = false;
     $("diag-status").textContent = [
-      "合成观测", $("scenario").selectedOptions[0].text, methods.selectedOptions[0].text,
+      tr("合成观测"), $("scenario").selectedOptions[0].text, methods.selectedOptions[0].text,
       $("site-origin").textContent, $("site-summary").textContent,
-      config.n_sats+" 星 × "+config.n_epochs+" 历元", "间隔 "+report.epoch_interval_s+" s",
-      "种子 "+config.seed+" – "+(config.seed+config.trials-1), "v"+report.version,
+      config.n_sats+tr(" 星 × ")+config.n_epochs+tr(" 历元"), tr("间隔 ")+report.epoch_interval_s+" s",
+      tr("种子 ")+config.seed+" – "+(config.seed+config.trials-1), "v"+report.version,
     ].join(" · ");
     compare.hidden = reports.length > 1;
     $("save-comparison").hidden = !compare.hidden;
     $("comparison-status").textContent = compare.hidden
-      ? "四种方法共用每个种子的观测与初值。切换方法保留当前种子。"
-      : "对比会按当前参数复跑整批试验，四种方法共用每个种子的观测与初值。";
+      ? tr("四种方法共用每个种子的观测与初值。切换方法保留当前种子。")
+      : tr("对比会按当前参数复跑整批试验，四种方法共用每个种子的观测与初值。");
     $("worst").disabled = !solved;
     const failedSeeds = new Set(failures.map(f=>f.seed));
     for (const menu of [pick, diagnosticPick]) {
       menu.replaceChildren(...Array.from({length:config.trials}, (_,i)=>{
         const n = config.seed+i;
-        return new Option("#"+n+(failedSeeds.has(n) ? " 失败" : ""),n);
+        return new Option("#"+n+(failedSeeds.has(n) ? tr(" 失败") : ""),n);
       }));
     }
     $("complete").hidden = !s;
@@ -170,7 +171,7 @@ function init() {
     selectSeed(Number.isInteger(seed) && seed >= config.seed && seed < config.seed + config.trials
       ? seed : samples[0]?.seed ?? config.seed);
     if (!s) {
-      $("empty").textContent = "全部 " + failures.length + " 次试验失败，无法计算统计量。";
+      $("empty").textContent = tr("全部 ") + failures.length + tr(" 次试验失败，无法计算统计量。");
       return;
     }
     const percent = n => (100*n).toFixed(1) + "%";
@@ -182,18 +183,18 @@ function init() {
     const length = (id,x) => metric(id, ...distance(x));
     length("p95",s.p95_h_m);
     length("rmse",s.rmse_h_m);
-    $("median").textContent = "中位数 " + fmt(s.median_h_m);
-    $("rmse3").textContent = "三维 " + fmt(s.rmse_3d_m);
+    $("median").textContent = tr("中位数 ") + fmt(s.median_h_m);
+    $("rmse3").textContent = tr("三维 ") + fmt(s.rmse_3d_m);
     metric("coverage",(s.coverage*100).toFixed(1),"%");
     $("coverage").classList.toggle("low",s.wilson95[1] < 0.95);
     $("interval").textContent = "95% CI " + s.wilson95.map(percent).join(" – ");
     metric("count",solved.toString(),"/ " + config.trials);
-    $("fails").textContent = "失败 " + failures.length + " 次 · 覆盖 " + s.covered + " 次";
+    $("fails").textContent = tr("失败 ") + failures.length + tr(" 次 · 覆盖 ") + s.covered + tr(" 次");
     $("spatial").textContent = fmt(s.p95_3d_m);
     $("cm-hits").textContent = s.within_1cm_3d+" / "+config.trials;
     const warning = $("trend-alert");
-    warning.textContent = s.drift_warnings ? s.drift_warnings+" 次相位趋势异常，请检查漂移模型" :
-      config.n_sats+" 星 · "+((config.n_epochs-1)*report.epoch_interval_s).toFixed(1)+" s";
+    warning.textContent = s.drift_warnings ? s.drift_warnings+tr(" 次相位趋势异常，请检查漂移模型") :
+      config.n_sats+tr(" 星 · ")+((config.n_epochs-1)*report.epoch_interval_s).toFixed(1)+" s";
     warning.classList.toggle("low",s.drift_warnings>0);
   }
 
@@ -211,18 +212,18 @@ function init() {
   function renderDiagnostics(sample) {
     const { diagnostics:d, error_3d_m:error } = sample;
     rows("diag-detail", [
-      ["三维误差", fmt(error) + (error <= 0.01 ? " · 达标" : " · 超过 1 cm")],
-      ["水平 NEES / 95% 界限", sample.horizontal_nees.toFixed(3)+" / "+report.threshold.toFixed(3)],
-      ["水平真值", sample.covered ? "在椭圆内" : "在椭圆外"],
-      ["降权组 / 观测组", d.downweighted_blocks+" / "+d.observations],
+      [tr("三维误差"), fmt(error) + (error <= 0.01 ? tr(" · 达标") : tr(" · 超过 1 cm"))],
+      [tr("水平 NEES / 95% 界限"), sample.horizontal_nees.toFixed(3)+" / "+report.threshold.toFixed(3)],
+      [tr("水平真值"), sample.covered ? tr("在椭圆内") : tr("在椭圆外")],
+      [tr("降权组 / 观测组"), d.downweighted_blocks+" / "+d.observations],
       ...(report.clock_process ? [
-        ["弧段 / 自动切分", d.arcs+" / "+d.automatic_splits],
-        ["噪声尺度 / 相位趋势", d.sigma_scale.toFixed(2)+" × / "+d.phase_trend.toFixed(2)+(d.drift_warning ? " · 异常" : "")],
+        [tr("弧段 / 自动切分"), d.arcs+" / "+d.automatic_splits],
+        [tr("噪声尺度 / 相位趋势"), d.sigma_scale.toFixed(2)+" × / "+d.phase_trend.toFixed(2)+(d.drift_warning ? tr(" · 异常") : "")],
       ] : []),
     ]);
     const body = $("channels");
     body.replaceChildren();
-    ["伪距","载波相位","多普勒","多普勒率"].forEach((name,i) => {
+    [tr("伪距"),tr("载波相位"),tr("多普勒"),tr("多普勒率")].forEach((name,i) => {
       const row = body.insertRow();
       const sigma = report.assumed_sigma[i], rms = d.rms[i];
       const unit = ["","","/s","/s²"][i];
@@ -235,7 +236,7 @@ function init() {
   function renderComparison(seed) {
     const body = $("methods");
     body.replaceChildren();
-    $("seed-heading").textContent = "#"+seed+" 三维误差";
+    $("seed-heading").textContent = "#"+seed+tr(" 三维误差");
     const headings = body.closest("table").tHead.rows[0].cells;
     for (const result of reports) {
       const {config, statistics:s, solved} = result;
@@ -244,7 +245,7 @@ function init() {
       const row = body.insertRow();
       const name = methods.querySelector('[value="'+methodKey(config)+'"]').text;
       const all = n => n+" / "+config.trials;
-      for (const text of [name, sample ? fmt(sample.error_3d_m) : "未收敛", all(solved),
+      for (const text of [name, sample ? fmt(sample.error_3d_m) : tr("未收敛"), all(solved),
         s ? fmt(s.p95_h_m) : "—", s ? fmt(s.p95_3d_m) : "—", all(s?.within_1cm_3d ?? 0),
         s ? (100*s.coverage).toFixed(1)+"%" : "—"]) {
         const cell = row.insertCell();
@@ -254,12 +255,12 @@ function init() {
       const action = row.insertCell();
       if (result === report) {
         row.className = "current-method";
-        action.textContent = "当前";
+        action.textContent = tr("当前");
       } else {
         const button = document.createElement("button");
         button.className = "link";
-        button.textContent = "查看";
-        button.setAttribute("aria-label","查看"+name);
+        button.textContent = tr("查看");
+        button.setAttribute("aria-label",tr("查看")+" "+name);
         button.onclick = () => {
           methods.value = methodKey(config);
           showResults(seed);
@@ -279,43 +280,43 @@ function init() {
     try {
       sessionStorage.setItem(sessionKey, JSON.stringify({config, seed, paired:reports.length > 1, site:site.source()}));
     } catch { /* optional */ }
-    $("diagnose").textContent = "查看 #"+seed+" 诊断 ↓";
+    $("diagnose").textContent = tr("查看 #")+seed+tr(" 诊断 ↓");
     renderComparison(seed);
     $("channel-data").hidden = !sample;
     $("residuals").parentElement.hidden = !sample;
     $("fix-label").hidden = !sample;
     if (!sample) {
       const reason = report.failures.find(f => f.seed === seed).reason;
-      $("hit").textContent = "本次解算失败";
+      $("hit").textContent = tr("本次解算失败");
       $("hit").classList.add("miss");
-      rows("detail", [["失败原因",reason]]);
-      rows("diag-detail", [["失败原因",reason]]);
+      rows("detail", [[tr("失败原因"),reason]]);
+      rows("diag-detail", [[tr("失败原因"),reason]]);
       plot.replaceChildren();
       $("legend").replaceChildren();
-      $("caption").textContent = "种子 #"+seed+" 无收敛解。请选择其他种子或估计方法。";
+      $("caption").textContent = tr("种子 #")+seed+tr(" 无收敛解。请选择其他种子或估计方法。");
       return;
     }
     renderDiagnostics(sample);
     const { covered, ellipse:h, diagnostics:d, error_enu_m:[east,north,up] } = sample;
-    $("hit").textContent = covered ? "真值在 95% 椭圆内" : "真值在 95% 椭圆外";
+    $("hit").textContent = covered ? tr("真值在 95% 椭圆内") : tr("真值在 95% 椭圆外");
     $("hit").classList.toggle("miss",!covered);
     if (d.drift_warning) {
-      $("hit").textContent="相位趋势异常 · 谨慎使用";
+      $("hit").textContent=tr("相位趋势异常 · 谨慎使用");
       $("hit").classList.add("miss");
     }
     rows("detail",[
-      ["东向误差",fmt(east)],["北向误差",fmt(north)],["垂直误差",fmt(up)],
-      ["三维误差",fmt(sample.error_3d_m)],["长半轴 / 短半轴",fmt(h.major95_m)+" / "+fmt(h.minor95_m)],
-      ["垂直标准差",fmt(sample.sigma_v_m)],["水平 NEES",sample.horizontal_nees.toFixed(2)],
-      ["降权观测组",d.downweighted_blocks+" / "+d.observations],["迭代 / 自由度",d.iterations+" / "+d.degrees_of_freedom],
+      [tr("东向误差"),fmt(east)],[tr("北向误差"),fmt(north)],[tr("垂直误差"),fmt(up)],
+      [tr("三维误差"),fmt(sample.error_3d_m)],[tr("长半轴 / 短半轴"),fmt(h.major95_m)+" / "+fmt(h.minor95_m)],
+      [tr("垂直标准差"),fmt(sample.sigma_v_m)],[tr("水平 NEES"),sample.horizontal_nees.toFixed(2)],
+      [tr("降权观测组"),d.downweighted_blocks+" / "+d.observations],[tr("迭代 / 自由度"),d.iterations+" / "+d.degrees_of_freedom],
     ]);
     rows("residuals",[
-      ["纬度",sample.lat_deg.toFixed(9)+"°"],["经度",sample.lon_deg.toFixed(9)+"°"],["椭球高",sample.alt_m.toFixed(3)+" m"],
-      [report.config.wnbls ? "相对钟差" : "首历元钟差",sample.clock_bias_ns.toFixed(2)+" ns"],["最大近整偏差",sample.max_ambiguity_fraction.toFixed(3)+" 周"],
-      ...(report.config.wnbls ? [["弧段 / 自动切分",d.arcs+" / "+d.automatic_splits],
-        ["噪声尺度",d.sigma_scale.toFixed(2)+" ×"],["相位趋势分数",d.phase_trend.toFixed(2)]] : []),
-      ["伪距 RMS",fmt(d.rms[0])],["相位 RMS",fmt(d.rms[1])],
-      ["多普勒 RMS",fmt(d.rms[2])+"/s"],["变化率 RMS",fmt(d.rms[3])+"/s²"],
+      [tr("纬度"),sample.lat_deg.toFixed(9)+"°"],[tr("经度"),sample.lon_deg.toFixed(9)+"°"],[tr("椭球高"),sample.alt_m.toFixed(3)+" m"],
+      [report.config.wnbls ? tr("相对钟差") : tr("首历元钟差"),sample.clock_bias_ns.toFixed(2)+" ns"],[tr("最大近整偏差"),sample.max_ambiguity_fraction.toFixed(3)+tr(" 周")],
+      ...(report.config.wnbls ? [[tr("弧段 / 自动切分"),d.arcs+" / "+d.automatic_splits],
+        [tr("噪声尺度"),d.sigma_scale.toFixed(2)+" ×"],[tr("相位趋势分数"),d.phase_trend.toFixed(2)]] : []),
+      [tr("伪距 RMS"),fmt(d.rms[0])],[tr("相位 RMS"),fmt(d.rms[1])],
+      [tr("多普勒 RMS"),fmt(d.rms[2])+"/s"],[tr("变化率 RMS"),fmt(d.rms[3])+"/s²"],
     ]);
     draw();
   }
@@ -326,7 +327,8 @@ function init() {
     const width = plot.clientWidth, height = plot.clientHeight;
     if (width < 100 || height < 100) return;
     const chart = mode === "sky" ? sky(sample,width,height) : scatter(report,current,mode,width,height);
-    plot.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+chart.label+'" viewBox="0 0 '+width+' '+height+'">'+chart.svg+'</svg>';
+    plot.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 '+width+' '+height+'">'+chart.svg+'</svg>';
+    plot.firstElementChild.setAttribute("aria-label",chart.label);
     $("legend").innerHTML = chart.legend;
     $("caption").textContent = chart.caption;
   }
@@ -348,7 +350,7 @@ function init() {
   form.addEventListener("invalid", e => { if (e.target.closest("#site")) $("site").open = true; }, true);
   form.oninput = e => {
     if (e.target === methods && reports.length > 1) return showResults(Number(pick.value));
-    resetView("参数已更改，请运行实验。");
+    resetView(tr("参数已更改，请运行实验。"));
   };
   // Wait for the browser to restore the controls before validating them.
   form.onreset = () => requestAnimationFrame(() => {
@@ -357,7 +359,7 @@ function init() {
   });
   form.onsubmit = e => {
     e.preventDefault();
-    if (worker && report) return stopComparison("对比已取消，保留原试验结果。");
+    if (worker && report) return stopComparison(tr("对比已取消，保留原试验结果。"));
     run();
   };
   function download(data, label) {
@@ -393,10 +395,10 @@ function init() {
     const body = $("benchmarks"), info = $("benchmark-info");
     if (!reference.open || body.rows.length || reference.dataset.loading) return;
     reference.dataset.loading = "true";
-    info.textContent = "读取基准结果…";
+    info.textContent = tr("读取基准结果…");
     try {
       const [baseline, precision] = await Promise.all(["calibration","precision"].map(async file => {
-        const resp = await fetch("./data/"+file+".json?v=0.1.104");
+        const resp = await fetch("./data/"+file+".json?v=0.1.105");
         if (!resp.ok) throw Error(resp.status);
         return resp.json();
       }));
@@ -412,8 +414,8 @@ function init() {
         }
         const button = document.createElement("button");
         button.className = "link";
-        button.textContent = "复跑";
-        button.setAttribute("aria-label","复跑"+name+" "+method+" "+cfg.n_sats+" 星 "+cfg.n_epochs+" 历元");
+        button.textContent = tr("复跑");
+        button.setAttribute("aria-label",tr("复跑")+" "+name+" "+method+" "+cfg.n_sats+tr(" 星 ")+cfg.n_epochs+tr(" 历元"));
         button.onclick = () => {
           applyConfig(cfg);
           document.getElementById("results").scrollIntoView({block:"center"});
@@ -421,24 +423,24 @@ function init() {
         };
         row.insertCell().appendChild(button);
       }
-      info.textContent = "WNBLS 归档 v"+precision[0].version+" · 旧基线 v"+baseline[0].version+" 未存三维分位数和达标次数，复跑可查看。滚动表格可见复跑按钮。";
+      info.textContent = tr("WNBLS 归档 v")+precision[0].version+tr(" · 旧基线 v")+baseline[0].version+tr(" 未存三维分位数和达标次数，复跑可查看。滚动表格可见复跑按钮。");
     } catch (err) {
       body.replaceChildren();
-      info.textContent = "基准结果载入失败，关闭后重新打开可重试。";
+      info.textContent = tr("基准结果载入失败，关闭后重新打开可重试。");
     } finally { delete reference.dataset.loading; }
   };
   $("tools").ontoggle = async () => {
     const state = $("tool-state");
     if (!$("tools").open || !$("toolbox").hidden || state.dataset.loading) return;
     state.dataset.loading = "true";
-    state.textContent = "载入专项工具…";
+    state.textContent = tr("载入专项工具…");
     try {
-      const tools = await import("./app.js?v=0.1.104");
+      const tools = await import("./app.js?v=0.1.105");
       await tools.boot(() => report && {...report.config, seed:Number(diagnosticPick.value)}, site.read);
       $("toolbox").hidden = false;
       state.hidden = true;
     } catch (error) {
-      state.textContent = "载入失败，关闭后重新打开可重试。"+error.message;
+      state.textContent = tr("载入失败，关闭后重新打开可重试。")+error.message;
     } finally { delete state.dataset.loading; }
   };
   navigate();
@@ -446,11 +448,11 @@ function init() {
   $("globe-open").onclick = async () => {
     dialog.showModal();
     try {
-      orbitModule ??= await import("./orbits.js?v=0.1.104");
+      orbitModule ??= await import("./orbits.js?v=0.1.105");
       if (!dialog.open) return;
       orbitModule.openOrbit(site.read());
     } catch (error) {
-      $("orbit-notice").textContent = "轨道模块未载入，请刷新重试。"+error.message;
+      $("orbit-notice").textContent = tr("轨道模块未载入，请刷新重试。")+error.message;
     }
   };
   $("globe-close").onclick = () => dialog.close();
@@ -528,11 +530,11 @@ function scatter(report,selected,mode,w,h) {
   const [e,n] = pts[selected];
   svg += `<circle class="active" cx="${x+e*scale}" cy="${y-n*scale}" r="8"/>`;
   return {
-    label:normalized ? "各次标准化水平误差与名义 95% 界限" : "东向与北向误差散点图，原点为真值",
+    label:normalized ? tr("各次标准化水平误差与名义 95% 界限") : tr("东向与北向误差散点图，原点为真值"),
     svg,
-    legend:'<span>覆盖</span><span class="out">未覆盖</span><span class="bound">'+(normalized?"95% 界限":"所选试验的 95% 椭圆")+'</span>',
-    caption:normalized ? "每个点按各自协方差标准化。圆内为覆盖，半径 √5.991。平均 NEES 为 "+report.statistics.mean_nees.toFixed(2)+"。"
-      : "原点为真值。点的形状按各自椭圆判定，图中仅绘制所选种子的误差界。点击散点查看该次试验。",
+    legend:'<span>'+th("覆盖")+'</span><span class="out">'+th("未覆盖")+'</span><span class="bound">'+(normalized?th("95% 界限"):th("所选试验的 95% 椭圆"))+'</span>',
+    caption:normalized ? tr("每个点按各自协方差标准化。圆内为覆盖，半径 √5.991。平均 NEES 为 ")+report.statistics.mean_nees.toFixed(2)+tr("。")
+      : tr("原点为真值。点的形状按各自椭圆判定，图中仅绘制所选种子的误差界。点击散点查看该次试验。"),
   };
 }
 
@@ -550,5 +552,5 @@ function sky(row,w,h) {
     const px=x+r*Math.sin(rad), py=y-r*Math.cos(rad);
     svg += `<circle cx="${px}" cy="${py}" r="6" fill="var(--hot)" stroke="var(--vi-deep)"><title>S${i+1} · ${el.toFixed(2)}° / ${az.toFixed(2)}°</title></circle>`;
   });
-  return { label:"所选种子首历元天空图",svg,legend:"<span>首历元合成卫星 · "+row.sky_deg.length+" 颗</span>",caption:"圆心为天顶，外圈为地平线。方位角自北向东递增。悬停查看仰角和方位角。"};
+  return { label:tr("所选种子首历元天空图"),svg,legend:"<span>"+th("首历元合成卫星 · ")+row.sky_deg.length+"</span>",caption:tr("圆心为天顶，外圈为地平线。方位角自北向东递增。悬停查看仰角和方位角。")};
 }
