@@ -1,5 +1,5 @@
 [mcp_servers.leosop]
 command = "cargo"
-args = ["run", "--quiet", "--locked", "--offline", "--release", "--no-default-features", "--features", "mcp", "--bin", "leosop-mcp"]
-startup_timeout_sec = 120
+args = ["latest", "serve"]
+startup_timeout_sec = 240
 tool_timeout_sec = 120

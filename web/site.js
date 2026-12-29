@@ -1,5 +1,5 @@
-import {tr} from "./i18n.js?v=0.1.105";
-import {loadWasm} from "./wasm.js?v=0.1.105";
+import {tr} from "./i18n.js?v=0.1.106";
+import {loadWasm} from "./wasm.js?v=0.1.106";
 
 // Only the IP provider sees the lookup request. Fetch one same-origin
 // ETOPO tile for automatic estimates. Manual and archive sites stay local.

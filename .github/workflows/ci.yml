@@ -41,6 +41,9 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
+      - name: Verify build retention and rollback
+        run: cargo test --locked --manifest-path scripts/build/Cargo.toml
+
       - name: Test (native)
         run: cargo test --locked
 

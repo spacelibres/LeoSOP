@@ -10,8 +10,8 @@ are required at runtime. The browser build excludes this feature.
 Run from the checkout root.
 
 ```sh
-cargo build --release --locked --no-default-features --features mcp --bin leosop-mcp
-cargo test --release --locked --no-default-features --features mcp --test mcp
+cargo latest build
+cargo latest test
 ```
 
 The integration test starts the actual binary and checks initialization,
@@ -21,8 +21,10 @@ Point an MCP client at the absolute path of `target/release/leosop-mcp`
 
 Trusted Codex project sessions use [.codex/config.toml](../.codex/config.toml)
 and [the project skill](../.agents/skills/leosop/SKILL.md). Build once before
-first use to cache the dependencies. The project command runs the locked
-release binary through Cargo offline. Reopen the project after configuration
+first use to cache the dependencies. The project command `cargo latest serve`
+starts the published native release binary. If missing, it builds the MCP
+offline from the lockfile in disposable storage. Rebuild with `cargo latest build`
+after source updates, then restart the client. Reopen the project after configuration
 changes. Check discovery with `codex mcp get leosop`. Invoke `$leosop` to
 compare a simulated trial with archived evidence.
 

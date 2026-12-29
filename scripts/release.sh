@@ -81,6 +81,7 @@ if [[ "$(git branch --show-current)" != main ]]; then
   exit 1
 fi
 
+cargo latest clean
 git tag -a "$tag" -m "LeoSOP $version"
 export GIT_TERMINAL_PROMPT=0
 git push --atomic origin refs/heads/main:refs/heads/main "refs/tags/$tag"

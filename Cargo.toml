@@ -1,6 +1,6 @@
 [package]
 name = "leosop"
-version = "0.1.105"
+version = "0.1.106"
 default-run = "leosop"
 edition = "2021"
 rust-version = "1.89"
@@ -100,3 +100,9 @@ getrandom = { version = "0.2", features = ["js"] }
 [dev-dependencies]
 approx = "0.5"
 tempfile = "3"
+
+# The test profile inherits dev. Avoid retaining a separate incremental
+# graph and full debug symbols for each integration test and feature set.
+[profile.dev]
+incremental = false
+debug = 0

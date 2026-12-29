@@ -1,4 +1,4 @@
-import { languages } from "./languages.js?v=0.1.105";
+import { languages } from "./languages.js?v=0.1.106";
 
 const preference = "leosop.language";
 const source = "zh-CN";

@@ -4,20 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LeoSOP — spacelibre · WASM 自检</title>
-  <link rel="icon" href="assets/favicon.svg?v=0.1.105" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.105" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.105" />
+  <link rel="icon" href="assets/favicon.svg?v=0.1.106" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=0.1.106" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=0.1.106" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="vi.css?v=0.1.105" />
-  <link rel="stylesheet" href="style.css?v=0.1.105" />
-  <link rel="stylesheet" href="i18n.css?v=0.1.105" />
-  <script src="theme.js?v=0.1.105" defer></script>
+  <link rel="stylesheet" href="vi.css?v=0.1.106" />
+  <link rel="stylesheet" href="style.css?v=0.1.106" />
+  <link rel="stylesheet" href="i18n.css?v=0.1.106" />
+  <script src="theme.js?v=0.1.106" defer></script>
 </head>
 <body>
   <header class="topbar workspace-header">
     <a class="brand workspace-brand" href="index.html" aria-label="LeoSOP">
-      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.105" alt="LeoSOP" />
-      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.105" alt="" width="48" height="48" />
+      <img class="brand-wordmark" src="assets/leosop-horizontal-reverse.svg?v=0.1.106" alt="LeoSOP" />
+      <img class="brand-icon" src="assets/leosop-icon-reverse.svg?v=0.1.106" alt="" width="48" height="48" />
       <span class="brand-caption">
         <span class="brand-product">LeoSOP</span>
         <small>spacelibre · 单站机会定位</small>
@@ -48,10 +48,10 @@
   <footer class="workspace-colophon">
     <div class="workspace-signature">
       <a href="https://spacelibre.cn" target="_blank" rel="noreferrer">
-        <img src="assets/spacelibre-white.svg?v=0.1.105" width="98" height="24" alt="spacelibre" />
+        <img src="assets/spacelibre-white.svg?v=0.1.106" width="98" height="24" alt="spacelibre" />
       </a>
       <span>LeoSOP</span>
-      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.105">v0.1.105</a>
+      <a class="workspace-version" href="https://github.com/spacelibres/LeoSOP/releases/tag/v0.1.106">v0.1.106</a>
     </div>
     <nav class="workspace-links" aria-label="组织站点">
       <a href="https://leopnt.net">LEOPNT</a>
@@ -61,9 +61,9 @@
   </footer>
 
   <script type="module">
-    import {tr} from "./i18n.js?v=0.1.105";
+    import {tr} from "./i18n.js?v=0.1.106";
 
-    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.105";
+    import init, * as wasm from "./pkg/leosop_wasm.js?v=0.1.106";
 
     document.getElementById("out").textContent = tr("计算中…");
     try {
@@ -135,6 +135,6 @@
       document.getElementById("out").setAttribute("aria-busy","false");
     }
   </script>
-  <script src="nav.js?v=0.1.105" defer></script>
+  <script src="nav.js?v=0.1.106" defer></script>
 </body>
 </html>

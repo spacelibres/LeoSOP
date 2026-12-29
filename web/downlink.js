@@ -1,5 +1,5 @@
-import {tr} from "./i18n.js?v=0.1.105";
-import { loadWasm } from "./wasm.js?v=0.1.105";
+import {tr} from "./i18n.js?v=0.1.106";
+import { loadWasm } from "./wasm.js?v=0.1.106";
 
 const $ = id => document.getElementById(id);
 const set = (id, value) => { $(id).textContent = value ?? "—"; };

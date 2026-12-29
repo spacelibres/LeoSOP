@@ -7,6 +7,10 @@ description: 用 LeoSOP 的 Rust MCP 回放 Starlink 八路中频与 Qin 帧，�
 
 先看项目根目录的 AGENTS.md。用 leosop 服务器的工具列表核对参数和版本。若当前会话没有该服务，可在仓库内按 docs/mcp.md 构建并验证，单次实验也可直接运行 Rust CLI。保持计算在同一 Rust 核心中。
 
+## 编译后只留最新成品
+
+在项目根目录用 `cargo latest build` 构建原生程序、`cargo latest web` 构建网页包、`cargo latest test` 运行测试。临时编译目录自动回收。直接运行 Cargo 专项验证后，即使失败也要执行 `cargo latest clean` 和 `cargo latest preview`。保留录波、校准结果、研究证据和运行中的服务，禁止清空整个 target。
+
 ## 先核对算法依据
 
 调用 `leosop_algorithms`，传入 `{}` 查看清单，传入 `{"family":"clock"}` 查看选定族的定理原文。参数是无单位的精确 ID。按 refs 查询 references，区分论文、数据、参考项目和实际执行的对照。逐项引用 Rust 路径、定理名称、物理单位、前提和 limitations。清单来自 docs/algorithms.json，证明来自 formal/LeoSOP.lean。

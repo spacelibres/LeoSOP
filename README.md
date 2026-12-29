@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.105" width="240" alt="LeoSOP" />
+  <img src="web/assets/leosop-horizontal-primary.svg?v=0.1.106" width="240" alt="LeoSOP" />
 </p>
 
 <h1 align="center">LeoSOP</h1>
@@ -25,6 +25,34 @@ language preference. See [translation coverage and checks](docs/languages.md)
 for fallback rules and limitations.
 
 ## Rust interfaces
+
+### Local build policy
+
+From the checkout root use the dependency-free Rust driver.
+
+| Command | Result |
+| --- | --- |
+| `cargo latest build` | Current native CLI, library and MCP in `target/release` |
+| `cargo latest web` | Current browser bindings in `web/pkg` using the existing PowerShell 7 build |
+| `cargo latest test` | Build retention tests, Rust tests and the MCP stdio integration test |
+| `cargo latest preview` | List old in-place Cargo outputs eligible for removal |
+| `cargo latest clean` | Remove old build intermediates, debug outputs and obsolete MCP copies |
+
+Each managed build uses the private `target/.leosop-build` directory and
+discards it on success or failure. An interrupted build is reclaimed on the
+next managed build or cleanup. Only a complete output set replaces the last
+successful build. Windows can retain a mapped executable until its client
+exits. The next cleanup or MCP launch retries removal. Keeping no application
+dependency cache trades build speed for disk space.
+
+Direct Cargo commands, including the individual examples and verification
+commands below, bypass the driver. Run `cargo latest clean` after them even
+if they fail. The release script runs this cleanup before tagging. Do not
+delete all of `target`. Recordings, calibration results, the build driver
+and wasm-bindgen share it with Cargo. Put evidence outside Cargo-owned
+`deps`, `build`, `examples`, `.fingerprint` and `incremental` directories.
+
+### Native tools
 
 The [local MCP server and project skill](docs/mcp.md) expose the same
 Rust solver used by the CLI and browser. See [project boundaries](AGENTS.md)
@@ -245,7 +273,7 @@ survey. See [input format, assumptions and replay results](docs/session.md).
 The example below generates synthetic data with an independent Python model.
 
 ```sh
-cargo build --release --locked
+cargo latest build
 python scripts/check-session.py
 python scripts/check-session.py --paired-trials 100
 cargo run --release --locked -- solve-session target/session-demo/observations.json target/session-demo/products.json --survey target/session-demo/survey.json
@@ -271,7 +299,7 @@ Place the MAT from `exemplar-frames-data/` and `raw-iq-data/exemplar250-257.zip`
 under `data/field/qin/`. Python 3.11+, numpy and h5py are required.
 
 ```sh
-cargo build --release --locked
+cargo latest build
 python scripts/replay-qin.py
 ```
 
@@ -645,7 +673,7 @@ the **smallest** component on every release. Every release must include:
 1. an entry in [`CHANGELOG.md`](CHANGELOG.md), and
 2. a Git tag named `vMAJOR.MINOR.PATCH` (for example `v0.1.38`).
 
-Current version: **0.1.105**.
+Current version: **0.1.106**.
 
 For each verified change, commit the patch version bump and changelog entry,
 then push the commit and its annotated tag to GitHub. Check that the remote

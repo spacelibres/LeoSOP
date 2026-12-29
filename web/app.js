@@ -1,5 +1,5 @@
-import {tr, th} from "./i18n.js?v=0.1.105";
-import {loadWasm} from "./wasm.js?v=0.1.105";
+import {tr, th} from "./i18n.js?v=0.1.106";
+import {loadWasm} from "./wasm.js?v=0.1.106";
 let wasm;
 
 const $ = (id) => document.getElementById(id);

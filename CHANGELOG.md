@@ -7,6 +7,16 @@ increments the smallest component. Each release ships with a Git tag
 `vMAJOR.MINOR.PATCH`. Historical entries below keep their original dates; brand
 references have been normalized to **LeoSOP**.
 
+## [0.1.106] — 2026-12-30
+
+- Add the Rust `cargo latest` driver for disposable native, WASM and test
+  builds. Publish one current set of outputs and roll back failed replacements.
+- Disable incremental and debug information for local dev and test builds.
+  Reuse the published MCP executable across sessions and retire old Windows
+  images once unlocked.
+- Check build retention in CI. Prune legacy Cargo outputs before tagging,
+  preserving the research data and tools alongside the build directories.
+
 ## [0.1.105] — 2026-12-28
 
 - Localise the experiment, diagnostics, orbit viewer, eight-channel replay
